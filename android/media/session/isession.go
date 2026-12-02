@@ -95,6 +95,9 @@ func (p *SessionProxy) AsBinder() binder.IBinder {
 
 var _ ISession = (*SessionProxy)(nil)
 
+// SendEvent calls sendEvent on the remote Binder endpoint.
+//
+// Example: call SendEvent on the ISession service using the caller's context.
 func (p *SessionProxy) SendEvent(
 	ctx context.Context,
 	event string,
@@ -115,7 +118,10 @@ func (p *SessionProxy) SendEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSendEvent, "request", _cleanupErr)
 		}
@@ -151,7 +157,10 @@ func (p *SessionProxy) SendEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSendEvent, "reply", _cleanupErr)
 			}
@@ -179,6 +188,9 @@ func (p *SessionProxy) SendEvent(
 	return nil
 }
 
+// GetController calls getController on the remote Binder endpoint.
+//
+// Example: call GetController on the ISession service using the caller's context.
 func (p *SessionProxy) GetController(
 	ctx context.Context,
 ) (_result ISessionController, _err error) {
@@ -197,7 +209,10 @@ func (p *SessionProxy) GetController(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionGetController, "request", _cleanupErr)
 		}
@@ -221,7 +236,10 @@ func (p *SessionProxy) GetController(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionGetController, "reply", _cleanupErr)
 			}
@@ -257,6 +275,9 @@ func (p *SessionProxy) GetController(
 	return _result, nil
 }
 
+// SetFlags calls setFlags on the remote Binder endpoint.
+//
+// Example: call SetFlags on the ISession service using the caller's context.
 func (p *SessionProxy) SetFlags(
 	ctx context.Context,
 	flags int32,
@@ -277,7 +298,10 @@ func (p *SessionProxy) SetFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetFlags, "request", _cleanupErr)
 		}
@@ -303,7 +327,10 @@ func (p *SessionProxy) SetFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetFlags, "reply", _cleanupErr)
 			}
@@ -323,6 +350,9 @@ func (p *SessionProxy) SetFlags(
 	return nil
 }
 
+// SetActive calls setActive on the remote Binder endpoint.
+//
+// Example: call SetActive on the ISession service using the caller's context.
 func (p *SessionProxy) SetActive(
 	ctx context.Context,
 	active bool,
@@ -343,7 +373,10 @@ func (p *SessionProxy) SetActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetActive, "request", _cleanupErr)
 		}
@@ -369,7 +402,10 @@ func (p *SessionProxy) SetActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetActive, "reply", _cleanupErr)
 			}
@@ -389,6 +425,9 @@ func (p *SessionProxy) SetActive(
 	return nil
 }
 
+// SetMediaButtonReceiver calls setMediaButtonReceiver on the remote Binder endpoint.
+//
+// Example: call SetMediaButtonReceiver on the ISession service using the caller's context.
 func (p *SessionProxy) SetMediaButtonReceiver(
 	ctx context.Context,
 	mbr types.PendingIntent,
@@ -408,7 +447,10 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMediaButtonReceiver, "request", _cleanupErr)
 		}
@@ -441,7 +483,10 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMediaButtonReceiver, "reply", _cleanupErr)
 			}
@@ -469,6 +514,9 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 	return nil
 }
 
+// SetMediaButtonBroadcastReceiver calls setMediaButtonBroadcastReceiver on the remote Binder endpoint.
+//
+// Example: call SetMediaButtonBroadcastReceiver on the ISession service using the caller's context.
 func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	ctx context.Context,
 	broadcastReceiver content.ComponentName,
@@ -489,7 +537,10 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMediaButtonBroadcastReceiver, "request", _cleanupErr)
 		}
@@ -521,7 +572,10 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMediaButtonBroadcastReceiver, "reply", _cleanupErr)
 			}
@@ -541,6 +595,9 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	return nil
 }
 
+// SetLaunchPendingIntent calls setLaunchPendingIntent on the remote Binder endpoint.
+//
+// Example: call SetLaunchPendingIntent on the ISession service using the caller's context.
 func (p *SessionProxy) SetLaunchPendingIntent(
 	ctx context.Context,
 	pi types.PendingIntent,
@@ -560,7 +617,10 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetLaunchPendingIntent, "request", _cleanupErr)
 		}
@@ -593,7 +653,10 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetLaunchPendingIntent, "reply", _cleanupErr)
 			}
@@ -621,6 +684,9 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 	return nil
 }
 
+// DestroySession calls destroySession on the remote Binder endpoint.
+//
+// Example: call DestroySession on the ISession service using the caller's context.
 func (p *SessionProxy) DestroySession(
 	ctx context.Context,
 ) (_err error) {
@@ -640,7 +706,10 @@ func (p *SessionProxy) DestroySession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionDestroySession, "request", _cleanupErr)
 		}
@@ -663,7 +732,10 @@ func (p *SessionProxy) DestroySession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionDestroySession, "reply", _cleanupErr)
 			}
@@ -683,6 +755,9 @@ func (p *SessionProxy) DestroySession(
 	return nil
 }
 
+// SetMetadata calls setMetadata on the remote Binder endpoint.
+//
+// Example: call SetMetadata on the ISession service using the caller's context.
 func (p *SessionProxy) SetMetadata(
 	ctx context.Context,
 	metadata mediaTypes.MediaMetadata,
@@ -705,7 +780,10 @@ func (p *SessionProxy) SetMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMetadata, "request", _cleanupErr)
 		}
@@ -743,7 +821,10 @@ func (p *SessionProxy) SetMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetMetadata, "reply", _cleanupErr)
 			}
@@ -763,6 +844,9 @@ func (p *SessionProxy) SetMetadata(
 	return nil
 }
 
+// SetPlaybackState calls setPlaybackState on the remote Binder endpoint.
+//
+// Example: call SetPlaybackState on the ISession service using the caller's context.
 func (p *SessionProxy) SetPlaybackState(
 	ctx context.Context,
 	state PlaybackState,
@@ -782,7 +866,10 @@ func (p *SessionProxy) SetPlaybackState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackState, "request", _cleanupErr)
 		}
@@ -815,7 +902,10 @@ func (p *SessionProxy) SetPlaybackState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackState, "reply", _cleanupErr)
 			}
@@ -843,6 +933,9 @@ func (p *SessionProxy) SetPlaybackState(
 	return nil
 }
 
+// ResetQueue calls resetQueue on the remote Binder endpoint.
+//
+// Example: call ResetQueue on the ISession service using the caller's context.
 func (p *SessionProxy) ResetQueue(
 	ctx context.Context,
 ) (_err error) {
@@ -862,7 +955,10 @@ func (p *SessionProxy) ResetQueue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionResetQueue, "request", _cleanupErr)
 		}
@@ -885,7 +981,10 @@ func (p *SessionProxy) ResetQueue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionResetQueue, "reply", _cleanupErr)
 			}
@@ -905,6 +1004,9 @@ func (p *SessionProxy) ResetQueue(
 	return nil
 }
 
+// GetBinderForSetQueue calls getBinderForSetQueue on the remote Binder endpoint.
+//
+// Example: call GetBinderForSetQueue on the ISession service using the caller's context.
 func (p *SessionProxy) GetBinderForSetQueue(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -923,7 +1025,10 @@ func (p *SessionProxy) GetBinderForSetQueue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionGetBinderForSetQueue, "request", _cleanupErr)
 		}
@@ -947,7 +1052,10 @@ func (p *SessionProxy) GetBinderForSetQueue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionGetBinderForSetQueue, "reply", _cleanupErr)
 			}
@@ -981,6 +1089,9 @@ func (p *SessionProxy) GetBinderForSetQueue(
 	return _result, nil
 }
 
+// SetQueueTitle calls setQueueTitle on the remote Binder endpoint.
+//
+// Example: call SetQueueTitle on the ISession service using the caller's context.
 func (p *SessionProxy) SetQueueTitle(
 	ctx context.Context,
 	title string,
@@ -1000,7 +1111,10 @@ func (p *SessionProxy) SetQueueTitle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetQueueTitle, "request", _cleanupErr)
 		}
@@ -1027,7 +1141,10 @@ func (p *SessionProxy) SetQueueTitle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetQueueTitle, "reply", _cleanupErr)
 			}
@@ -1055,6 +1172,9 @@ func (p *SessionProxy) SetQueueTitle(
 	return nil
 }
 
+// SetExtras calls setExtras on the remote Binder endpoint.
+//
+// Example: call SetExtras on the ISession service using the caller's context.
 func (p *SessionProxy) SetExtras(
 	ctx context.Context,
 	extras os.Bundle,
@@ -1074,7 +1194,10 @@ func (p *SessionProxy) SetExtras(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetExtras, "request", _cleanupErr)
 		}
@@ -1107,7 +1230,10 @@ func (p *SessionProxy) SetExtras(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetExtras, "reply", _cleanupErr)
 			}
@@ -1135,6 +1261,9 @@ func (p *SessionProxy) SetExtras(
 	return nil
 }
 
+// SetRatingType calls setRatingType on the remote Binder endpoint.
+//
+// Example: call SetRatingType on the ISession service using the caller's context.
 func (p *SessionProxy) SetRatingType(
 	ctx context.Context,
 	type_ int32,
@@ -1155,7 +1284,10 @@ func (p *SessionProxy) SetRatingType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetRatingType, "request", _cleanupErr)
 		}
@@ -1181,7 +1313,10 @@ func (p *SessionProxy) SetRatingType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetRatingType, "reply", _cleanupErr)
 			}
@@ -1201,6 +1336,9 @@ func (p *SessionProxy) SetRatingType(
 	return nil
 }
 
+// SetPlaybackToLocal calls setPlaybackToLocal on the remote Binder endpoint.
+//
+// Example: call SetPlaybackToLocal on the ISession service using the caller's context.
 func (p *SessionProxy) SetPlaybackToLocal(
 	ctx context.Context,
 	attributes mediaTypes.AudioAttributes,
@@ -1221,7 +1359,10 @@ func (p *SessionProxy) SetPlaybackToLocal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackToLocal, "request", _cleanupErr)
 		}
@@ -1253,7 +1394,10 @@ func (p *SessionProxy) SetPlaybackToLocal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackToLocal, "reply", _cleanupErr)
 			}
@@ -1273,6 +1417,9 @@ func (p *SessionProxy) SetPlaybackToLocal(
 	return nil
 }
 
+// SetPlaybackToRemote calls setPlaybackToRemote on the remote Binder endpoint.
+//
+// Example: call SetPlaybackToRemote on the ISession service using the caller's context.
 func (p *SessionProxy) SetPlaybackToRemote(
 	ctx context.Context,
 	control int32,
@@ -1295,7 +1442,10 @@ func (p *SessionProxy) SetPlaybackToRemote(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackToRemote, "request", _cleanupErr)
 		}
@@ -1327,7 +1477,10 @@ func (p *SessionProxy) SetPlaybackToRemote(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetPlaybackToRemote, "reply", _cleanupErr)
 			}
@@ -1347,6 +1500,9 @@ func (p *SessionProxy) SetPlaybackToRemote(
 	return nil
 }
 
+// SetCurrentVolume calls setCurrentVolume on the remote Binder endpoint.
+//
+// Example: call SetCurrentVolume on the ISession service using the caller's context.
 func (p *SessionProxy) SetCurrentVolume(
 	ctx context.Context,
 	currentVolume int32,
@@ -1367,7 +1523,10 @@ func (p *SessionProxy) SetCurrentVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetCurrentVolume, "request", _cleanupErr)
 		}
@@ -1393,7 +1552,10 @@ func (p *SessionProxy) SetCurrentVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession+"."+MethodISessionSetCurrentVolume, "reply", _cleanupErr)
 			}

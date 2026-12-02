@@ -70,6 +70,9 @@ func (p *CrossProfileAppsProxy) AsBinder() binder.IBinder {
 
 var _ ICrossProfileApps = (*CrossProfileAppsProxy)(nil)
 
+// StartActivityAsUser calls startActivityAsUser on the remote Binder endpoint.
+//
+// Example: call StartActivityAsUser on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -94,7 +97,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, "request", _cleanupErr)
 		}
@@ -162,7 +168,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, "reply", _cleanupErr)
 			}
@@ -190,6 +199,9 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	return nil
 }
 
+// StartActivityAsUserByIntent calls startActivityAsUserByIntent on the remote Binder endpoint.
+//
+// Example: call StartActivityAsUserByIntent on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -213,7 +225,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, "request", _cleanupErr)
 		}
@@ -278,7 +293,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, "reply", _cleanupErr)
 			}
@@ -306,6 +324,9 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	return nil
 }
 
+// GetTargetUserProfiles calls getTargetUserProfiles on the remote Binder endpoint.
+//
+// Example: call GetTargetUserProfiles on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
@@ -326,7 +347,10 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, "request", _cleanupErr)
 		}
@@ -352,7 +376,10 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, "reply", _cleanupErr)
 			}
@@ -395,6 +422,9 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	return _result, nil
 }
 
+// CanInteractAcrossProfiles calls canInteractAcrossProfiles on the remote Binder endpoint.
+//
+// Example: call CanInteractAcrossProfiles on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -415,7 +445,10 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, "request", _cleanupErr)
 		}
@@ -441,7 +474,10 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, "reply", _cleanupErr)
 			}
@@ -466,6 +502,9 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	return _result, nil
 }
 
+// CanRequestInteractAcrossProfiles calls canRequestInteractAcrossProfiles on the remote Binder endpoint.
+//
+// Example: call CanRequestInteractAcrossProfiles on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -486,7 +525,10 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, "request", _cleanupErr)
 		}
@@ -512,7 +554,10 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, "reply", _cleanupErr)
 			}
@@ -537,6 +582,9 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	return _result, nil
 }
 
+// SetInteractAcrossProfilesAppOp calls setInteractAcrossProfilesAppOp on the remote Binder endpoint.
+//
+// Example: call SetInteractAcrossProfilesAppOp on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	ctx context.Context,
 	packageName string,
@@ -559,7 +607,10 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, "request", _cleanupErr)
 		}
@@ -591,7 +642,10 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, "reply", _cleanupErr)
 			}
@@ -611,6 +665,9 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	return nil
 }
 
+// CanConfigureInteractAcrossProfiles calls canConfigureInteractAcrossProfiles on the remote Binder endpoint.
+//
+// Example: call CanConfigureInteractAcrossProfiles on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
@@ -632,7 +689,10 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, "request", _cleanupErr)
 		}
@@ -661,7 +721,10 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, "reply", _cleanupErr)
 			}
@@ -686,6 +749,9 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	return _result, nil
 }
 
+// CanUserAttemptToConfigureInteractAcrossProfiles calls canUserAttemptToConfigureInteractAcrossProfiles on the remote Binder endpoint.
+//
+// Example: call CanUserAttemptToConfigureInteractAcrossProfiles on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
@@ -707,7 +773,10 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, "request", _cleanupErr)
 		}
@@ -736,7 +805,10 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, "reply", _cleanupErr)
 			}
@@ -761,6 +833,9 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	return _result, nil
 }
 
+// ResetInteractAcrossProfilesAppOps calls resetInteractAcrossProfilesAppOps on the remote Binder endpoint.
+//
+// Example: call ResetInteractAcrossProfilesAppOps on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	ctx context.Context,
 	packageNames []string,
@@ -782,7 +857,10 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, "request", _cleanupErr)
 		}
@@ -825,7 +903,10 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, "reply", _cleanupErr)
 			}
@@ -845,6 +926,9 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	return nil
 }
 
+// ClearInteractAcrossProfilesAppOps calls clearInteractAcrossProfilesAppOps on the remote Binder endpoint.
+//
+// Example: call ClearInteractAcrossProfilesAppOps on the ICrossProfileApps service using the caller's context.
 func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	ctx context.Context,
 ) (_err error) {
@@ -865,7 +949,10 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, "request", _cleanupErr)
 		}
@@ -891,7 +978,10 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, "reply", _cleanupErr)
 			}

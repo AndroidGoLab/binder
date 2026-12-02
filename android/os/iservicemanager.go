@@ -88,6 +88,9 @@ func (p *ServiceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IServiceManager = (*ServiceManagerProxy)(nil)
 
+// GetService calls getService on the remote Binder endpoint.
+//
+// Example: call GetService on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) GetService(
 	ctx context.Context,
 	name string,
@@ -107,7 +110,10 @@ func (p *ServiceManagerProxy) GetService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetService, "request", _cleanupErr)
 		}
@@ -134,7 +140,10 @@ func (p *ServiceManagerProxy) GetService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetService, "reply", _cleanupErr)
 			}
@@ -168,6 +177,9 @@ func (p *ServiceManagerProxy) GetService(
 	return _result, nil
 }
 
+// CheckService calls checkService on the remote Binder endpoint.
+//
+// Example: call CheckService on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) CheckService(
 	ctx context.Context,
 	name string,
@@ -187,7 +199,10 @@ func (p *ServiceManagerProxy) CheckService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerCheckService, "request", _cleanupErr)
 		}
@@ -214,7 +229,10 @@ func (p *ServiceManagerProxy) CheckService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerCheckService, "reply", _cleanupErr)
 			}
@@ -248,6 +266,9 @@ func (p *ServiceManagerProxy) CheckService(
 	return _result, nil
 }
 
+// AddService calls addService on the remote Binder endpoint.
+//
+// Example: call AddService on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) AddService(
 	ctx context.Context,
 	name string,
@@ -270,7 +291,10 @@ func (p *ServiceManagerProxy) AddService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerAddService, "request", _cleanupErr)
 		}
@@ -310,7 +334,10 @@ func (p *ServiceManagerProxy) AddService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerAddService, "reply", _cleanupErr)
 			}
@@ -338,6 +365,9 @@ func (p *ServiceManagerProxy) AddService(
 	return nil
 }
 
+// ListServices calls listServices on the remote Binder endpoint.
+//
+// Example: call ListServices on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) ListServices(
 	ctx context.Context,
 	dumpPriority int32,
@@ -358,7 +388,10 @@ func (p *ServiceManagerProxy) ListServices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerListServices, "request", _cleanupErr)
 		}
@@ -384,7 +417,10 @@ func (p *ServiceManagerProxy) ListServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerListServices, "reply", _cleanupErr)
 			}
@@ -422,6 +458,9 @@ func (p *ServiceManagerProxy) ListServices(
 	return _result, nil
 }
 
+// RegisterForNotifications calls registerForNotifications on the remote Binder endpoint.
+//
+// Example: call RegisterForNotifications on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) RegisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -442,7 +481,10 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerRegisterForNotifications, "request", _cleanupErr)
 		}
@@ -476,7 +518,10 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerRegisterForNotifications, "reply", _cleanupErr)
 			}
@@ -504,6 +549,9 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	return nil
 }
 
+// UnregisterForNotifications calls unregisterForNotifications on the remote Binder endpoint.
+//
+// Example: call UnregisterForNotifications on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) UnregisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -524,7 +572,10 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerUnregisterForNotifications, "request", _cleanupErr)
 		}
@@ -558,7 +609,10 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerUnregisterForNotifications, "reply", _cleanupErr)
 			}
@@ -586,6 +640,9 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	return nil
 }
 
+// IsDeclared calls isDeclared on the remote Binder endpoint.
+//
+// Example: call IsDeclared on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) IsDeclared(
 	ctx context.Context,
 	name string,
@@ -606,7 +663,10 @@ func (p *ServiceManagerProxy) IsDeclared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerIsDeclared, "request", _cleanupErr)
 		}
@@ -632,7 +692,10 @@ func (p *ServiceManagerProxy) IsDeclared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerIsDeclared, "reply", _cleanupErr)
 			}
@@ -657,6 +720,9 @@ func (p *ServiceManagerProxy) IsDeclared(
 	return _result, nil
 }
 
+// GetDeclaredInstances calls getDeclaredInstances on the remote Binder endpoint.
+//
+// Example: call GetDeclaredInstances on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) GetDeclaredInstances(
 	ctx context.Context,
 	iface string,
@@ -677,7 +743,10 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, "request", _cleanupErr)
 		}
@@ -703,7 +772,10 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, "reply", _cleanupErr)
 			}
@@ -741,6 +813,9 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 	return _result, nil
 }
 
+// UpdatableViaApex calls updatableViaApex on the remote Binder endpoint.
+//
+// Example: call UpdatableViaApex on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) UpdatableViaApex(
 	ctx context.Context,
 	name string,
@@ -761,7 +836,10 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerUpdatableViaApex, "request", _cleanupErr)
 		}
@@ -787,7 +865,10 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerUpdatableViaApex, "reply", _cleanupErr)
 			}
@@ -812,6 +893,9 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 	return _result, nil
 }
 
+// GetUpdatableNames calls getUpdatableNames on the remote Binder endpoint.
+//
+// Example: call GetUpdatableNames on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) GetUpdatableNames(
 	ctx context.Context,
 	apexName string,
@@ -832,7 +916,10 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, "request", _cleanupErr)
 		}
@@ -858,7 +945,10 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, "reply", _cleanupErr)
 			}
@@ -896,6 +986,9 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 	return _result, nil
 }
 
+// GetConnectionInfo calls getConnectionInfo on the remote Binder endpoint.
+//
+// Example: call GetConnectionInfo on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) GetConnectionInfo(
 	ctx context.Context,
 	name string,
@@ -916,7 +1009,10 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, "request", _cleanupErr)
 		}
@@ -942,7 +1038,10 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, "reply", _cleanupErr)
 			}
@@ -972,6 +1071,9 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 	return _result, nil
 }
 
+// RegisterClientCallback calls registerClientCallback on the remote Binder endpoint.
+//
+// Example: call RegisterClientCallback on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) RegisterClientCallback(
 	ctx context.Context,
 	name string,
@@ -993,7 +1095,10 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerRegisterClientCallback, "request", _cleanupErr)
 		}
@@ -1034,7 +1139,10 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerRegisterClientCallback, "reply", _cleanupErr)
 			}
@@ -1062,6 +1170,9 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	return nil
 }
 
+// TryUnregisterService calls tryUnregisterService on the remote Binder endpoint.
+//
+// Example: call TryUnregisterService on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) TryUnregisterService(
 	ctx context.Context,
 	name string,
@@ -1082,7 +1193,10 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerTryUnregisterService, "request", _cleanupErr)
 		}
@@ -1116,7 +1230,10 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerTryUnregisterService, "reply", _cleanupErr)
 			}
@@ -1144,6 +1261,9 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	return nil
 }
 
+// GetServiceDebugInfo calls getServiceDebugInfo on the remote Binder endpoint.
+//
+// Example: call GetServiceDebugInfo on the IServiceManager service using the caller's context.
 func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	ctx context.Context,
 ) (_result []ServiceDebugInfo, _err error) {
@@ -1163,7 +1283,10 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, "request", _cleanupErr)
 		}
@@ -1186,7 +1309,10 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, "reply", _cleanupErr)
 			}

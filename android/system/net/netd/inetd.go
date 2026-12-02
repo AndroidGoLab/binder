@@ -69,6 +69,9 @@ func (p *NetdProxy) AsBinder() binder.IBinder {
 
 var _ INetd = (*NetdProxy)(nil)
 
+// AddInterfaceToOemNetwork calls addInterfaceToOemNetwork on the remote Binder endpoint.
+//
+// Example: call AddInterfaceToOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) AddInterfaceToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -90,7 +93,10 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, "request", _cleanupErr)
 		}
@@ -119,7 +125,10 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 	return nil
 }
 
+// AddRouteToOemNetwork calls addRouteToOemNetwork on the remote Binder endpoint.
+//
+// Example: call AddRouteToOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) AddRouteToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -162,7 +174,10 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, "request", _cleanupErr)
 		}
@@ -197,7 +212,10 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 	return nil
 }
 
+// CreateOemNetwork calls createOemNetwork on the remote Binder endpoint.
+//
+// Example: call CreateOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) CreateOemNetwork(
 	ctx context.Context,
 ) (_result INetdOemNetwork, _err error) {
@@ -236,7 +257,10 @@ func (p *NetdProxy) CreateOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdCreateOemNetwork, "request", _cleanupErr)
 		}
@@ -259,7 +283,10 @@ func (p *NetdProxy) CreateOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdCreateOemNetwork, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *NetdProxy) CreateOemNetwork(
 	return _result, nil
 }
 
+// DestroyOemNetwork calls destroyOemNetwork on the remote Binder endpoint.
+//
+// Example: call DestroyOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) DestroyOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -309,7 +339,10 @@ func (p *NetdProxy) DestroyOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdDestroyOemNetwork, "request", _cleanupErr)
 		}
@@ -335,7 +368,10 @@ func (p *NetdProxy) DestroyOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdDestroyOemNetwork, "reply", _cleanupErr)
 			}
@@ -355,6 +391,9 @@ func (p *NetdProxy) DestroyOemNetwork(
 	return nil
 }
 
+// RemoveInterfaceFromOemNetwork calls removeInterfaceFromOemNetwork on the remote Binder endpoint.
+//
+// Example: call RemoveInterfaceFromOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -376,7 +415,10 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, "request", _cleanupErr)
 		}
@@ -405,7 +447,10 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, "reply", _cleanupErr)
 			}
@@ -425,6 +470,9 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	return nil
 }
 
+// RemoveRouteFromOemNetwork calls removeRouteFromOemNetwork on the remote Binder endpoint.
+//
+// Example: call RemoveRouteFromOemNetwork on the INetd service using the caller's context.
 func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -448,7 +496,10 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, "request", _cleanupErr)
 		}
@@ -483,7 +534,10 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, "reply", _cleanupErr)
 			}
@@ -503,6 +557,9 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	return nil
 }
 
+// SetForwardingBetweenInterfaces calls setForwardingBetweenInterfaces on the remote Binder endpoint.
+//
+// Example: call SetForwardingBetweenInterfaces on the INetd service using the caller's context.
 func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	ctx context.Context,
 	inputIfName string,
@@ -525,7 +582,10 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, "request", _cleanupErr)
 		}
@@ -557,7 +617,10 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, "reply", _cleanupErr)
 			}
@@ -577,6 +640,9 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	return nil
 }
 
+// SetIpForwardEnable calls setIpForwardEnable on the remote Binder endpoint.
+//
+// Example: call SetIpForwardEnable on the INetd service using the caller's context.
 func (p *NetdProxy) SetIpForwardEnable(
 	ctx context.Context,
 	enable bool,
@@ -597,7 +663,10 @@ func (p *NetdProxy) SetIpForwardEnable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdSetIpForwardEnable, "request", _cleanupErr)
 		}
@@ -623,7 +692,10 @@ func (p *NetdProxy) SetIpForwardEnable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetd+"."+MethodINetdSetIpForwardEnable, "reply", _cleanupErr)
 			}

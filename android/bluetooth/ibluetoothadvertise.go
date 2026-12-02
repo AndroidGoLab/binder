@@ -69,6 +69,9 @@ func (p *BluetoothAdvertiseProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAdvertise = (*BluetoothAdvertiseProxy)(nil)
 
+// StartAdvertisingSet calls startAdvertisingSet on the remote Binder endpoint.
+//
+// Example: call StartAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	ctx context.Context,
 	parameters le.AdvertisingSetParameters,
@@ -97,7 +100,10 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, "request", _cleanupErr)
 		}
@@ -195,7 +201,10 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, "reply", _cleanupErr)
 			}
@@ -223,6 +232,9 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	return nil
 }
 
+// StopAdvertisingSet calls stopAdvertisingSet on the remote Binder endpoint.
+//
+// Example: call StopAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	ctx context.Context,
 	callback le.IAdvertisingSetCallback,
@@ -243,7 +255,10 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, "request", _cleanupErr)
 		}
@@ -283,7 +298,10 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, "reply", _cleanupErr)
 			}
@@ -311,6 +329,9 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	return nil
 }
 
+// GetOwnAddress calls getOwnAddress on the remote Binder endpoint.
+//
+// Example: call GetOwnAddress on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	ctx context.Context,
 	advertiserId int32,
@@ -331,7 +352,10 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, "request", _cleanupErr)
 		}
@@ -367,7 +391,10 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, "reply", _cleanupErr)
 			}
@@ -395,6 +422,9 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	return nil
 }
 
+// EnableAdvertisingSet calls enableAdvertisingSet on the remote Binder endpoint.
+//
+// Example: call EnableAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -418,7 +448,10 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, "request", _cleanupErr)
 		}
@@ -463,7 +496,10 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, "reply", _cleanupErr)
 			}
@@ -491,6 +527,9 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	return nil
 }
 
+// SetAdvertisingData calls setAdvertisingData on the remote Binder endpoint.
+//
+// Example: call SetAdvertisingData on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	ctx context.Context,
 	advertiserId int32,
@@ -512,7 +551,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, "request", _cleanupErr)
 		}
@@ -557,7 +599,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, "reply", _cleanupErr)
 			}
@@ -585,6 +630,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	return nil
 }
 
+// SetScanResponseData calls setScanResponseData on the remote Binder endpoint.
+//
+// Example: call SetScanResponseData on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	ctx context.Context,
 	advertiserId int32,
@@ -606,7 +654,10 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, "request", _cleanupErr)
 		}
@@ -651,7 +702,10 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, "reply", _cleanupErr)
 			}
@@ -679,6 +733,9 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	return nil
 }
 
+// SetAdvertisingParameters calls setAdvertisingParameters on the remote Binder endpoint.
+//
+// Example: call SetAdvertisingParameters on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	ctx context.Context,
 	advertiserId int32,
@@ -700,7 +757,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, "request", _cleanupErr)
 		}
@@ -745,7 +805,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, "reply", _cleanupErr)
 			}
@@ -773,6 +836,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	return nil
 }
 
+// SetPeriodicAdvertisingParameters calls setPeriodicAdvertisingParameters on the remote Binder endpoint.
+//
+// Example: call SetPeriodicAdvertisingParameters on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	ctx context.Context,
 	advertiserId int32,
@@ -794,7 +860,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, "request", _cleanupErr)
 		}
@@ -839,7 +908,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, "reply", _cleanupErr)
 			}
@@ -867,6 +939,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	return nil
 }
 
+// SetPeriodicAdvertisingData calls setPeriodicAdvertisingData on the remote Binder endpoint.
+//
+// Example: call SetPeriodicAdvertisingData on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	ctx context.Context,
 	advertiserId int32,
@@ -888,7 +963,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, "request", _cleanupErr)
 		}
@@ -933,7 +1011,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, "reply", _cleanupErr)
 			}
@@ -961,6 +1042,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	return nil
 }
 
+// SetPeriodicAdvertisingEnable calls setPeriodicAdvertisingEnable on the remote Binder endpoint.
+//
+// Example: call SetPeriodicAdvertisingEnable on the IBluetoothAdvertise service using the caller's context.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	ctx context.Context,
 	advertiserId int32,
@@ -982,7 +1066,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, "request", _cleanupErr)
 		}
@@ -1021,7 +1108,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *HdmiVendorCommandListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiVendorCommandListener = (*HdmiVendorCommandListenerProxy)(nil)
 
+// OnReceived calls onReceived on the remote Binder endpoint.
+//
+// Example: call OnReceived on the IHdmiVendorCommandListener service using the caller's context.
 func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	ctx context.Context,
 	logicalAddress int32,
@@ -66,7 +69,10 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	return _err
 }
 
+// OnControlStateChanged calls onControlStateChanged on the remote Binder endpoint.
+//
+// Example: call OnControlStateChanged on the IHdmiVendorCommandListener service using the caller's context.
 func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 	ctx context.Context,
 	enabled bool,
@@ -131,7 +143,10 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, "reply", _cleanupErr)
 			}

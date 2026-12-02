@@ -46,6 +46,9 @@ func (p *TvInputServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputServiceCallback = (*TvInputServiceCallbackProxy)(nil)
 
+// AddHardwareInput calls addHardwareInput on the remote Binder endpoint.
+//
+// Example: call AddHardwareInput on the ITvInputServiceCallback service using the caller's context.
 func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	ctx context.Context,
 	deviceId int32,
@@ -66,7 +69,10 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	return _err
 }
 
+// AddHdmiInput calls addHdmiInput on the remote Binder endpoint.
+//
+// Example: call AddHdmiInput on the ITvInputServiceCallback service using the caller's context.
 func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	ctx context.Context,
 	id int32,
@@ -131,7 +143,10 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, "reply", _cleanupErr)
 			}
@@ -176,6 +194,9 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	return _err
 }
 
+// RemoveHardwareInput calls removeHardwareInput on the remote Binder endpoint.
+//
+// Example: call RemoveHardwareInput on the ITvInputServiceCallback service using the caller's context.
 func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 	ctx context.Context,
 	inputId string,
@@ -196,7 +217,10 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, "request", _cleanupErr)
 		}
@@ -222,7 +246,10 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, "reply", _cleanupErr)
 			}

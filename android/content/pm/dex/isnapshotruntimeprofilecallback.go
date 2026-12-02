@@ -43,6 +43,9 @@ func (p *SnapshotRuntimeProfileCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISnapshotRuntimeProfileCallback = (*SnapshotRuntimeProfileCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the ISnapshotRuntimeProfileCallback service using the caller's context.
 func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	ctx context.Context,
 	profileReadFd int32,
@@ -63,7 +66,10 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ISnapshotRuntimeProfileCallback service using the caller's context.
 func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 	ctx context.Context,
 	errCode int32,
@@ -118,7 +130,10 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnError, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnError, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *MacsecPskPluginProxy) AsBinder() binder.IBinder {
 
 var _ IMacsecPskPlugin = (*MacsecPskPluginProxy)(nil)
 
+// AddTestKey calls addTestKey on the remote Binder endpoint.
+//
+// Example: call AddTestKey on the IMacsecPskPlugin service using the caller's context.
 func (p *MacsecPskPluginProxy) AddTestKey(
 	ctx context.Context,
 	keyId []byte,
@@ -74,7 +77,10 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, "request", _cleanupErr)
 		}
@@ -130,7 +136,10 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, "reply", _cleanupErr)
 			}
@@ -150,6 +159,9 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	return nil
 }
 
+// CalcIcv calls calcIcv on the remote Binder endpoint.
+//
+// Example: call CalcIcv on the IMacsecPskPlugin service using the caller's context.
 func (p *MacsecPskPluginProxy) CalcIcv(
 	ctx context.Context,
 	keyId []byte,
@@ -171,7 +183,10 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, "request", _cleanupErr)
 		}
@@ -216,7 +231,10 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, "reply", _cleanupErr)
 			}
@@ -241,6 +259,9 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	return _result, nil
 }
 
+// GenerateSak calls generateSak on the remote Binder endpoint.
+//
+// Example: call GenerateSak on the IMacsecPskPlugin service using the caller's context.
 func (p *MacsecPskPluginProxy) GenerateSak(
 	ctx context.Context,
 	keyId []byte,
@@ -263,7 +284,10 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, "request", _cleanupErr)
 		}
@@ -311,7 +335,10 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, "reply", _cleanupErr)
 			}
@@ -336,6 +363,9 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	return _result, nil
 }
 
+// WrapSak calls wrapSak on the remote Binder endpoint.
+//
+// Example: call WrapSak on the IMacsecPskPlugin service using the caller's context.
 func (p *MacsecPskPluginProxy) WrapSak(
 	ctx context.Context,
 	keyId []byte,
@@ -357,7 +387,10 @@ func (p *MacsecPskPluginProxy) WrapSak(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, "request", _cleanupErr)
 		}
@@ -402,7 +435,10 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, "reply", _cleanupErr)
 			}
@@ -427,6 +463,9 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	return _result, nil
 }
 
+// UnwrapSak calls unwrapSak on the remote Binder endpoint.
+//
+// Example: call UnwrapSak on the IMacsecPskPlugin service using the caller's context.
 func (p *MacsecPskPluginProxy) UnwrapSak(
 	ctx context.Context,
 	keyId []byte,
@@ -448,7 +487,10 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, "request", _cleanupErr)
 		}
@@ -493,7 +535,10 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, "reply", _cleanupErr)
 			}

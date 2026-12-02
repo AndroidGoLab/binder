@@ -55,6 +55,9 @@ func (p *WifiProxy) AsBinder() binder.IBinder {
 
 var _ IWifi = (*WifiProxy)(nil)
 
+// GetChip calls getChip on the remote Binder endpoint.
+//
+// Example: call GetChip on the IWifi service using the caller's context.
 func (p *WifiProxy) GetChip(
 	ctx context.Context,
 	chipId int32,
@@ -74,7 +77,10 @@ func (p *WifiProxy) GetChip(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiGetChip, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *WifiProxy) GetChip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiGetChip, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *WifiProxy) GetChip(
 	return _result, nil
 }
 
+// GetChipIds calls getChipIds on the remote Binder endpoint.
+//
+// Example: call GetChipIds on the IWifi service using the caller's context.
 func (p *WifiProxy) GetChipIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -156,7 +168,10 @@ func (p *WifiProxy) GetChipIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiGetChipIds, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *WifiProxy) GetChipIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiGetChipIds, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *WifiProxy) GetChipIds(
 	return _result, nil
 }
 
+// IsStarted calls isStarted on the remote Binder endpoint.
+//
+// Example: call IsStarted on the IWifi service using the caller's context.
 func (p *WifiProxy) IsStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -236,7 +257,10 @@ func (p *WifiProxy) IsStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiIsStarted, "request", _cleanupErr)
 		}
@@ -259,7 +283,10 @@ func (p *WifiProxy) IsStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiIsStarted, "reply", _cleanupErr)
 			}
@@ -284,6 +311,9 @@ func (p *WifiProxy) IsStarted(
 	return _result, nil
 }
 
+// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+//
+// Example: call RegisterEventCallback on the IWifi service using the caller's context.
 func (p *WifiProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiEventCallback,
@@ -303,7 +333,10 @@ func (p *WifiProxy) RegisterEventCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiRegisterEventCallback, "request", _cleanupErr)
 		}
@@ -334,7 +367,10 @@ func (p *WifiProxy) RegisterEventCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiRegisterEventCallback, "reply", _cleanupErr)
 			}
@@ -362,6 +398,9 @@ func (p *WifiProxy) RegisterEventCallback(
 	return nil
 }
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IWifi service using the caller's context.
 func (p *WifiProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -381,7 +420,10 @@ func (p *WifiProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiStart, "request", _cleanupErr)
 		}
@@ -404,7 +446,10 @@ func (p *WifiProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiStart, "reply", _cleanupErr)
 			}
@@ -424,6 +469,9 @@ func (p *WifiProxy) Start(
 	return nil
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IWifi service using the caller's context.
 func (p *WifiProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -443,7 +491,10 @@ func (p *WifiProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiStop, "request", _cleanupErr)
 		}
@@ -466,7 +517,10 @@ func (p *WifiProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifi+"."+MethodIWifiStop, "reply", _cleanupErr)
 			}

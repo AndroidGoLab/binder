@@ -40,6 +40,9 @@ func (p *PackageLoadingProgressCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPackageLoadingProgressCallback = (*PackageLoadingProgressCallbackProxy)(nil)
 
+// OnPackageLoadingProgressChanged calls onPackageLoadingProgressChanged on the remote Binder endpoint.
+//
+// Example: call OnPackageLoadingProgressChanged on the IPackageLoadingProgressCallback service using the caller's context.
 func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 	ctx context.Context,
 	progress float32,
@@ -60,7 +63,10 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageLoadingProgressCallback+"."+MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageLoadingProgressCallback+"."+MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, "reply", _cleanupErr)
 			}

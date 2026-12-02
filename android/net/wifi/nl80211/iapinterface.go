@@ -49,6 +49,9 @@ func (p *ApInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IApInterface = (*ApInterfaceProxy)(nil)
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IApInterface service using the caller's context.
 func (p *ApInterfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback IApInterfaceEventCallback,
@@ -68,7 +71,10 @@ func (p *ApInterfaceProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceRegisterCallback, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *ApInterfaceProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceRegisterCallback, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *ApInterfaceProxy) RegisterCallback(
 	return _result, nil
 }
 
+// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+//
+// Example: call GetInterfaceName on the IApInterface service using the caller's context.
 func (p *ApInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -151,7 +163,10 @@ func (p *ApInterfaceProxy) GetInterfaceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceGetInterfaceName, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *ApInterfaceProxy) GetInterfaceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceGetInterfaceName, "reply", _cleanupErr)
 			}

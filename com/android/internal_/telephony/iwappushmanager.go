@@ -50,6 +50,9 @@ func (p *WapPushManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWapPushManager = (*WapPushManagerProxy)(nil)
 
+// ProcessMessage calls processMessage on the remote Binder endpoint.
+//
+// Example: call ProcessMessage on the IWapPushManager service using the caller's context.
 func (p *WapPushManagerProxy) ProcessMessage(
 	ctx context.Context,
 	app_id string,
@@ -71,7 +74,10 @@ func (p *WapPushManagerProxy) ProcessMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerProcessMessage, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerProcessMessage, "reply", _cleanupErr)
 			}
@@ -143,6 +152,9 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	return _result, nil
 }
 
+// AddPackage calls addPackage on the remote Binder endpoint.
+//
+// Example: call AddPackage on the IWapPushManager service using the caller's context.
 func (p *WapPushManagerProxy) AddPackage(
 	ctx context.Context,
 	x_app_id string,
@@ -169,7 +181,10 @@ func (p *WapPushManagerProxy) AddPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, "request", _cleanupErr)
 		}
@@ -213,7 +228,10 @@ func (p *WapPushManagerProxy) AddPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *WapPushManagerProxy) AddPackage(
 	return _result, nil
 }
 
+// UpdatePackage calls updatePackage on the remote Binder endpoint.
+//
+// Example: call UpdatePackage on the IWapPushManager service using the caller's context.
 func (p *WapPushManagerProxy) UpdatePackage(
 	ctx context.Context,
 	x_app_id string,
@@ -264,7 +285,10 @@ func (p *WapPushManagerProxy) UpdatePackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, "request", _cleanupErr)
 		}
@@ -308,7 +332,10 @@ func (p *WapPushManagerProxy) UpdatePackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, "reply", _cleanupErr)
 			}
@@ -333,6 +360,9 @@ func (p *WapPushManagerProxy) UpdatePackage(
 	return _result, nil
 }
 
+// DeletePackage calls deletePackage on the remote Binder endpoint.
+//
+// Example: call DeletePackage on the IWapPushManager service using the caller's context.
 func (p *WapPushManagerProxy) DeletePackage(
 	ctx context.Context,
 	x_app_id string,
@@ -356,7 +386,10 @@ func (p *WapPushManagerProxy) DeletePackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, "request", _cleanupErr)
 		}
@@ -391,7 +424,10 @@ func (p *WapPushManagerProxy) DeletePackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, "reply", _cleanupErr)
 			}

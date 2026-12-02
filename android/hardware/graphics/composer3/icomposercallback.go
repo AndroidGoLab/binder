@@ -62,6 +62,9 @@ func (p *ComposerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IComposerCallback = (*ComposerCallbackProxy)(nil)
 
+// OnHotplug calls onHotplug on the remote Binder endpoint.
+//
+// Example: call OnHotplug on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnHotplug(
 	ctx context.Context,
 	display int64,
@@ -83,7 +86,10 @@ func (p *ComposerCallbackProxy) OnHotplug(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, "request", _cleanupErr)
 		}
@@ -112,7 +118,10 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	return nil
 }
 
+// OnRefresh calls onRefresh on the remote Binder endpoint.
+//
+// Example: call OnRefresh on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnRefresh(
 	ctx context.Context,
 	display int64,
@@ -152,7 +164,10 @@ func (p *ComposerCallbackProxy) OnRefresh(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, "request", _cleanupErr)
 		}
@@ -178,7 +193,10 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, "reply", _cleanupErr)
 			}
@@ -187,6 +205,9 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	return _err
 }
 
+// OnSeamlessPossible calls onSeamlessPossible on the remote Binder endpoint.
+//
+// Example: call OnSeamlessPossible on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	ctx context.Context,
 	display int64,
@@ -207,7 +228,10 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, "reply", _cleanupErr)
 			}
@@ -242,6 +269,9 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	return _err
 }
 
+// OnVsync calls onVsync on the remote Binder endpoint.
+//
+// Example: call OnVsync on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnVsync(
 	ctx context.Context,
 	display int64,
@@ -264,7 +294,10 @@ func (p *ComposerCallbackProxy) OnVsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, "request", _cleanupErr)
 		}
@@ -296,7 +329,10 @@ func (p *ComposerCallbackProxy) OnVsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, "reply", _cleanupErr)
 			}
@@ -305,6 +341,9 @@ func (p *ComposerCallbackProxy) OnVsync(
 	return _err
 }
 
+// OnVsyncPeriodTimingChanged calls onVsyncPeriodTimingChanged on the remote Binder endpoint.
+//
+// Example: call OnVsyncPeriodTimingChanged on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	ctx context.Context,
 	display int64,
@@ -326,7 +365,10 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, "request", _cleanupErr)
 		}
@@ -361,7 +403,10 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, "reply", _cleanupErr)
 			}
@@ -370,6 +415,9 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	return _err
 }
 
+// OnVsyncIdle calls onVsyncIdle on the remote Binder endpoint.
+//
+// Example: call OnVsyncIdle on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnVsyncIdle(
 	ctx context.Context,
 	display int64,
@@ -390,7 +438,10 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, "request", _cleanupErr)
 		}
@@ -416,7 +467,10 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, "reply", _cleanupErr)
 			}
@@ -425,6 +479,9 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	return _err
 }
 
+// OnRefreshRateChangedDebug calls onRefreshRateChangedDebug on the remote Binder endpoint.
+//
+// Example: call OnRefreshRateChangedDebug on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	ctx context.Context,
 	data RefreshRateChangedDebugData,
@@ -445,7 +502,10 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, "request", _cleanupErr)
 		}
@@ -477,7 +537,10 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, "reply", _cleanupErr)
 			}
@@ -486,6 +549,9 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	return _err
 }
 
+// OnHotplugEvent calls onHotplugEvent on the remote Binder endpoint.
+//
+// Example: call OnHotplugEvent on the IComposerCallback service using the caller's context.
 func (p *ComposerCallbackProxy) OnHotplugEvent(
 	ctx context.Context,
 	display int64,
@@ -507,7 +573,10 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, "request", _cleanupErr)
 		}
@@ -536,7 +605,10 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, "reply", _cleanupErr)
 			}

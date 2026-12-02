@@ -73,6 +73,9 @@ func (p *HdmiCecProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiCec = (*HdmiCecProxy)(nil)
 
+// AddLogicalAddress calls addLogicalAddress on the remote Binder endpoint.
+//
+// Example: call AddLogicalAddress on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) AddLogicalAddress(
 	ctx context.Context,
 	addr CecLogicalAddress,
@@ -93,7 +96,10 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, "request", _cleanupErr)
 		}
@@ -119,7 +125,10 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	return _result, nil
 }
 
+// ClearLogicalAddress calls clearLogicalAddress on the remote Binder endpoint.
+//
+// Example: call ClearLogicalAddress on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) ClearLogicalAddress(
 	ctx context.Context,
 ) (_err error) {
@@ -164,7 +176,10 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	return nil
 }
 
+// EnableAudioReturnChannel calls enableAudioReturnChannel on the remote Binder endpoint.
+//
+// Example: call EnableAudioReturnChannel on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	ctx context.Context,
 	portId int32,
@@ -228,7 +249,10 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	return nil
 }
 
+// GetCecVersion calls getCecVersion on the remote Binder endpoint.
+//
+// Example: call GetCecVersion on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) GetCecVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -296,7 +326,10 @@ func (p *HdmiCecProxy) GetCecVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, "request", _cleanupErr)
 		}
@@ -319,7 +352,10 @@ func (p *HdmiCecProxy) GetCecVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, "reply", _cleanupErr)
 			}
@@ -344,6 +380,9 @@ func (p *HdmiCecProxy) GetCecVersion(
 	return _result, nil
 }
 
+// GetPhysicalAddress calls getPhysicalAddress on the remote Binder endpoint.
+//
+// Example: call GetPhysicalAddress on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) GetPhysicalAddress(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -363,7 +402,10 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, "request", _cleanupErr)
 		}
@@ -386,7 +428,10 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, "reply", _cleanupErr)
 			}
@@ -411,6 +456,9 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	return _result, nil
 }
 
+// GetVendorId calls getVendorId on the remote Binder endpoint.
+//
+// Example: call GetVendorId on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) GetVendorId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -430,7 +478,10 @@ func (p *HdmiCecProxy) GetVendorId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, "request", _cleanupErr)
 		}
@@ -453,7 +504,10 @@ func (p *HdmiCecProxy) GetVendorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, "reply", _cleanupErr)
 			}
@@ -478,6 +532,9 @@ func (p *HdmiCecProxy) GetVendorId(
 	return _result, nil
 }
 
+// SendMessage calls sendMessage on the remote Binder endpoint.
+//
+// Example: call SendMessage on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) SendMessage(
 	ctx context.Context,
 	message CecMessage,
@@ -498,7 +555,10 @@ func (p *HdmiCecProxy) SendMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, "request", _cleanupErr)
 		}
@@ -530,7 +590,10 @@ func (p *HdmiCecProxy) SendMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, "reply", _cleanupErr)
 			}
@@ -556,6 +619,9 @@ func (p *HdmiCecProxy) SendMessage(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiCecCallback,
@@ -575,7 +641,10 @@ func (p *HdmiCecProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, "request", _cleanupErr)
 		}
@@ -606,7 +675,10 @@ func (p *HdmiCecProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, "reply", _cleanupErr)
 			}
@@ -634,6 +706,9 @@ func (p *HdmiCecProxy) SetCallback(
 	return nil
 }
 
+// SetLanguage calls setLanguage on the remote Binder endpoint.
+//
+// Example: call SetLanguage on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) SetLanguage(
 	ctx context.Context,
 	language string,
@@ -654,7 +729,10 @@ func (p *HdmiCecProxy) SetLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, "request", _cleanupErr)
 		}
@@ -680,7 +758,10 @@ func (p *HdmiCecProxy) SetLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, "reply", _cleanupErr)
 			}
@@ -700,6 +781,9 @@ func (p *HdmiCecProxy) SetLanguage(
 	return nil
 }
 
+// EnableWakeupByOtp calls enableWakeupByOtp on the remote Binder endpoint.
+//
+// Example: call EnableWakeupByOtp on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) EnableWakeupByOtp(
 	ctx context.Context,
 	value bool,
@@ -720,7 +804,10 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, "request", _cleanupErr)
 		}
@@ -746,7 +833,10 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, "reply", _cleanupErr)
 			}
@@ -766,6 +856,9 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	return nil
 }
 
+// EnableCec calls enableCec on the remote Binder endpoint.
+//
+// Example: call EnableCec on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) EnableCec(
 	ctx context.Context,
 	value bool,
@@ -786,7 +879,10 @@ func (p *HdmiCecProxy) EnableCec(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, "request", _cleanupErr)
 		}
@@ -812,7 +908,10 @@ func (p *HdmiCecProxy) EnableCec(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, "reply", _cleanupErr)
 			}
@@ -832,6 +931,9 @@ func (p *HdmiCecProxy) EnableCec(
 	return nil
 }
 
+// EnableSystemCecControl calls enableSystemCecControl on the remote Binder endpoint.
+//
+// Example: call EnableSystemCecControl on the IHdmiCec service using the caller's context.
 func (p *HdmiCecProxy) EnableSystemCecControl(
 	ctx context.Context,
 	value bool,
@@ -852,7 +954,10 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, "request", _cleanupErr)
 		}
@@ -878,7 +983,10 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, "reply", _cleanupErr)
 			}

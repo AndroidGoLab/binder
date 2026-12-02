@@ -61,6 +61,9 @@ func (p *UsbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsbCallback = (*UsbCallbackProxy)(nil)
 
+// NotifyPortStatusChange calls notifyPortStatusChange on the remote Binder endpoint.
+//
+// Example: call NotifyPortStatusChange on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	ctx context.Context,
 	currentPortStatus []PortStatus,
@@ -82,7 +85,10 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	return _err
 }
 
+// NotifyRoleSwitchStatus calls notifyRoleSwitchStatus on the remote Binder endpoint.
+//
+// Example: call NotifyRoleSwitchStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	ctx context.Context,
 	portName string,
@@ -159,7 +171,10 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, "request", _cleanupErr)
 		}
@@ -200,7 +215,10 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	return _err
 }
 
+// NotifyEnableUsbDataStatus calls notifyEnableUsbDataStatus on the remote Binder endpoint.
+//
+// Example: call NotifyEnableUsbDataStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	ctx context.Context,
 	portName string,
@@ -232,7 +253,10 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, "request", _cleanupErr)
 		}
@@ -267,7 +291,10 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	return _err
 }
 
+// NotifyEnableUsbDataWhileDockedStatus calls notifyEnableUsbDataWhileDockedStatus on the remote Binder endpoint.
+//
+// Example: call NotifyEnableUsbDataWhileDockedStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	ctx context.Context,
 	portName string,
@@ -298,7 +328,10 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, "request", _cleanupErr)
 		}
@@ -330,7 +363,10 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, "reply", _cleanupErr)
 			}
@@ -339,6 +375,9 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	return _err
 }
 
+// NotifyContaminantEnabledStatus calls notifyContaminantEnabledStatus on the remote Binder endpoint.
+//
+// Example: call NotifyContaminantEnabledStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	ctx context.Context,
 	portName string,
@@ -362,7 +401,10 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, "request", _cleanupErr)
 		}
@@ -397,7 +439,10 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, "reply", _cleanupErr)
 			}
@@ -406,6 +451,9 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	return _err
 }
 
+// NotifyQueryPortStatus calls notifyQueryPortStatus on the remote Binder endpoint.
+//
+// Example: call NotifyQueryPortStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	ctx context.Context,
 	portName string,
@@ -428,7 +476,10 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, "request", _cleanupErr)
 		}
@@ -460,7 +511,10 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, "reply", _cleanupErr)
 			}
@@ -469,6 +523,9 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	return _err
 }
 
+// NotifyLimitPowerTransferStatus calls notifyLimitPowerTransferStatus on the remote Binder endpoint.
+//
+// Example: call NotifyLimitPowerTransferStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	ctx context.Context,
 	portName string,
@@ -492,7 +549,10 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, "request", _cleanupErr)
 		}
@@ -527,7 +587,10 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, "reply", _cleanupErr)
 			}
@@ -536,6 +599,9 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	return _err
 }
 
+// NotifyResetUsbPortStatus calls notifyResetUsbPortStatus on the remote Binder endpoint.
+//
+// Example: call NotifyResetUsbPortStatus on the IUsbCallback service using the caller's context.
 func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 	ctx context.Context,
 	portName string,
@@ -558,7 +624,10 @@ func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, "request", _cleanupErr)
 		}
@@ -590,7 +659,10 @@ func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, "reply", _cleanupErr)
 			}

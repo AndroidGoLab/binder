@@ -40,6 +40,9 @@ func (p *ParcelFileDescriptorRetrieverProxy) AsBinder() binder.IBinder {
 
 var _ IParcelFileDescriptorRetriever = (*ParcelFileDescriptorRetrieverProxy)(nil)
 
+// GetPfd calls getPfd on the remote Binder endpoint.
+//
+// Example: call GetPfd on the IParcelFileDescriptorRetriever service using the caller's context.
 func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -59,7 +62,10 @@ func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, "reply", _cleanupErr)
 			}

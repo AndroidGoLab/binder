@@ -46,6 +46,9 @@ func (p *GetRegistrationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetRegistrationCallback = (*GetRegistrationCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IGetRegistrationCallback service using the caller's context.
 func (p *GetRegistrationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	registration IRegistration,
@@ -65,7 +68,10 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnCancel calls onCancel on the remote Binder endpoint.
+//
+// Example: call OnCancel on the IGetRegistrationCallback service using the caller's context.
 func (p *GetRegistrationCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -124,7 +136,10 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IGetRegistrationCallback service using the caller's context.
 func (p *GetRegistrationCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
@@ -176,7 +197,10 @@ func (p *GetRegistrationCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, "request", _cleanupErr)
 		}
@@ -202,7 +226,10 @@ func (p *GetRegistrationCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, "reply", _cleanupErr)
 			}

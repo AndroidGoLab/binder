@@ -40,6 +40,9 @@ func (p *CarrierConfigChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierConfigChangeListener = (*CarrierConfigChangeListenerProxy)(nil)
 
+// OnCarrierConfigChanged calls onCarrierConfigChanged on the remote Binder endpoint.
+//
+// Example: call OnCarrierConfigChanged on the ICarrierConfigChangeListener service using the caller's context.
 func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 	ctx context.Context,
 	slotIndex int32,
@@ -63,7 +66,10 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, "reply", _cleanupErr)
 			}

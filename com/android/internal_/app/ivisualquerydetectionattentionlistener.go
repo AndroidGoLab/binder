@@ -44,6 +44,9 @@ func (p *VisualQueryDetectionAttentionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVisualQueryDetectionAttentionListener = (*VisualQueryDetectionAttentionListenerProxy)(nil)
 
+// OnAttentionGained calls onAttentionGained on the remote Binder endpoint.
+//
+// Example: call OnAttentionGained on the IVisualQueryDetectionAttentionListener service using the caller's context.
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult types.VisualQueryAttentionResult,
@@ -64,7 +67,10 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	return _err
 }
 
+// OnAttentionLost calls onAttentionLost on the remote Binder endpoint.
+//
+// Example: call OnAttentionLost on the IVisualQueryDetectionAttentionListener service using the caller's context.
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,
@@ -125,7 +137,10 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, "request", _cleanupErr)
 		}
@@ -151,7 +166,10 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, "reply", _cleanupErr)
 			}

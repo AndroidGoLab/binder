@@ -79,6 +79,9 @@ func (p *EthernetManagerProxy) AsBinder() binder.IBinder {
 
 var _ IEthernetManager = (*EthernetManagerProxy)(nil)
 
+// GetAvailableInterfaces calls getAvailableInterfaces on the remote Binder endpoint.
+//
+// Example: call GetAvailableInterfaces on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -98,7 +101,10 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, "reply", _cleanupErr)
 			}
@@ -159,6 +168,9 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	return _result, nil
 }
 
+// GetConfiguration calls getConfiguration on the remote Binder endpoint.
+//
+// Example: call GetConfiguration on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) GetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -179,7 +191,10 @@ func (p *EthernetManagerProxy) GetConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, "request", _cleanupErr)
 		}
@@ -205,7 +220,10 @@ func (p *EthernetManagerProxy) GetConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, "reply", _cleanupErr)
 			}
@@ -235,6 +253,9 @@ func (p *EthernetManagerProxy) GetConfiguration(
 	return _result, nil
 }
 
+// SetConfiguration calls setConfiguration on the remote Binder endpoint.
+//
+// Example: call SetConfiguration on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) SetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -259,7 +280,10 @@ func (p *EthernetManagerProxy) SetConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, "request", _cleanupErr)
 		}
@@ -288,7 +312,10 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, "reply", _cleanupErr)
 			}
@@ -308,6 +335,9 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	return nil
 }
 
+// IsAvailable calls isAvailable on the remote Binder endpoint.
+//
+// Example: call IsAvailable on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) IsAvailable(
 	ctx context.Context,
 	iface string,
@@ -328,7 +358,10 @@ func (p *EthernetManagerProxy) IsAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, "request", _cleanupErr)
 		}
@@ -354,7 +387,10 @@ func (p *EthernetManagerProxy) IsAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, "reply", _cleanupErr)
 			}
@@ -379,6 +415,9 @@ func (p *EthernetManagerProxy) IsAvailable(
 	return _result, nil
 }
 
+// AddListener calls addListener on the remote Binder endpoint.
+//
+// Example: call AddListener on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) AddListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -398,7 +437,10 @@ func (p *EthernetManagerProxy) AddListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, "request", _cleanupErr)
 		}
@@ -429,7 +471,10 @@ func (p *EthernetManagerProxy) AddListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, "reply", _cleanupErr)
 			}
@@ -457,6 +502,9 @@ func (p *EthernetManagerProxy) AddListener(
 	return nil
 }
 
+// RemoveListener calls removeListener on the remote Binder endpoint.
+//
+// Example: call RemoveListener on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -476,7 +524,10 @@ func (p *EthernetManagerProxy) RemoveListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *EthernetManagerProxy) RemoveListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, "reply", _cleanupErr)
 			}
@@ -535,6 +589,9 @@ func (p *EthernetManagerProxy) RemoveListener(
 	return nil
 }
 
+// SetIncludeTestInterfaces calls setIncludeTestInterfaces on the remote Binder endpoint.
+//
+// Example: call SetIncludeTestInterfaces on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	ctx context.Context,
 	include bool,
@@ -555,7 +612,10 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, "request", _cleanupErr)
 		}
@@ -581,7 +641,10 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, "reply", _cleanupErr)
 			}
@@ -601,6 +664,9 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	return nil
 }
 
+// RequestTetheredInterface calls requestTetheredInterface on the remote Binder endpoint.
+//
+// Example: call RequestTetheredInterface on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) RequestTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -620,7 +686,10 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, "request", _cleanupErr)
 		}
@@ -651,7 +720,10 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, "reply", _cleanupErr)
 			}
@@ -679,6 +751,9 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 	return nil
 }
 
+// ReleaseTetheredInterface calls releaseTetheredInterface on the remote Binder endpoint.
+//
+// Example: call ReleaseTetheredInterface on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -698,7 +773,10 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, "request", _cleanupErr)
 		}
@@ -729,7 +807,10 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, "reply", _cleanupErr)
 			}
@@ -757,6 +838,9 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	return nil
 }
 
+// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdateConfiguration on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	iface string,
@@ -781,7 +865,10 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, "request", _cleanupErr)
 		}
@@ -818,7 +905,10 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, "reply", _cleanupErr)
 			}
@@ -846,6 +936,9 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	return nil
 }
 
+// EnableInterface calls enableInterface on the remote Binder endpoint.
+//
+// Example: call EnableInterface on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) EnableInterface(
 	ctx context.Context,
 	iface string,
@@ -866,7 +959,10 @@ func (p *EthernetManagerProxy) EnableInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, "request", _cleanupErr)
 		}
@@ -900,7 +996,10 @@ func (p *EthernetManagerProxy) EnableInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, "reply", _cleanupErr)
 			}
@@ -928,6 +1027,9 @@ func (p *EthernetManagerProxy) EnableInterface(
 	return nil
 }
 
+// DisableInterface calls disableInterface on the remote Binder endpoint.
+//
+// Example: call DisableInterface on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) DisableInterface(
 	ctx context.Context,
 	iface string,
@@ -948,7 +1050,10 @@ func (p *EthernetManagerProxy) DisableInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, "request", _cleanupErr)
 		}
@@ -982,7 +1087,10 @@ func (p *EthernetManagerProxy) DisableInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, "reply", _cleanupErr)
 			}
@@ -1010,6 +1118,9 @@ func (p *EthernetManagerProxy) DisableInterface(
 	return nil
 }
 
+// SetEthernetEnabled calls setEthernetEnabled on the remote Binder endpoint.
+//
+// Example: call SetEthernetEnabled on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) SetEthernetEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1030,7 +1141,10 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, "request", _cleanupErr)
 		}
@@ -1056,7 +1170,10 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, "reply", _cleanupErr)
 			}
@@ -1076,6 +1193,9 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 	return nil
 }
 
+// GetInterfaceList calls getInterfaceList on the remote Binder endpoint.
+//
+// Example: call GetInterfaceList on the IEthernetManager service using the caller's context.
 func (p *EthernetManagerProxy) GetInterfaceList(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1095,7 +1215,10 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, "request", _cleanupErr)
 		}
@@ -1118,7 +1241,10 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, "reply", _cleanupErr)
 			}

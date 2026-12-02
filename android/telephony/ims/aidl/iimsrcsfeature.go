@@ -69,6 +69,9 @@ func (p *ImsRcsFeatureProxy) AsBinder() binder.IBinder {
 
 var _ IImsRcsFeature = (*ImsRcsFeatureProxy)(nil)
 
+// QueryCapabilityStatus calls queryCapabilityStatus on the remote Binder endpoint.
+//
+// Example: call QueryCapabilityStatus on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -88,7 +91,10 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityStatus, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityStatus, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	return _result, nil
 }
 
+// GetFeatureState calls getFeatureState on the remote Binder endpoint.
+//
+// Example: call GetFeatureState on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) GetFeatureState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -155,7 +167,10 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureGetFeatureState, "request", _cleanupErr)
 		}
@@ -178,7 +193,10 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureGetFeatureState, "reply", _cleanupErr)
 			}
@@ -203,6 +221,9 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	return _result, nil
 }
 
+// AddCapabilityCallback calls addCapabilityCallback on the remote Binder endpoint.
+//
+// Example: call AddCapabilityCallback on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -222,7 +243,10 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureAddCapabilityCallback, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureAddCapabilityCallback, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	return _err
 }
 
+// RemoveCapabilityCallback calls removeCapabilityCallback on the remote Binder endpoint.
+//
+// Example: call RemoveCapabilityCallback on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -281,7 +311,10 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureRemoveCapabilityCallback, "request", _cleanupErr)
 		}
@@ -312,7 +345,10 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureRemoveCapabilityCallback, "reply", _cleanupErr)
 			}
@@ -321,6 +357,9 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	return _err
 }
 
+// ChangeCapabilitiesConfiguration calls changeCapabilitiesConfiguration on the remote Binder endpoint.
+//
+// Example: call ChangeCapabilitiesConfiguration on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	ctx context.Context,
 	r feature.CapabilityChangeRequest,
@@ -341,7 +380,10 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureChangeCapabilitiesConfiguration, "request", _cleanupErr)
 		}
@@ -381,7 +423,10 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureChangeCapabilitiesConfiguration, "reply", _cleanupErr)
 			}
@@ -390,6 +435,9 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	return _err
 }
 
+// QueryCapabilityConfiguration calls queryCapabilityConfiguration on the remote Binder endpoint.
+//
+// Example: call QueryCapabilityConfiguration on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	ctx context.Context,
 	capability int32,
@@ -411,7 +459,10 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityConfiguration, "request", _cleanupErr)
 		}
@@ -448,7 +499,10 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityConfiguration, "reply", _cleanupErr)
 			}
@@ -457,6 +511,9 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	return _err
 }
 
+// SetCapabilityExchangeEventListener calls setCapabilityExchangeEventListener on the remote Binder endpoint.
+//
+// Example: call SetCapabilityExchangeEventListener on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	ctx context.Context,
 	listener ICapabilityExchangeEventListener,
@@ -476,7 +533,10 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSetCapabilityExchangeEventListener, "request", _cleanupErr)
 		}
@@ -507,7 +567,10 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSetCapabilityExchangeEventListener, "reply", _cleanupErr)
 			}
@@ -516,6 +579,9 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	return _err
 }
 
+// PublishCapabilities calls publishCapabilities on the remote Binder endpoint.
+//
+// Example: call PublishCapabilities on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	ctx context.Context,
 	pidfXml string,
@@ -536,7 +602,10 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeaturePublishCapabilities, "request", _cleanupErr)
 		}
@@ -570,7 +639,10 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeaturePublishCapabilities, "reply", _cleanupErr)
 			}
@@ -579,6 +651,9 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	return _err
 }
 
+// SubscribeForCapabilities calls subscribeForCapabilities on the remote Binder endpoint.
+//
+// Example: call SubscribeForCapabilities on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	ctx context.Context,
 	uris []types.Uri,
@@ -599,7 +674,10 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSubscribeForCapabilities, "request", _cleanupErr)
 		}
@@ -653,7 +731,10 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSubscribeForCapabilities, "reply", _cleanupErr)
 			}
@@ -662,6 +743,9 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	return _err
 }
 
+// SendOptionsCapabilityRequest calls sendOptionsCapabilityRequest on the remote Binder endpoint.
+//
+// Example: call SendOptionsCapabilityRequest on the IImsRcsFeature service using the caller's context.
 func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 	ctx context.Context,
 	contactUri types.Uri,
@@ -683,7 +767,10 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSendOptionsCapabilityRequest, "request", _cleanupErr)
 		}
@@ -740,7 +827,10 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSendOptionsCapabilityRequest, "reply", _cleanupErr)
 			}

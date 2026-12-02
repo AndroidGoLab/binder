@@ -92,6 +92,9 @@ func (p *NetworkAgentRegistryProxy) AsBinder() binder.IBinder {
 
 var _ INetworkAgentRegistry = (*NetworkAgentRegistryProxy)(nil)
 
+// SendNetworkCapabilities calls sendNetworkCapabilities on the remote Binder endpoint.
+//
+// Example: call SendNetworkCapabilities on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	ctx context.Context,
 	nc *NetworkCapabilities,
@@ -115,7 +118,10 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, "request", _cleanupErr)
 		}
@@ -141,7 +147,10 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, "reply", _cleanupErr)
 			}
@@ -150,6 +159,9 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	return _err
 }
 
+// SendLinkProperties calls sendLinkProperties on the remote Binder endpoint.
+//
+// Example: call SendLinkProperties on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	ctx context.Context,
 	lp *LinkProperties,
@@ -173,7 +185,10 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	return _err
 }
 
+// SendNetworkInfo calls sendNetworkInfo on the remote Binder endpoint.
+//
+// Example: call SendNetworkInfo on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	ctx context.Context,
 	info *NetworkInfo,
@@ -231,7 +252,10 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	return _err
 }
 
+// SendLocalNetworkConfig calls sendLocalNetworkConfig on the remote Binder endpoint.
+//
+// Example: call SendLocalNetworkConfig on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	ctx context.Context,
 	config *LocalNetworkConfig,
@@ -289,7 +319,10 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, "request", _cleanupErr)
 		}
@@ -315,7 +348,10 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, "reply", _cleanupErr)
 			}
@@ -324,6 +360,9 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	return _err
 }
 
+// SendScore calls sendScore on the remote Binder endpoint.
+//
+// Example: call SendScore on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendScore(
 	ctx context.Context,
 	score NetworkScore,
@@ -344,7 +383,10 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, "request", _cleanupErr)
 		}
@@ -376,7 +418,10 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, "reply", _cleanupErr)
 			}
@@ -385,6 +430,9 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 	return _err
 }
 
+// SendExplicitlySelected calls sendExplicitlySelected on the remote Binder endpoint.
+//
+// Example: call SendExplicitlySelected on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	ctx context.Context,
 	explicitlySelected bool,
@@ -406,7 +454,10 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, "request", _cleanupErr)
 		}
@@ -435,7 +486,10 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, "reply", _cleanupErr)
 			}
@@ -444,6 +498,9 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	return _err
 }
 
+// SendSocketKeepaliveEvent calls sendSocketKeepaliveEvent on the remote Binder endpoint.
+//
+// Example: call SendSocketKeepaliveEvent on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	ctx context.Context,
 	slot int32,
@@ -465,7 +522,10 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, "request", _cleanupErr)
 		}
@@ -494,7 +554,10 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, "reply", _cleanupErr)
 			}
@@ -503,6 +566,9 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	return _err
 }
 
+// SendUnderlyingNetworks calls sendUnderlyingNetworks on the remote Binder endpoint.
+//
+// Example: call SendUnderlyingNetworks on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	ctx context.Context,
 	networks []Network,
@@ -523,7 +589,10 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, "request", _cleanupErr)
 		}
@@ -569,7 +638,10 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, "reply", _cleanupErr)
 			}
@@ -578,6 +650,9 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	return _err
 }
 
+// SendEpsQosSessionAvailable calls sendEpsQosSessionAvailable on the remote Binder endpoint.
+//
+// Example: call SendEpsQosSessionAvailable on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	ctx context.Context,
 	callbackId int32,
@@ -600,7 +675,10 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, "request", _cleanupErr)
 		}
@@ -644,7 +722,10 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, "reply", _cleanupErr)
 			}
@@ -653,6 +734,9 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	return _err
 }
 
+// SendNrQosSessionAvailable calls sendNrQosSessionAvailable on the remote Binder endpoint.
+//
+// Example: call SendNrQosSessionAvailable on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	ctx context.Context,
 	callbackId int32,
@@ -675,7 +759,10 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, "request", _cleanupErr)
 		}
@@ -719,7 +806,10 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, "reply", _cleanupErr)
 			}
@@ -728,6 +818,9 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	return _err
 }
 
+// SendQosSessionLost calls sendQosSessionLost on the remote Binder endpoint.
+//
+// Example: call SendQosSessionLost on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -749,7 +842,10 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, "request", _cleanupErr)
 		}
@@ -784,7 +880,10 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, "reply", _cleanupErr)
 			}
@@ -793,6 +892,9 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	return _err
 }
 
+// SendQosCallbackError calls sendQosCallbackError on the remote Binder endpoint.
+//
+// Example: call SendQosCallbackError on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -814,7 +916,10 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, "request", _cleanupErr)
 		}
@@ -843,7 +948,10 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, "reply", _cleanupErr)
 			}
@@ -852,6 +960,9 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	return _err
 }
 
+// SendTeardownDelayMs calls sendTeardownDelayMs on the remote Binder endpoint.
+//
+// Example: call SendTeardownDelayMs on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	ctx context.Context,
 	teardownDelayMs int32,
@@ -872,7 +983,10 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, "request", _cleanupErr)
 		}
@@ -898,7 +1012,10 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, "reply", _cleanupErr)
 			}
@@ -907,6 +1024,9 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	return _err
 }
 
+// SendLingerDuration calls sendLingerDuration on the remote Binder endpoint.
+//
+// Example: call SendLingerDuration on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	ctx context.Context,
 	durationMs int32,
@@ -927,7 +1047,10 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, "request", _cleanupErr)
 		}
@@ -953,7 +1076,10 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, "reply", _cleanupErr)
 			}
@@ -962,6 +1088,9 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	return _err
 }
 
+// SendAddDscpPolicy calls sendAddDscpPolicy on the remote Binder endpoint.
+//
+// Example: call SendAddDscpPolicy on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	ctx context.Context,
 	policy *DscpPolicy,
@@ -985,7 +1114,10 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, "request", _cleanupErr)
 		}
@@ -1011,7 +1143,10 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, "reply", _cleanupErr)
 			}
@@ -1020,6 +1155,9 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	return _err
 }
 
+// SendRemoveDscpPolicy calls sendRemoveDscpPolicy on the remote Binder endpoint.
+//
+// Example: call SendRemoveDscpPolicy on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	ctx context.Context,
 	policyId int32,
@@ -1040,7 +1178,10 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, "request", _cleanupErr)
 		}
@@ -1066,7 +1207,10 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, "reply", _cleanupErr)
 			}
@@ -1075,6 +1219,9 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	return _err
 }
 
+// SendRemoveAllDscpPolicies calls sendRemoveAllDscpPolicies on the remote Binder endpoint.
+//
+// Example: call SendRemoveAllDscpPolicies on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	ctx context.Context,
 ) (_err error) {
@@ -1094,7 +1241,10 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, "request", _cleanupErr)
 		}
@@ -1117,7 +1267,10 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, "reply", _cleanupErr)
 			}
@@ -1126,6 +1279,9 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	return _err
 }
 
+// SendUnregisterAfterReplacement calls sendUnregisterAfterReplacement on the remote Binder endpoint.
+//
+// Example: call SendUnregisterAfterReplacement on the INetworkAgentRegistry service using the caller's context.
 func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 	ctx context.Context,
 	timeoutMillis int32,
@@ -1146,7 +1302,10 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, "request", _cleanupErr)
 		}
@@ -1172,7 +1331,10 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, "reply", _cleanupErr)
 			}

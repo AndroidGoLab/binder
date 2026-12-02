@@ -46,6 +46,9 @@ func (p *BackupObserverProxy) AsBinder() binder.IBinder {
 
 var _ IBackupObserver = (*BackupObserverProxy)(nil)
 
+// OnUpdate calls onUpdate on the remote Binder endpoint.
+//
+// Example: call OnUpdate on the IBackupObserver service using the caller's context.
 func (p *BackupObserverProxy) OnUpdate(
 	ctx context.Context,
 	currentPackage string,
@@ -67,7 +70,10 @@ func (p *BackupObserverProxy) OnUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverOnUpdate, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *BackupObserverProxy) OnUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverOnUpdate, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *BackupObserverProxy) OnUpdate(
 	return _err
 }
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the IBackupObserver service using the caller's context.
 func (p *BackupObserverProxy) OnResult(
 	ctx context.Context,
 	target string,
@@ -132,7 +144,10 @@ func (p *BackupObserverProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverOnResult, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *BackupObserverProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverOnResult, "reply", _cleanupErr)
 			}
@@ -170,6 +188,9 @@ func (p *BackupObserverProxy) OnResult(
 	return _err
 }
 
+// BackupFinished calls backupFinished on the remote Binder endpoint.
+//
+// Example: call BackupFinished on the IBackupObserver service using the caller's context.
 func (p *BackupObserverProxy) BackupFinished(
 	ctx context.Context,
 	status int32,
@@ -190,7 +211,10 @@ func (p *BackupObserverProxy) BackupFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverBackupFinished, "request", _cleanupErr)
 		}
@@ -216,7 +240,10 @@ func (p *BackupObserverProxy) BackupFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupObserver+"."+MethodIBackupObserverBackupFinished, "reply", _cleanupErr)
 			}

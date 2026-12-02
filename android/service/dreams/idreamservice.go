@@ -47,6 +47,9 @@ func (p *DreamServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDreamService = (*DreamServiceProxy)(nil)
 
+// Attach calls attach on the remote Binder endpoint.
+//
+// Example: call Attach on the IDreamService service using the caller's context.
 func (p *DreamServiceProxy) Attach(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -69,7 +72,10 @@ func (p *DreamServiceProxy) Attach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceAttach, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *DreamServiceProxy) Attach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceAttach, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *DreamServiceProxy) Attach(
 	return _err
 }
 
+// Detach calls detach on the remote Binder endpoint.
+//
+// Example: call Detach on the IDreamService service using the caller's context.
 func (p *DreamServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -141,7 +153,10 @@ func (p *DreamServiceProxy) Detach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceDetach, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *DreamServiceProxy) Detach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceDetach, "reply", _cleanupErr)
 			}
@@ -173,6 +191,9 @@ func (p *DreamServiceProxy) Detach(
 	return _err
 }
 
+// WakeUp calls wakeUp on the remote Binder endpoint.
+//
+// Example: call WakeUp on the IDreamService service using the caller's context.
 func (p *DreamServiceProxy) WakeUp(
 	ctx context.Context,
 ) (_err error) {
@@ -192,7 +213,10 @@ func (p *DreamServiceProxy) WakeUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceWakeUp, "request", _cleanupErr)
 		}
@@ -215,7 +239,10 @@ func (p *DreamServiceProxy) WakeUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceWakeUp, "reply", _cleanupErr)
 			}

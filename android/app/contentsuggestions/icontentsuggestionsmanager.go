@@ -67,6 +67,9 @@ func (p *ContentSuggestionsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IContentSuggestionsManager = (*ContentSuggestionsManagerProxy)(nil)
 
+// ProvideContextImage calls provideContextImage on the remote Binder endpoint.
+//
+// Example: call ProvideContextImage on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
@@ -88,7 +91,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	return _err
 }
 
+// ProvideContextBitmap calls provideContextBitmap on the remote Binder endpoint.
+//
+// Example: call ProvideContextBitmap on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	ctx context.Context,
 	bitmap graphics.Bitmap,
@@ -160,7 +172,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	return _err
 }
 
+// SuggestContentSelections calls suggestContentSelections on the remote Binder endpoint.
+//
+// Example: call SuggestContentSelections on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	ctx context.Context,
 	request SelectionsRequest,
@@ -229,7 +250,10 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, "request", _cleanupErr)
 		}
@@ -272,7 +296,10 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, "reply", _cleanupErr)
 			}
@@ -281,6 +308,9 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	return _err
 }
 
+// ClassifyContentSelections calls classifyContentSelections on the remote Binder endpoint.
+//
+// Example: call ClassifyContentSelections on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	ctx context.Context,
 	request ClassificationsRequest,
@@ -302,7 +332,10 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, "reply", _cleanupErr)
 			}
@@ -354,6 +390,9 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	return _err
 }
 
+// NotifyInteraction calls notifyInteraction on the remote Binder endpoint.
+//
+// Example: call NotifyInteraction on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	ctx context.Context,
 	requestId string,
@@ -375,7 +414,10 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, "reply", _cleanupErr)
 			}
@@ -423,6 +468,9 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	return _err
 }
 
+// IsEnabled calls isEnabled on the remote Binder endpoint.
+//
+// Example: call IsEnabled on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	ctx context.Context,
 	receiver internalOs.IResultReceiver,
@@ -443,7 +491,10 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, "request", _cleanupErr)
 		}
@@ -477,7 +528,10 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, "reply", _cleanupErr)
 			}
@@ -486,6 +540,9 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	return _err
 }
 
+// ResetTemporaryService calls resetTemporaryService on the remote Binder endpoint.
+//
+// Example: call ResetTemporaryService on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	ctx context.Context,
 ) (_err error) {
@@ -506,7 +563,10 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, "request", _cleanupErr)
 		}
@@ -532,7 +592,10 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, "reply", _cleanupErr)
 			}
@@ -541,6 +604,9 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	return _err
 }
 
+// SetTemporaryService calls setTemporaryService on the remote Binder endpoint.
+//
+// Example: call SetTemporaryService on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	ctx context.Context,
 	serviceName string,
@@ -563,7 +629,10 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, "request", _cleanupErr)
 		}
@@ -595,7 +664,10 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, "reply", _cleanupErr)
 			}
@@ -604,6 +676,9 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	return _err
 }
 
+// SetDefaultServiceEnabled calls setDefaultServiceEnabled on the remote Binder endpoint.
+//
+// Example: call SetDefaultServiceEnabled on the IContentSuggestionsManager service using the caller's context.
 func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -625,7 +700,10 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, "request", _cleanupErr)
 		}
@@ -654,7 +732,10 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, "reply", _cleanupErr)
 			}

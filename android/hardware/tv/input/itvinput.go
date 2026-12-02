@@ -64,6 +64,9 @@ func (p *TvInputProxy) AsBinder() binder.IBinder {
 
 var _ ITvInput = (*TvInputProxy)(nil)
 
+// CloseStream calls closeStream on the remote Binder endpoint.
+//
+// Example: call CloseStream on the ITvInput service using the caller's context.
 func (p *TvInputProxy) CloseStream(
 	ctx context.Context,
 	deviceId int32,
@@ -85,7 +88,10 @@ func (p *TvInputProxy) CloseStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputCloseStream, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *TvInputProxy) CloseStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputCloseStream, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *TvInputProxy) CloseStream(
 	return nil
 }
 
+// GetStreamConfigurations calls getStreamConfigurations on the remote Binder endpoint.
+//
+// Example: call GetStreamConfigurations on the ITvInput service using the caller's context.
 func (p *TvInputProxy) GetStreamConfigurations(
 	ctx context.Context,
 	deviceId int32,
@@ -154,7 +166,10 @@ func (p *TvInputProxy) GetStreamConfigurations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *TvInputProxy) GetStreamConfigurations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *TvInputProxy) GetStreamConfigurations(
 	return _result, nil
 }
 
+// OpenStream calls openStream on the remote Binder endpoint.
+//
+// Example: call OpenStream on the ITvInput service using the caller's context.
 func (p *TvInputProxy) OpenStream(
 	ctx context.Context,
 	deviceId int32,
@@ -244,7 +265,10 @@ func (p *TvInputProxy) OpenStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputOpenStream, "request", _cleanupErr)
 		}
@@ -273,7 +297,10 @@ func (p *TvInputProxy) OpenStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputOpenStream, "reply", _cleanupErr)
 			}
@@ -303,6 +330,9 @@ func (p *TvInputProxy) OpenStream(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ITvInput service using the caller's context.
 func (p *TvInputProxy) SetCallback(
 	ctx context.Context,
 	callback ITvInputCallback,
@@ -322,7 +352,10 @@ func (p *TvInputProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetCallback, "request", _cleanupErr)
 		}
@@ -353,7 +386,10 @@ func (p *TvInputProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetCallback, "reply", _cleanupErr)
 			}
@@ -381,6 +417,9 @@ func (p *TvInputProxy) SetCallback(
 	return nil
 }
 
+// SetTvMessageEnabled calls setTvMessageEnabled on the remote Binder endpoint.
+//
+// Example: call SetTvMessageEnabled on the ITvInput service using the caller's context.
 func (p *TvInputProxy) SetTvMessageEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -404,7 +443,10 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, "request", _cleanupErr)
 		}
@@ -439,7 +481,10 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, "reply", _cleanupErr)
 			}
@@ -459,6 +504,9 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	return nil
 }
 
+// GetTvMessageQueueDesc calls getTvMessageQueueDesc on the remote Binder endpoint.
+//
+// Example: call GetTvMessageQueueDesc on the ITvInput service using the caller's context.
 func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
 	deviceId int32,
@@ -480,7 +528,10 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, "request", _cleanupErr)
 		}
@@ -510,7 +561,10 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, "reply", _cleanupErr)
 			}

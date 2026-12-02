@@ -40,6 +40,9 @@ func (p *SliceListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISliceListener = (*SliceListenerProxy)(nil)
 
+// OnSliceUpdated calls onSliceUpdated on the remote Binder endpoint.
+//
+// Example: call OnSliceUpdated on the ISliceListener service using the caller's context.
 func (p *SliceListenerProxy) OnSliceUpdated(
 	ctx context.Context,
 	s_ Slice,
@@ -59,7 +62,10 @@ func (p *SliceListenerProxy) OnSliceUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceListener+"."+MethodISliceListenerOnSliceUpdated, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *SliceListenerProxy) OnSliceUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceListener+"."+MethodISliceListenerOnSliceUpdated, "reply", _cleanupErr)
 			}

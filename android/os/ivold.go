@@ -301,6 +301,9 @@ func (p *VoldProxy) AsBinder() binder.IBinder {
 
 var _ IVold = (*VoldProxy)(nil)
 
+// SetListener calls setListener on the remote Binder endpoint.
+//
+// Example: call SetListener on the IVold service using the caller's context.
 func (p *VoldProxy) SetListener(
 	ctx context.Context,
 	listener IVoldListener,
@@ -320,7 +323,10 @@ func (p *VoldProxy) SetListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetListener, "request", _cleanupErr)
 		}
@@ -351,7 +357,10 @@ func (p *VoldProxy) SetListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetListener, "reply", _cleanupErr)
 			}
@@ -379,6 +388,9 @@ func (p *VoldProxy) SetListener(
 	return nil
 }
 
+// AbortFuse calls abortFuse on the remote Binder endpoint.
+//
+// Example: call AbortFuse on the IVold service using the caller's context.
 func (p *VoldProxy) AbortFuse(
 	ctx context.Context,
 ) (_err error) {
@@ -398,7 +410,10 @@ func (p *VoldProxy) AbortFuse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortFuse, "request", _cleanupErr)
 		}
@@ -421,7 +436,10 @@ func (p *VoldProxy) AbortFuse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortFuse, "reply", _cleanupErr)
 			}
@@ -441,6 +459,9 @@ func (p *VoldProxy) AbortFuse(
 	return nil
 }
 
+// Monitor calls monitor on the remote Binder endpoint.
+//
+// Example: call Monitor on the IVold service using the caller's context.
 func (p *VoldProxy) Monitor(
 	ctx context.Context,
 ) (_err error) {
@@ -460,7 +481,10 @@ func (p *VoldProxy) Monitor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMonitor, "request", _cleanupErr)
 		}
@@ -483,7 +507,10 @@ func (p *VoldProxy) Monitor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMonitor, "reply", _cleanupErr)
 			}
@@ -503,6 +530,9 @@ func (p *VoldProxy) Monitor(
 	return nil
 }
 
+// Reset calls reset on the remote Binder endpoint.
+//
+// Example: call Reset on the IVold service using the caller's context.
 func (p *VoldProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -522,7 +552,10 @@ func (p *VoldProxy) Reset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldReset, "request", _cleanupErr)
 		}
@@ -545,7 +578,10 @@ func (p *VoldProxy) Reset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldReset, "reply", _cleanupErr)
 			}
@@ -565,6 +601,9 @@ func (p *VoldProxy) Reset(
 	return nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IVold service using the caller's context.
 func (p *VoldProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -584,7 +623,10 @@ func (p *VoldProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldShutdown, "request", _cleanupErr)
 		}
@@ -607,7 +649,10 @@ func (p *VoldProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldShutdown, "reply", _cleanupErr)
 			}
@@ -627,6 +672,9 @@ func (p *VoldProxy) Shutdown(
 	return nil
 }
 
+// OnUserAdded calls onUserAdded on the remote Binder endpoint.
+//
+// Example: call OnUserAdded on the IVold service using the caller's context.
 func (p *VoldProxy) OnUserAdded(
 	ctx context.Context,
 	userSerial int32,
@@ -649,7 +697,10 @@ func (p *VoldProxy) OnUserAdded(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserAdded, "request", _cleanupErr)
 		}
@@ -681,7 +732,10 @@ func (p *VoldProxy) OnUserAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserAdded, "reply", _cleanupErr)
 			}
@@ -701,6 +755,9 @@ func (p *VoldProxy) OnUserAdded(
 	return nil
 }
 
+// OnUserRemoved calls onUserRemoved on the remote Binder endpoint.
+//
+// Example: call OnUserRemoved on the IVold service using the caller's context.
 func (p *VoldProxy) OnUserRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -721,7 +778,10 @@ func (p *VoldProxy) OnUserRemoved(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserRemoved, "request", _cleanupErr)
 		}
@@ -747,7 +807,10 @@ func (p *VoldProxy) OnUserRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserRemoved, "reply", _cleanupErr)
 			}
@@ -767,6 +830,9 @@ func (p *VoldProxy) OnUserRemoved(
 	return nil
 }
 
+// OnUserStarted calls onUserStarted on the remote Binder endpoint.
+//
+// Example: call OnUserStarted on the IVold service using the caller's context.
 func (p *VoldProxy) OnUserStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -787,7 +853,10 @@ func (p *VoldProxy) OnUserStarted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserStarted, "request", _cleanupErr)
 		}
@@ -813,7 +882,10 @@ func (p *VoldProxy) OnUserStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserStarted, "reply", _cleanupErr)
 			}
@@ -833,6 +905,9 @@ func (p *VoldProxy) OnUserStarted(
 	return nil
 }
 
+// OnUserStopped calls onUserStopped on the remote Binder endpoint.
+//
+// Example: call OnUserStopped on the IVold service using the caller's context.
 func (p *VoldProxy) OnUserStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -853,7 +928,10 @@ func (p *VoldProxy) OnUserStopped(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserStopped, "request", _cleanupErr)
 		}
@@ -879,7 +957,10 @@ func (p *VoldProxy) OnUserStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnUserStopped, "reply", _cleanupErr)
 			}
@@ -899,6 +980,9 @@ func (p *VoldProxy) OnUserStopped(
 	return nil
 }
 
+// AddAppIds calls addAppIds on the remote Binder endpoint.
+//
+// Example: call AddAppIds on the IVold service using the caller's context.
 func (p *VoldProxy) AddAppIds(
 	ctx context.Context,
 	packageNames []string,
@@ -920,7 +1004,10 @@ func (p *VoldProxy) AddAppIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAddAppIds, "request", _cleanupErr)
 		}
@@ -969,7 +1056,10 @@ func (p *VoldProxy) AddAppIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAddAppIds, "reply", _cleanupErr)
 			}
@@ -989,6 +1079,9 @@ func (p *VoldProxy) AddAppIds(
 	return nil
 }
 
+// AddSandboxIds calls addSandboxIds on the remote Binder endpoint.
+//
+// Example: call AddSandboxIds on the IVold service using the caller's context.
 func (p *VoldProxy) AddSandboxIds(
 	ctx context.Context,
 	appIds []int32,
@@ -1010,7 +1103,10 @@ func (p *VoldProxy) AddSandboxIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAddSandboxIds, "request", _cleanupErr)
 		}
@@ -1059,7 +1155,10 @@ func (p *VoldProxy) AddSandboxIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAddSandboxIds, "reply", _cleanupErr)
 			}
@@ -1079,6 +1178,9 @@ func (p *VoldProxy) AddSandboxIds(
 	return nil
 }
 
+// OnSecureKeyguardStateChanged calls onSecureKeyguardStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSecureKeyguardStateChanged on the IVold service using the caller's context.
 func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	ctx context.Context,
 	isShowing bool,
@@ -1099,7 +1201,10 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnSecureKeyguardStateChanged, "request", _cleanupErr)
 		}
@@ -1125,7 +1230,10 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOnSecureKeyguardStateChanged, "reply", _cleanupErr)
 			}
@@ -1145,6 +1253,9 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	return nil
 }
 
+// Partition calls partition on the remote Binder endpoint.
+//
+// Example: call Partition on the IVold service using the caller's context.
 func (p *VoldProxy) Partition(
 	ctx context.Context,
 	diskId string,
@@ -1167,7 +1278,10 @@ func (p *VoldProxy) Partition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPartition, "request", _cleanupErr)
 		}
@@ -1199,7 +1313,10 @@ func (p *VoldProxy) Partition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPartition, "reply", _cleanupErr)
 			}
@@ -1219,6 +1336,9 @@ func (p *VoldProxy) Partition(
 	return nil
 }
 
+// ForgetPartition calls forgetPartition on the remote Binder endpoint.
+//
+// Example: call ForgetPartition on the IVold service using the caller's context.
 func (p *VoldProxy) ForgetPartition(
 	ctx context.Context,
 	partGuid string,
@@ -1240,7 +1360,10 @@ func (p *VoldProxy) ForgetPartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldForgetPartition, "request", _cleanupErr)
 		}
@@ -1269,7 +1392,10 @@ func (p *VoldProxy) ForgetPartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldForgetPartition, "reply", _cleanupErr)
 			}
@@ -1289,6 +1415,9 @@ func (p *VoldProxy) ForgetPartition(
 	return nil
 }
 
+// Mount calls mount on the remote Binder endpoint.
+//
+// Example: call Mount on the IVold service using the caller's context.
 func (p *VoldProxy) Mount(
 	ctx context.Context,
 	volId string,
@@ -1311,7 +1440,10 @@ func (p *VoldProxy) Mount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMount, "request", _cleanupErr)
 		}
@@ -1351,7 +1483,10 @@ func (p *VoldProxy) Mount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMount, "reply", _cleanupErr)
 			}
@@ -1379,6 +1514,9 @@ func (p *VoldProxy) Mount(
 	return nil
 }
 
+// Unmount calls unmount on the remote Binder endpoint.
+//
+// Example: call Unmount on the IVold service using the caller's context.
 func (p *VoldProxy) Unmount(
 	ctx context.Context,
 	volId string,
@@ -1399,7 +1537,10 @@ func (p *VoldProxy) Unmount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmount, "request", _cleanupErr)
 		}
@@ -1425,7 +1566,10 @@ func (p *VoldProxy) Unmount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmount, "reply", _cleanupErr)
 			}
@@ -1445,6 +1589,9 @@ func (p *VoldProxy) Unmount(
 	return nil
 }
 
+// Format calls format on the remote Binder endpoint.
+//
+// Example: call Format on the IVold service using the caller's context.
 func (p *VoldProxy) Format(
 	ctx context.Context,
 	volId string,
@@ -1466,7 +1613,10 @@ func (p *VoldProxy) Format(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFormat, "request", _cleanupErr)
 		}
@@ -1495,7 +1645,10 @@ func (p *VoldProxy) Format(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFormat, "reply", _cleanupErr)
 			}
@@ -1515,6 +1668,9 @@ func (p *VoldProxy) Format(
 	return nil
 }
 
+// Benchmark calls benchmark on the remote Binder endpoint.
+//
+// Example: call Benchmark on the IVold service using the caller's context.
 func (p *VoldProxy) Benchmark(
 	ctx context.Context,
 	volId string,
@@ -1535,7 +1691,10 @@ func (p *VoldProxy) Benchmark(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldBenchmark, "request", _cleanupErr)
 		}
@@ -1569,7 +1728,10 @@ func (p *VoldProxy) Benchmark(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldBenchmark, "reply", _cleanupErr)
 			}
@@ -1597,6 +1759,9 @@ func (p *VoldProxy) Benchmark(
 	return nil
 }
 
+// MoveStorage calls moveStorage on the remote Binder endpoint.
+//
+// Example: call MoveStorage on the IVold service using the caller's context.
 func (p *VoldProxy) MoveStorage(
 	ctx context.Context,
 	fromVolId string,
@@ -1618,7 +1783,10 @@ func (p *VoldProxy) MoveStorage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMoveStorage, "request", _cleanupErr)
 		}
@@ -1655,7 +1823,10 @@ func (p *VoldProxy) MoveStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMoveStorage, "reply", _cleanupErr)
 			}
@@ -1683,6 +1854,9 @@ func (p *VoldProxy) MoveStorage(
 	return nil
 }
 
+// RemountUid calls remountUid on the remote Binder endpoint.
+//
+// Example: call RemountUid on the IVold service using the caller's context.
 func (p *VoldProxy) RemountUid(
 	ctx context.Context,
 	uid int32,
@@ -1704,7 +1878,10 @@ func (p *VoldProxy) RemountUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRemountUid, "request", _cleanupErr)
 		}
@@ -1733,7 +1910,10 @@ func (p *VoldProxy) RemountUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRemountUid, "reply", _cleanupErr)
 			}
@@ -1753,6 +1933,9 @@ func (p *VoldProxy) RemountUid(
 	return nil
 }
 
+// RemountAppStorageDirs calls remountAppStorageDirs on the remote Binder endpoint.
+//
+// Example: call RemountAppStorageDirs on the IVold service using the caller's context.
 func (p *VoldProxy) RemountAppStorageDirs(
 	ctx context.Context,
 	uid int32,
@@ -1775,7 +1958,10 @@ func (p *VoldProxy) RemountAppStorageDirs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRemountAppStorageDirs, "request", _cleanupErr)
 		}
@@ -1817,7 +2003,10 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRemountAppStorageDirs, "reply", _cleanupErr)
 			}
@@ -1837,6 +2026,9 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	return nil
 }
 
+// UnmountAppStorageDirs calls unmountAppStorageDirs on the remote Binder endpoint.
+//
+// Example: call UnmountAppStorageDirs on the IVold service using the caller's context.
 func (p *VoldProxy) UnmountAppStorageDirs(
 	ctx context.Context,
 	uid int32,
@@ -1859,7 +2051,10 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountAppStorageDirs, "request", _cleanupErr)
 		}
@@ -1901,7 +2096,10 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountAppStorageDirs, "reply", _cleanupErr)
 			}
@@ -1921,6 +2119,9 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	return nil
 }
 
+// SetupAppDir calls setupAppDir on the remote Binder endpoint.
+//
+// Example: call SetupAppDir on the IVold service using the caller's context.
 func (p *VoldProxy) SetupAppDir(
 	ctx context.Context,
 	path string,
@@ -1942,7 +2143,10 @@ func (p *VoldProxy) SetupAppDir(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetupAppDir, "request", _cleanupErr)
 		}
@@ -1971,7 +2175,10 @@ func (p *VoldProxy) SetupAppDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetupAppDir, "reply", _cleanupErr)
 			}
@@ -1991,6 +2198,9 @@ func (p *VoldProxy) SetupAppDir(
 	return nil
 }
 
+// FixupAppDir calls fixupAppDir on the remote Binder endpoint.
+//
+// Example: call FixupAppDir on the IVold service using the caller's context.
 func (p *VoldProxy) FixupAppDir(
 	ctx context.Context,
 	path string,
@@ -2012,7 +2222,10 @@ func (p *VoldProxy) FixupAppDir(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFixupAppDir, "request", _cleanupErr)
 		}
@@ -2041,7 +2254,10 @@ func (p *VoldProxy) FixupAppDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFixupAppDir, "reply", _cleanupErr)
 			}
@@ -2061,6 +2277,9 @@ func (p *VoldProxy) FixupAppDir(
 	return nil
 }
 
+// EnsureAppDirsCreated calls ensureAppDirsCreated on the remote Binder endpoint.
+//
+// Example: call EnsureAppDirsCreated on the IVold service using the caller's context.
 func (p *VoldProxy) EnsureAppDirsCreated(
 	ctx context.Context,
 	paths []string,
@@ -2082,7 +2301,10 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEnsureAppDirsCreated, "request", _cleanupErr)
 		}
@@ -2121,7 +2343,10 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEnsureAppDirsCreated, "reply", _cleanupErr)
 			}
@@ -2141,6 +2366,9 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	return nil
 }
 
+// CreateObb calls createObb on the remote Binder endpoint.
+//
+// Example: call CreateObb on the IVold service using the caller's context.
 func (p *VoldProxy) CreateObb(
 	ctx context.Context,
 	sourcePath string,
@@ -2162,7 +2390,10 @@ func (p *VoldProxy) CreateObb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateObb, "request", _cleanupErr)
 		}
@@ -2191,7 +2422,10 @@ func (p *VoldProxy) CreateObb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateObb, "reply", _cleanupErr)
 			}
@@ -2216,6 +2450,9 @@ func (p *VoldProxy) CreateObb(
 	return _result, nil
 }
 
+// DestroyObb calls destroyObb on the remote Binder endpoint.
+//
+// Example: call DestroyObb on the IVold service using the caller's context.
 func (p *VoldProxy) DestroyObb(
 	ctx context.Context,
 	volId string,
@@ -2236,7 +2473,10 @@ func (p *VoldProxy) DestroyObb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyObb, "request", _cleanupErr)
 		}
@@ -2262,7 +2502,10 @@ func (p *VoldProxy) DestroyObb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyObb, "reply", _cleanupErr)
 			}
@@ -2282,6 +2525,9 @@ func (p *VoldProxy) DestroyObb(
 	return nil
 }
 
+// Fstrim calls fstrim on the remote Binder endpoint.
+//
+// Example: call Fstrim on the IVold service using the caller's context.
 func (p *VoldProxy) Fstrim(
 	ctx context.Context,
 	fstrimFlags int32,
@@ -2302,7 +2548,10 @@ func (p *VoldProxy) Fstrim(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFstrim, "request", _cleanupErr)
 		}
@@ -2336,7 +2585,10 @@ func (p *VoldProxy) Fstrim(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFstrim, "reply", _cleanupErr)
 			}
@@ -2364,6 +2616,9 @@ func (p *VoldProxy) Fstrim(
 	return nil
 }
 
+// RunIdleMaint calls runIdleMaint on the remote Binder endpoint.
+//
+// Example: call RunIdleMaint on the IVold service using the caller's context.
 func (p *VoldProxy) RunIdleMaint(
 	ctx context.Context,
 	needGC bool,
@@ -2384,7 +2639,10 @@ func (p *VoldProxy) RunIdleMaint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRunIdleMaint, "request", _cleanupErr)
 		}
@@ -2418,7 +2676,10 @@ func (p *VoldProxy) RunIdleMaint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRunIdleMaint, "reply", _cleanupErr)
 			}
@@ -2446,6 +2707,9 @@ func (p *VoldProxy) RunIdleMaint(
 	return nil
 }
 
+// AbortIdleMaint calls abortIdleMaint on the remote Binder endpoint.
+//
+// Example: call AbortIdleMaint on the IVold service using the caller's context.
 func (p *VoldProxy) AbortIdleMaint(
 	ctx context.Context,
 	listener IVoldTaskListener,
@@ -2465,7 +2729,10 @@ func (p *VoldProxy) AbortIdleMaint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortIdleMaint, "request", _cleanupErr)
 		}
@@ -2496,7 +2763,10 @@ func (p *VoldProxy) AbortIdleMaint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortIdleMaint, "reply", _cleanupErr)
 			}
@@ -2524,6 +2794,9 @@ func (p *VoldProxy) AbortIdleMaint(
 	return nil
 }
 
+// GetStorageLifeTime calls getStorageLifeTime on the remote Binder endpoint.
+//
+// Example: call GetStorageLifeTime on the IVold service using the caller's context.
 func (p *VoldProxy) GetStorageLifeTime(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2543,7 +2816,10 @@ func (p *VoldProxy) GetStorageLifeTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageLifeTime, "request", _cleanupErr)
 		}
@@ -2566,7 +2842,10 @@ func (p *VoldProxy) GetStorageLifeTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageLifeTime, "reply", _cleanupErr)
 			}
@@ -2591,6 +2870,9 @@ func (p *VoldProxy) GetStorageLifeTime(
 	return _result, nil
 }
 
+// SetGCUrgentPace calls setGCUrgentPace on the remote Binder endpoint.
+//
+// Example: call SetGCUrgentPace on the IVold service using the caller's context.
 func (p *VoldProxy) SetGCUrgentPace(
 	ctx context.Context,
 	neededSegments int32,
@@ -2617,7 +2899,10 @@ func (p *VoldProxy) SetGCUrgentPace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetGCUrgentPace, "request", _cleanupErr)
 		}
@@ -2661,7 +2946,10 @@ func (p *VoldProxy) SetGCUrgentPace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetGCUrgentPace, "reply", _cleanupErr)
 			}
@@ -2681,6 +2969,9 @@ func (p *VoldProxy) SetGCUrgentPace(
 	return nil
 }
 
+// RefreshLatestWrite calls refreshLatestWrite on the remote Binder endpoint.
+//
+// Example: call RefreshLatestWrite on the IVold service using the caller's context.
 func (p *VoldProxy) RefreshLatestWrite(
 	ctx context.Context,
 ) (_err error) {
@@ -2700,7 +2991,10 @@ func (p *VoldProxy) RefreshLatestWrite(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRefreshLatestWrite, "request", _cleanupErr)
 		}
@@ -2723,7 +3017,10 @@ func (p *VoldProxy) RefreshLatestWrite(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRefreshLatestWrite, "reply", _cleanupErr)
 			}
@@ -2743,6 +3040,9 @@ func (p *VoldProxy) RefreshLatestWrite(
 	return nil
 }
 
+// GetWriteAmount calls getWriteAmount on the remote Binder endpoint.
+//
+// Example: call GetWriteAmount on the IVold service using the caller's context.
 func (p *VoldProxy) GetWriteAmount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2762,7 +3062,10 @@ func (p *VoldProxy) GetWriteAmount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetWriteAmount, "request", _cleanupErr)
 		}
@@ -2785,7 +3088,10 @@ func (p *VoldProxy) GetWriteAmount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetWriteAmount, "reply", _cleanupErr)
 			}
@@ -2810,6 +3116,9 @@ func (p *VoldProxy) GetWriteAmount(
 	return _result, nil
 }
 
+// MountAppFuse calls mountAppFuse on the remote Binder endpoint.
+//
+// Example: call MountAppFuse on the IVold service using the caller's context.
 func (p *VoldProxy) MountAppFuse(
 	ctx context.Context,
 	uid int32,
@@ -2831,7 +3140,10 @@ func (p *VoldProxy) MountAppFuse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountAppFuse, "request", _cleanupErr)
 		}
@@ -2860,7 +3172,10 @@ func (p *VoldProxy) MountAppFuse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountAppFuse, "reply", _cleanupErr)
 			}
@@ -2885,6 +3200,9 @@ func (p *VoldProxy) MountAppFuse(
 	return _result, nil
 }
 
+// UnmountAppFuse calls unmountAppFuse on the remote Binder endpoint.
+//
+// Example: call UnmountAppFuse on the IVold service using the caller's context.
 func (p *VoldProxy) UnmountAppFuse(
 	ctx context.Context,
 	uid int32,
@@ -2906,7 +3224,10 @@ func (p *VoldProxy) UnmountAppFuse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountAppFuse, "request", _cleanupErr)
 		}
@@ -2935,7 +3256,10 @@ func (p *VoldProxy) UnmountAppFuse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountAppFuse, "reply", _cleanupErr)
 			}
@@ -2955,6 +3279,9 @@ func (p *VoldProxy) UnmountAppFuse(
 	return nil
 }
 
+// FbeEnable calls fbeEnable on the remote Binder endpoint.
+//
+// Example: call FbeEnable on the IVold service using the caller's context.
 func (p *VoldProxy) FbeEnable(
 	ctx context.Context,
 ) (_err error) {
@@ -2974,7 +3301,10 @@ func (p *VoldProxy) FbeEnable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFbeEnable, "request", _cleanupErr)
 		}
@@ -2997,7 +3327,10 @@ func (p *VoldProxy) FbeEnable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFbeEnable, "reply", _cleanupErr)
 			}
@@ -3017,6 +3350,9 @@ func (p *VoldProxy) FbeEnable(
 	return nil
 }
 
+// InitUser0 calls initUser0 on the remote Binder endpoint.
+//
+// Example: call InitUser0 on the IVold service using the caller's context.
 func (p *VoldProxy) InitUser0(
 	ctx context.Context,
 ) (_err error) {
@@ -3036,7 +3372,10 @@ func (p *VoldProxy) InitUser0(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldInitUser0, "request", _cleanupErr)
 		}
@@ -3059,7 +3398,10 @@ func (p *VoldProxy) InitUser0(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldInitUser0, "reply", _cleanupErr)
 			}
@@ -3079,6 +3421,9 @@ func (p *VoldProxy) InitUser0(
 	return nil
 }
 
+// MountFstab calls mountFstab on the remote Binder endpoint.
+//
+// Example: call MountFstab on the IVold service using the caller's context.
 func (p *VoldProxy) MountFstab(
 	ctx context.Context,
 	blkDevice string,
@@ -3101,7 +3446,10 @@ func (p *VoldProxy) MountFstab(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountFstab, "request", _cleanupErr)
 		}
@@ -3133,7 +3481,10 @@ func (p *VoldProxy) MountFstab(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountFstab, "reply", _cleanupErr)
 			}
@@ -3153,6 +3504,9 @@ func (p *VoldProxy) MountFstab(
 	return nil
 }
 
+// EncryptFstab calls encryptFstab on the remote Binder endpoint.
+//
+// Example: call EncryptFstab on the IVold service using the caller's context.
 func (p *VoldProxy) EncryptFstab(
 	ctx context.Context,
 	blkDevice string,
@@ -3177,7 +3531,10 @@ func (p *VoldProxy) EncryptFstab(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEncryptFstab, "request", _cleanupErr)
 		}
@@ -3215,7 +3572,10 @@ func (p *VoldProxy) EncryptFstab(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEncryptFstab, "reply", _cleanupErr)
 			}
@@ -3235,6 +3595,9 @@ func (p *VoldProxy) EncryptFstab(
 	return nil
 }
 
+// SetStorageBindingSeed calls setStorageBindingSeed on the remote Binder endpoint.
+//
+// Example: call SetStorageBindingSeed on the IVold service using the caller's context.
 func (p *VoldProxy) SetStorageBindingSeed(
 	ctx context.Context,
 	seed []byte,
@@ -3255,7 +3618,10 @@ func (p *VoldProxy) SetStorageBindingSeed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetStorageBindingSeed, "request", _cleanupErr)
 		}
@@ -3289,7 +3655,10 @@ func (p *VoldProxy) SetStorageBindingSeed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetStorageBindingSeed, "reply", _cleanupErr)
 			}
@@ -3309,6 +3678,9 @@ func (p *VoldProxy) SetStorageBindingSeed(
 	return nil
 }
 
+// CreateUserStorageKeys calls createUserStorageKeys on the remote Binder endpoint.
+//
+// Example: call CreateUserStorageKeys on the IVold service using the caller's context.
 func (p *VoldProxy) CreateUserStorageKeys(
 	ctx context.Context,
 	ephemeral bool,
@@ -3330,7 +3702,10 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateUserStorageKeys, "request", _cleanupErr)
 		}
@@ -3359,7 +3734,10 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateUserStorageKeys, "reply", _cleanupErr)
 			}
@@ -3379,6 +3757,9 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	return nil
 }
 
+// DestroyUserStorageKeys calls destroyUserStorageKeys on the remote Binder endpoint.
+//
+// Example: call DestroyUserStorageKeys on the IVold service using the caller's context.
 func (p *VoldProxy) DestroyUserStorageKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -3399,7 +3780,10 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyUserStorageKeys, "request", _cleanupErr)
 		}
@@ -3425,7 +3809,10 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyUserStorageKeys, "reply", _cleanupErr)
 			}
@@ -3445,6 +3832,9 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 	return nil
 }
 
+// SetCeStorageProtection calls setCeStorageProtection on the remote Binder endpoint.
+//
+// Example: call SetCeStorageProtection on the IVold service using the caller's context.
 func (p *VoldProxy) SetCeStorageProtection(
 	ctx context.Context,
 	secret string,
@@ -3466,7 +3856,10 @@ func (p *VoldProxy) SetCeStorageProtection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetCeStorageProtection, "request", _cleanupErr)
 		}
@@ -3495,7 +3888,10 @@ func (p *VoldProxy) SetCeStorageProtection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetCeStorageProtection, "reply", _cleanupErr)
 			}
@@ -3515,6 +3911,9 @@ func (p *VoldProxy) SetCeStorageProtection(
 	return nil
 }
 
+// GetUnlockedUsers calls getUnlockedUsers on the remote Binder endpoint.
+//
+// Example: call GetUnlockedUsers on the IVold service using the caller's context.
 func (p *VoldProxy) GetUnlockedUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -3534,7 +3933,10 @@ func (p *VoldProxy) GetUnlockedUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, "request", _cleanupErr)
 		}
@@ -3557,7 +3959,10 @@ func (p *VoldProxy) GetUnlockedUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, "reply", _cleanupErr)
 			}
@@ -3595,6 +4000,9 @@ func (p *VoldProxy) GetUnlockedUsers(
 	return _result, nil
 }
 
+// UnlockCeStorage calls unlockCeStorage on the remote Binder endpoint.
+//
+// Example: call UnlockCeStorage on the IVold service using the caller's context.
 func (p *VoldProxy) UnlockCeStorage(
 	ctx context.Context,
 	secret string,
@@ -3616,7 +4024,10 @@ func (p *VoldProxy) UnlockCeStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnlockCeStorage, "request", _cleanupErr)
 		}
@@ -3645,7 +4056,10 @@ func (p *VoldProxy) UnlockCeStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnlockCeStorage, "reply", _cleanupErr)
 			}
@@ -3665,6 +4079,9 @@ func (p *VoldProxy) UnlockCeStorage(
 	return nil
 }
 
+// LockCeStorage calls lockCeStorage on the remote Binder endpoint.
+//
+// Example: call LockCeStorage on the IVold service using the caller's context.
 func (p *VoldProxy) LockCeStorage(
 	ctx context.Context,
 ) (_err error) {
@@ -3685,7 +4102,10 @@ func (p *VoldProxy) LockCeStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldLockCeStorage, "request", _cleanupErr)
 		}
@@ -3711,7 +4131,10 @@ func (p *VoldProxy) LockCeStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldLockCeStorage, "reply", _cleanupErr)
 			}
@@ -3731,6 +4154,9 @@ func (p *VoldProxy) LockCeStorage(
 	return nil
 }
 
+// PrepareUserStorage calls prepareUserStorage on the remote Binder endpoint.
+//
+// Example: call PrepareUserStorage on the IVold service using the caller's context.
 func (p *VoldProxy) PrepareUserStorage(
 	ctx context.Context,
 	uuid string,
@@ -3753,7 +4179,10 @@ func (p *VoldProxy) PrepareUserStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareUserStorage, "request", _cleanupErr)
 		}
@@ -3785,7 +4214,10 @@ func (p *VoldProxy) PrepareUserStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareUserStorage, "reply", _cleanupErr)
 			}
@@ -3805,6 +4237,9 @@ func (p *VoldProxy) PrepareUserStorage(
 	return nil
 }
 
+// DestroyUserStorage calls destroyUserStorage on the remote Binder endpoint.
+//
+// Example: call DestroyUserStorage on the IVold service using the caller's context.
 func (p *VoldProxy) DestroyUserStorage(
 	ctx context.Context,
 	uuid string,
@@ -3827,7 +4262,10 @@ func (p *VoldProxy) DestroyUserStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyUserStorage, "request", _cleanupErr)
 		}
@@ -3859,7 +4297,10 @@ func (p *VoldProxy) DestroyUserStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyUserStorage, "reply", _cleanupErr)
 			}
@@ -3879,6 +4320,9 @@ func (p *VoldProxy) DestroyUserStorage(
 	return nil
 }
 
+// PrepareSandboxForApp calls prepareSandboxForApp on the remote Binder endpoint.
+//
+// Example: call PrepareSandboxForApp on the IVold service using the caller's context.
 func (p *VoldProxy) PrepareSandboxForApp(
 	ctx context.Context,
 	packageName string,
@@ -3902,7 +4346,10 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareSandboxForApp, "request", _cleanupErr)
 		}
@@ -3937,7 +4384,10 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareSandboxForApp, "reply", _cleanupErr)
 			}
@@ -3957,6 +4407,9 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	return nil
 }
 
+// DestroySandboxForApp calls destroySandboxForApp on the remote Binder endpoint.
+//
+// Example: call DestroySandboxForApp on the IVold service using the caller's context.
 func (p *VoldProxy) DestroySandboxForApp(
 	ctx context.Context,
 	packageName string,
@@ -3979,7 +4432,10 @@ func (p *VoldProxy) DestroySandboxForApp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroySandboxForApp, "request", _cleanupErr)
 		}
@@ -4011,7 +4467,10 @@ func (p *VoldProxy) DestroySandboxForApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroySandboxForApp, "reply", _cleanupErr)
 			}
@@ -4031,6 +4490,9 @@ func (p *VoldProxy) DestroySandboxForApp(
 	return nil
 }
 
+// StartCheckpoint calls startCheckpoint on the remote Binder endpoint.
+//
+// Example: call StartCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) StartCheckpoint(
 	ctx context.Context,
 	retry int32,
@@ -4051,7 +4513,10 @@ func (p *VoldProxy) StartCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldStartCheckpoint, "request", _cleanupErr)
 		}
@@ -4077,7 +4542,10 @@ func (p *VoldProxy) StartCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldStartCheckpoint, "reply", _cleanupErr)
 			}
@@ -4097,6 +4565,9 @@ func (p *VoldProxy) StartCheckpoint(
 	return nil
 }
 
+// NeedsCheckpoint calls needsCheckpoint on the remote Binder endpoint.
+//
+// Example: call NeedsCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) NeedsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4116,7 +4587,10 @@ func (p *VoldProxy) NeedsCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldNeedsCheckpoint, "request", _cleanupErr)
 		}
@@ -4139,7 +4613,10 @@ func (p *VoldProxy) NeedsCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldNeedsCheckpoint, "reply", _cleanupErr)
 			}
@@ -4164,6 +4641,9 @@ func (p *VoldProxy) NeedsCheckpoint(
 	return _result, nil
 }
 
+// NeedsRollback calls needsRollback on the remote Binder endpoint.
+//
+// Example: call NeedsRollback on the IVold service using the caller's context.
 func (p *VoldProxy) NeedsRollback(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4183,7 +4663,10 @@ func (p *VoldProxy) NeedsRollback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldNeedsRollback, "request", _cleanupErr)
 		}
@@ -4206,7 +4689,10 @@ func (p *VoldProxy) NeedsRollback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldNeedsRollback, "reply", _cleanupErr)
 			}
@@ -4231,6 +4717,9 @@ func (p *VoldProxy) NeedsRollback(
 	return _result, nil
 }
 
+// IsCheckpointing calls isCheckpointing on the remote Binder endpoint.
+//
+// Example: call IsCheckpointing on the IVold service using the caller's context.
 func (p *VoldProxy) IsCheckpointing(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4250,7 +4739,10 @@ func (p *VoldProxy) IsCheckpointing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldIsCheckpointing, "request", _cleanupErr)
 		}
@@ -4273,7 +4765,10 @@ func (p *VoldProxy) IsCheckpointing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldIsCheckpointing, "reply", _cleanupErr)
 			}
@@ -4298,6 +4793,9 @@ func (p *VoldProxy) IsCheckpointing(
 	return _result, nil
 }
 
+// AbortChanges calls abortChanges on the remote Binder endpoint.
+//
+// Example: call AbortChanges on the IVold service using the caller's context.
 func (p *VoldProxy) AbortChanges(
 	ctx context.Context,
 	device string,
@@ -4319,7 +4817,10 @@ func (p *VoldProxy) AbortChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortChanges, "request", _cleanupErr)
 		}
@@ -4348,7 +4849,10 @@ func (p *VoldProxy) AbortChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortChanges, "reply", _cleanupErr)
 			}
@@ -4368,6 +4872,9 @@ func (p *VoldProxy) AbortChanges(
 	return nil
 }
 
+// CommitChanges calls commitChanges on the remote Binder endpoint.
+//
+// Example: call CommitChanges on the IVold service using the caller's context.
 func (p *VoldProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -4387,7 +4894,10 @@ func (p *VoldProxy) CommitChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCommitChanges, "request", _cleanupErr)
 		}
@@ -4410,7 +4920,10 @@ func (p *VoldProxy) CommitChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCommitChanges, "reply", _cleanupErr)
 			}
@@ -4430,6 +4943,9 @@ func (p *VoldProxy) CommitChanges(
 	return nil
 }
 
+// PrepareCheckpoint calls prepareCheckpoint on the remote Binder endpoint.
+//
+// Example: call PrepareCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) PrepareCheckpoint(
 	ctx context.Context,
 ) (_err error) {
@@ -4449,7 +4965,10 @@ func (p *VoldProxy) PrepareCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareCheckpoint, "request", _cleanupErr)
 		}
@@ -4472,7 +4991,10 @@ func (p *VoldProxy) PrepareCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldPrepareCheckpoint, "reply", _cleanupErr)
 			}
@@ -4492,6 +5014,9 @@ func (p *VoldProxy) PrepareCheckpoint(
 	return nil
 }
 
+// RestoreCheckpoint calls restoreCheckpoint on the remote Binder endpoint.
+//
+// Example: call RestoreCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) RestoreCheckpoint(
 	ctx context.Context,
 	device string,
@@ -4512,7 +5037,10 @@ func (p *VoldProxy) RestoreCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRestoreCheckpoint, "request", _cleanupErr)
 		}
@@ -4538,7 +5066,10 @@ func (p *VoldProxy) RestoreCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRestoreCheckpoint, "reply", _cleanupErr)
 			}
@@ -4558,6 +5089,9 @@ func (p *VoldProxy) RestoreCheckpoint(
 	return nil
 }
 
+// RestoreCheckpointPart calls restoreCheckpointPart on the remote Binder endpoint.
+//
+// Example: call RestoreCheckpointPart on the IVold service using the caller's context.
 func (p *VoldProxy) RestoreCheckpointPart(
 	ctx context.Context,
 	device string,
@@ -4579,7 +5113,10 @@ func (p *VoldProxy) RestoreCheckpointPart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRestoreCheckpointPart, "request", _cleanupErr)
 		}
@@ -4608,7 +5145,10 @@ func (p *VoldProxy) RestoreCheckpointPart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRestoreCheckpointPart, "reply", _cleanupErr)
 			}
@@ -4628,6 +5168,9 @@ func (p *VoldProxy) RestoreCheckpointPart(
 	return nil
 }
 
+// MarkBootAttempt calls markBootAttempt on the remote Binder endpoint.
+//
+// Example: call MarkBootAttempt on the IVold service using the caller's context.
 func (p *VoldProxy) MarkBootAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -4647,7 +5190,10 @@ func (p *VoldProxy) MarkBootAttempt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMarkBootAttempt, "request", _cleanupErr)
 		}
@@ -4670,7 +5216,10 @@ func (p *VoldProxy) MarkBootAttempt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMarkBootAttempt, "reply", _cleanupErr)
 			}
@@ -4690,6 +5239,9 @@ func (p *VoldProxy) MarkBootAttempt(
 	return nil
 }
 
+// SupportsCheckpoint calls supportsCheckpoint on the remote Binder endpoint.
+//
+// Example: call SupportsCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) SupportsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4709,7 +5261,10 @@ func (p *VoldProxy) SupportsCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsCheckpoint, "request", _cleanupErr)
 		}
@@ -4732,7 +5287,10 @@ func (p *VoldProxy) SupportsCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsCheckpoint, "reply", _cleanupErr)
 			}
@@ -4757,6 +5315,9 @@ func (p *VoldProxy) SupportsCheckpoint(
 	return _result, nil
 }
 
+// SupportsBlockCheckpoint calls supportsBlockCheckpoint on the remote Binder endpoint.
+//
+// Example: call SupportsBlockCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) SupportsBlockCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4776,7 +5337,10 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsBlockCheckpoint, "request", _cleanupErr)
 		}
@@ -4799,7 +5363,10 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsBlockCheckpoint, "reply", _cleanupErr)
 			}
@@ -4824,6 +5391,9 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 	return _result, nil
 }
 
+// SupportsFileCheckpoint calls supportsFileCheckpoint on the remote Binder endpoint.
+//
+// Example: call SupportsFileCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) SupportsFileCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4843,7 +5413,10 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsFileCheckpoint, "request", _cleanupErr)
 		}
@@ -4866,7 +5439,10 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSupportsFileCheckpoint, "reply", _cleanupErr)
 			}
@@ -4891,6 +5467,9 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 	return _result, nil
 }
 
+// ResetCheckpoint calls resetCheckpoint on the remote Binder endpoint.
+//
+// Example: call ResetCheckpoint on the IVold service using the caller's context.
 func (p *VoldProxy) ResetCheckpoint(
 	ctx context.Context,
 ) (_err error) {
@@ -4910,7 +5489,10 @@ func (p *VoldProxy) ResetCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldResetCheckpoint, "request", _cleanupErr)
 		}
@@ -4933,7 +5515,10 @@ func (p *VoldProxy) ResetCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldResetCheckpoint, "reply", _cleanupErr)
 			}
@@ -4953,6 +5538,9 @@ func (p *VoldProxy) ResetCheckpoint(
 	return nil
 }
 
+// EarlyBootEnded calls earlyBootEnded on the remote Binder endpoint.
+//
+// Example: call EarlyBootEnded on the IVold service using the caller's context.
 func (p *VoldProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -4972,7 +5560,10 @@ func (p *VoldProxy) EarlyBootEnded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEarlyBootEnded, "request", _cleanupErr)
 		}
@@ -4995,7 +5586,10 @@ func (p *VoldProxy) EarlyBootEnded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldEarlyBootEnded, "reply", _cleanupErr)
 			}
@@ -5015,6 +5609,9 @@ func (p *VoldProxy) EarlyBootEnded(
 	return nil
 }
 
+// CreateStubVolume calls createStubVolume on the remote Binder endpoint.
+//
+// Example: call CreateStubVolume on the IVold service using the caller's context.
 func (p *VoldProxy) CreateStubVolume(
 	ctx context.Context,
 	sourcePath string,
@@ -5040,7 +5637,10 @@ func (p *VoldProxy) CreateStubVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateStubVolume, "request", _cleanupErr)
 		}
@@ -5081,7 +5681,10 @@ func (p *VoldProxy) CreateStubVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldCreateStubVolume, "reply", _cleanupErr)
 			}
@@ -5106,6 +5709,9 @@ func (p *VoldProxy) CreateStubVolume(
 	return _result, nil
 }
 
+// DestroyStubVolume calls destroyStubVolume on the remote Binder endpoint.
+//
+// Example: call DestroyStubVolume on the IVold service using the caller's context.
 func (p *VoldProxy) DestroyStubVolume(
 	ctx context.Context,
 	volId string,
@@ -5126,7 +5732,10 @@ func (p *VoldProxy) DestroyStubVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyStubVolume, "request", _cleanupErr)
 		}
@@ -5152,7 +5761,10 @@ func (p *VoldProxy) DestroyStubVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyStubVolume, "reply", _cleanupErr)
 			}
@@ -5172,6 +5784,9 @@ func (p *VoldProxy) DestroyStubVolume(
 	return nil
 }
 
+// OpenAppFuseFile calls openAppFuseFile on the remote Binder endpoint.
+//
+// Example: call OpenAppFuseFile on the IVold service using the caller's context.
 func (p *VoldProxy) OpenAppFuseFile(
 	ctx context.Context,
 	uid int32,
@@ -5195,7 +5810,10 @@ func (p *VoldProxy) OpenAppFuseFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, "request", _cleanupErr)
 		}
@@ -5230,7 +5848,10 @@ func (p *VoldProxy) OpenAppFuseFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, "reply", _cleanupErr)
 			}
@@ -5255,6 +5876,9 @@ func (p *VoldProxy) OpenAppFuseFile(
 	return _result, nil
 }
 
+// IncFsEnabled calls incFsEnabled on the remote Binder endpoint.
+//
+// Example: call IncFsEnabled on the IVold service using the caller's context.
 func (p *VoldProxy) IncFsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5274,7 +5898,10 @@ func (p *VoldProxy) IncFsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldIncFsEnabled, "request", _cleanupErr)
 		}
@@ -5297,7 +5924,10 @@ func (p *VoldProxy) IncFsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldIncFsEnabled, "reply", _cleanupErr)
 			}
@@ -5322,6 +5952,9 @@ func (p *VoldProxy) IncFsEnabled(
 	return _result, nil
 }
 
+// MountIncFs calls mountIncFs on the remote Binder endpoint.
+//
+// Example: call MountIncFs on the IVold service using the caller's context.
 func (p *VoldProxy) MountIncFs(
 	ctx context.Context,
 	backingPath string,
@@ -5345,7 +5978,10 @@ func (p *VoldProxy) MountIncFs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountIncFs, "request", _cleanupErr)
 		}
@@ -5380,7 +6016,10 @@ func (p *VoldProxy) MountIncFs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMountIncFs, "reply", _cleanupErr)
 			}
@@ -5410,6 +6049,9 @@ func (p *VoldProxy) MountIncFs(
 	return _result, nil
 }
 
+// UnmountIncFs calls unmountIncFs on the remote Binder endpoint.
+//
+// Example: call UnmountIncFs on the IVold service using the caller's context.
 func (p *VoldProxy) UnmountIncFs(
 	ctx context.Context,
 	dir string,
@@ -5430,7 +6072,10 @@ func (p *VoldProxy) UnmountIncFs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountIncFs, "request", _cleanupErr)
 		}
@@ -5456,7 +6101,10 @@ func (p *VoldProxy) UnmountIncFs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldUnmountIncFs, "reply", _cleanupErr)
 			}
@@ -5476,6 +6124,9 @@ func (p *VoldProxy) UnmountIncFs(
 	return nil
 }
 
+// SetIncFsMountOptions calls setIncFsMountOptions on the remote Binder endpoint.
+//
+// Example: call SetIncFsMountOptions on the IVold service using the caller's context.
 func (p *VoldProxy) SetIncFsMountOptions(
 	ctx context.Context,
 	control incremental.IncrementalFileSystemControlParcel,
@@ -5499,7 +6150,10 @@ func (p *VoldProxy) SetIncFsMountOptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetIncFsMountOptions, "request", _cleanupErr)
 		}
@@ -5540,7 +6194,10 @@ func (p *VoldProxy) SetIncFsMountOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetIncFsMountOptions, "reply", _cleanupErr)
 			}
@@ -5560,6 +6217,9 @@ func (p *VoldProxy) SetIncFsMountOptions(
 	return nil
 }
 
+// BindMount calls bindMount on the remote Binder endpoint.
+//
+// Example: call BindMount on the IVold service using the caller's context.
 func (p *VoldProxy) BindMount(
 	ctx context.Context,
 	sourceDir string,
@@ -5581,7 +6241,10 @@ func (p *VoldProxy) BindMount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldBindMount, "request", _cleanupErr)
 		}
@@ -5610,7 +6273,10 @@ func (p *VoldProxy) BindMount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldBindMount, "reply", _cleanupErr)
 			}
@@ -5630,6 +6296,9 @@ func (p *VoldProxy) BindMount(
 	return nil
 }
 
+// DestroyDsuMetadataKey calls destroyDsuMetadataKey on the remote Binder endpoint.
+//
+// Example: call DestroyDsuMetadataKey on the IVold service using the caller's context.
 func (p *VoldProxy) DestroyDsuMetadataKey(
 	ctx context.Context,
 	dsuSlot string,
@@ -5650,7 +6319,10 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyDsuMetadataKey, "request", _cleanupErr)
 		}
@@ -5676,7 +6348,10 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldDestroyDsuMetadataKey, "reply", _cleanupErr)
 			}
@@ -5696,6 +6371,9 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 	return nil
 }
 
+// GetStorageSize calls getStorageSize on the remote Binder endpoint.
+//
+// Example: call GetStorageSize on the IVold service using the caller's context.
 func (p *VoldProxy) GetStorageSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -5715,7 +6393,10 @@ func (p *VoldProxy) GetStorageSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageSize, "request", _cleanupErr)
 		}
@@ -5738,7 +6419,10 @@ func (p *VoldProxy) GetStorageSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageSize, "reply", _cleanupErr)
 			}
@@ -5763,6 +6447,9 @@ func (p *VoldProxy) GetStorageSize(
 	return _result, nil
 }
 
+// GetStorageRemainingLifetime calls getStorageRemainingLifetime on the remote Binder endpoint.
+//
+// Example: call GetStorageRemainingLifetime on the IVold service using the caller's context.
 func (p *VoldProxy) GetStorageRemainingLifetime(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5782,7 +6469,10 @@ func (p *VoldProxy) GetStorageRemainingLifetime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageRemainingLifetime, "request", _cleanupErr)
 		}
@@ -5805,7 +6495,10 @@ func (p *VoldProxy) GetStorageRemainingLifetime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldGetStorageRemainingLifetime, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *MbmsDownloadSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsDownloadSessionCallback = (*MbmsDownloadSessionCallbackProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IMbmsDownloadSessionCallback service using the caller's context.
 func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -67,7 +70,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnError, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnError, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	return _err
 }
 
+// OnFileServicesUpdated calls onFileServicesUpdated on the remote Binder endpoint.
+//
+// Example: call OnFileServicesUpdated on the IMbmsDownloadSessionCallback service using the caller's context.
 func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	ctx context.Context,
 	services []FileServiceInfo,
@@ -125,7 +137,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	return _err
 }
 
+// OnMiddlewareReady calls onMiddlewareReady on the remote Binder endpoint.
+//
+// Example: call OnMiddlewareReady on the IMbmsDownloadSessionCallback service using the caller's context.
 func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {
@@ -199,7 +220,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, "request", _cleanupErr)
 		}
@@ -222,7 +246,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, "reply", _cleanupErr)
 			}

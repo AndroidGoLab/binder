@@ -49,6 +49,9 @@ func (p *AttentionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAttentionService = (*AttentionServiceProxy)(nil)
 
+// CheckAttention calls checkAttention on the remote Binder endpoint.
+//
+// Example: call CheckAttention on the IAttentionService service using the caller's context.
 func (p *AttentionServiceProxy) CheckAttention(
 	ctx context.Context,
 	callback IAttentionCallback,
@@ -68,7 +71,10 @@ func (p *AttentionServiceProxy) CheckAttention(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *AttentionServiceProxy) CheckAttention(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *AttentionServiceProxy) CheckAttention(
 	return _err
 }
 
+// CancelAttentionCheck calls cancelAttentionCheck on the remote Binder endpoint.
+//
+// Example: call CancelAttentionCheck on the IAttentionService service using the caller's context.
 func (p *AttentionServiceProxy) CancelAttentionCheck(
 	ctx context.Context,
 	callback IAttentionCallback,
@@ -127,7 +139,10 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 	return _err
 }
 
+// OnStartProximityUpdates calls onStartProximityUpdates on the remote Binder endpoint.
+//
+// Example: call OnStartProximityUpdates on the IAttentionService service using the caller's context.
 func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	ctx context.Context,
 	callback IProximityUpdateCallback,
@@ -186,7 +207,10 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, "reply", _cleanupErr)
 			}
@@ -226,6 +253,9 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	return _err
 }
 
+// OnStopProximityUpdates calls onStopProximityUpdates on the remote Binder endpoint.
+//
+// Example: call OnStopProximityUpdates on the IAttentionService service using the caller's context.
 func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	ctx context.Context,
 ) (_err error) {
@@ -245,7 +275,10 @@ func (p *AttentionServiceProxy) OnStopProximityUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, "request", _cleanupErr)
 		}
@@ -268,7 +301,10 @@ func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, "reply", _cleanupErr)
 			}

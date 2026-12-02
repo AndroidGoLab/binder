@@ -43,6 +43,9 @@ func (p *FingerprintProxy) AsBinder() binder.IBinder {
 
 var _ IFingerprint = (*FingerprintProxy)(nil)
 
+// GetSensorProps calls getSensorProps on the remote Binder endpoint.
+//
+// Example: call GetSensorProps on the IFingerprint service using the caller's context.
 func (p *FingerprintProxy) GetSensorProps(
 	ctx context.Context,
 ) (_result []SensorProps, _err error) {
@@ -62,7 +65,10 @@ func (p *FingerprintProxy) GetSensorProps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *FingerprintProxy) GetSensorProps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *FingerprintProxy) GetSensorProps(
 	return _result, nil
 }
 
+// CreateSession calls createSession on the remote Binder endpoint.
+//
+// Example: call CreateSession on the IFingerprint service using the caller's context.
 func (p *FingerprintProxy) CreateSession(
 	ctx context.Context,
 	sensorId int32,
@@ -149,7 +161,10 @@ func (p *FingerprintProxy) CreateSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *FingerprintProxy) CreateSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, "reply", _cleanupErr)
 			}

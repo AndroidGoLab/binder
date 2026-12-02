@@ -49,6 +49,9 @@ func (p *ImsSmsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsSmsListener = (*ImsSmsListenerProxy)(nil)
 
+// OnSendSmsResult calls onSendSmsResult on the remote Binder endpoint.
+//
+// Example: call OnSendSmsResult on the IImsSmsListener service using the caller's context.
 func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	ctx context.Context,
 	token int32,
@@ -73,7 +76,10 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	return _err
 }
 
+// OnSmsStatusReportReceived calls onSmsStatusReportReceived on the remote Binder endpoint.
+//
+// Example: call OnSmsStatusReportReceived on the IImsSmsListener service using the caller's context.
 func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	ctx context.Context,
 	token int32,
@@ -142,7 +154,10 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	return _err
 }
 
+// OnSmsReceived calls onSmsReceived on the remote Binder endpoint.
+//
+// Example: call OnSmsReceived on the IImsSmsListener service using the caller's context.
 func (p *ImsSmsListenerProxy) OnSmsReceived(
 	ctx context.Context,
 	token int32,
@@ -205,7 +226,10 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, "reply", _cleanupErr)
 			}
@@ -246,6 +273,9 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	return _err
 }
 
+// OnMemoryAvailableResult calls onMemoryAvailableResult on the remote Binder endpoint.
+//
+// Example: call OnMemoryAvailableResult on the IImsSmsListener service using the caller's context.
 func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	ctx context.Context,
 	token int32,
@@ -268,7 +298,10 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, "request", _cleanupErr)
 		}
@@ -300,7 +333,10 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, "reply", _cleanupErr)
 			}

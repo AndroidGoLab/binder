@@ -43,6 +43,9 @@ func (p *AudioDeviceVolumeDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IAudioDeviceVolumeDispatcher = (*AudioDeviceVolumeDispatcherProxy)(nil)
 
+// DispatchDeviceVolumeChanged calls dispatchDeviceVolumeChanged on the remote Binder endpoint.
+//
+// Example: call DispatchDeviceVolumeChanged on the IAudioDeviceVolumeDispatcher service using the caller's context.
 func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -64,7 +67,10 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioDeviceVolumeDispatcher+"."+MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioDeviceVolumeDispatcher+"."+MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 	return _err
 }
 
+// DispatchDeviceVolumeAdjusted calls dispatchDeviceVolumeAdjusted on the remote Binder endpoint.
+//
+// Example: call DispatchDeviceVolumeAdjusted on the IAudioDeviceVolumeDispatcher service using the caller's context.
 func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -137,7 +149,10 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioDeviceVolumeDispatcher+"."+MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioDeviceVolumeDispatcher+"."+MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted, "reply", _cleanupErr)
 			}

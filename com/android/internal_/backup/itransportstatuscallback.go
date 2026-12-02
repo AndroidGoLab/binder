@@ -43,6 +43,9 @@ func (p *TransportStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransportStatusCallback = (*TransportStatusCallbackProxy)(nil)
 
+// OnOperationCompleteWithStatus calls onOperationCompleteWithStatus on the remote Binder endpoint.
+//
+// Example: call OnOperationCompleteWithStatus on the ITransportStatusCallback service using the caller's context.
 func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	ctx context.Context,
 	status int32,
@@ -63,7 +66,10 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationCompleteWithStatus, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationCompleteWithStatus, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	return _err
 }
 
+// OnOperationComplete calls onOperationComplete on the remote Binder endpoint.
+//
+// Example: call OnOperationComplete on the ITransportStatusCallback service using the caller's context.
 func (p *TransportStatusCallbackProxy) OnOperationComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -117,7 +129,10 @@ func (p *TransportStatusCallbackProxy) OnOperationComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationComplete, "request", _cleanupErr)
 		}
@@ -140,7 +155,10 @@ func (p *TransportStatusCallbackProxy) OnOperationComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationComplete, "reply", _cleanupErr)
 			}

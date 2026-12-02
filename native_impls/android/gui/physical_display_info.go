@@ -354,17 +354,8 @@ func (b android14DisplayBinder) ResolveCode(
 	descriptor string,
 	method string,
 ) (binder.TransactionCode, error) {
-	if descriptor == DescriptorISurfaceComposer {
-		switch method {
-		case MethodISurfaceComposerGetPhysicalDisplayToken:
-			return TransactionISurfaceComposerGetPhysicalDisplayToken, nil
-		case MethodISurfaceComposerGetDisplayState:
-			return TransactionISurfaceComposerGetDisplayState, nil
-		case MethodISurfaceComposerGetStaticDisplayInfo:
-			return TransactionISurfaceComposerGetStaticDisplayInfo, nil
-		}
-	}
-	return b.IBinder.ResolveCode(ctx, descriptor, method)
+	metadata, err := b.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(method))
+	return metadata.Code, err
 }
 
 // ResolveMethod selects the verified native Android 14 codes for this display operation.

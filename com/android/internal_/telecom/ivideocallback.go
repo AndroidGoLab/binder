@@ -59,6 +59,9 @@ func (p *VideoCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVideoCallback = (*VideoCallbackProxy)(nil)
 
+// ReceiveSessionModifyRequest calls receiveSessionModifyRequest on the remote Binder endpoint.
+//
+// Example: call ReceiveSessionModifyRequest on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 	ctx context.Context,
 	videoProfile androidTelecom.VideoProfile,
@@ -79,7 +82,10 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyRequest, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyRequest, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 	return _err
 }
 
+// ReceiveSessionModifyResponse calls receiveSessionModifyResponse on the remote Binder endpoint.
+//
+// Example: call ReceiveSessionModifyResponse on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 	ctx context.Context,
 	status int32,
@@ -142,7 +154,10 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyResponse, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyResponse, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 	return _err
 }
 
+// HandleCallSessionEvent calls handleCallSessionEvent on the remote Binder endpoint.
+//
+// Example: call HandleCallSessionEvent on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) HandleCallSessionEvent(
 	ctx context.Context,
 	event int32,
@@ -215,7 +236,10 @@ func (p *VideoCallbackProxy) HandleCallSessionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackHandleCallSessionEvent, "request", _cleanupErr)
 		}
@@ -241,7 +265,10 @@ func (p *VideoCallbackProxy) HandleCallSessionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackHandleCallSessionEvent, "reply", _cleanupErr)
 			}
@@ -250,6 +277,9 @@ func (p *VideoCallbackProxy) HandleCallSessionEvent(
 	return _err
 }
 
+// ChangePeerDimensions calls changePeerDimensions on the remote Binder endpoint.
+//
+// Example: call ChangePeerDimensions on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ChangePeerDimensions(
 	ctx context.Context,
 	width int32,
@@ -271,7 +301,10 @@ func (p *VideoCallbackProxy) ChangePeerDimensions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangePeerDimensions, "request", _cleanupErr)
 		}
@@ -300,7 +333,10 @@ func (p *VideoCallbackProxy) ChangePeerDimensions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangePeerDimensions, "reply", _cleanupErr)
 			}
@@ -309,6 +345,9 @@ func (p *VideoCallbackProxy) ChangePeerDimensions(
 	return _err
 }
 
+// ChangeCallDataUsage calls changeCallDataUsage on the remote Binder endpoint.
+//
+// Example: call ChangeCallDataUsage on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ChangeCallDataUsage(
 	ctx context.Context,
 	dataUsage int64,
@@ -329,7 +368,10 @@ func (p *VideoCallbackProxy) ChangeCallDataUsage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCallDataUsage, "request", _cleanupErr)
 		}
@@ -355,7 +397,10 @@ func (p *VideoCallbackProxy) ChangeCallDataUsage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCallDataUsage, "reply", _cleanupErr)
 			}
@@ -364,6 +409,9 @@ func (p *VideoCallbackProxy) ChangeCallDataUsage(
 	return _err
 }
 
+// ChangeCameraCapabilities calls changeCameraCapabilities on the remote Binder endpoint.
+//
+// Example: call ChangeCameraCapabilities on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 	ctx context.Context,
 	cameraCapabilities androidTelecom.VideoProfileCameraCapabilities,
@@ -384,7 +432,10 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCameraCapabilities, "request", _cleanupErr)
 		}
@@ -416,7 +467,10 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCameraCapabilities, "reply", _cleanupErr)
 			}
@@ -425,6 +479,9 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 	return _err
 }
 
+// ChangeVideoQuality calls changeVideoQuality on the remote Binder endpoint.
+//
+// Example: call ChangeVideoQuality on the IVideoCallback service using the caller's context.
 func (p *VideoCallbackProxy) ChangeVideoQuality(
 	ctx context.Context,
 	videoQuality int32,
@@ -445,7 +502,10 @@ func (p *VideoCallbackProxy) ChangeVideoQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeVideoQuality, "request", _cleanupErr)
 		}
@@ -471,7 +531,10 @@ func (p *VideoCallbackProxy) ChangeVideoQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeVideoQuality, "reply", _cleanupErr)
 			}

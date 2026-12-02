@@ -89,6 +89,9 @@ func (p *DreamManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDreamManager = (*DreamManagerProxy)(nil)
 
+// Dream calls dream on the remote Binder endpoint.
+//
+// Example: call Dream on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) Dream(
 	ctx context.Context,
 ) (_err error) {
@@ -108,7 +111,10 @@ func (p *DreamManagerProxy) Dream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerDream, "request", _cleanupErr)
 		}
@@ -131,7 +137,10 @@ func (p *DreamManagerProxy) Dream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerDream, "reply", _cleanupErr)
 			}
@@ -151,6 +160,9 @@ func (p *DreamManagerProxy) Dream(
 	return nil
 }
 
+// Awaken calls awaken on the remote Binder endpoint.
+//
+// Example: call Awaken on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) Awaken(
 	ctx context.Context,
 ) (_err error) {
@@ -170,7 +182,10 @@ func (p *DreamManagerProxy) Awaken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *DreamManagerProxy) Awaken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, "reply", _cleanupErr)
 			}
@@ -213,6 +231,9 @@ func (p *DreamManagerProxy) Awaken(
 	return nil
 }
 
+// SetDreamComponents calls setDreamComponents on the remote Binder endpoint.
+//
+// Example: call SetDreamComponents on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) SetDreamComponents(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -233,7 +254,10 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, "request", _cleanupErr)
 		}
@@ -279,7 +303,10 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	return nil
 }
 
+// GetDreamComponents calls getDreamComponents on the remote Binder endpoint.
+//
+// Example: call GetDreamComponents on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) GetDreamComponents(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -318,7 +348,10 @@ func (p *DreamManagerProxy) GetDreamComponents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *DreamManagerProxy) GetDreamComponents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, "reply", _cleanupErr)
 			}
@@ -384,6 +420,9 @@ func (p *DreamManagerProxy) GetDreamComponents(
 	return _result, nil
 }
 
+// GetDefaultDreamComponentForUser calls getDefaultDreamComponentForUser on the remote Binder endpoint.
+//
+// Example: call GetDefaultDreamComponentForUser on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -404,7 +443,10 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, "request", _cleanupErr)
 		}
@@ -430,7 +472,10 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, "reply", _cleanupErr)
 			}
@@ -460,6 +505,9 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	return _result, nil
 }
 
+// TestDream calls testDream on the remote Binder endpoint.
+//
+// Example: call TestDream on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) TestDream(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -481,7 +529,10 @@ func (p *DreamManagerProxy) TestDream(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, "request", _cleanupErr)
 		}
@@ -516,7 +567,10 @@ func (p *DreamManagerProxy) TestDream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, "reply", _cleanupErr)
 			}
@@ -536,6 +590,9 @@ func (p *DreamManagerProxy) TestDream(
 	return nil
 }
 
+// IsDreaming calls isDreaming on the remote Binder endpoint.
+//
+// Example: call IsDreaming on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) IsDreaming(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -555,7 +612,10 @@ func (p *DreamManagerProxy) IsDreaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, "request", _cleanupErr)
 		}
@@ -578,7 +638,10 @@ func (p *DreamManagerProxy) IsDreaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, "reply", _cleanupErr)
 			}
@@ -603,6 +666,9 @@ func (p *DreamManagerProxy) IsDreaming(
 	return _result, nil
 }
 
+// IsDreamingOrInPreview calls isDreamingOrInPreview on the remote Binder endpoint.
+//
+// Example: call IsDreamingOrInPreview on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -622,7 +688,10 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, "request", _cleanupErr)
 		}
@@ -645,7 +714,10 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, "reply", _cleanupErr)
 			}
@@ -670,6 +742,9 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	return _result, nil
 }
 
+// FinishSelf calls finishSelf on the remote Binder endpoint.
+//
+// Example: call FinishSelf on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) FinishSelf(
 	ctx context.Context,
 	token binder.IBinder,
@@ -690,7 +765,10 @@ func (p *DreamManagerProxy) FinishSelf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, "request", _cleanupErr)
 		}
@@ -724,7 +802,10 @@ func (p *DreamManagerProxy) FinishSelf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, "reply", _cleanupErr)
 			}
@@ -752,6 +833,9 @@ func (p *DreamManagerProxy) FinishSelf(
 	return nil
 }
 
+// StartDozing calls startDozing on the remote Binder endpoint.
+//
+// Example: call StartDozing on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) StartDozing(
 	ctx context.Context,
 	token binder.IBinder,
@@ -773,7 +857,10 @@ func (p *DreamManagerProxy) StartDozing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, "request", _cleanupErr)
 		}
@@ -810,7 +897,10 @@ func (p *DreamManagerProxy) StartDozing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, "reply", _cleanupErr)
 			}
@@ -838,6 +928,9 @@ func (p *DreamManagerProxy) StartDozing(
 	return nil
 }
 
+// StopDozing calls stopDozing on the remote Binder endpoint.
+//
+// Example: call StopDozing on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) StopDozing(
 	ctx context.Context,
 	token binder.IBinder,
@@ -857,7 +950,10 @@ func (p *DreamManagerProxy) StopDozing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, "request", _cleanupErr)
 		}
@@ -888,7 +984,10 @@ func (p *DreamManagerProxy) StopDozing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, "reply", _cleanupErr)
 			}
@@ -916,6 +1015,9 @@ func (p *DreamManagerProxy) StopDozing(
 	return nil
 }
 
+// ForceAmbientDisplayEnabled calls forceAmbientDisplayEnabled on the remote Binder endpoint.
+//
+// Example: call ForceAmbientDisplayEnabled on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -936,7 +1038,10 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, "request", _cleanupErr)
 		}
@@ -962,7 +1067,10 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, "reply", _cleanupErr)
 			}
@@ -982,6 +1090,9 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	return nil
 }
 
+// GetDreamComponentsForUser calls getDreamComponentsForUser on the remote Binder endpoint.
+//
+// Example: call GetDreamComponentsForUser on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -1002,7 +1113,10 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, "request", _cleanupErr)
 		}
@@ -1028,7 +1142,10 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, "reply", _cleanupErr)
 			}
@@ -1071,6 +1188,9 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	return _result, nil
 }
 
+// SetDreamComponentsForUser calls setDreamComponentsForUser on the remote Binder endpoint.
+//
+// Example: call SetDreamComponentsForUser on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -1092,7 +1212,10 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, "request", _cleanupErr)
 		}
@@ -1141,7 +1264,10 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, "reply", _cleanupErr)
 			}
@@ -1161,6 +1287,9 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	return nil
 }
 
+// SetSystemDreamComponent calls setSystemDreamComponent on the remote Binder endpoint.
+//
+// Example: call SetSystemDreamComponent on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) SetSystemDreamComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -1181,7 +1310,10 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, "request", _cleanupErr)
 		}
@@ -1213,7 +1345,10 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, "reply", _cleanupErr)
 			}
@@ -1233,6 +1368,9 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	return nil
 }
 
+// RegisterDreamOverlayService calls registerDreamOverlayService on the remote Binder endpoint.
+//
+// Example: call RegisterDreamOverlayService on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -1253,7 +1391,10 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, "request", _cleanupErr)
 		}
@@ -1285,7 +1426,10 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, "reply", _cleanupErr)
 			}
@@ -1305,6 +1449,9 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	return nil
 }
 
+// StartDreamActivity calls startDreamActivity on the remote Binder endpoint.
+//
+// Example: call StartDreamActivity on the IDreamManager service using the caller's context.
 func (p *DreamManagerProxy) StartDreamActivity(
 	ctx context.Context,
 	intent content.Intent,
@@ -1324,7 +1471,10 @@ func (p *DreamManagerProxy) StartDreamActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, "request", _cleanupErr)
 		}
@@ -1357,7 +1507,10 @@ func (p *DreamManagerProxy) StartDreamActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, "reply", _cleanupErr)
 			}

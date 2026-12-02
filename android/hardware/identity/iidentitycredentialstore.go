@@ -69,6 +69,9 @@ func (p *IdentityCredentialStoreProxy) AsBinder() binder.IBinder {
 
 var _ IIdentityCredentialStore = (*IdentityCredentialStoreProxy)(nil)
 
+// GetHardwareInformation calls getHardwareInformation on the remote Binder endpoint.
+//
+// Example: call GetHardwareInformation on the IIdentityCredentialStore service using the caller's context.
 func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	ctx context.Context,
 ) (_result HardwareInformation, _err error) {
@@ -88,7 +91,10 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	return _result, nil
 }
 
+// CreateCredential calls createCredential on the remote Binder endpoint.
+//
+// Example: call CreateCredential on the IIdentityCredentialStore service using the caller's context.
 func (p *IdentityCredentialStoreProxy) CreateCredential(
 	ctx context.Context,
 	docType string,
@@ -161,7 +173,10 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, "reply", _cleanupErr)
 			}
@@ -227,6 +245,9 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	return _result, nil
 }
 
+// GetCredential calls getCredential on the remote Binder endpoint.
+//
+// Example: call GetCredential on the IIdentityCredentialStore service using the caller's context.
 func (p *IdentityCredentialStoreProxy) GetCredential(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -247,7 +268,10 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, "request", _cleanupErr)
 		}
@@ -285,7 +309,10 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, "reply", _cleanupErr)
 			}
@@ -321,6 +348,9 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	return _result, nil
 }
 
+// CreatePresentationSession calls createPresentationSession on the remote Binder endpoint.
+//
+// Example: call CreatePresentationSession on the IIdentityCredentialStore service using the caller's context.
 func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -340,7 +370,10 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, "request", _cleanupErr)
 		}
@@ -367,7 +400,10 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, "reply", _cleanupErr)
 			}
@@ -403,6 +439,9 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	return _result, nil
 }
 
+// GetRemotelyProvisionedComponent calls getRemotelyProvisionedComponent on the remote Binder endpoint.
+//
+// Example: call GetRemotelyProvisionedComponent on the IIdentityCredentialStore service using the caller's context.
 func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	ctx context.Context,
 ) (_result keymint.IRemotelyProvisionedComponent, _err error) {
@@ -421,7 +460,10 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, "request", _cleanupErr)
 		}
@@ -445,7 +487,10 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, "reply", _cleanupErr)
 			}

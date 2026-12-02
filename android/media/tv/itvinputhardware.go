@@ -47,6 +47,9 @@ func (p *TvInputHardwareProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputHardware = (*TvInputHardwareProxy)(nil)
 
+// SetSurface calls setSurface on the remote Binder endpoint.
+//
+// Example: call SetSurface on the ITvInputHardware service using the caller's context.
 func (p *TvInputHardwareProxy) SetSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -68,7 +71,10 @@ func (p *TvInputHardwareProxy) SetSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *TvInputHardwareProxy) SetSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *TvInputHardwareProxy) SetSurface(
 	return _result, nil
 }
 
+// SetStreamVolume calls setStreamVolume on the remote Binder endpoint.
+//
+// Example: call SetStreamVolume on the ITvInputHardware service using the caller's context.
 func (p *TvInputHardwareProxy) SetStreamVolume(
 	ctx context.Context,
 	volume float32,
@@ -154,7 +166,10 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 	return nil
 }
 
+// OverrideAudioSink calls overrideAudioSink on the remote Binder endpoint.
+//
+// Example: call OverrideAudioSink on the ITvInputHardware service using the caller's context.
 func (p *TvInputHardwareProxy) OverrideAudioSink(
 	ctx context.Context,
 	audioType int32,
@@ -224,7 +245,10 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink, "request", _cleanupErr)
 		}
@@ -262,7 +286,10 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink, "reply", _cleanupErr)
 			}

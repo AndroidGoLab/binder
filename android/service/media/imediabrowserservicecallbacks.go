@@ -52,6 +52,9 @@ func (p *MediaBrowserServiceCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IMediaBrowserServiceCallbacks = (*MediaBrowserServiceCallbacksProxy)(nil)
 
+// OnConnect calls onConnect on the remote Binder endpoint.
+//
+// Example: call OnConnect on the IMediaBrowserServiceCallbacks service using the caller's context.
 func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	ctx context.Context,
 	root string,
@@ -73,7 +76,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, "request", _cleanupErr)
 		}
@@ -118,7 +124,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	return _err
 }
 
+// OnConnectFailed calls onConnectFailed on the remote Binder endpoint.
+//
+// Example: call OnConnectFailed on the IMediaBrowserServiceCallbacks service using the caller's context.
 func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -146,7 +158,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, "reply", _cleanupErr)
 			}
@@ -178,6 +196,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	return _err
 }
 
+// OnLoadChildren calls onLoadChildren on the remote Binder endpoint.
+//
+// Example: call OnLoadChildren on the IMediaBrowserServiceCallbacks service using the caller's context.
 func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	ctx context.Context,
 	mediaId string,
@@ -199,7 +220,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, "reply", _cleanupErr)
 			}
@@ -253,6 +280,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	return _err
 }
 
+// OnDisconnect calls onDisconnect on the remote Binder endpoint.
+//
+// Example: call OnDisconnect on the IMediaBrowserServiceCallbacks service using the caller's context.
 func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -272,7 +302,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, "request", _cleanupErr)
 		}
@@ -295,7 +328,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, "reply", _cleanupErr)
 			}

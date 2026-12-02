@@ -44,6 +44,9 @@ func (p *NativeSpatializerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INativeSpatializerCallback = (*NativeSpatializerCallbackProxy)(nil)
 
+// OnLevelChanged calls onLevelChanged on the remote Binder endpoint.
+//
+// Example: call OnLevelChanged on the INativeSpatializerCallback service using the caller's context.
 func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	ctx context.Context,
 	level common.SpatializationLevel,
@@ -64,7 +67,10 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnLevelChanged, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnLevelChanged, "reply", _cleanupErr)
 			}
@@ -99,6 +108,9 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	return _err
 }
 
+// OnOutputChanged calls onOutputChanged on the remote Binder endpoint.
+//
+// Example: call OnOutputChanged on the INativeSpatializerCallback service using the caller's context.
 func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 	ctx context.Context,
 	output int32,
@@ -119,7 +131,10 @@ func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnOutputChanged, "request", _cleanupErr)
 		}
@@ -145,7 +160,10 @@ func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnOutputChanged, "reply", _cleanupErr)
 			}

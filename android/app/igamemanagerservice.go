@@ -85,6 +85,9 @@ func (p *GameManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGameManagerService = (*GameManagerServiceProxy)(nil)
 
+// GetGameMode calls getGameMode on the remote Binder endpoint.
+//
+// Example: call GetGameMode on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) GetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -106,7 +109,10 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, "request", _cleanupErr)
 		}
@@ -135,7 +141,10 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, "reply", _cleanupErr)
 			}
@@ -160,6 +169,9 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	return _result, nil
 }
 
+// SetGameMode calls setGameMode on the remote Binder endpoint.
+//
+// Example: call SetGameMode on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) SetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -182,7 +194,10 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, "request", _cleanupErr)
 		}
@@ -214,7 +229,10 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, "reply", _cleanupErr)
 			}
@@ -234,6 +252,9 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	return nil
 }
 
+// GetAvailableGameModes calls getAvailableGameModes on the remote Binder endpoint.
+//
+// Example: call GetAvailableGameModes on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	ctx context.Context,
 	packageName string,
@@ -255,7 +276,10 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, "request", _cleanupErr)
 		}
@@ -284,7 +308,10 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, "reply", _cleanupErr)
 			}
@@ -322,6 +349,9 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	return _result, nil
 }
 
+// IsAngleEnabled calls isAngleEnabled on the remote Binder endpoint.
+//
+// Example: call IsAngleEnabled on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) IsAngleEnabled(
 	ctx context.Context,
 	packageName string,
@@ -343,7 +373,10 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, "request", _cleanupErr)
 		}
@@ -372,7 +405,10 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, "reply", _cleanupErr)
 			}
@@ -397,6 +433,9 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	return _result, nil
 }
 
+// NotifyGraphicsEnvironmentSetup calls notifyGraphicsEnvironmentSetup on the remote Binder endpoint.
+//
+// Example: call NotifyGraphicsEnvironmentSetup on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	ctx context.Context,
 	packageName string,
@@ -418,7 +457,10 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, "request", _cleanupErr)
 		}
@@ -447,7 +489,10 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, "reply", _cleanupErr)
 			}
@@ -467,6 +512,9 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	return nil
 }
 
+// SetGameState calls setGameState on the remote Binder endpoint.
+//
+// Example: call SetGameState on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) SetGameState(
 	ctx context.Context,
 	packageName string,
@@ -489,7 +537,10 @@ func (p *GameManagerServiceProxy) SetGameState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, "request", _cleanupErr)
 		}
@@ -527,7 +578,10 @@ func (p *GameManagerServiceProxy) SetGameState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, "reply", _cleanupErr)
 			}
@@ -547,6 +601,9 @@ func (p *GameManagerServiceProxy) SetGameState(
 	return nil
 }
 
+// GetGameModeInfo calls getGameModeInfo on the remote Binder endpoint.
+//
+// Example: call GetGameModeInfo on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) GetGameModeInfo(
 	ctx context.Context,
 	packageName string,
@@ -568,7 +625,10 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, "request", _cleanupErr)
 		}
@@ -597,7 +657,10 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, "reply", _cleanupErr)
 			}
@@ -627,6 +690,9 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	return _result, nil
 }
 
+// SetGameServiceProvider calls setGameServiceProvider on the remote Binder endpoint.
+//
+// Example: call SetGameServiceProvider on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	ctx context.Context,
 	packageName string,
@@ -647,7 +713,10 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, "request", _cleanupErr)
 		}
@@ -673,7 +742,10 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, "reply", _cleanupErr)
 			}
@@ -693,6 +765,9 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	return nil
 }
 
+// UpdateResolutionScalingFactor calls updateResolutionScalingFactor on the remote Binder endpoint.
+//
+// Example: call UpdateResolutionScalingFactor on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -716,7 +791,10 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, "request", _cleanupErr)
 		}
@@ -751,7 +829,10 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, "reply", _cleanupErr)
 			}
@@ -771,6 +852,9 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	return nil
 }
 
+// GetResolutionScalingFactor calls getResolutionScalingFactor on the remote Binder endpoint.
+//
+// Example: call GetResolutionScalingFactor on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -793,7 +877,10 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, "request", _cleanupErr)
 		}
@@ -825,7 +912,10 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, "reply", _cleanupErr)
 			}
@@ -850,6 +940,9 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	return _result, nil
 }
 
+// UpdateCustomGameModeConfiguration calls updateCustomGameModeConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdateCustomGameModeConfiguration on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	ctx context.Context,
 	packageName string,
@@ -872,7 +965,10 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, "request", _cleanupErr)
 		}
@@ -910,7 +1006,10 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, "reply", _cleanupErr)
 			}
@@ -930,6 +1029,9 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	return nil
 }
 
+// AddGameModeListener calls addGameModeListener on the remote Binder endpoint.
+//
+// Example: call AddGameModeListener on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) AddGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -949,7 +1051,10 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, "request", _cleanupErr)
 		}
@@ -980,7 +1085,10 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, "reply", _cleanupErr)
 			}
@@ -1008,6 +1116,9 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	return nil
 }
 
+// RemoveGameModeListener calls removeGameModeListener on the remote Binder endpoint.
+//
+// Example: call RemoveGameModeListener on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -1027,7 +1138,10 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, "request", _cleanupErr)
 		}
@@ -1058,7 +1172,10 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, "reply", _cleanupErr)
 			}
@@ -1086,6 +1203,9 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	return nil
 }
 
+// AddGameStateListener calls addGameStateListener on the remote Binder endpoint.
+//
+// Example: call AddGameStateListener on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) AddGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1105,7 +1225,10 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, "request", _cleanupErr)
 		}
@@ -1136,7 +1259,10 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, "reply", _cleanupErr)
 			}
@@ -1164,6 +1290,9 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	return nil
 }
 
+// RemoveGameStateListener calls removeGameStateListener on the remote Binder endpoint.
+//
+// Example: call RemoveGameStateListener on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1183,7 +1312,10 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, "request", _cleanupErr)
 		}
@@ -1214,7 +1346,10 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, "reply", _cleanupErr)
 			}
@@ -1242,6 +1377,9 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	return nil
 }
 
+// ToggleGameDefaultFrameRate calls toggleGameDefaultFrameRate on the remote Binder endpoint.
+//
+// Example: call ToggleGameDefaultFrameRate on the IGameManagerService service using the caller's context.
 func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	ctx context.Context,
 	isEnabled bool,
@@ -1262,7 +1400,10 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, "request", _cleanupErr)
 		}
@@ -1288,7 +1429,10 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, "reply", _cleanupErr)
 			}

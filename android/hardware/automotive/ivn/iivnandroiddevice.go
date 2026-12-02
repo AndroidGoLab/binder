@@ -55,6 +55,9 @@ func (p *IvnAndroidDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IIvnAndroidDevice = (*IvnAndroidDeviceProxy)(nil)
 
+// GetMyDeviceId calls getMyDeviceId on the remote Binder endpoint.
+//
+// Example: call GetMyDeviceId on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -74,7 +77,10 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	return _result, nil
 }
 
+// GetOtherDeviceIds calls getOtherDeviceIds on the remote Binder endpoint.
+//
+// Example: call GetOtherDeviceIds on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -141,7 +153,10 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	return _result, nil
 }
 
+// GetDeviceIdForOccupantZone calls getDeviceIdForOccupantZone on the remote Binder endpoint.
+//
+// Example: call GetDeviceIdForOccupantZone on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	ctx context.Context,
 	zoneId int32,
@@ -222,7 +243,10 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, "reply", _cleanupErr)
 			}
@@ -273,6 +300,9 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	return _result, nil
 }
 
+// GetOccupantZonesForDevice calls getOccupantZonesForDevice on the remote Binder endpoint.
+//
+// Example: call GetOccupantZonesForDevice on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
@@ -293,7 +323,10 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, "request", _cleanupErr)
 		}
@@ -319,7 +352,10 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, "reply", _cleanupErr)
 			}
@@ -362,6 +398,9 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	return _result, nil
 }
 
+// GetMyEndpointInfo calls getMyEndpointInfo on the remote Binder endpoint.
+//
+// Example: call GetMyEndpointInfo on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
 ) (_result EndpointInfo, _err error) {
@@ -381,7 +420,10 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, "request", _cleanupErr)
 		}
@@ -404,7 +446,10 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, "reply", _cleanupErr)
 			}
@@ -434,6 +479,9 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	return _result, nil
 }
 
+// GetEndpointInfoForDevice calls getEndpointInfoForDevice on the remote Binder endpoint.
+//
+// Example: call GetEndpointInfoForDevice on the IIvnAndroidDevice service using the caller's context.
 func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
@@ -454,7 +502,10 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, "request", _cleanupErr)
 		}
@@ -480,7 +531,10 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, "reply", _cleanupErr)
 			}

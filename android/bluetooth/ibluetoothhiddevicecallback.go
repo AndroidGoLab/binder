@@ -58,6 +58,9 @@ func (p *BluetoothHidDeviceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHidDeviceCallback = (*BluetoothHidDeviceCallbackProxy)(nil)
 
+// OnAppStatusChanged calls onAppStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnAppStatusChanged on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -79,7 +82,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	return nil
 }
 
+// OnConnectionStateChanged calls onConnectionStateChanged on the remote Binder endpoint.
+//
+// Example: call OnConnectionStateChanged on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -155,7 +167,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	return nil
 }
 
+// OnGetReport calls onGetReport on the remote Binder endpoint.
+//
+// Example: call OnGetReport on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -233,7 +254,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, "request", _cleanupErr)
 		}
@@ -274,7 +298,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, "reply", _cleanupErr)
 			}
@@ -294,6 +321,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	return nil
 }
 
+// OnSetReport calls onSetReport on the remote Binder endpoint.
+//
+// Example: call OnSetReport on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -317,7 +347,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, "request", _cleanupErr)
 		}
@@ -358,7 +391,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, "reply", _cleanupErr)
 			}
@@ -378,6 +414,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	return nil
 }
 
+// OnSetProtocol calls onSetProtocol on the remote Binder endpoint.
+//
+// Example: call OnSetProtocol on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -399,7 +438,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, "request", _cleanupErr)
 		}
@@ -434,7 +476,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, "reply", _cleanupErr)
 			}
@@ -454,6 +499,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	return nil
 }
 
+// OnInterruptData calls onInterruptData on the remote Binder endpoint.
+//
+// Example: call OnInterruptData on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -476,7 +524,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, "request", _cleanupErr)
 		}
@@ -514,7 +565,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, "reply", _cleanupErr)
 			}
@@ -534,6 +588,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	return nil
 }
 
+// OnVirtualCableUnplug calls onVirtualCableUnplug on the remote Binder endpoint.
+//
+// Example: call OnVirtualCableUnplug on the IBluetoothHidDeviceCallback service using the caller's context.
 func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -554,7 +611,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, "request", _cleanupErr)
 		}
@@ -586,7 +646,10 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, "reply", _cleanupErr)
 			}

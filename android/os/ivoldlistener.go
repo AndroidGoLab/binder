@@ -67,6 +67,9 @@ func (p *VoldListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVoldListener = (*VoldListenerProxy)(nil)
 
+// OnDiskCreated calls onDiskCreated on the remote Binder endpoint.
+//
+// Example: call OnDiskCreated on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnDiskCreated(
 	ctx context.Context,
 	diskId string,
@@ -88,7 +91,10 @@ func (p *VoldListenerProxy) OnDiskCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *VoldListenerProxy) OnDiskCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *VoldListenerProxy) OnDiskCreated(
 	return _err
 }
 
+// OnDiskScanned calls onDiskScanned on the remote Binder endpoint.
+//
+// Example: call OnDiskScanned on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	diskId string,
@@ -146,7 +158,10 @@ func (p *VoldListenerProxy) OnDiskScanned(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *VoldListenerProxy) OnDiskScanned(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *VoldListenerProxy) OnDiskScanned(
 	return _err
 }
 
+// OnDiskMetadataChanged calls onDiskMetadataChanged on the remote Binder endpoint.
+//
+// Example: call OnDiskMetadataChanged on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	ctx context.Context,
 	diskId string,
@@ -204,7 +225,10 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, "request", _cleanupErr)
 		}
@@ -239,7 +263,10 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, "reply", _cleanupErr)
 			}
@@ -248,6 +275,9 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	return _err
 }
 
+// OnDiskDestroyed calls onDiskDestroyed on the remote Binder endpoint.
+//
+// Example: call OnDiskDestroyed on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	diskId string,
@@ -268,7 +298,10 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, "request", _cleanupErr)
 		}
@@ -294,7 +327,10 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, "reply", _cleanupErr)
 			}
@@ -303,6 +339,9 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 	return _err
 }
 
+// OnVolumeCreated calls onVolumeCreated on the remote Binder endpoint.
+//
+// Example: call OnVolumeCreated on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumeCreated(
 	ctx context.Context,
 	volId string,
@@ -327,7 +366,10 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, "request", _cleanupErr)
 		}
@@ -365,7 +407,10 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, "reply", _cleanupErr)
 			}
@@ -374,6 +419,9 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 	return _err
 }
 
+// OnVolumeStateChanged calls onVolumeStateChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumeStateChanged on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumeStateChanged(
 	ctx context.Context,
 	volId string,
@@ -396,7 +444,10 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, "request", _cleanupErr)
 		}
@@ -428,7 +479,10 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, "reply", _cleanupErr)
 			}
@@ -437,6 +491,9 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 	return _err
 }
 
+// OnVolumeMetadataChanged calls onVolumeMetadataChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumeMetadataChanged on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	ctx context.Context,
 	volId string,
@@ -460,7 +517,10 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, "request", _cleanupErr)
 		}
@@ -495,7 +555,10 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, "reply", _cleanupErr)
 			}
@@ -504,6 +567,9 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	return _err
 }
 
+// OnVolumePathChanged calls onVolumePathChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumePathChanged on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumePathChanged(
 	ctx context.Context,
 	volId string,
@@ -525,7 +591,10 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, "request", _cleanupErr)
 		}
@@ -554,7 +623,10 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, "reply", _cleanupErr)
 			}
@@ -563,6 +635,9 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 	return _err
 }
 
+// OnVolumeInternalPathChanged calls onVolumeInternalPathChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumeInternalPathChanged on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	ctx context.Context,
 	volId string,
@@ -584,7 +659,10 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, "request", _cleanupErr)
 		}
@@ -613,7 +691,10 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, "reply", _cleanupErr)
 			}
@@ -622,6 +703,9 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	return _err
 }
 
+// OnVolumeDestroyed calls onVolumeDestroyed on the remote Binder endpoint.
+//
+// Example: call OnVolumeDestroyed on the IVoldListener service using the caller's context.
 func (p *VoldListenerProxy) OnVolumeDestroyed(
 	ctx context.Context,
 	volId string,
@@ -642,7 +726,10 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, "request", _cleanupErr)
 		}
@@ -668,7 +755,10 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, "reply", _cleanupErr)
 			}

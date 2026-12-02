@@ -49,6 +49,9 @@ func (p *InterceptorProxy) AsBinder() binder.IBinder {
 
 var _ IInterceptor = (*InterceptorProxy)(nil)
 
+// CreateSocket calls createSocket on the remote Binder endpoint.
+//
+// Example: call CreateSocket on the IInterceptor service using the caller's context.
 func (p *InterceptorProxy) CreateSocket(
 	ctx context.Context,
 	nlFamily int32,
@@ -71,7 +74,10 @@ func (p *InterceptorProxy) CreateSocket(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *InterceptorProxy) CreateSocket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *InterceptorProxy) CreateSocket(
 	return _result, nil
 }
 
+// CloseSocket calls closeSocket on the remote Binder endpoint.
+//
+// Example: call CloseSocket on the IInterceptor service using the caller's context.
 func (p *InterceptorProxy) CloseSocket(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -153,7 +165,10 @@ func (p *InterceptorProxy) CloseSocket(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *InterceptorProxy) CloseSocket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, "reply", _cleanupErr)
 			}
@@ -205,6 +223,9 @@ func (p *InterceptorProxy) CloseSocket(
 	return nil
 }
 
+// SubscribeGroup calls subscribeGroup on the remote Binder endpoint.
+//
+// Example: call SubscribeGroup on the IInterceptor service using the caller's context.
 func (p *InterceptorProxy) SubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -226,7 +247,10 @@ func (p *InterceptorProxy) SubscribeGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, "request", _cleanupErr)
 		}
@@ -261,7 +285,10 @@ func (p *InterceptorProxy) SubscribeGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, "reply", _cleanupErr)
 			}
@@ -281,6 +308,9 @@ func (p *InterceptorProxy) SubscribeGroup(
 	return nil
 }
 
+// UnsubscribeGroup calls unsubscribeGroup on the remote Binder endpoint.
+//
+// Example: call UnsubscribeGroup on the IInterceptor service using the caller's context.
 func (p *InterceptorProxy) UnsubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -302,7 +332,10 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, "request", _cleanupErr)
 		}
@@ -337,7 +370,10 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, "reply", _cleanupErr)
 			}

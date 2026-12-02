@@ -43,6 +43,9 @@ func (p *EthernetServiceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IEthernetServiceListener = (*EthernetServiceListenerProxy)(nil)
 
+// OnEthernetStateChanged calls onEthernetStateChanged on the remote Binder endpoint.
+//
+// Example: call OnEthernetStateChanged on the IEthernetServiceListener service using the caller's context.
 func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	ctx context.Context,
 	state int32,
@@ -63,7 +66,10 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	return _err
 }
 
+// OnInterfaceStateChanged calls onInterfaceStateChanged on the remote Binder endpoint.
+//
+// Example: call OnInterfaceStateChanged on the IEthernetServiceListener service using the caller's context.
 func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 	ctx context.Context,
 	iface string,
@@ -124,7 +136,10 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, "reply", _cleanupErr)
 			}

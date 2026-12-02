@@ -54,6 +54,9 @@ func (p *PinItemRequestProxy) AsBinder() binder.IBinder {
 
 var _ IPinItemRequest = (*PinItemRequestProxy)(nil)
 
+// IsValid calls isValid on the remote Binder endpoint.
+//
+// Example: call IsValid on the IPinItemRequest service using the caller's context.
 func (p *PinItemRequestProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -73,7 +76,10 @@ func (p *PinItemRequestProxy) IsValid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *PinItemRequestProxy) IsValid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *PinItemRequestProxy) IsValid(
 	return _result, nil
 }
 
+// Accept calls accept on the remote Binder endpoint.
+//
+// Example: call Accept on the IPinItemRequest service using the caller's context.
 func (p *PinItemRequestProxy) Accept(
 	ctx context.Context,
 	options os.Bundle,
@@ -140,7 +152,10 @@ func (p *PinItemRequestProxy) Accept(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, "request", _cleanupErr)
 		}
@@ -173,7 +188,10 @@ func (p *PinItemRequestProxy) Accept(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, "reply", _cleanupErr)
 			}
@@ -206,6 +224,9 @@ func (p *PinItemRequestProxy) Accept(
 	return _result, nil
 }
 
+// GetShortcutInfo calls getShortcutInfo on the remote Binder endpoint.
+//
+// Example: call GetShortcutInfo on the IPinItemRequest service using the caller's context.
 func (p *PinItemRequestProxy) GetShortcutInfo(
 	ctx context.Context,
 ) (_result ShortcutInfo, _err error) {
@@ -225,7 +246,10 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, "reply", _cleanupErr)
 			}
@@ -278,6 +305,9 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 	return _result, nil
 }
 
+// GetAppWidgetProviderInfo calls getAppWidgetProviderInfo on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetProviderInfo on the IPinItemRequest service using the caller's context.
 func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	ctx context.Context,
 ) (_result appwidget.AppWidgetProviderInfo, _err error) {
@@ -297,7 +327,10 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, "request", _cleanupErr)
 		}
@@ -320,7 +353,10 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, "reply", _cleanupErr)
 			}
@@ -350,6 +386,9 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	return _result, nil
 }
 
+// GetExtras calls getExtras on the remote Binder endpoint.
+//
+// Example: call GetExtras on the IPinItemRequest service using the caller's context.
 func (p *PinItemRequestProxy) GetExtras(
 	ctx context.Context,
 ) (_result os.Bundle, _err error) {
@@ -368,7 +407,10 @@ func (p *PinItemRequestProxy) GetExtras(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, "request", _cleanupErr)
 		}
@@ -392,7 +434,10 @@ func (p *PinItemRequestProxy) GetExtras(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, "reply", _cleanupErr)
 			}

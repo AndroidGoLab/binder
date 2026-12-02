@@ -43,6 +43,9 @@ func (p *SearchManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISearchManagerCallback = (*SearchManagerCallbackProxy)(nil)
 
+// OnDismiss calls onDismiss on the remote Binder endpoint.
+//
+// Example: call OnDismiss on the ISearchManagerCallback service using the caller's context.
 func (p *SearchManagerCallbackProxy) OnDismiss(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 	return _err
 }
 
+// OnCancel calls onCancel on the remote Binder endpoint.
+//
+// Example: call OnCancel on the ISearchManagerCallback service using the caller's context.
 func (p *SearchManagerCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *SearchManagerCallbackProxy) OnCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *SearchManagerCallbackProxy) OnCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, "reply", _cleanupErr)
 			}

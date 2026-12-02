@@ -70,6 +70,9 @@ func (p *GraphicBufferSourceProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicBufferSource = (*GraphicBufferSourceProxy)(nil)
 
+// Configure calls configure on the remote Binder endpoint.
+//
+// Example: call Configure on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) Configure(
 	ctx context.Context,
 	omxNode IOMXNode,
@@ -90,7 +93,10 @@ func (p *GraphicBufferSourceProxy) Configure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *GraphicBufferSourceProxy) Configure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *GraphicBufferSourceProxy) Configure(
 	return nil
 }
 
+// SetSuspend calls setSuspend on the remote Binder endpoint.
+//
+// Example: call SetSuspend on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetSuspend(
 	ctx context.Context,
 	suspend bool,
@@ -173,7 +185,10 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, "request", _cleanupErr)
 		}
@@ -202,7 +217,10 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, "reply", _cleanupErr)
 			}
@@ -222,6 +240,9 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	return nil
 }
 
+// SetRepeatPreviousFrameDelayUs calls setRepeatPreviousFrameDelayUs on the remote Binder endpoint.
+//
+// Example: call SetRepeatPreviousFrameDelayUs on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	ctx context.Context,
 	repeatAfterUs int64,
@@ -242,7 +263,10 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, "request", _cleanupErr)
 		}
@@ -268,7 +292,10 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, "reply", _cleanupErr)
 			}
@@ -288,6 +315,9 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	return nil
 }
 
+// SetMaxFps calls setMaxFps on the remote Binder endpoint.
+//
+// Example: call SetMaxFps on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetMaxFps(
 	ctx context.Context,
 	maxFps float32,
@@ -308,7 +338,10 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, "request", _cleanupErr)
 		}
@@ -334,7 +367,10 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, "reply", _cleanupErr)
 			}
@@ -354,6 +390,9 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	return nil
 }
 
+// SetTimeLapseConfig calls setTimeLapseConfig on the remote Binder endpoint.
+//
+// Example: call SetTimeLapseConfig on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	ctx context.Context,
 	fps float64,
@@ -375,7 +414,10 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, "request", _cleanupErr)
 		}
@@ -404,7 +446,10 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, "reply", _cleanupErr)
 			}
@@ -424,6 +469,9 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	return nil
 }
 
+// SetStartTimeUs calls setStartTimeUs on the remote Binder endpoint.
+//
+// Example: call SetStartTimeUs on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	ctx context.Context,
 	startTimeUs int64,
@@ -444,7 +492,10 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, "request", _cleanupErr)
 		}
@@ -470,7 +521,10 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, "reply", _cleanupErr)
 			}
@@ -490,6 +544,9 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	return nil
 }
 
+// SetStopTimeUs calls setStopTimeUs on the remote Binder endpoint.
+//
+// Example: call SetStopTimeUs on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	ctx context.Context,
 	stopTimeUs int64,
@@ -510,7 +567,10 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, "request", _cleanupErr)
 		}
@@ -536,7 +596,10 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, "reply", _cleanupErr)
 			}
@@ -556,6 +619,9 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	return nil
 }
 
+// GetStopTimeOffsetUs calls getStopTimeOffsetUs on the remote Binder endpoint.
+//
+// Example: call GetStopTimeOffsetUs on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -575,7 +641,10 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, "request", _cleanupErr)
 		}
@@ -598,7 +667,10 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, "reply", _cleanupErr)
 			}
@@ -623,6 +695,9 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	return _result, nil
 }
 
+// SetColorAspects calls setColorAspects on the remote Binder endpoint.
+//
+// Example: call SetColorAspects on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetColorAspects(
 	ctx context.Context,
 	aspects int32,
@@ -643,7 +718,10 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, "request", _cleanupErr)
 		}
@@ -669,7 +747,10 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, "reply", _cleanupErr)
 			}
@@ -689,6 +770,9 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	return nil
 }
 
+// SetTimeOffsetUs calls setTimeOffsetUs on the remote Binder endpoint.
+//
+// Example: call SetTimeOffsetUs on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	ctx context.Context,
 	timeOffsetsUs int64,
@@ -709,7 +793,10 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, "request", _cleanupErr)
 		}
@@ -735,7 +822,10 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, "reply", _cleanupErr)
 			}
@@ -755,6 +845,9 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	return nil
 }
 
+// SignalEndOfInputStream calls signalEndOfInputStream on the remote Binder endpoint.
+//
+// Example: call SignalEndOfInputStream on the IGraphicBufferSource service using the caller's context.
 func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	ctx context.Context,
 ) (_err error) {
@@ -774,7 +867,10 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, "request", _cleanupErr)
 		}
@@ -797,7 +893,10 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, "reply", _cleanupErr)
 			}

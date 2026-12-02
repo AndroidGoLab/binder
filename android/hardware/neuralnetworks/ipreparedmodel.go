@@ -60,6 +60,9 @@ func (p *PreparedModelProxy) AsBinder() binder.IBinder {
 
 var _ IPreparedModel = (*PreparedModelProxy)(nil)
 
+// ExecuteSynchronously calls executeSynchronously on the remote Binder endpoint.
+//
+// Example: call ExecuteSynchronously on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) ExecuteSynchronously(
 	ctx context.Context,
 	request Request,
@@ -83,7 +86,10 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, "reply", _cleanupErr)
 			}
@@ -154,6 +163,9 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	return _result, nil
 }
 
+// ExecuteFenced calls executeFenced on the remote Binder endpoint.
+//
+// Example: call ExecuteFenced on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) ExecuteFenced(
 	ctx context.Context,
 	request Request,
@@ -178,7 +190,10 @@ func (p *PreparedModelProxy) ExecuteFenced(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, "request", _cleanupErr)
 		}
@@ -236,7 +251,10 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, "reply", _cleanupErr)
 			}
@@ -274,6 +292,9 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	return _result, nil
 }
 
+// ConfigureExecutionBurst calls configureExecutionBurst on the remote Binder endpoint.
+//
+// Example: call ConfigureExecutionBurst on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	ctx context.Context,
 ) (_result IBurst, _err error) {
@@ -292,7 +313,10 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, "request", _cleanupErr)
 		}
@@ -316,7 +340,10 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, "reply", _cleanupErr)
 			}
@@ -352,6 +379,9 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	return _result, nil
 }
 
+// CreateReusableExecution calls createReusableExecution on the remote Binder endpoint.
+//
+// Example: call CreateReusableExecution on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) CreateReusableExecution(
 	ctx context.Context,
 	request Request,
@@ -372,7 +402,10 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, "request", _cleanupErr)
 		}
@@ -414,7 +447,10 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, "reply", _cleanupErr)
 			}
@@ -450,6 +486,9 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	return _result, nil
 }
 
+// ExecuteSynchronouslyWithConfig calls executeSynchronouslyWithConfig on the remote Binder endpoint.
+//
+// Example: call ExecuteSynchronouslyWithConfig on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	ctx context.Context,
 	request Request,
@@ -472,7 +511,10 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, "request", _cleanupErr)
 		}
@@ -516,7 +558,10 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, "reply", _cleanupErr)
 			}
@@ -546,6 +591,9 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	return _result, nil
 }
 
+// ExecuteFencedWithConfig calls executeFencedWithConfig on the remote Binder endpoint.
+//
+// Example: call ExecuteFencedWithConfig on the IPreparedModel service using the caller's context.
 func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	ctx context.Context,
 	request Request,
@@ -569,7 +617,10 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, "request", _cleanupErr)
 		}
@@ -630,7 +681,10 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, "reply", _cleanupErr)
 			}

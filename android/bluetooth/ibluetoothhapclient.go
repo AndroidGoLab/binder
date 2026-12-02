@@ -112,6 +112,9 @@ func (p *BluetoothHapClientProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHapClient = (*BluetoothHapClientProxy)(nil)
 
+// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+//
+// Example: call GetConnectedDevices on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -131,7 +134,10 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectedDevices, "request", _cleanupErr)
 		}
@@ -164,7 +170,10 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectedDevices, "reply", _cleanupErr)
 			}
@@ -215,6 +224,9 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	return _result, nil
 }
 
+// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+//
+// Example: call GetDevicesMatchingConnectionStates on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -235,7 +247,10 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
@@ -285,7 +300,10 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
 			}
@@ -336,6 +354,9 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
+// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+//
+// Example: call GetConnectionState on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -356,7 +377,10 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionState, "request", _cleanupErr)
 		}
@@ -398,7 +422,10 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionState, "reply", _cleanupErr)
 			}
@@ -431,6 +458,9 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	return _result, nil
 }
 
+// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call SetConnectionPolicy on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -452,7 +482,10 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -497,7 +530,10 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -530,6 +566,9 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
+// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call GetConnectionPolicy on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -550,7 +589,10 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -592,7 +634,10 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -625,6 +670,9 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
+// GetHapGroup calls getHapGroup on the remote Binder endpoint.
+//
+// Example: call GetHapGroup on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetHapGroup(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -645,7 +693,10 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetHapGroup, "request", _cleanupErr)
 		}
@@ -687,7 +738,10 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetHapGroup, "reply", _cleanupErr)
 			}
@@ -720,6 +774,9 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	return _result, nil
 }
 
+// GetActivePresetIndex calls getActivePresetIndex on the remote Binder endpoint.
+//
+// Example: call GetActivePresetIndex on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -740,7 +797,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetIndex, "request", _cleanupErr)
 		}
@@ -782,7 +842,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetIndex, "reply", _cleanupErr)
 			}
@@ -815,6 +878,9 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	return _result, nil
 }
 
+// GetActivePresetInfo calls getActivePresetInfo on the remote Binder endpoint.
+//
+// Example: call GetActivePresetInfo on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -835,7 +901,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetInfo, "request", _cleanupErr)
 		}
@@ -877,7 +946,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetInfo, "reply", _cleanupErr)
 			}
@@ -915,6 +987,9 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	return _result, nil
 }
 
+// SelectPreset calls selectPreset on the remote Binder endpoint.
+//
+// Example: call SelectPreset on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SelectPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -936,7 +1011,10 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPreset, "request", _cleanupErr)
 		}
@@ -981,7 +1059,10 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPreset, "reply", _cleanupErr)
 			}
@@ -990,6 +1071,9 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	return _err
 }
 
+// SelectPresetForGroup calls selectPresetForGroup on the remote Binder endpoint.
+//
+// Example: call SelectPresetForGroup on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1011,7 +1095,10 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPresetForGroup, "request", _cleanupErr)
 		}
@@ -1050,7 +1137,10 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPresetForGroup, "reply", _cleanupErr)
 			}
@@ -1059,6 +1149,9 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	return _err
 }
 
+// SwitchToNextPreset calls switchToNextPreset on the remote Binder endpoint.
+//
+// Example: call SwitchToNextPreset on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1079,7 +1172,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPreset, "request", _cleanupErr)
 		}
@@ -1121,7 +1217,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPreset, "reply", _cleanupErr)
 			}
@@ -1130,6 +1229,9 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	return _err
 }
 
+// SwitchToNextPresetForGroup calls switchToNextPresetForGroup on the remote Binder endpoint.
+//
+// Example: call SwitchToNextPresetForGroup on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1150,7 +1252,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPresetForGroup, "request", _cleanupErr)
 		}
@@ -1186,7 +1291,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPresetForGroup, "reply", _cleanupErr)
 			}
@@ -1195,6 +1303,9 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	return _err
 }
 
+// SwitchToPreviousPreset calls switchToPreviousPreset on the remote Binder endpoint.
+//
+// Example: call SwitchToPreviousPreset on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1215,7 +1326,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPreset, "request", _cleanupErr)
 		}
@@ -1257,7 +1371,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPreset, "reply", _cleanupErr)
 			}
@@ -1266,6 +1383,9 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	return _err
 }
 
+// SwitchToPreviousPresetForGroup calls switchToPreviousPresetForGroup on the remote Binder endpoint.
+//
+// Example: call SwitchToPreviousPresetForGroup on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1286,7 +1406,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, "request", _cleanupErr)
 		}
@@ -1322,7 +1445,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, "reply", _cleanupErr)
 			}
@@ -1331,6 +1457,9 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	return _err
 }
 
+// GetPresetInfo calls getPresetInfo on the remote Binder endpoint.
+//
+// Example: call GetPresetInfo on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1352,7 +1481,10 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetPresetInfo, "request", _cleanupErr)
 		}
@@ -1397,7 +1529,10 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetPresetInfo, "reply", _cleanupErr)
 			}
@@ -1435,6 +1570,9 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 	return _result, nil
 }
 
+// GetAllPresetInfo calls getAllPresetInfo on the remote Binder endpoint.
+//
+// Example: call GetAllPresetInfo on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1455,7 +1593,10 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetAllPresetInfo, "request", _cleanupErr)
 		}
@@ -1497,7 +1638,10 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetAllPresetInfo, "reply", _cleanupErr)
 			}
@@ -1548,6 +1692,9 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	return _result, nil
 }
 
+// GetFeatures calls getFeatures on the remote Binder endpoint.
+//
+// Example: call GetFeatures on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) GetFeatures(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1568,7 +1715,10 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetFeatures, "request", _cleanupErr)
 		}
@@ -1610,7 +1760,10 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetFeatures, "reply", _cleanupErr)
 			}
@@ -1643,6 +1796,9 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	return _result, nil
 }
 
+// SetPresetName calls setPresetName on the remote Binder endpoint.
+//
+// Example: call SetPresetName on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SetPresetName(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1665,7 +1821,10 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetName, "request", _cleanupErr)
 		}
@@ -1713,7 +1872,10 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetName, "reply", _cleanupErr)
 			}
@@ -1722,6 +1884,9 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	return _err
 }
 
+// SetPresetNameForGroup calls setPresetNameForGroup on the remote Binder endpoint.
+//
+// Example: call SetPresetNameForGroup on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1744,7 +1909,10 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetNameForGroup, "request", _cleanupErr)
 		}
@@ -1786,7 +1954,10 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetNameForGroup, "reply", _cleanupErr)
 			}
@@ -1795,6 +1966,9 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	return _err
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,
@@ -1815,7 +1989,10 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientRegisterCallback, "request", _cleanupErr)
 		}
@@ -1855,7 +2032,10 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientRegisterCallback, "reply", _cleanupErr)
 			}
@@ -1883,6 +2063,9 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 	return nil
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IBluetoothHapClient service using the caller's context.
 func (p *BluetoothHapClientProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,
@@ -1903,7 +2086,10 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientUnregisterCallback, "request", _cleanupErr)
 		}
@@ -1943,7 +2129,10 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientUnregisterCallback, "reply", _cleanupErr)
 			}

@@ -68,6 +68,9 @@ func (p *TextClassifierServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITextClassifierService = (*TextClassifierServiceProxy)(nil)
 
+// OnSuggestSelection calls onSuggestSelection on the remote Binder endpoint.
+//
+// Example: call OnSuggestSelection on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -89,7 +92,10 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestSelection, "request", _cleanupErr)
 		}
@@ -138,7 +144,10 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestSelection, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	return _err
 }
 
+// OnClassifyText calls onClassifyText on the remote Binder endpoint.
+//
+// Example: call OnClassifyText on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnClassifyText(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -168,7 +180,10 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnClassifyText, "request", _cleanupErr)
 		}
@@ -217,7 +232,10 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnClassifyText, "reply", _cleanupErr)
 			}
@@ -226,6 +244,9 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 	return _err
 }
 
+// OnGenerateLinks calls onGenerateLinks on the remote Binder endpoint.
+//
+// Example: call OnGenerateLinks on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -247,7 +268,10 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnGenerateLinks, "request", _cleanupErr)
 		}
@@ -296,7 +320,10 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnGenerateLinks, "reply", _cleanupErr)
 			}
@@ -305,6 +332,9 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	return _err
 }
 
+// OnSelectionEvent calls onSelectionEvent on the remote Binder endpoint.
+//
+// Example: call OnSelectionEvent on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -325,7 +355,10 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSelectionEvent, "request", _cleanupErr)
 		}
@@ -367,7 +400,10 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSelectionEvent, "reply", _cleanupErr)
 			}
@@ -376,6 +412,9 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	return _err
 }
 
+// OnTextClassifierEvent calls onTextClassifierEvent on the remote Binder endpoint.
+//
+// Example: call OnTextClassifierEvent on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -396,7 +435,10 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnTextClassifierEvent, "request", _cleanupErr)
 		}
@@ -438,7 +480,10 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnTextClassifierEvent, "reply", _cleanupErr)
 			}
@@ -447,6 +492,9 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	return _err
 }
 
+// OnCreateTextClassificationSession calls onCreateTextClassificationSession on the remote Binder endpoint.
+//
+// Example: call OnCreateTextClassificationSession on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	ctx context.Context,
 	context_ viewTextclassifier.TextClassificationContext,
@@ -467,7 +515,10 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnCreateTextClassificationSession, "request", _cleanupErr)
 		}
@@ -509,7 +560,10 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnCreateTextClassificationSession, "reply", _cleanupErr)
 			}
@@ -518,6 +572,9 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	return _err
 }
 
+// OnDestroyTextClassificationSession calls onDestroyTextClassificationSession on the remote Binder endpoint.
+//
+// Example: call OnDestroyTextClassificationSession on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -537,7 +594,10 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDestroyTextClassificationSession, "request", _cleanupErr)
 		}
@@ -570,7 +630,10 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDestroyTextClassificationSession, "reply", _cleanupErr)
 			}
@@ -579,6 +642,9 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	return _err
 }
 
+// OnDetectLanguage calls onDetectLanguage on the remote Binder endpoint.
+//
+// Example: call OnDetectLanguage on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -600,7 +666,10 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDetectLanguage, "request", _cleanupErr)
 		}
@@ -649,7 +718,10 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDetectLanguage, "reply", _cleanupErr)
 			}
@@ -658,6 +730,9 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	return _err
 }
 
+// OnSuggestConversationActions calls onSuggestConversationActions on the remote Binder endpoint.
+//
+// Example: call OnSuggestConversationActions on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -679,7 +754,10 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestConversationActions, "request", _cleanupErr)
 		}
@@ -728,7 +806,10 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestConversationActions, "reply", _cleanupErr)
 			}
@@ -737,6 +818,9 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	return _err
 }
 
+// OnConnectedStateChanged calls onConnectedStateChanged on the remote Binder endpoint.
+//
+// Example: call OnConnectedStateChanged on the ITextClassifierService service using the caller's context.
 func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected int32,
@@ -757,7 +841,10 @@ func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnConnectedStateChanged, "request", _cleanupErr)
 		}
@@ -783,7 +870,10 @@ func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnConnectedStateChanged, "reply", _cleanupErr)
 			}

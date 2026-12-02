@@ -58,6 +58,9 @@ func (p *ActivityRecognitionHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IActivityRecognitionHardware = (*ActivityRecognitionHardwareProxy)(nil)
 
+// GetSupportedActivities calls getSupportedActivities on the remote Binder endpoint.
+//
+// Example: call GetSupportedActivities on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -77,7 +80,10 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	return _result, nil
 }
 
+// IsActivitySupported calls isActivitySupported on the remote Binder endpoint.
+//
+// Example: call IsActivitySupported on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	ctx context.Context,
 	activityType string,
@@ -158,7 +170,10 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	return _result, nil
 }
 
+// RegisterSink calls registerSink on the remote Binder endpoint.
+//
+// Example: call RegisterSink on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
@@ -228,7 +249,10 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink, "request", _cleanupErr)
 		}
@@ -259,7 +283,10 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink, "reply", _cleanupErr)
 			}
@@ -292,6 +319,9 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	return _result, nil
 }
 
+// UnregisterSink calls unregisterSink on the remote Binder endpoint.
+//
+// Example: call UnregisterSink on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
@@ -311,7 +341,10 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink, "request", _cleanupErr)
 		}
@@ -342,7 +375,10 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink, "reply", _cleanupErr)
 			}
@@ -375,6 +411,9 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	return _result, nil
 }
 
+// EnableActivityEvent calls enableActivityEvent on the remote Binder endpoint.
+//
+// Example: call EnableActivityEvent on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	ctx context.Context,
 	activityType string,
@@ -397,7 +436,10 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent, "request", _cleanupErr)
 		}
@@ -429,7 +471,10 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent, "reply", _cleanupErr)
 			}
@@ -454,6 +499,9 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	return _result, nil
 }
 
+// DisableActivityEvent calls disableActivityEvent on the remote Binder endpoint.
+//
+// Example: call DisableActivityEvent on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	ctx context.Context,
 	activityType string,
@@ -475,7 +523,10 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent, "request", _cleanupErr)
 		}
@@ -504,7 +555,10 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent, "reply", _cleanupErr)
 			}
@@ -529,6 +583,9 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	return _result, nil
 }
 
+// Flush calls flush on the remote Binder endpoint.
+//
+// Example: call Flush on the IActivityRecognitionHardware service using the caller's context.
 func (p *ActivityRecognitionHardwareProxy) Flush(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -548,7 +605,10 @@ func (p *ActivityRecognitionHardwareProxy) Flush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareFlush, "request", _cleanupErr)
 		}
@@ -571,7 +631,10 @@ func (p *ActivityRecognitionHardwareProxy) Flush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareFlush, "reply", _cleanupErr)
 			}

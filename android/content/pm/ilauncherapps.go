@@ -163,6 +163,9 @@ func (p *LauncherAppsProxy) AsBinder() binder.IBinder {
 
 var _ ILauncherApps = (*LauncherAppsProxy)(nil)
 
+// AddOnAppsChangedListener calls addOnAppsChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnAppsChangedListener on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
@@ -183,7 +186,10 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, "request", _cleanupErr)
 		}
@@ -217,7 +223,10 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, "reply", _cleanupErr)
 			}
@@ -245,6 +254,9 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	return nil
 }
 
+// RemoveOnAppsChangedListener calls removeOnAppsChangedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnAppsChangedListener on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
@@ -264,7 +276,10 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, "request", _cleanupErr)
 		}
@@ -295,7 +310,10 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, "reply", _cleanupErr)
 			}
@@ -323,6 +341,9 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	return nil
 }
 
+// GetLauncherActivities calls getLauncherActivities on the remote Binder endpoint.
+//
+// Example: call GetLauncherActivities on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetLauncherActivities(
 	ctx context.Context,
 	packageName string,
@@ -345,7 +366,10 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, "request", _cleanupErr)
 		}
@@ -383,7 +407,10 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, "reply", _cleanupErr)
 			}
@@ -413,6 +440,9 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	return _result, nil
 }
 
+// ResolveLauncherActivityInternal calls resolveLauncherActivityInternal on the remote Binder endpoint.
+//
+// Example: call ResolveLauncherActivityInternal on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	ctx context.Context,
 	component content.ComponentName,
@@ -435,7 +465,10 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, "request", _cleanupErr)
 		}
@@ -479,7 +512,10 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, "reply", _cleanupErr)
 			}
@@ -509,6 +545,9 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	return _result, nil
 }
 
+// StartSessionDetailsActivityAsUser calls startSessionDetailsActivityAsUser on the remote Binder endpoint.
+//
+// Example: call StartSessionDetailsActivityAsUser on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -533,7 +572,10 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, "request", _cleanupErr)
 		}
@@ -606,7 +648,10 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, "reply", _cleanupErr)
 			}
@@ -634,6 +679,9 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	return nil
 }
 
+// StartActivityAsUser calls startActivityAsUser on the remote Binder endpoint.
+//
+// Example: call StartActivityAsUser on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -658,7 +706,10 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, "request", _cleanupErr)
 		}
@@ -731,7 +782,10 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, "reply", _cleanupErr)
 			}
@@ -759,6 +813,9 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	return nil
 }
 
+// GetActivityLaunchIntent calls getActivityLaunchIntent on the remote Binder endpoint.
+//
+// Example: call GetActivityLaunchIntent on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -780,7 +837,10 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, "request", _cleanupErr)
 		}
@@ -825,7 +885,10 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, "reply", _cleanupErr)
 			}
@@ -863,6 +926,9 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	return _result, nil
 }
 
+// GetLauncherUserInfo calls getLauncherUserInfo on the remote Binder endpoint.
+//
+// Example: call GetLauncherUserInfo on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	ctx context.Context,
 	user os.UserHandle,
@@ -883,7 +949,10 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, "request", _cleanupErr)
 		}
@@ -915,7 +984,10 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, "reply", _cleanupErr)
 			}
@@ -945,6 +1017,9 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	return _result, nil
 }
 
+// GetPreInstalledSystemPackages calls getPreInstalledSystemPackages on the remote Binder endpoint.
+//
+// Example: call GetPreInstalledSystemPackages on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	ctx context.Context,
 	user os.UserHandle,
@@ -965,7 +1040,10 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, "request", _cleanupErr)
 		}
@@ -997,7 +1075,10 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, "reply", _cleanupErr)
 			}
@@ -1035,6 +1116,9 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	return _result, nil
 }
 
+// GetAppMarketActivityIntent calls getAppMarketActivityIntent on the remote Binder endpoint.
+//
+// Example: call GetAppMarketActivityIntent on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	ctx context.Context,
 	packageName string,
@@ -1056,7 +1140,10 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, "request", _cleanupErr)
 		}
@@ -1095,7 +1182,10 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, "reply", _cleanupErr)
 			}
@@ -1133,6 +1223,9 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	return _result, nil
 }
 
+// GetPrivateSpaceSettingsIntent calls getPrivateSpaceSettingsIntent on the remote Binder endpoint.
+//
+// Example: call GetPrivateSpaceSettingsIntent on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	ctx context.Context,
 ) (_result content.IntentSender, _err error) {
@@ -1151,7 +1244,10 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, "request", _cleanupErr)
 		}
@@ -1175,7 +1271,10 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, "reply", _cleanupErr)
 			}
@@ -1213,6 +1312,9 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	return _result, nil
 }
 
+// ShowAppDetailsAsUser calls showAppDetailsAsUser on the remote Binder endpoint.
+//
+// Example: call ShowAppDetailsAsUser on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -1237,7 +1339,10 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, "request", _cleanupErr)
 		}
@@ -1310,7 +1415,10 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, "reply", _cleanupErr)
 			}
@@ -1338,6 +1446,9 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	return nil
 }
 
+// IsPackageEnabled calls isPackageEnabled on the remote Binder endpoint.
+//
+// Example: call IsPackageEnabled on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) IsPackageEnabled(
 	ctx context.Context,
 	packageName string,
@@ -1360,7 +1471,10 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, "request", _cleanupErr)
 		}
@@ -1398,7 +1512,10 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, "reply", _cleanupErr)
 			}
@@ -1423,6 +1540,9 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	return _result, nil
 }
 
+// GetSuspendedPackageLauncherExtras calls getSuspendedPackageLauncherExtras on the remote Binder endpoint.
+//
+// Example: call GetSuspendedPackageLauncherExtras on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	ctx context.Context,
 	packageName string,
@@ -1443,7 +1563,10 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, "request", _cleanupErr)
 		}
@@ -1479,7 +1602,10 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, "reply", _cleanupErr)
 			}
@@ -1517,6 +1643,9 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	return _result, nil
 }
 
+// IsActivityEnabled calls isActivityEnabled on the remote Binder endpoint.
+//
+// Example: call IsActivityEnabled on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) IsActivityEnabled(
 	ctx context.Context,
 	component content.ComponentName,
@@ -1539,7 +1668,10 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, "request", _cleanupErr)
 		}
@@ -1583,7 +1715,10 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, "reply", _cleanupErr)
 			}
@@ -1608,6 +1743,9 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	return _result, nil
 }
 
+// GetApplicationInfo calls getApplicationInfo on the remote Binder endpoint.
+//
+// Example: call GetApplicationInfo on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetApplicationInfo(
 	ctx context.Context,
 	packageName string,
@@ -1631,7 +1769,10 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, "request", _cleanupErr)
 		}
@@ -1672,7 +1813,10 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, "reply", _cleanupErr)
 			}
@@ -1702,6 +1846,9 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	return _result, nil
 }
 
+// GetAppUsageLimit calls getAppUsageLimit on the remote Binder endpoint.
+//
+// Example: call GetAppUsageLimit on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetAppUsageLimit(
 	ctx context.Context,
 	packageName string,
@@ -1724,7 +1871,10 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, "request", _cleanupErr)
 		}
@@ -1762,7 +1912,10 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, "reply", _cleanupErr)
 			}
@@ -1792,6 +1945,9 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	return _result, nil
 }
 
+// GetShortcuts calls getShortcuts on the remote Binder endpoint.
+//
+// Example: call GetShortcuts on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcuts(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -1814,7 +1970,10 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, "request", _cleanupErr)
 		}
@@ -1858,7 +2017,10 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, "reply", _cleanupErr)
 			}
@@ -1888,6 +2050,9 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	return _result, nil
 }
 
+// GetShortcutsAsync calls getShortcutsAsync on the remote Binder endpoint.
+//
+// Example: call GetShortcutsAsync on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutsAsync(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -1911,7 +2076,10 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, "request", _cleanupErr)
 		}
@@ -1964,7 +2132,10 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, "reply", _cleanupErr)
 			}
@@ -1984,6 +2155,9 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	return nil
 }
 
+// PinShortcuts calls pinShortcuts on the remote Binder endpoint.
+//
+// Example: call PinShortcuts on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) PinShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -2007,7 +2181,10 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, "request", _cleanupErr)
 		}
@@ -2062,7 +2239,10 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, "reply", _cleanupErr)
 			}
@@ -2082,6 +2262,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	return nil
 }
 
+// StartShortcut calls startShortcut on the remote Binder endpoint.
+//
+// Example: call StartShortcut on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) StartShortcut(
 	ctx context.Context,
 	packageName string,
@@ -2106,7 +2289,10 @@ func (p *LauncherAppsProxy) StartShortcut(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, "request", _cleanupErr)
 		}
@@ -2163,7 +2349,10 @@ func (p *LauncherAppsProxy) StartShortcut(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, "reply", _cleanupErr)
 			}
@@ -2196,6 +2385,9 @@ func (p *LauncherAppsProxy) StartShortcut(
 	return _result, nil
 }
 
+// GetShortcutIconResId calls getShortcutIconResId on the remote Binder endpoint.
+//
+// Example: call GetShortcutIconResId on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutIconResId(
 	ctx context.Context,
 	packageName string,
@@ -2218,7 +2410,10 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, "request", _cleanupErr)
 		}
@@ -2253,7 +2448,10 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, "reply", _cleanupErr)
 			}
@@ -2278,6 +2476,9 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	return _result, nil
 }
 
+// GetShortcutIconFd calls getShortcutIconFd on the remote Binder endpoint.
+//
+// Example: call GetShortcutIconFd on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutIconFd(
 	ctx context.Context,
 	packageName string,
@@ -2300,7 +2501,10 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, "request", _cleanupErr)
 		}
@@ -2335,7 +2539,10 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, "reply", _cleanupErr)
 			}
@@ -2360,6 +2567,9 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	return _result, nil
 }
 
+// HasShortcutHostPermission calls hasShortcutHostPermission on the remote Binder endpoint.
+//
+// Example: call HasShortcutHostPermission on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2380,7 +2590,10 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, "request", _cleanupErr)
 		}
@@ -2406,7 +2619,10 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, "reply", _cleanupErr)
 			}
@@ -2431,6 +2647,9 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	return _result, nil
 }
 
+// ShouldHideFromSuggestions calls shouldHideFromSuggestions on the remote Binder endpoint.
+//
+// Example: call ShouldHideFromSuggestions on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	ctx context.Context,
 	packageName string,
@@ -2452,7 +2671,10 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, "request", _cleanupErr)
 		}
@@ -2487,7 +2709,10 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, "reply", _cleanupErr)
 			}
@@ -2512,6 +2737,9 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	return _result, nil
 }
 
+// GetShortcutConfigActivities calls getShortcutConfigActivities on the remote Binder endpoint.
+//
+// Example: call GetShortcutConfigActivities on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	ctx context.Context,
 	packageName string,
@@ -2534,7 +2762,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, "request", _cleanupErr)
 		}
@@ -2572,7 +2803,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, "reply", _cleanupErr)
 			}
@@ -2602,6 +2836,9 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	return _result, nil
 }
 
+// GetShortcutConfigActivityIntent calls getShortcutConfigActivityIntent on the remote Binder endpoint.
+//
+// Example: call GetShortcutConfigActivityIntent on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -2623,7 +2860,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, "request", _cleanupErr)
 		}
@@ -2668,7 +2908,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, "reply", _cleanupErr)
 			}
@@ -2706,6 +2949,9 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	return _result, nil
 }
 
+// GetShortcutIntent calls getShortcutIntent on the remote Binder endpoint.
+//
+// Example: call GetShortcutIntent on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutIntent(
 	ctx context.Context,
 	packageName string,
@@ -2729,7 +2975,10 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, "request", _cleanupErr)
 		}
@@ -2780,7 +3029,10 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, "reply", _cleanupErr)
 			}
@@ -2818,6 +3070,9 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	return _result, nil
 }
 
+// RegisterPackageInstallerCallback calls registerPackageInstallerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterPackageInstallerCallback on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	ctx context.Context,
 	callback IPackageInstallerCallback,
@@ -2838,7 +3093,10 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, "request", _cleanupErr)
 		}
@@ -2872,7 +3130,10 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, "reply", _cleanupErr)
 			}
@@ -2900,6 +3161,9 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	return nil
 }
 
+// GetAllSessions calls getAllSessions on the remote Binder endpoint.
+//
+// Example: call GetAllSessions on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetAllSessions(
 	ctx context.Context,
 ) (_result ParceledListSlice, _err error) {
@@ -2920,7 +3184,10 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, "request", _cleanupErr)
 		}
@@ -2946,7 +3213,10 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, "reply", _cleanupErr)
 			}
@@ -2976,6 +3246,9 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	return _result, nil
 }
 
+// RegisterShortcutChangeCallback calls registerShortcutChangeCallback on the remote Binder endpoint.
+//
+// Example: call RegisterShortcutChangeCallback on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -2997,7 +3270,10 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, "request", _cleanupErr)
 		}
@@ -3040,7 +3316,10 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, "reply", _cleanupErr)
 			}
@@ -3068,6 +3347,9 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	return nil
 }
 
+// UnregisterShortcutChangeCallback calls unregisterShortcutChangeCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterShortcutChangeCallback on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	ctx context.Context,
 	callback IShortcutChangeCallback,
@@ -3088,7 +3370,10 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, "request", _cleanupErr)
 		}
@@ -3122,7 +3407,10 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, "reply", _cleanupErr)
 			}
@@ -3150,6 +3438,9 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	return nil
 }
 
+// CacheShortcuts calls cacheShortcuts on the remote Binder endpoint.
+//
+// Example: call CacheShortcuts on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) CacheShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -3174,7 +3465,10 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, "request", _cleanupErr)
 		}
@@ -3232,7 +3526,10 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, "reply", _cleanupErr)
 			}
@@ -3252,6 +3549,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	return nil
 }
 
+// UncacheShortcuts calls uncacheShortcuts on the remote Binder endpoint.
+//
+// Example: call UncacheShortcuts on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) UncacheShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -3276,7 +3576,10 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, "request", _cleanupErr)
 		}
@@ -3334,7 +3637,10 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, "reply", _cleanupErr)
 			}
@@ -3354,6 +3660,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	return nil
 }
 
+// GetShortcutIconUri calls getShortcutIconUri on the remote Binder endpoint.
+//
+// Example: call GetShortcutIconUri on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetShortcutIconUri(
 	ctx context.Context,
 	packageName string,
@@ -3376,7 +3685,10 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, "request", _cleanupErr)
 		}
@@ -3411,7 +3723,10 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, "reply", _cleanupErr)
 			}
@@ -3436,6 +3751,9 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	return _result, nil
 }
 
+// GetActivityOverrides calls getActivityOverrides on the remote Binder endpoint.
+//
+// Example: call GetActivityOverrides on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetActivityOverrides(
 	ctx context.Context,
 ) (_result map[string]LauncherActivityInfoInternal, _err error) {
@@ -3456,7 +3774,10 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, "request", _cleanupErr)
 		}
@@ -3485,7 +3806,10 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, "reply", _cleanupErr)
 			}
@@ -3529,6 +3853,9 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	return _result, nil
 }
 
+// RegisterDumpCallback calls registerDumpCallback on the remote Binder endpoint.
+//
+// Example: call RegisterDumpCallback on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) RegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
@@ -3548,7 +3875,10 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, "request", _cleanupErr)
 		}
@@ -3579,7 +3909,10 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, "reply", _cleanupErr)
 			}
@@ -3607,6 +3940,9 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	return nil
 }
 
+// UnRegisterDumpCallback calls unRegisterDumpCallback on the remote Binder endpoint.
+//
+// Example: call UnRegisterDumpCallback on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
@@ -3626,7 +3962,10 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, "request", _cleanupErr)
 		}
@@ -3657,7 +3996,10 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, "reply", _cleanupErr)
 			}
@@ -3685,6 +4027,9 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	return nil
 }
 
+// SetArchiveCompatibilityOptions calls setArchiveCompatibilityOptions on the remote Binder endpoint.
+//
+// Example: call SetArchiveCompatibilityOptions on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	ctx context.Context,
 	enableIconOverlay bool,
@@ -3706,7 +4051,10 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, "request", _cleanupErr)
 		}
@@ -3735,7 +4083,10 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, "reply", _cleanupErr)
 			}
@@ -3755,6 +4106,9 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	return nil
 }
 
+// GetUserProfiles calls getUserProfiles on the remote Binder endpoint.
+//
+// Example: call GetUserProfiles on the ILauncherApps service using the caller's context.
 func (p *LauncherAppsProxy) GetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
@@ -3774,7 +4128,10 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, "request", _cleanupErr)
 		}
@@ -3797,7 +4154,10 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, "reply", _cleanupErr)
 			}

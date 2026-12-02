@@ -43,6 +43,9 @@ func (p *AltitudeServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAltitudeService = (*AltitudeServiceProxy)(nil)
 
+// AddMslAltitudeToLocation calls addMslAltitudeToLocation on the remote Binder endpoint.
+//
+// Example: call AddMslAltitudeToLocation on the IAltitudeService service using the caller's context.
 func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	ctx context.Context,
 	request AddMslAltitudeToLocationRequest,
@@ -63,7 +66,10 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	return _result, nil
 }
 
+// GetGeoidHeight calls getGeoidHeight on the remote Binder endpoint.
+//
+// Example: call GetGeoidHeight on the IAltitudeService service using the caller's context.
 func (p *AltitudeServiceProxy) GetGeoidHeight(
 	ctx context.Context,
 	request GetGeoidHeightRequest,
@@ -145,7 +157,10 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, "reply", _cleanupErr)
 			}

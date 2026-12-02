@@ -59,6 +59,9 @@ func (p *ImeTrackerProxy) AsBinder() binder.IBinder {
 
 var _ IImeTracker = (*ImeTrackerProxy)(nil)
 
+// OnStart calls onStart on the remote Binder endpoint.
+//
+// Example: call OnStart on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnStart(
 	ctx context.Context,
 	tag string,
@@ -84,7 +87,10 @@ func (p *ImeTrackerProxy) OnStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, "request", _cleanupErr)
 		}
@@ -125,7 +131,10 @@ func (p *ImeTrackerProxy) OnStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, "reply", _cleanupErr)
 			}
@@ -155,6 +164,9 @@ func (p *ImeTrackerProxy) OnStart(
 	return _result, nil
 }
 
+// OnProgress calls onProgress on the remote Binder endpoint.
+//
+// Example: call OnProgress on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnProgress(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -175,7 +187,10 @@ func (p *ImeTrackerProxy) OnProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, "request", _cleanupErr)
 		}
@@ -209,7 +224,10 @@ func (p *ImeTrackerProxy) OnProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, "reply", _cleanupErr)
 			}
@@ -218,6 +236,9 @@ func (p *ImeTrackerProxy) OnProgress(
 	return _err
 }
 
+// OnFailed calls onFailed on the remote Binder endpoint.
+//
+// Example: call OnFailed on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnFailed(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -239,7 +260,10 @@ func (p *ImeTrackerProxy) OnFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, "request", _cleanupErr)
 		}
@@ -274,7 +298,10 @@ func (p *ImeTrackerProxy) OnFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, "reply", _cleanupErr)
 			}
@@ -283,6 +310,9 @@ func (p *ImeTrackerProxy) OnFailed(
 	return _err
 }
 
+// OnCancelled calls onCancelled on the remote Binder endpoint.
+//
+// Example: call OnCancelled on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnCancelled(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -304,7 +334,10 @@ func (p *ImeTrackerProxy) OnCancelled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *ImeTrackerProxy) OnCancelled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *ImeTrackerProxy) OnCancelled(
 	return _err
 }
 
+// OnShown calls onShown on the remote Binder endpoint.
+//
+// Example: call OnShown on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnShown(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -368,7 +407,10 @@ func (p *ImeTrackerProxy) OnShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, "request", _cleanupErr)
 		}
@@ -400,7 +442,10 @@ func (p *ImeTrackerProxy) OnShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, "reply", _cleanupErr)
 			}
@@ -409,6 +454,9 @@ func (p *ImeTrackerProxy) OnShown(
 	return _err
 }
 
+// OnHidden calls onHidden on the remote Binder endpoint.
+//
+// Example: call OnHidden on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) OnHidden(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -429,7 +477,10 @@ func (p *ImeTrackerProxy) OnHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, "request", _cleanupErr)
 		}
@@ -461,7 +512,10 @@ func (p *ImeTrackerProxy) OnHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, "reply", _cleanupErr)
 			}
@@ -470,6 +524,9 @@ func (p *ImeTrackerProxy) OnHidden(
 	return _err
 }
 
+// HasPendingImeVisibilityRequests calls hasPendingImeVisibilityRequests on the remote Binder endpoint.
+//
+// Example: call HasPendingImeVisibilityRequests on the IImeTracker service using the caller's context.
 func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -489,7 +546,10 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, "request", _cleanupErr)
 		}
@@ -512,7 +572,10 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, "reply", _cleanupErr)
 			}

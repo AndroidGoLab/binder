@@ -57,6 +57,9 @@ func (p *AGnssRilProxy) AsBinder() binder.IBinder {
 
 var _ IAGnssRil = (*AGnssRilProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IAGnssRil service using the caller's context.
 func (p *AGnssRilProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssRilCallback,
@@ -76,7 +79,10 @@ func (p *AGnssRilProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *AGnssRilProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *AGnssRilProxy) SetCallback(
 	return nil
 }
 
+// SetRefLocation calls setRefLocation on the remote Binder endpoint.
+//
+// Example: call SetRefLocation on the IAGnssRil service using the caller's context.
 func (p *AGnssRilProxy) SetRefLocation(
 	ctx context.Context,
 	agnssReflocation IAGnssRilAGnssRefLocation,
@@ -155,7 +167,10 @@ func (p *AGnssRilProxy) SetRefLocation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *AGnssRilProxy) SetRefLocation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *AGnssRilProxy) SetRefLocation(
 	return nil
 }
 
+// SetSetId calls setSetId on the remote Binder endpoint.
+//
+// Example: call SetSetId on the IAGnssRil service using the caller's context.
 func (p *AGnssRilProxy) SetSetId(
 	ctx context.Context,
 	type_ IAGnssRilSetIdType,
@@ -228,7 +249,10 @@ func (p *AGnssRilProxy) SetSetId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *AGnssRilProxy) SetSetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *AGnssRilProxy) SetSetId(
 	return nil
 }
 
+// UpdateNetworkState calls updateNetworkState on the remote Binder endpoint.
+//
+// Example: call UpdateNetworkState on the IAGnssRil service using the caller's context.
 func (p *AGnssRilProxy) UpdateNetworkState(
 	ctx context.Context,
 	attributes IAGnssRilNetworkAttributes,
@@ -297,7 +327,10 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, "request", _cleanupErr)
 		}
@@ -329,7 +362,10 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, "reply", _cleanupErr)
 			}
@@ -349,6 +385,9 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	return nil
 }
 
+// InjectNiSuplMessageData calls injectNiSuplMessageData on the remote Binder endpoint.
+//
+// Example: call InjectNiSuplMessageData on the IAGnssRil service using the caller's context.
 func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	ctx context.Context,
 	msgData []byte,
@@ -370,7 +409,10 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, "request", _cleanupErr)
 		}
@@ -407,7 +449,10 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, "reply", _cleanupErr)
 			}

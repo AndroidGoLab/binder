@@ -63,6 +63,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionsRequestCallback = (*InlineSuggestionsRequestCallbackProxy)(nil)
 
+// OnInlineSuggestionsUnsupported calls onInlineSuggestionsUnsupported on the remote Binder endpoint.
+//
+// Example: call OnInlineSuggestionsUnsupported on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	ctx context.Context,
 ) (_err error) {
@@ -82,7 +85,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	return _err
 }
 
+// OnInlineSuggestionsRequest calls onInlineSuggestionsRequest on the remote Binder endpoint.
+//
+// Example: call OnInlineSuggestionsRequest on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	ctx context.Context,
 	request viewInputmethod.InlineSuggestionsRequest,
@@ -134,7 +146,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	return _err
 }
 
+// OnInputMethodStartInput calls onInputMethodStartInput on the remote Binder endpoint.
+//
+// Example: call OnInputMethodStartInput on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	ctx context.Context,
 	imeFieldId autofill.AutofillId,
@@ -203,7 +224,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, "reply", _cleanupErr)
 			}
@@ -244,6 +271,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	return _err
 }
 
+// OnInputMethodShowInputRequested calls onInputMethodShowInputRequested on the remote Binder endpoint.
+//
+// Example: call OnInputMethodShowInputRequested on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	ctx context.Context,
 	requestResult bool,
@@ -264,7 +294,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, "request", _cleanupErr)
 		}
@@ -290,7 +323,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, "reply", _cleanupErr)
 			}
@@ -299,6 +335,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	return _err
 }
 
+// OnInputMethodStartInputView calls onInputMethodStartInputView on the remote Binder endpoint.
+//
+// Example: call OnInputMethodStartInputView on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	ctx context.Context,
 ) (_err error) {
@@ -318,7 +357,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, "request", _cleanupErr)
 		}
@@ -341,7 +383,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, "reply", _cleanupErr)
 			}
@@ -350,6 +395,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	return _err
 }
 
+// OnInputMethodFinishInputView calls onInputMethodFinishInputView on the remote Binder endpoint.
+//
+// Example: call OnInputMethodFinishInputView on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	ctx context.Context,
 ) (_err error) {
@@ -369,7 +417,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, "request", _cleanupErr)
 		}
@@ -392,7 +443,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, "reply", _cleanupErr)
 			}
@@ -401,6 +455,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	return _err
 }
 
+// OnInputMethodFinishInput calls onInputMethodFinishInput on the remote Binder endpoint.
+//
+// Example: call OnInputMethodFinishInput on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	ctx context.Context,
 ) (_err error) {
@@ -420,7 +477,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, "request", _cleanupErr)
 		}
@@ -443,7 +503,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, "reply", _cleanupErr)
 			}
@@ -452,6 +515,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	return _err
 }
 
+// OnInlineSuggestionsSessionInvalidated calls onInlineSuggestionsSessionInvalidated on the remote Binder endpoint.
+//
+// Example: call OnInlineSuggestionsSessionInvalidated on the IInlineSuggestionsRequestCallback service using the caller's context.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvalidated(
 	ctx context.Context,
 ) (_err error) {
@@ -471,7 +537,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvali
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, "request", _cleanupErr)
 		}
@@ -494,7 +563,10 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvali
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, "reply", _cleanupErr)
 			}

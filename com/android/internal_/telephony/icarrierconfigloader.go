@@ -59,6 +59,9 @@ func (p *CarrierConfigLoaderProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 
+// GetConfigForSubId calls getConfigForSubId on the remote Binder endpoint.
+//
+// Example: call GetConfigForSubId on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
@@ -80,7 +83,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	return _result, nil
 }
 
+// GetConfigForSubIdWithFeature calls getConfigForSubIdWithFeature on the remote Binder endpoint.
+//
+// Example: call GetConfigForSubIdWithFeature on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
@@ -160,7 +172,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, "request", _cleanupErr)
 		}
@@ -192,7 +207,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, "reply", _cleanupErr)
 			}
@@ -222,6 +240,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	return _result, nil
 }
 
+// OverrideConfig calls overrideConfig on the remote Binder endpoint.
+//
+// Example: call OverrideConfig on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	ctx context.Context,
 	subId int32,
@@ -244,7 +265,10 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, "request", _cleanupErr)
 		}
@@ -282,7 +306,10 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, "reply", _cleanupErr)
 			}
@@ -302,6 +329,9 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	return nil
 }
 
+// NotifyConfigChangedForSubId calls notifyConfigChangedForSubId on the remote Binder endpoint.
+//
+// Example: call NotifyConfigChangedForSubId on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	ctx context.Context,
 	subId int32,
@@ -322,7 +352,10 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, "request", _cleanupErr)
 		}
@@ -348,7 +381,10 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, "reply", _cleanupErr)
 			}
@@ -368,6 +404,9 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	return nil
 }
 
+// UpdateConfigForPhoneId calls updateConfigForPhoneId on the remote Binder endpoint.
+//
+// Example: call UpdateConfigForPhoneId on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -389,7 +428,10 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, "request", _cleanupErr)
 		}
@@ -418,7 +460,10 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, "reply", _cleanupErr)
 			}
@@ -438,6 +483,9 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	return nil
 }
 
+// GetDefaultCarrierServicePackageName calls getDefaultCarrierServicePackageName on the remote Binder endpoint.
+//
+// Example: call GetDefaultCarrierServicePackageName on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -457,7 +505,10 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, "request", _cleanupErr)
 		}
@@ -480,7 +531,10 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, "reply", _cleanupErr)
 			}
@@ -505,6 +559,9 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	return _result, nil
 }
 
+// GetConfigSubsetForSubIdWithFeature calls getConfigSubsetForSubIdWithFeature on the remote Binder endpoint.
+//
+// Example: call GetConfigSubsetForSubIdWithFeature on the ICarrierConfigLoader service using the caller's context.
 func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
@@ -527,7 +584,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, "request", _cleanupErr)
 		}
@@ -576,7 +636,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, "reply", _cleanupErr)
 			}

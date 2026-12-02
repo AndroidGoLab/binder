@@ -76,6 +76,9 @@ func (p *PersistentDataBlockServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPersistentDataBlockService = (*PersistentDataBlockServiceProxy)(nil)
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) Write(
 	ctx context.Context,
 	data []byte,
@@ -96,7 +99,10 @@ func (p *PersistentDataBlockServiceProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	return _result, nil
 }
 
+// Read calls read on the remote Binder endpoint.
+//
+// Example: call Read on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) Read(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -166,7 +178,10 @@ func (p *PersistentDataBlockServiceProxy) Read(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, "request", _cleanupErr)
 		}
@@ -189,7 +204,10 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, "reply", _cleanupErr)
 			}
@@ -214,6 +232,9 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	return _result, nil
 }
 
+// Wipe calls wipe on the remote Binder endpoint.
+//
+// Example: call Wipe on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) Wipe(
 	ctx context.Context,
 ) (_err error) {
@@ -233,7 +254,10 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 	return nil
 }
 
+// GetDataBlockSize calls getDataBlockSize on the remote Binder endpoint.
+//
+// Example: call GetDataBlockSize on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -295,7 +325,10 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, "request", _cleanupErr)
 		}
@@ -318,7 +351,10 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	return _result, nil
 }
 
+// GetMaximumDataBlockSize calls getMaximumDataBlockSize on the remote Binder endpoint.
+//
+// Example: call GetMaximumDataBlockSize on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -362,7 +401,10 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, "request", _cleanupErr)
 		}
@@ -385,7 +427,10 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, "reply", _cleanupErr)
 			}
@@ -410,6 +455,9 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	return _result, nil
 }
 
+// SetOemUnlockEnabled calls setOemUnlockEnabled on the remote Binder endpoint.
+//
+// Example: call SetOemUnlockEnabled on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -430,7 +478,10 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, "request", _cleanupErr)
 		}
@@ -456,7 +507,10 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, "reply", _cleanupErr)
 			}
@@ -476,6 +530,9 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	return nil
 }
 
+// GetOemUnlockEnabled calls getOemUnlockEnabled on the remote Binder endpoint.
+//
+// Example: call GetOemUnlockEnabled on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -495,7 +552,10 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, "request", _cleanupErr)
 		}
@@ -518,7 +578,10 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, "reply", _cleanupErr)
 			}
@@ -543,6 +606,9 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	return _result, nil
 }
 
+// GetFlashLockState calls getFlashLockState on the remote Binder endpoint.
+//
+// Example: call GetFlashLockState on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -562,7 +628,10 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, "request", _cleanupErr)
 		}
@@ -585,7 +654,10 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, "reply", _cleanupErr)
 			}
@@ -610,6 +682,9 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	return _result, nil
 }
 
+// HasFrpCredentialHandle calls hasFrpCredentialHandle on the remote Binder endpoint.
+//
+// Example: call HasFrpCredentialHandle on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -629,7 +704,10 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, "request", _cleanupErr)
 		}
@@ -652,7 +730,10 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, "reply", _cleanupErr)
 			}
@@ -677,6 +758,9 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	return _result, nil
 }
 
+// GetPersistentDataPackageName calls getPersistentDataPackageName on the remote Binder endpoint.
+//
+// Example: call GetPersistentDataPackageName on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -696,7 +780,10 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, "request", _cleanupErr)
 		}
@@ -719,7 +806,10 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, "reply", _cleanupErr)
 			}
@@ -744,6 +834,9 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	return _result, nil
 }
 
+// IsFactoryResetProtectionActive calls isFactoryResetProtectionActive on the remote Binder endpoint.
+//
+// Example: call IsFactoryResetProtectionActive on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -763,7 +856,10 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, "request", _cleanupErr)
 		}
@@ -786,7 +882,10 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, "reply", _cleanupErr)
 			}
@@ -811,6 +910,9 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	return _result, nil
 }
 
+// DeactivateFactoryResetProtection calls deactivateFactoryResetProtection on the remote Binder endpoint.
+//
+// Example: call DeactivateFactoryResetProtection on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	ctx context.Context,
 	secret []byte,
@@ -831,7 +933,10 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, "request", _cleanupErr)
 		}
@@ -857,7 +962,10 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, "reply", _cleanupErr)
 			}
@@ -882,6 +990,9 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	return _result, nil
 }
 
+// SetFactoryResetProtectionSecret calls setFactoryResetProtectionSecret on the remote Binder endpoint.
+//
+// Example: call SetFactoryResetProtectionSecret on the IPersistentDataBlockService service using the caller's context.
 func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	ctx context.Context,
 	secret []byte,
@@ -902,7 +1013,10 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, "request", _cleanupErr)
 		}
@@ -928,7 +1042,10 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, "reply", _cleanupErr)
 			}

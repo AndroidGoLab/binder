@@ -43,6 +43,9 @@ func (p *IncidentAuthListenerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentAuthListener = (*IncidentAuthListenerProxy)(nil)
 
+// OnReportApproved calls onReportApproved on the remote Binder endpoint.
+//
+// Example: call OnReportApproved on the IIncidentAuthListener service using the caller's context.
 func (p *IncidentAuthListenerProxy) OnReportApproved(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 	return _err
 }
 
+// OnReportDenied calls onReportDenied on the remote Binder endpoint.
+//
+// Example: call OnReportDenied on the IIncidentAuthListener service using the caller's context.
 func (p *IncidentAuthListenerProxy) OnReportDenied(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *IncidentAuthListenerProxy) OnReportDenied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *IncidentAuthListenerProxy) OnReportDenied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, "reply", _cleanupErr)
 			}

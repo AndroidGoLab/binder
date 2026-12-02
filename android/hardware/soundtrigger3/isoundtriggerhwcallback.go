@@ -47,6 +47,9 @@ func (p *SoundTriggerHwCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerHwCallback = (*SoundTriggerHwCallbackProxy)(nil)
 
+// ModelUnloaded calls modelUnloaded on the remote Binder endpoint.
+//
+// Example: call ModelUnloaded on the ISoundTriggerHwCallback service using the caller's context.
 func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	ctx context.Context,
 	model int32,
@@ -67,7 +70,10 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	return nil
 }
 
+// PhraseRecognitionCallback calls phraseRecognitionCallback on the remote Binder endpoint.
+//
+// Example: call PhraseRecognitionCallback on the ISoundTriggerHwCallback service using the caller's context.
 func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	ctx context.Context,
 	model int32,
@@ -134,7 +146,10 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, "reply", _cleanupErr)
 			}
@@ -189,6 +207,9 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	return nil
 }
 
+// RecognitionCallback calls recognitionCallback on the remote Binder endpoint.
+//
+// Example: call RecognitionCallback on the ISoundTriggerHwCallback service using the caller's context.
 func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	ctx context.Context,
 	model int32,
@@ -210,7 +231,10 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, "reply", _cleanupErr)
 			}

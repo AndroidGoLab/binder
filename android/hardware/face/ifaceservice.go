@@ -144,6 +144,9 @@ func (p *FaceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFaceService = (*FaceServiceProxy)(nil)
 
+// CreateTestSession calls createTestSession on the remote Binder endpoint.
+//
+// Example: call CreateTestSession on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -165,7 +168,10 @@ func (p *FaceServiceProxy) CreateTestSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, "request", _cleanupErr)
 		}
@@ -202,7 +208,10 @@ func (p *FaceServiceProxy) CreateTestSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, "reply", _cleanupErr)
 			}
@@ -238,6 +247,9 @@ func (p *FaceServiceProxy) CreateTestSession(
 	return _result, nil
 }
 
+// DumpSensorServiceStateProto calls dumpSensorServiceStateProto on the remote Binder endpoint.
+//
+// Example: call DumpSensorServiceStateProto on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	sensorId int32,
@@ -259,7 +271,10 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceDumpSensorServiceStateProto, "request", _cleanupErr)
 		}
@@ -288,7 +303,10 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceDumpSensorServiceStateProto, "reply", _cleanupErr)
 			}
@@ -313,6 +331,9 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	return _result, nil
 }
 
+// GetSensorPropertiesInternal calls getSensorPropertiesInternal on the remote Binder endpoint.
+//
+// Example: call GetSensorPropertiesInternal on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	ctx context.Context,
 ) (_result []FaceSensorPropertiesInternal, _err error) {
@@ -333,7 +354,10 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetSensorPropertiesInternal, "request", _cleanupErr)
 		}
@@ -359,7 +383,10 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetSensorPropertiesInternal, "reply", _cleanupErr)
 			}
@@ -402,6 +429,9 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	return _result, nil
 }
 
+// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+//
+// Example: call GetSensorProperties on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetSensorProperties(
 	ctx context.Context,
 	sensorId int32,
@@ -423,7 +453,10 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetSensorProperties, "request", _cleanupErr)
 		}
@@ -452,7 +485,10 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetSensorProperties, "reply", _cleanupErr)
 			}
@@ -482,6 +518,9 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	return _result, nil
 }
 
+// Authenticate calls authenticate on the remote Binder endpoint.
+//
+// Example: call Authenticate on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -504,7 +543,10 @@ func (p *FaceServiceProxy) Authenticate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, "request", _cleanupErr)
 		}
@@ -554,7 +596,10 @@ func (p *FaceServiceProxy) Authenticate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, "reply", _cleanupErr)
 			}
@@ -587,6 +632,9 @@ func (p *FaceServiceProxy) Authenticate(
 	return _result, nil
 }
 
+// DetectFace calls detectFace on the remote Binder endpoint.
+//
+// Example: call DetectFace on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) DetectFace(
 	ctx context.Context,
 	token binder.IBinder,
@@ -608,7 +656,10 @@ func (p *FaceServiceProxy) DetectFace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, "request", _cleanupErr)
 		}
@@ -655,7 +706,10 @@ func (p *FaceServiceProxy) DetectFace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, "reply", _cleanupErr)
 			}
@@ -688,6 +742,9 @@ func (p *FaceServiceProxy) DetectFace(
 	return _result, nil
 }
 
+// PrepareForAuthentication calls prepareForAuthentication on the remote Binder endpoint.
+//
+// Example: call PrepareForAuthentication on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) PrepareForAuthentication(
 	ctx context.Context,
 	requireConfirmation bool,
@@ -714,7 +771,10 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, "request", _cleanupErr)
 		}
@@ -776,7 +836,10 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, "reply", _cleanupErr)
 			}
@@ -804,6 +867,9 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 	return nil
 }
 
+// StartPreparedClient calls startPreparedClient on the remote Binder endpoint.
+//
+// Example: call StartPreparedClient on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) StartPreparedClient(
 	ctx context.Context,
 	sensorId int32,
@@ -825,7 +891,10 @@ func (p *FaceServiceProxy) StartPreparedClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceStartPreparedClient, "request", _cleanupErr)
 		}
@@ -854,7 +923,10 @@ func (p *FaceServiceProxy) StartPreparedClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceStartPreparedClient, "reply", _cleanupErr)
 			}
@@ -874,6 +946,9 @@ func (p *FaceServiceProxy) StartPreparedClient(
 	return nil
 }
 
+// CancelAuthentication calls cancelAuthentication on the remote Binder endpoint.
+//
+// Example: call CancelAuthentication on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -895,7 +970,10 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, "request", _cleanupErr)
 		}
@@ -932,7 +1010,10 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, "reply", _cleanupErr)
 			}
@@ -960,6 +1041,9 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	return nil
 }
 
+// CancelFaceDetect calls cancelFaceDetect on the remote Binder endpoint.
+//
+// Example: call CancelFaceDetect on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) CancelFaceDetect(
 	ctx context.Context,
 	token binder.IBinder,
@@ -981,7 +1065,10 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, "request", _cleanupErr)
 		}
@@ -1018,7 +1105,10 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, "reply", _cleanupErr)
 			}
@@ -1046,6 +1136,9 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	return nil
 }
 
+// CancelAuthenticationFromService calls cancelAuthenticationFromService on the remote Binder endpoint.
+//
+// Example: call CancelAuthenticationFromService on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	sensorId int32,
@@ -1068,7 +1161,10 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, "request", _cleanupErr)
 		}
@@ -1108,7 +1204,10 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, "reply", _cleanupErr)
 			}
@@ -1136,6 +1235,9 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	return nil
 }
 
+// Enroll calls enroll on the remote Binder endpoint.
+//
+// Example: call Enroll on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) Enroll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1162,7 +1264,10 @@ func (p *FaceServiceProxy) Enroll(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnroll, "request", _cleanupErr)
 		}
@@ -1247,7 +1352,10 @@ func (p *FaceServiceProxy) Enroll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnroll, "reply", _cleanupErr)
 			}
@@ -1280,6 +1388,9 @@ func (p *FaceServiceProxy) Enroll(
 	return _result, nil
 }
 
+// EnrollRemotely calls enrollRemotely on the remote Binder endpoint.
+//
+// Example: call EnrollRemotely on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) EnrollRemotely(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1303,7 +1414,10 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, "request", _cleanupErr)
 		}
@@ -1367,7 +1481,10 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, "reply", _cleanupErr)
 			}
@@ -1400,6 +1517,9 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	return _result, nil
 }
 
+// CancelEnrollment calls cancelEnrollment on the remote Binder endpoint.
+//
+// Example: call CancelEnrollment on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) CancelEnrollment(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1420,7 +1540,10 @@ func (p *FaceServiceProxy) CancelEnrollment(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, "request", _cleanupErr)
 		}
@@ -1454,7 +1577,10 @@ func (p *FaceServiceProxy) CancelEnrollment(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, "reply", _cleanupErr)
 			}
@@ -1482,6 +1608,9 @@ func (p *FaceServiceProxy) CancelEnrollment(
 	return nil
 }
 
+// Remove calls remove on the remote Binder endpoint.
+//
+// Example: call Remove on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) Remove(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1504,7 +1633,10 @@ func (p *FaceServiceProxy) Remove(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemove, "request", _cleanupErr)
 		}
@@ -1551,7 +1683,10 @@ func (p *FaceServiceProxy) Remove(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemove, "reply", _cleanupErr)
 			}
@@ -1579,6 +1714,9 @@ func (p *FaceServiceProxy) Remove(
 	return nil
 }
 
+// RemoveAll calls removeAll on the remote Binder endpoint.
+//
+// Example: call RemoveAll on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RemoveAll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1600,7 +1738,10 @@ func (p *FaceServiceProxy) RemoveAll(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, "request", _cleanupErr)
 		}
@@ -1644,7 +1785,10 @@ func (p *FaceServiceProxy) RemoveAll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, "reply", _cleanupErr)
 			}
@@ -1672,6 +1816,9 @@ func (p *FaceServiceProxy) RemoveAll(
 	return nil
 }
 
+// GetEnrolledFaces calls getEnrolledFaces on the remote Binder endpoint.
+//
+// Example: call GetEnrolledFaces on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -1693,7 +1840,10 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetEnrolledFaces, "request", _cleanupErr)
 		}
@@ -1725,7 +1875,10 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetEnrolledFaces, "reply", _cleanupErr)
 			}
@@ -1768,6 +1921,9 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	return _result, nil
 }
 
+// IsHardwareDetected calls isHardwareDetected on the remote Binder endpoint.
+//
+// Example: call IsHardwareDetected on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) IsHardwareDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -1789,7 +1945,10 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceIsHardwareDetected, "request", _cleanupErr)
 		}
@@ -1818,7 +1977,10 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceIsHardwareDetected, "reply", _cleanupErr)
 			}
@@ -1843,6 +2005,9 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	return _result, nil
 }
 
+// GenerateChallenge calls generateChallenge on the remote Binder endpoint.
+//
+// Example: call GenerateChallenge on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GenerateChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1865,7 +2030,10 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, "request", _cleanupErr)
 		}
@@ -1912,7 +2080,10 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, "reply", _cleanupErr)
 			}
@@ -1940,6 +2111,9 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	return nil
 }
 
+// RevokeChallenge calls revokeChallenge on the remote Binder endpoint.
+//
+// Example: call RevokeChallenge on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RevokeChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1962,7 +2136,10 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, "request", _cleanupErr)
 		}
@@ -2005,7 +2182,10 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, "reply", _cleanupErr)
 			}
@@ -2033,6 +2213,9 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	return nil
 }
 
+// HasEnrolledFaces calls hasEnrolledFaces on the remote Binder endpoint.
+//
+// Example: call HasEnrolledFaces on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) HasEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -2054,7 +2237,10 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceHasEnrolledFaces, "request", _cleanupErr)
 		}
@@ -2086,7 +2272,10 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceHasEnrolledFaces, "reply", _cleanupErr)
 			}
@@ -2111,6 +2300,9 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	return _result, nil
 }
 
+// GetLockoutModeForUser calls getLockoutModeForUser on the remote Binder endpoint.
+//
+// Example: call GetLockoutModeForUser on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetLockoutModeForUser(
 	ctx context.Context,
 	sensorId int32,
@@ -2132,7 +2324,10 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetLockoutModeForUser, "request", _cleanupErr)
 		}
@@ -2161,7 +2356,10 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetLockoutModeForUser, "reply", _cleanupErr)
 			}
@@ -2186,6 +2384,9 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	return _result, nil
 }
 
+// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+//
+// Example: call InvalidateAuthenticatorId on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2207,7 +2408,10 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, "request", _cleanupErr)
 		}
@@ -2244,7 +2448,10 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, "reply", _cleanupErr)
 			}
@@ -2272,6 +2479,9 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
+// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+//
+// Example: call GetAuthenticatorId on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2293,7 +2503,10 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetAuthenticatorId, "request", _cleanupErr)
 		}
@@ -2322,7 +2535,10 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetAuthenticatorId, "reply", _cleanupErr)
 			}
@@ -2347,6 +2563,9 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	return _result, nil
 }
 
+// ResetLockout calls resetLockout on the remote Binder endpoint.
+//
+// Example: call ResetLockout on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2369,7 +2588,10 @@ func (p *FaceServiceProxy) ResetLockout(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, "request", _cleanupErr)
 		}
@@ -2412,7 +2634,10 @@ func (p *FaceServiceProxy) ResetLockout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, "reply", _cleanupErr)
 			}
@@ -2440,6 +2665,9 @@ func (p *FaceServiceProxy) ResetLockout(
 	return nil
 }
 
+// AddLockoutResetCallback calls addLockoutResetCallback on the remote Binder endpoint.
+//
+// Example: call AddLockoutResetCallback on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) AddLockoutResetCallback(
 	ctx context.Context,
 	callback biometrics.IBiometricServiceLockoutResetCallback,
@@ -2460,7 +2688,10 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, "request", _cleanupErr)
 		}
@@ -2494,7 +2725,10 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, "reply", _cleanupErr)
 			}
@@ -2522,6 +2756,9 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	return nil
 }
 
+// SetFeature calls setFeature on the remote Binder endpoint.
+//
+// Example: call SetFeature on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) SetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2546,7 +2783,10 @@ func (p *FaceServiceProxy) SetFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, "request", _cleanupErr)
 		}
@@ -2599,7 +2839,10 @@ func (p *FaceServiceProxy) SetFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, "reply", _cleanupErr)
 			}
@@ -2627,6 +2870,9 @@ func (p *FaceServiceProxy) SetFeature(
 	return nil
 }
 
+// GetFeature calls getFeature on the remote Binder endpoint.
+//
+// Example: call GetFeature on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) GetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2649,7 +2895,10 @@ func (p *FaceServiceProxy) GetFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, "request", _cleanupErr)
 		}
@@ -2696,7 +2945,10 @@ func (p *FaceServiceProxy) GetFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, "reply", _cleanupErr)
 			}
@@ -2724,6 +2976,9 @@ func (p *FaceServiceProxy) GetFeature(
 	return nil
 }
 
+// RegisterAuthenticators calls registerAuthenticators on the remote Binder endpoint.
+//
+// Example: call RegisterAuthenticators on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []FaceSensorPropertiesInternal,
@@ -2744,7 +2999,10 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticators, "request", _cleanupErr)
 		}
@@ -2790,7 +3048,10 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticators, "reply", _cleanupErr)
 			}
@@ -2810,6 +3071,9 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 	return nil
 }
 
+// RegisterAuthenticatorsLegacy calls registerAuthenticatorsLegacy on the remote Binder endpoint.
+//
+// Example: call RegisterAuthenticatorsLegacy on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	ctx context.Context,
 	faceSensorConfigurations FaceSensorConfigurations,
@@ -2830,7 +3094,10 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticatorsLegacy, "request", _cleanupErr)
 		}
@@ -2862,7 +3129,10 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticatorsLegacy, "reply", _cleanupErr)
 			}
@@ -2882,6 +3152,9 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	return nil
 }
 
+// AddAuthenticatorsRegisteredCallback calls addAuthenticatorsRegisteredCallback on the remote Binder endpoint.
+//
+// Example: call AddAuthenticatorsRegisteredCallback on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	ctx context.Context,
 	callback IFaceAuthenticatorsRegisteredCallback,
@@ -2901,7 +3174,10 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, "request", _cleanupErr)
 		}
@@ -2932,7 +3208,10 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, "reply", _cleanupErr)
 			}
@@ -2960,6 +3239,9 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	return nil
 }
 
+// RegisterAuthenticationStateListener calls registerAuthenticationStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterAuthenticationStateListener on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -2979,7 +3261,10 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, "request", _cleanupErr)
 		}
@@ -3010,7 +3295,10 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, "reply", _cleanupErr)
 			}
@@ -3038,6 +3326,9 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	return nil
 }
 
+// UnregisterAuthenticationStateListener calls unregisterAuthenticationStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterAuthenticationStateListener on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3057,7 +3348,10 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, "request", _cleanupErr)
 		}
@@ -3088,7 +3382,10 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, "reply", _cleanupErr)
 			}
@@ -3116,6 +3413,9 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	return nil
 }
 
+// RegisterBiometricStateListener calls registerBiometricStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterBiometricStateListener on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	ctx context.Context,
 	listener biometrics.IBiometricStateListener,
@@ -3135,7 +3435,10 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, "request", _cleanupErr)
 		}
@@ -3166,7 +3469,10 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, "reply", _cleanupErr)
 			}
@@ -3194,6 +3500,9 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	return nil
 }
 
+// ScheduleWatchdog calls scheduleWatchdog on the remote Binder endpoint.
+//
+// Example: call ScheduleWatchdog on the IFaceService service using the caller's context.
 func (p *FaceServiceProxy) ScheduleWatchdog(
 	ctx context.Context,
 ) (_err error) {
@@ -3213,7 +3522,10 @@ func (p *FaceServiceProxy) ScheduleWatchdog(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceScheduleWatchdog, "request", _cleanupErr)
 		}
@@ -3236,7 +3548,10 @@ func (p *FaceServiceProxy) ScheduleWatchdog(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceScheduleWatchdog, "reply", _cleanupErr)
 			}

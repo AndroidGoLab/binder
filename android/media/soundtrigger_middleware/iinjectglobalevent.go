@@ -46,6 +46,9 @@ func (p *InjectGlobalEventProxy) AsBinder() binder.IBinder {
 
 var _ IInjectGlobalEvent = (*InjectGlobalEventProxy)(nil)
 
+// TriggerRestart calls triggerRestart on the remote Binder endpoint.
+//
+// Example: call TriggerRestart on the IInjectGlobalEvent service using the caller's context.
 func (p *InjectGlobalEventProxy) TriggerRestart(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 	return _err
 }
 
+// SetResourceContention calls setResourceContention on the remote Binder endpoint.
+//
+// Example: call SetResourceContention on the IInjectGlobalEvent service using the caller's context.
 func (p *InjectGlobalEventProxy) SetResourceContention(
 	ctx context.Context,
 	isContended bool,
@@ -117,7 +129,10 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, "request", _cleanupErr)
 		}
@@ -151,7 +166,10 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, "reply", _cleanupErr)
 			}
@@ -160,6 +178,9 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	return _err
 }
 
+// TriggerOnResourcesAvailable calls triggerOnResourcesAvailable on the remote Binder endpoint.
+//
+// Example: call TriggerOnResourcesAvailable on the IInjectGlobalEvent service using the caller's context.
 func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	ctx context.Context,
 ) (_err error) {
@@ -179,7 +200,10 @@ func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, "request", _cleanupErr)
 		}
@@ -202,7 +226,10 @@ func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, "reply", _cleanupErr)
 			}

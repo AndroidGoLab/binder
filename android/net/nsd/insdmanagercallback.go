@@ -91,6 +91,9 @@ func (p *NsdManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INsdManagerCallback = (*NsdManagerCallbackProxy)(nil)
 
+// OnDiscoverServicesStarted calls onDiscoverServicesStarted on the remote Binder endpoint.
+//
+// Example: call OnDiscoverServicesStarted on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	ctx context.Context,
 	listenerKey int32,
@@ -115,7 +118,10 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, "request", _cleanupErr)
 		}
@@ -144,7 +150,10 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	return _err
 }
 
+// OnDiscoverServicesFailed calls onDiscoverServicesFailed on the remote Binder endpoint.
+//
+// Example: call OnDiscoverServicesFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -174,7 +186,10 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, "reply", _cleanupErr)
 			}
@@ -212,6 +230,9 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	return _err
 }
 
+// OnServiceFound calls onServiceFound on the remote Binder endpoint.
+//
+// Example: call OnServiceFound on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceFound(
 	ctx context.Context,
 	listenerKey int32,
@@ -236,7 +257,10 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, "reply", _cleanupErr)
 			}
@@ -274,6 +301,9 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 	return _err
 }
 
+// OnServiceLost calls onServiceLost on the remote Binder endpoint.
+//
+// Example: call OnServiceLost on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceLost(
 	ctx context.Context,
 	listenerKey int32,
@@ -298,7 +328,10 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, "request", _cleanupErr)
 		}
@@ -327,7 +360,10 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, "reply", _cleanupErr)
 			}
@@ -336,6 +372,9 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 	return _err
 }
 
+// OnStopDiscoveryFailed calls onStopDiscoveryFailed on the remote Binder endpoint.
+//
+// Example: call OnStopDiscoveryFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -357,7 +396,10 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, "request", _cleanupErr)
 		}
@@ -386,7 +428,10 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, "reply", _cleanupErr)
 			}
@@ -395,6 +440,9 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	return _err
 }
 
+// OnStopDiscoverySucceeded calls onStopDiscoverySucceeded on the remote Binder endpoint.
+//
+// Example: call OnStopDiscoverySucceeded on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -415,7 +463,10 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, "request", _cleanupErr)
 		}
@@ -441,7 +492,10 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, "reply", _cleanupErr)
 			}
@@ -450,6 +504,9 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	return _err
 }
 
+// OnRegisterServiceFailed calls onRegisterServiceFailed on the remote Binder endpoint.
+//
+// Example: call OnRegisterServiceFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -471,7 +528,10 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, "request", _cleanupErr)
 		}
@@ -500,7 +560,10 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, "reply", _cleanupErr)
 			}
@@ -509,6 +572,9 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	return _err
 }
 
+// OnRegisterServiceSucceeded calls onRegisterServiceSucceeded on the remote Binder endpoint.
+//
+// Example: call OnRegisterServiceSucceeded on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -533,7 +599,10 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, "request", _cleanupErr)
 		}
@@ -562,7 +631,10 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, "reply", _cleanupErr)
 			}
@@ -571,6 +643,9 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	return _err
 }
 
+// OnUnregisterServiceFailed calls onUnregisterServiceFailed on the remote Binder endpoint.
+//
+// Example: call OnUnregisterServiceFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -592,7 +667,10 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, "request", _cleanupErr)
 		}
@@ -621,7 +699,10 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, "reply", _cleanupErr)
 			}
@@ -630,6 +711,9 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	return _err
 }
 
+// OnUnregisterServiceSucceeded calls onUnregisterServiceSucceeded on the remote Binder endpoint.
+//
+// Example: call OnUnregisterServiceSucceeded on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -650,7 +734,10 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, "request", _cleanupErr)
 		}
@@ -676,7 +763,10 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, "reply", _cleanupErr)
 			}
@@ -685,6 +775,9 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	return _err
 }
 
+// OnResolveServiceFailed calls onResolveServiceFailed on the remote Binder endpoint.
+//
+// Example: call OnResolveServiceFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -706,7 +799,10 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, "request", _cleanupErr)
 		}
@@ -735,7 +831,10 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, "reply", _cleanupErr)
 			}
@@ -744,6 +843,9 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	return _err
 }
 
+// OnResolveServiceSucceeded calls onResolveServiceSucceeded on the remote Binder endpoint.
+//
+// Example: call OnResolveServiceSucceeded on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -768,7 +870,10 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, "request", _cleanupErr)
 		}
@@ -797,7 +902,10 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, "reply", _cleanupErr)
 			}
@@ -806,6 +914,9 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	return _err
 }
 
+// OnStopResolutionFailed calls onStopResolutionFailed on the remote Binder endpoint.
+//
+// Example: call OnStopResolutionFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -827,7 +938,10 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, "request", _cleanupErr)
 		}
@@ -856,7 +970,10 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, "reply", _cleanupErr)
 			}
@@ -865,6 +982,9 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	return _err
 }
 
+// OnStopResolutionSucceeded calls onStopResolutionSucceeded on the remote Binder endpoint.
+//
+// Example: call OnStopResolutionSucceeded on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -885,7 +1005,10 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, "request", _cleanupErr)
 		}
@@ -911,7 +1034,10 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, "reply", _cleanupErr)
 			}
@@ -920,6 +1046,9 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	return _err
 }
 
+// OnServiceInfoCallbackRegistrationFailed calls onServiceInfoCallbackRegistrationFailed on the remote Binder endpoint.
+//
+// Example: call OnServiceInfoCallbackRegistrationFailed on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -941,7 +1070,10 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, "request", _cleanupErr)
 		}
@@ -970,7 +1102,10 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, "reply", _cleanupErr)
 			}
@@ -979,6 +1114,9 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	return _err
 }
 
+// OnServiceUpdated calls onServiceUpdated on the remote Binder endpoint.
+//
+// Example: call OnServiceUpdated on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	ctx context.Context,
 	listenerKey int32,
@@ -1003,7 +1141,10 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, "request", _cleanupErr)
 		}
@@ -1032,7 +1173,10 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, "reply", _cleanupErr)
 			}
@@ -1041,6 +1185,9 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	return _err
 }
 
+// OnServiceUpdatedLost calls onServiceUpdatedLost on the remote Binder endpoint.
+//
+// Example: call OnServiceUpdatedLost on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	ctx context.Context,
 	listenerKey int32,
@@ -1061,7 +1208,10 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, "request", _cleanupErr)
 		}
@@ -1087,7 +1237,10 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, "reply", _cleanupErr)
 			}
@@ -1096,6 +1249,9 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	return _err
 }
 
+// OnServiceInfoCallbackUnregistered calls onServiceInfoCallbackUnregistered on the remote Binder endpoint.
+//
+// Example: call OnServiceInfoCallbackUnregistered on the INsdManagerCallback service using the caller's context.
 func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	ctx context.Context,
 	listenerKey int32,
@@ -1116,7 +1272,10 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, "request", _cleanupErr)
 		}
@@ -1142,7 +1301,10 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, "reply", _cleanupErr)
 			}

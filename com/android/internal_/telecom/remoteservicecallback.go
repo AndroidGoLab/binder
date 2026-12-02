@@ -44,6 +44,9 @@ func (p *RemoteServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ RemoteServiceCallback = (*RemoteServiceCallbackProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the RemoteServiceCallback service using the caller's context.
 func (p *RemoteServiceCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
@@ -63,7 +66,10 @@ func (p *RemoteServiceCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorRemoteServiceCallback+"."+MethodRemoteServiceCallbackOnError, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *RemoteServiceCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorRemoteServiceCallback+"."+MethodRemoteServiceCallbackOnError, "reply", _cleanupErr)
 			}
@@ -95,6 +104,9 @@ func (p *RemoteServiceCallbackProxy) OnError(
 	return _err
 }
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the RemoteServiceCallback service using the caller's context.
 func (p *RemoteServiceCallbackProxy) OnResult(
 	ctx context.Context,
 	components []content.ComponentName,
@@ -115,7 +127,10 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorRemoteServiceCallback+"."+MethodRemoteServiceCallbackOnResult, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorRemoteServiceCallback+"."+MethodRemoteServiceCallbackOnResult, "reply", _cleanupErr)
 			}

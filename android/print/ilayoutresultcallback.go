@@ -50,6 +50,9 @@ func (p *LayoutResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILayoutResultCallback = (*LayoutResultCallbackProxy)(nil)
 
+// OnLayoutStarted calls onLayoutStarted on the remote Binder endpoint.
+//
+// Example: call OnLayoutStarted on the ILayoutResultCallback service using the caller's context.
 func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -70,7 +73,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutStarted, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutStarted, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	return _err
 }
 
+// OnLayoutFinished calls onLayoutFinished on the remote Binder endpoint.
+//
+// Example: call OnLayoutFinished on the ILayoutResultCallback service using the caller's context.
 func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	ctx context.Context,
 	info PrintDocumentInfo,
@@ -135,7 +147,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFinished, "request", _cleanupErr)
 		}
@@ -173,7 +188,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFinished, "reply", _cleanupErr)
 			}
@@ -182,6 +200,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	return _err
 }
 
+// OnLayoutFailed calls onLayoutFailed on the remote Binder endpoint.
+//
+// Example: call OnLayoutFailed on the ILayoutResultCallback service using the caller's context.
 func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	ctx context.Context,
 	error_ string,
@@ -202,7 +223,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFailed, "request", _cleanupErr)
 		}
@@ -232,7 +256,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFailed, "reply", _cleanupErr)
 			}
@@ -241,6 +268,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	return _err
 }
 
+// OnLayoutCanceled calls onLayoutCanceled on the remote Binder endpoint.
+//
+// Example: call OnLayoutCanceled on the ILayoutResultCallback service using the caller's context.
 func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 	ctx context.Context,
 	sequence int32,
@@ -261,7 +291,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutCanceled, "request", _cleanupErr)
 		}
@@ -287,7 +320,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutCanceled, "reply", _cleanupErr)
 			}

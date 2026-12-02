@@ -65,6 +65,9 @@ func (p *OffloadProxy) AsBinder() binder.IBinder {
 
 var _ IOffload = (*OffloadProxy)(nil)
 
+// InitOffload calls initOffload on the remote Binder endpoint.
+//
+// Example: call InitOffload on the IOffload service using the caller's context.
 func (p *OffloadProxy) InitOffload(
 	ctx context.Context,
 	fd1 int32,
@@ -86,7 +89,10 @@ func (p *OffloadProxy) InitOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadInitOffload, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *OffloadProxy) InitOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadInitOffload, "reply", _cleanupErr)
 			}
@@ -151,6 +160,9 @@ func (p *OffloadProxy) InitOffload(
 	return nil
 }
 
+// StopOffload calls stopOffload on the remote Binder endpoint.
+//
+// Example: call StopOffload on the IOffload service using the caller's context.
 func (p *OffloadProxy) StopOffload(
 	ctx context.Context,
 ) (_err error) {
@@ -170,7 +182,10 @@ func (p *OffloadProxy) StopOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadStopOffload, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *OffloadProxy) StopOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadStopOffload, "reply", _cleanupErr)
 			}
@@ -213,6 +231,9 @@ func (p *OffloadProxy) StopOffload(
 	return nil
 }
 
+// SetLocalPrefixes calls setLocalPrefixes on the remote Binder endpoint.
+//
+// Example: call SetLocalPrefixes on the IOffload service using the caller's context.
 func (p *OffloadProxy) SetLocalPrefixes(
 	ctx context.Context,
 	prefixes []string,
@@ -233,7 +254,10 @@ func (p *OffloadProxy) SetLocalPrefixes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, "request", _cleanupErr)
 		}
@@ -269,7 +293,10 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	return nil
 }
 
+// GetForwardedStats calls getForwardedStats on the remote Binder endpoint.
+//
+// Example: call GetForwardedStats on the IOffload service using the caller's context.
 func (p *OffloadProxy) GetForwardedStats(
 	ctx context.Context,
 	upstream string,
@@ -309,7 +339,10 @@ func (p *OffloadProxy) GetForwardedStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, "request", _cleanupErr)
 		}
@@ -335,7 +368,10 @@ func (p *OffloadProxy) GetForwardedStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, "reply", _cleanupErr)
 			}
@@ -365,6 +401,9 @@ func (p *OffloadProxy) GetForwardedStats(
 	return _result, nil
 }
 
+// SetDataWarningAndLimit calls setDataWarningAndLimit on the remote Binder endpoint.
+//
+// Example: call SetDataWarningAndLimit on the IOffload service using the caller's context.
 func (p *OffloadProxy) SetDataWarningAndLimit(
 	ctx context.Context,
 	upstream string,
@@ -387,7 +426,10 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, "request", _cleanupErr)
 		}
@@ -419,7 +461,10 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, "reply", _cleanupErr)
 			}
@@ -439,6 +484,9 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 	return nil
 }
 
+// SetUpstreamParameters calls setUpstreamParameters on the remote Binder endpoint.
+//
+// Example: call SetUpstreamParameters on the IOffload service using the caller's context.
 func (p *OffloadProxy) SetUpstreamParameters(
 	ctx context.Context,
 	iface string,
@@ -462,7 +510,10 @@ func (p *OffloadProxy) SetUpstreamParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *OffloadProxy) SetUpstreamParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, "reply", _cleanupErr)
 			}
@@ -527,6 +581,9 @@ func (p *OffloadProxy) SetUpstreamParameters(
 	return nil
 }
 
+// AddDownstream calls addDownstream on the remote Binder endpoint.
+//
+// Example: call AddDownstream on the IOffload service using the caller's context.
 func (p *OffloadProxy) AddDownstream(
 	ctx context.Context,
 	iface string,
@@ -548,7 +605,10 @@ func (p *OffloadProxy) AddDownstream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadAddDownstream, "request", _cleanupErr)
 		}
@@ -577,7 +637,10 @@ func (p *OffloadProxy) AddDownstream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadAddDownstream, "reply", _cleanupErr)
 			}
@@ -597,6 +660,9 @@ func (p *OffloadProxy) AddDownstream(
 	return nil
 }
 
+// RemoveDownstream calls removeDownstream on the remote Binder endpoint.
+//
+// Example: call RemoveDownstream on the IOffload service using the caller's context.
 func (p *OffloadProxy) RemoveDownstream(
 	ctx context.Context,
 	iface string,
@@ -618,7 +684,10 @@ func (p *OffloadProxy) RemoveDownstream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, "request", _cleanupErr)
 		}
@@ -647,7 +716,10 @@ func (p *OffloadProxy) RemoveDownstream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, "reply", _cleanupErr)
 			}

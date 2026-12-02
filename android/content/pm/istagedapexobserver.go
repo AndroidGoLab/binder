@@ -40,6 +40,9 @@ func (p *StagedApexObserverProxy) AsBinder() binder.IBinder {
 
 var _ IStagedApexObserver = (*StagedApexObserverProxy)(nil)
 
+// OnApexStaged calls onApexStaged on the remote Binder endpoint.
+//
+// Example: call OnApexStaged on the IStagedApexObserver service using the caller's context.
 func (p *StagedApexObserverProxy) OnApexStaged(
 	ctx context.Context,
 	event ApexStagedEvent,
@@ -60,7 +63,10 @@ func (p *StagedApexObserverProxy) OnApexStaged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStagedApexObserver+"."+MethodIStagedApexObserverOnApexStaged, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *StagedApexObserverProxy) OnApexStaged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStagedApexObserver+"."+MethodIStagedApexObserverOnApexStaged, "reply", _cleanupErr)
 			}

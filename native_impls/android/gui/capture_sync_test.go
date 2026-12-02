@@ -1,12 +1,16 @@
 package gui
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"log"
 	"testing"
 
 	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/logger"
 	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/facebookincubator/go-belt/tool/logger/implementation/stdlib"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 )
@@ -366,4 +370,79 @@ func (t *captureSyncTransport) ResolveMethod(ctx context.Context, descriptor bin
 		return binder.MethodMetadata{}, err
 	}
 	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+}
+
+func TestLateFailedCaptureReportsStatusWithoutReplacingFrame(t *testing.T) {
+	var logs bytes.Buffer
+	ctx := logger.CtxWithLogger(t.Context(), stdlib.New(log.New(&logs, "", 0), logger.LevelWarning))
+	tr := &captureSyncTransport{receivers: make(chan binder.TransactionReceiver, 1), sent: make(chan struct{}, 1), released: make(chan struct{}, 1)}
+	proxy := NewSurfaceComposerProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
+	op, err := proxy.BeginCaptureDisplayByID(ctx, 1, CaptureArgs{})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, op.Close(context.WithoutCancel(ctx))) })
+	receiver := <-tr.receivers
+	require.NoError(t, sendCaptureFrame(ctx, receiver))
+	require.Empty(t, logs.String())
+
+	p := parcel.New()
+	defer func() { require.NoError(t, p.Recycle()) }()
+	p.WriteInterfaceToken(DescriptorIScreenCaptureListener)
+	p.WriteInt32(1)
+	p.WriteBool(false)
+	p.WriteBool(false)
+	p.WriteInt32(-13)
+	p.WriteBool(false)
+	p.WriteBool(false)
+	p.WriteUint32(0)
+	p.SetPosition(0)
+	reply, err := receiver.OnTransaction(ctx, TransactionIScreenCaptureListenerOnScreenCaptureCompleted, p)
+	require.NoError(t, err)
+	require.Nil(t, reply)
+	require.Contains(t, logs.String(), "capture failed: status -13")
+	frame, err := op.Wait(ctx)
+	require.NoError(t, err)
+	require.NotNil(t, frame)
+	defer closeTestResult(t, frame)
+	require.Equal(t, uint32(42), frame.CapturedDataspace)
+}
+
+type displayMethodDelegate struct{ binder.IBinder }
+
+func (displayMethodDelegate) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISurfaceComposer || method != MethodISurfaceComposerGetPhysicalDisplayIds {
+		return binder.MethodMetadata{}, binder.ErrUnknownMethod
+	}
+	return binder.MethodMetadata{Code: 99}, nil
+}
+
+func (d displayMethodDelegate) ResolveCode(ctx context.Context, descriptor, method string) (binder.TransactionCode, error) {
+	metadata, err := d.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(method))
+	return metadata.Code, err
+}
+
+func TestAndroid14DisplayCodeProjectsNativeMethodResolution(t *testing.T) {
+	t.Parallel()
+	adapter := android14DisplayBinder{IBinder: displayMethodDelegate{}}
+	for method, want := range map[binder.MethodName]binder.TransactionCode{
+		MethodISurfaceComposerGetDisplayState:       TransactionISurfaceComposerGetDisplayState,
+		MethodISurfaceComposerGetPhysicalDisplayIds: 99,
+	} {
+		code, err := adapter.ResolveCode(t.Context(), DescriptorISurfaceComposer, string(method))
+		require.NoError(t, err)
+		metadata, err := adapter.ResolveMethod(t.Context(), DescriptorISurfaceComposer, method)
+		require.NoError(t, err)
+		require.Equal(t, want, metadata.Code)
+		require.Equal(t, metadata.Code, code)
+	}
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	code, err := adapter.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState)
+	require.ErrorIs(t, err, context.Canceled)
+	metadata, err := adapter.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState)
+	require.ErrorIs(t, err, context.Canceled)
+	require.Zero(t, metadata.Code)
+	require.Equal(t, metadata.Code, code)
 }

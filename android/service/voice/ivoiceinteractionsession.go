@@ -72,6 +72,9 @@ func (p *VoiceInteractionSessionProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSession = (*VoiceInteractionSessionProxy)(nil)
 
+// Show calls show on the remote Binder endpoint.
+//
+// Example: call Show on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) Show(
 	ctx context.Context,
 	sessionArgs os.Bundle,
@@ -93,7 +96,10 @@ func (p *VoiceInteractionSessionProxy) Show(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionShow, "request", _cleanupErr)
 		}
@@ -136,7 +142,10 @@ func (p *VoiceInteractionSessionProxy) Show(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionShow, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *VoiceInteractionSessionProxy) Show(
 	return _err
 }
 
+// Hide calls hide on the remote Binder endpoint.
+//
+// Example: call Hide on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) Hide(
 	ctx context.Context,
 ) (_err error) {
@@ -164,7 +176,10 @@ func (p *VoiceInteractionSessionProxy) Hide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHide, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *VoiceInteractionSessionProxy) Hide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHide, "reply", _cleanupErr)
 			}
@@ -196,6 +214,9 @@ func (p *VoiceInteractionSessionProxy) Hide(
 	return _err
 }
 
+// HandleAssist calls handleAssist on the remote Binder endpoint.
+//
+// Example: call HandleAssist on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) HandleAssist(
 	ctx context.Context,
 	taskId int32,
@@ -221,7 +242,10 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleAssist, "request", _cleanupErr)
 		}
@@ -288,7 +312,10 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleAssist, "reply", _cleanupErr)
 			}
@@ -297,6 +324,9 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 	return _err
 }
 
+// HandleScreenshot calls handleScreenshot on the remote Binder endpoint.
+//
+// Example: call HandleScreenshot on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
@@ -320,7 +350,10 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "request", _cleanupErr)
 		}
@@ -346,7 +379,10 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "reply", _cleanupErr)
 			}
@@ -355,6 +391,9 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	return _err
 }
 
+// TaskStarted calls taskStarted on the remote Binder endpoint.
+//
+// Example: call TaskStarted on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) TaskStarted(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -375,7 +414,10 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskStarted, "request", _cleanupErr)
 		}
@@ -411,7 +453,10 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskStarted, "reply", _cleanupErr)
 			}
@@ -420,6 +465,9 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 	return _err
 }
 
+// TaskFinished calls taskFinished on the remote Binder endpoint.
+//
+// Example: call TaskFinished on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) TaskFinished(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -440,7 +488,10 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskFinished, "request", _cleanupErr)
 		}
@@ -476,7 +527,10 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskFinished, "reply", _cleanupErr)
 			}
@@ -485,6 +539,9 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 	return _err
 }
 
+// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+//
+// Example: call CloseSystemDialogs on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	ctx context.Context,
 ) (_err error) {
@@ -504,7 +561,10 @@ func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionCloseSystemDialogs, "request", _cleanupErr)
 		}
@@ -527,7 +587,10 @@ func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionCloseSystemDialogs, "reply", _cleanupErr)
 			}
@@ -536,6 +599,9 @@ func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	return _err
 }
 
+// OnLockscreenShown calls onLockscreenShown on the remote Binder endpoint.
+//
+// Example: call OnLockscreenShown on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	ctx context.Context,
 ) (_err error) {
@@ -555,7 +621,10 @@ func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionOnLockscreenShown, "request", _cleanupErr)
 		}
@@ -578,7 +647,10 @@ func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionOnLockscreenShown, "reply", _cleanupErr)
 			}
@@ -587,6 +659,9 @@ func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	return _err
 }
 
+// Destroy calls destroy on the remote Binder endpoint.
+//
+// Example: call Destroy on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) Destroy(
 	ctx context.Context,
 ) (_err error) {
@@ -606,7 +681,10 @@ func (p *VoiceInteractionSessionProxy) Destroy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionDestroy, "request", _cleanupErr)
 		}
@@ -629,7 +707,10 @@ func (p *VoiceInteractionSessionProxy) Destroy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionDestroy, "reply", _cleanupErr)
 			}
@@ -638,6 +719,9 @@ func (p *VoiceInteractionSessionProxy) Destroy(
 	return _err
 }
 
+// NotifyVisibleActivityInfoChanged calls notifyVisibleActivityInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifyVisibleActivityInfoChanged on the IVoiceInteractionSession service using the caller's context.
 func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 	ctx context.Context,
 	visibleActivityInfo VisibleActivityInfo,
@@ -658,7 +742,10 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, "request", _cleanupErr)
 		}
@@ -694,7 +781,10 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, "reply", _cleanupErr)
 			}

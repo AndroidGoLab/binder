@@ -46,6 +46,9 @@ func (p *CasListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICasListener = (*CasListenerProxy)(nil)
 
+// OnEvent calls onEvent on the remote Binder endpoint.
+//
+// Example: call OnEvent on the ICasListener service using the caller's context.
 func (p *CasListenerProxy) OnEvent(
 	ctx context.Context,
 	event int32,
@@ -68,7 +71,10 @@ func (p *CasListenerProxy) OnEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnEvent, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *CasListenerProxy) OnEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnEvent, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *CasListenerProxy) OnEvent(
 	return nil
 }
 
+// OnSessionEvent calls onSessionEvent on the remote Binder endpoint.
+//
+// Example: call OnSessionEvent on the ICasListener service using the caller's context.
 func (p *CasListenerProxy) OnSessionEvent(
 	ctx context.Context,
 	sessionId []byte,
@@ -151,7 +163,10 @@ func (p *CasListenerProxy) OnSessionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, "request", _cleanupErr)
 		}
@@ -202,7 +217,10 @@ func (p *CasListenerProxy) OnSessionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, "reply", _cleanupErr)
 			}
@@ -222,6 +240,9 @@ func (p *CasListenerProxy) OnSessionEvent(
 	return nil
 }
 
+// OnStatusUpdate calls onStatusUpdate on the remote Binder endpoint.
+//
+// Example: call OnStatusUpdate on the ICasListener service using the caller's context.
 func (p *CasListenerProxy) OnStatusUpdate(
 	ctx context.Context,
 	event StatusEvent,
@@ -243,7 +264,10 @@ func (p *CasListenerProxy) OnStatusUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, "request", _cleanupErr)
 		}
@@ -272,7 +296,10 @@ func (p *CasListenerProxy) OnStatusUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, "reply", _cleanupErr)
 			}

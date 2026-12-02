@@ -53,6 +53,9 @@ func (p *BinaryTransparencyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinaryTransparencyService = (*BinaryTransparencyServiceProxy)(nil)
 
+// GetSignedImageInfo calls getSignedImageInfo on the remote Binder endpoint.
+//
+// Example: call GetSignedImageInfo on the IBinaryTransparencyService service using the caller's context.
 func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -72,7 +75,10 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	return _result, nil
 }
 
+// RecordMeasurementsForAllPackages calls recordMeasurementsForAllPackages on the remote Binder endpoint.
+//
+// Example: call RecordMeasurementsForAllPackages on the IBinaryTransparencyService service using the caller's context.
 func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	ctx context.Context,
 ) (_err error) {
@@ -139,7 +151,10 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, "reply", _cleanupErr)
 			}
@@ -182,6 +200,9 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	return nil
 }
 
+// CollectAllApexInfo calls collectAllApexInfo on the remote Binder endpoint.
+//
+// Example: call CollectAllApexInfo on the IBinaryTransparencyService service using the caller's context.
 func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
@@ -202,7 +223,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, "reply", _cleanupErr)
 			}
@@ -271,6 +298,9 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	return _result, nil
 }
 
+// CollectAllUpdatedPreloadInfo calls collectAllUpdatedPreloadInfo on the remote Binder endpoint.
+//
+// Example: call CollectAllUpdatedPreloadInfo on the IBinaryTransparencyService service using the caller's context.
 func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
@@ -290,7 +320,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, "request", _cleanupErr)
 		}
@@ -323,7 +356,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, "reply", _cleanupErr)
 			}
@@ -374,6 +410,9 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	return _result, nil
 }
 
+// CollectAllSilentInstalledMbaInfo calls collectAllSilentInstalledMbaInfo on the remote Binder endpoint.
+//
+// Example: call CollectAllSilentInstalledMbaInfo on the IBinaryTransparencyService service using the caller's context.
 func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
@@ -393,7 +432,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, "request", _cleanupErr)
 		}
@@ -426,7 +468,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *SurfaceControlViewHostParentProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceControlViewHostParent = (*SurfaceControlViewHostParentProxy)(nil)
 
+// UpdateParams calls updateParams on the remote Binder endpoint.
+//
+// Example: call UpdateParams on the ISurfaceControlViewHostParent service using the caller's context.
 func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	ctx context.Context,
 	childAttrs []WindowManagerLayoutParams,
@@ -63,7 +66,10 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentUpdateParams, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentUpdateParams, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	return _err
 }
 
+// ForwardBackKeyToParent calls forwardBackKeyToParent on the remote Binder endpoint.
+//
+// Example: call ForwardBackKeyToParent on the ISurfaceControlViewHostParent service using the caller's context.
 func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 	ctx context.Context,
 	keyEvent KeyEvent,
@@ -138,7 +150,10 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentForwardBackKeyToParent, "request", _cleanupErr)
 		}
@@ -170,7 +185,10 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentForwardBackKeyToParent, "reply", _cleanupErr)
 			}

@@ -66,6 +66,9 @@ func (p *RingtonePlayerProxy) AsBinder() binder.IBinder {
 
 var _ IRingtonePlayer = (*RingtonePlayerProxy)(nil)
 
+// Play calls play on the remote Binder endpoint.
+//
+// Example: call Play on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) Play(
 	ctx context.Context,
 	token binder.IBinder,
@@ -89,7 +92,10 @@ func (p *RingtonePlayerProxy) Play(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, "request", _cleanupErr)
 		}
@@ -144,7 +150,10 @@ func (p *RingtonePlayerProxy) Play(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *RingtonePlayerProxy) Play(
 	return _err
 }
 
+// PlayWithVolumeShaping calls playWithVolumeShaping on the remote Binder endpoint.
+//
+// Example: call PlayWithVolumeShaping on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	ctx context.Context,
 	token binder.IBinder,
@@ -177,7 +189,10 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, "request", _cleanupErr)
 		}
@@ -249,7 +264,10 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, "reply", _cleanupErr)
 			}
@@ -258,6 +276,9 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	return _err
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) Stop(
 	ctx context.Context,
 	token binder.IBinder,
@@ -277,7 +298,10 @@ func (p *RingtonePlayerProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, "request", _cleanupErr)
 		}
@@ -308,7 +332,10 @@ func (p *RingtonePlayerProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, "reply", _cleanupErr)
 			}
@@ -317,6 +344,9 @@ func (p *RingtonePlayerProxy) Stop(
 	return _err
 }
 
+// IsPlaying calls isPlaying on the remote Binder endpoint.
+//
+// Example: call IsPlaying on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) IsPlaying(
 	ctx context.Context,
 	token binder.IBinder,
@@ -336,7 +366,10 @@ func (p *RingtonePlayerProxy) IsPlaying(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, "request", _cleanupErr)
 		}
@@ -367,7 +400,10 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, "reply", _cleanupErr)
 			}
@@ -400,6 +436,9 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	return _result, nil
 }
 
+// SetPlaybackProperties calls setPlaybackProperties on the remote Binder endpoint.
+//
+// Example: call SetPlaybackProperties on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	ctx context.Context,
 	token binder.IBinder,
@@ -422,7 +461,10 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, "request", _cleanupErr)
 		}
@@ -462,7 +504,10 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, "reply", _cleanupErr)
 			}
@@ -471,6 +516,9 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	return _err
 }
 
+// PlayAsync calls playAsync on the remote Binder endpoint.
+//
+// Example: call PlayAsync on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) PlayAsync(
 	ctx context.Context,
 	uri net.Uri,
@@ -494,7 +542,10 @@ func (p *RingtonePlayerProxy) PlayAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "request", _cleanupErr)
 		}
@@ -551,7 +602,10 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "reply", _cleanupErr)
 			}
@@ -560,6 +614,9 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	return _err
 }
 
+// StopAsync calls stopAsync on the remote Binder endpoint.
+//
+// Example: call StopAsync on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) StopAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -579,7 +636,10 @@ func (p *RingtonePlayerProxy) StopAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, "request", _cleanupErr)
 		}
@@ -602,7 +662,10 @@ func (p *RingtonePlayerProxy) StopAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, "reply", _cleanupErr)
 			}
@@ -611,6 +674,9 @@ func (p *RingtonePlayerProxy) StopAsync(
 	return _err
 }
 
+// GetTitle calls getTitle on the remote Binder endpoint.
+//
+// Example: call GetTitle on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) GetTitle(
 	ctx context.Context,
 	uri net.Uri,
@@ -630,7 +696,10 @@ func (p *RingtonePlayerProxy) GetTitle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "request", _cleanupErr)
 		}
@@ -663,7 +732,10 @@ func (p *RingtonePlayerProxy) GetTitle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "reply", _cleanupErr)
 			}
@@ -696,6 +768,9 @@ func (p *RingtonePlayerProxy) GetTitle(
 	return _result, nil
 }
 
+// OpenRingtone calls openRingtone on the remote Binder endpoint.
+//
+// Example: call OpenRingtone on the IRingtonePlayer service using the caller's context.
 func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,
@@ -715,7 +790,10 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "request", _cleanupErr)
 		}
@@ -748,7 +826,10 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "reply", _cleanupErr)
 			}

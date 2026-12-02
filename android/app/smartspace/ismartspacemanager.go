@@ -55,6 +55,9 @@ func (p *SmartspaceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISmartspaceManager = (*SmartspaceManagerProxy)(nil)
 
+// CreateSmartspaceSession calls createSmartspaceSession on the remote Binder endpoint.
+//
+// Example: call CreateSmartspaceSession on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	ctx context.Context,
 	config SmartspaceConfig,
@@ -76,7 +79,10 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, "request", _cleanupErr)
 		}
@@ -125,7 +131,10 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	return _err
 }
 
+// NotifySmartspaceEvent calls notifySmartspaceEvent on the remote Binder endpoint.
+//
+// Example: call NotifySmartspaceEvent on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -155,7 +167,10 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, "request", _cleanupErr)
 		}
@@ -196,7 +211,10 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, "reply", _cleanupErr)
 			}
@@ -205,6 +223,9 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	return _err
 }
 
+// RequestSmartspaceUpdate calls requestSmartspaceUpdate on the remote Binder endpoint.
+//
+// Example: call RequestSmartspaceUpdate on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -225,7 +246,10 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	return _err
 }
 
+// RegisterSmartspaceUpdates calls registerSmartspaceUpdates on the remote Binder endpoint.
+//
+// Example: call RegisterSmartspaceUpdates on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -286,7 +316,10 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, "request", _cleanupErr)
 		}
@@ -326,7 +359,10 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, "reply", _cleanupErr)
 			}
@@ -335,6 +371,9 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	return _err
 }
 
+// UnregisterSmartspaceUpdates calls unregisterSmartspaceUpdates on the remote Binder endpoint.
+//
+// Example: call UnregisterSmartspaceUpdates on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -355,7 +394,10 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, "request", _cleanupErr)
 		}
@@ -395,7 +437,10 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, "reply", _cleanupErr)
 			}
@@ -404,6 +449,9 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	return _err
 }
 
+// DestroySmartspaceSession calls destroySmartspaceSession on the remote Binder endpoint.
+//
+// Example: call DestroySmartspaceSession on the ISmartspaceManager service using the caller's context.
 func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -424,7 +472,10 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, "request", _cleanupErr)
 		}
@@ -456,7 +507,10 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, "reply", _cleanupErr)
 			}

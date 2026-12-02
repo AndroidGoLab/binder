@@ -52,6 +52,9 @@ func (p *PermissionControllerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionController = (*PermissionControllerProxy)(nil)
 
+// CheckPermission calls checkPermission on the remote Binder endpoint.
+//
+// Example: call CheckPermission on the IPermissionController service using the caller's context.
 func (p *PermissionControllerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -74,7 +77,10 @@ func (p *PermissionControllerProxy) CheckPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerCheckPermission, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *PermissionControllerProxy) CheckPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerCheckPermission, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *PermissionControllerProxy) CheckPermission(
 	return _result, nil
 }
 
+// NoteOp calls noteOp on the remote Binder endpoint.
+//
+// Example: call NoteOp on the IPermissionController service using the caller's context.
 func (p *PermissionControllerProxy) NoteOp(
 	ctx context.Context,
 	op string,
@@ -153,7 +165,10 @@ func (p *PermissionControllerProxy) NoteOp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerNoteOp, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *PermissionControllerProxy) NoteOp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerNoteOp, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *PermissionControllerProxy) NoteOp(
 	return _result, nil
 }
 
+// GetPackagesForUid calls getPackagesForUid on the remote Binder endpoint.
+//
+// Example: call GetPackagesForUid on the IPermissionController service using the caller's context.
 func (p *PermissionControllerProxy) GetPackagesForUid(
 	ctx context.Context,
 	uid int32,
@@ -230,7 +251,10 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPackagesForUid, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPackagesForUid, "reply", _cleanupErr)
 			}
@@ -294,6 +321,9 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 	return _result, nil
 }
 
+// IsRuntimePermission calls isRuntimePermission on the remote Binder endpoint.
+//
+// Example: call IsRuntimePermission on the IPermissionController service using the caller's context.
 func (p *PermissionControllerProxy) IsRuntimePermission(
 	ctx context.Context,
 	permission string,
@@ -314,7 +344,10 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerIsRuntimePermission, "request", _cleanupErr)
 		}
@@ -340,7 +373,10 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerIsRuntimePermission, "reply", _cleanupErr)
 			}
@@ -365,6 +401,9 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 	return _result, nil
 }
 
+// GetPackageUid calls getPackageUid on the remote Binder endpoint.
+//
+// Example: call GetPackageUid on the IPermissionController service using the caller's context.
 func (p *PermissionControllerProxy) GetPackageUid(
 	ctx context.Context,
 	packageName string,
@@ -386,7 +425,10 @@ func (p *PermissionControllerProxy) GetPackageUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPackageUid, "request", _cleanupErr)
 		}
@@ -415,7 +457,10 @@ func (p *PermissionControllerProxy) GetPackageUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPackageUid, "reply", _cleanupErr)
 			}

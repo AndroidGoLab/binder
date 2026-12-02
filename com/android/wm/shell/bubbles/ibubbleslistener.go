@@ -41,6 +41,9 @@ func (p *BubblesListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBubblesListener = (*BubblesListenerProxy)(nil)
 
+// OnBubbleStateChange calls onBubbleStateChange on the remote Binder endpoint.
+//
+// Example: call OnBubbleStateChange on the IBubblesListener service using the caller's context.
 func (p *BubblesListenerProxy) OnBubbleStateChange(
 	ctx context.Context,
 	update os.Bundle,
@@ -60,7 +63,10 @@ func (p *BubblesListenerProxy) OnBubbleStateChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubblesListener+"."+MethodIBubblesListenerOnBubbleStateChange, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *BubblesListenerProxy) OnBubbleStateChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubblesListener+"."+MethodIBubblesListenerOnBubbleStateChange, "reply", _cleanupErr)
 			}

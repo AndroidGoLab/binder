@@ -68,6 +68,9 @@ func (p *RecoverySystemProxy) AsBinder() binder.IBinder {
 
 var _ IRecoverySystem = (*RecoverySystemProxy)(nil)
 
+// AllocateSpaceForUpdate calls allocateSpaceForUpdate on the remote Binder endpoint.
+//
+// Example: call AllocateSpaceForUpdate on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	ctx context.Context,
 	packageFilePath string,
@@ -88,7 +91,10 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	return _result, nil
 }
 
+// Uncrypt calls uncrypt on the remote Binder endpoint.
+//
+// Example: call Uncrypt on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) Uncrypt(
 	ctx context.Context,
 	packageFile string,
@@ -159,7 +171,10 @@ func (p *RecoverySystemProxy) Uncrypt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *RecoverySystemProxy) Uncrypt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, "reply", _cleanupErr)
 			}
@@ -226,6 +244,9 @@ func (p *RecoverySystemProxy) Uncrypt(
 	return _result, nil
 }
 
+// SetupBcb calls setupBcb on the remote Binder endpoint.
+//
+// Example: call SetupBcb on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) SetupBcb(
 	ctx context.Context,
 	command string,
@@ -246,7 +267,10 @@ func (p *RecoverySystemProxy) SetupBcb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, "request", _cleanupErr)
 		}
@@ -272,7 +296,10 @@ func (p *RecoverySystemProxy) SetupBcb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, "reply", _cleanupErr)
 			}
@@ -297,6 +324,9 @@ func (p *RecoverySystemProxy) SetupBcb(
 	return _result, nil
 }
 
+// ClearBcb calls clearBcb on the remote Binder endpoint.
+//
+// Example: call ClearBcb on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) ClearBcb(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -316,7 +346,10 @@ func (p *RecoverySystemProxy) ClearBcb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *RecoverySystemProxy) ClearBcb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, "reply", _cleanupErr)
 			}
@@ -364,6 +400,9 @@ func (p *RecoverySystemProxy) ClearBcb(
 	return _result, nil
 }
 
+// RebootRecoveryWithCommand calls rebootRecoveryWithCommand on the remote Binder endpoint.
+//
+// Example: call RebootRecoveryWithCommand on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	ctx context.Context,
 	command string,
@@ -384,7 +423,10 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, "request", _cleanupErr)
 		}
@@ -410,7 +452,10 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, "reply", _cleanupErr)
 			}
@@ -430,6 +475,9 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	return nil
 }
 
+// RequestLskf calls requestLskf on the remote Binder endpoint.
+//
+// Example: call RequestLskf on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) RequestLskf(
 	ctx context.Context,
 	packageName string,
@@ -450,7 +498,10 @@ func (p *RecoverySystemProxy) RequestLskf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, "request", _cleanupErr)
 		}
@@ -486,7 +537,10 @@ func (p *RecoverySystemProxy) RequestLskf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, "reply", _cleanupErr)
 			}
@@ -519,6 +573,9 @@ func (p *RecoverySystemProxy) RequestLskf(
 	return _result, nil
 }
 
+// ClearLskf calls clearLskf on the remote Binder endpoint.
+//
+// Example: call ClearLskf on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) ClearLskf(
 	ctx context.Context,
 	packageName string,
@@ -539,7 +596,10 @@ func (p *RecoverySystemProxy) ClearLskf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, "request", _cleanupErr)
 		}
@@ -565,7 +625,10 @@ func (p *RecoverySystemProxy) ClearLskf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, "reply", _cleanupErr)
 			}
@@ -590,6 +653,9 @@ func (p *RecoverySystemProxy) ClearLskf(
 	return _result, nil
 }
 
+// IsLskfCaptured calls isLskfCaptured on the remote Binder endpoint.
+//
+// Example: call IsLskfCaptured on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) IsLskfCaptured(
 	ctx context.Context,
 	packageName string,
@@ -610,7 +676,10 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, "request", _cleanupErr)
 		}
@@ -636,7 +705,10 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, "reply", _cleanupErr)
 			}
@@ -661,6 +733,9 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	return _result, nil
 }
 
+// RebootWithLskfAssumeSlotSwitch calls rebootWithLskfAssumeSlotSwitch on the remote Binder endpoint.
+//
+// Example: call RebootWithLskfAssumeSlotSwitch on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	ctx context.Context,
 	packageName string,
@@ -682,7 +757,10 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, "request", _cleanupErr)
 		}
@@ -711,7 +789,10 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, "reply", _cleanupErr)
 			}
@@ -736,6 +817,9 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	return _result, nil
 }
 
+// RebootWithLskf calls rebootWithLskf on the remote Binder endpoint.
+//
+// Example: call RebootWithLskf on the IRecoverySystem service using the caller's context.
 func (p *RecoverySystemProxy) RebootWithLskf(
 	ctx context.Context,
 	packageName string,
@@ -758,7 +842,10 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, "request", _cleanupErr)
 		}
@@ -790,7 +877,10 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, "reply", _cleanupErr)
 			}

@@ -57,6 +57,9 @@ func (p *MbmsStreamingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsStreamingService = (*MbmsStreamingServiceProxy)(nil)
 
+// Initialize calls initialize on the remote Binder endpoint.
+//
+// Example: call Initialize on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsStreamingSessionCallback,
@@ -77,7 +80,10 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, "reply", _cleanupErr)
 			}
@@ -144,6 +153,9 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	return _result, nil
 }
 
+// RequestUpdateStreamingServices calls requestUpdateStreamingServices on the remote Binder endpoint.
+//
+// Example: call RequestUpdateStreamingServices on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	ctx context.Context,
 	subId int32,
@@ -165,7 +177,10 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, "request", _cleanupErr)
 		}
@@ -208,7 +223,10 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, "reply", _cleanupErr)
 			}
@@ -233,6 +251,9 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	return _result, nil
 }
 
+// StartStreaming calls startStreaming on the remote Binder endpoint.
+//
+// Example: call StartStreaming on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) StartStreaming(
 	ctx context.Context,
 	subId int32,
@@ -254,7 +275,10 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, "request", _cleanupErr)
 		}
@@ -291,7 +315,10 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, "reply", _cleanupErr)
 			}
@@ -324,6 +351,9 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	return _result, nil
 }
 
+// GetPlaybackUri calls getPlaybackUri on the remote Binder endpoint.
+//
+// Example: call GetPlaybackUri on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	ctx context.Context,
 	subId int32,
@@ -344,7 +374,10 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, "request", _cleanupErr)
 		}
@@ -374,7 +407,10 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, "reply", _cleanupErr)
 			}
@@ -412,6 +448,9 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	return _result, nil
 }
 
+// StopStreaming calls stopStreaming on the remote Binder endpoint.
+//
+// Example: call StopStreaming on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) StopStreaming(
 	ctx context.Context,
 	subId int32,
@@ -433,7 +472,10 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, "request", _cleanupErr)
 		}
@@ -462,7 +504,10 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, "reply", _cleanupErr)
 			}
@@ -482,6 +527,9 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	return nil
 }
 
+// Dispose calls dispose on the remote Binder endpoint.
+//
+// Example: call Dispose on the IMbmsStreamingService service using the caller's context.
 func (p *MbmsStreamingServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
@@ -502,7 +550,10 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, "request", _cleanupErr)
 		}
@@ -528,7 +579,10 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, "reply", _cleanupErr)
 			}

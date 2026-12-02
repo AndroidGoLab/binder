@@ -64,6 +64,9 @@ func (p *PowerProxy) AsBinder() binder.IBinder {
 
 var _ IPower = (*PowerProxy)(nil)
 
+// SetMode calls setMode on the remote Binder endpoint.
+//
+// Example: call SetMode on the IPower service using the caller's context.
 func (p *PowerProxy) SetMode(
 	ctx context.Context,
 	type_ Mode,
@@ -85,7 +88,10 @@ func (p *PowerProxy) SetMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetMode, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *PowerProxy) SetMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetMode, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *PowerProxy) SetMode(
 	return _err
 }
 
+// IsModeSupported calls isModeSupported on the remote Binder endpoint.
+//
+// Example: call IsModeSupported on the IPower service using the caller's context.
 func (p *PowerProxy) IsModeSupported(
 	ctx context.Context,
 	type_ Mode,
@@ -143,7 +155,10 @@ func (p *PowerProxy) IsModeSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsModeSupported, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *PowerProxy) IsModeSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsModeSupported, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *PowerProxy) IsModeSupported(
 	return _result, nil
 }
 
+// SetBoost calls setBoost on the remote Binder endpoint.
+//
+// Example: call SetBoost on the IPower service using the caller's context.
 func (p *PowerProxy) SetBoost(
 	ctx context.Context,
 	type_ Boost,
@@ -215,7 +236,10 @@ func (p *PowerProxy) SetBoost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetBoost, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *PowerProxy) SetBoost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetBoost, "reply", _cleanupErr)
 			}
@@ -253,6 +280,9 @@ func (p *PowerProxy) SetBoost(
 	return _err
 }
 
+// IsBoostSupported calls isBoostSupported on the remote Binder endpoint.
+//
+// Example: call IsBoostSupported on the IPower service using the caller's context.
 func (p *PowerProxy) IsBoostSupported(
 	ctx context.Context,
 	type_ Boost,
@@ -273,7 +303,10 @@ func (p *PowerProxy) IsBoostSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsBoostSupported, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *PowerProxy) IsBoostSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsBoostSupported, "reply", _cleanupErr)
 			}
@@ -324,6 +360,9 @@ func (p *PowerProxy) IsBoostSupported(
 	return _result, nil
 }
 
+// CreateHintSession calls createHintSession on the remote Binder endpoint.
+//
+// Example: call CreateHintSession on the IPower service using the caller's context.
 func (p *PowerProxy) CreateHintSession(
 	ctx context.Context,
 	tgid int32,
@@ -346,7 +385,10 @@ func (p *PowerProxy) CreateHintSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSession, "request", _cleanupErr)
 		}
@@ -392,7 +434,10 @@ func (p *PowerProxy) CreateHintSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSession, "reply", _cleanupErr)
 			}
@@ -428,6 +473,9 @@ func (p *PowerProxy) CreateHintSession(
 	return _result, nil
 }
 
+// GetHintSessionPreferredRate calls getHintSessionPreferredRate on the remote Binder endpoint.
+//
+// Example: call GetHintSessionPreferredRate on the IPower service using the caller's context.
 func (p *PowerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -447,7 +495,10 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, "request", _cleanupErr)
 		}
@@ -470,7 +521,10 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, "reply", _cleanupErr)
 			}
@@ -495,6 +549,9 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	return _result, nil
 }
 
+// CreateHintSessionWithConfig calls createHintSessionWithConfig on the remote Binder endpoint.
+//
+// Example: call CreateHintSessionWithConfig on the IPower service using the caller's context.
 func (p *PowerProxy) CreateHintSessionWithConfig(
 	ctx context.Context,
 	tgid int32,
@@ -518,7 +575,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, "request", _cleanupErr)
 		}
@@ -568,7 +628,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, "reply", _cleanupErr)
 			}
@@ -634,6 +697,9 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	return _result, _outConfig, nil
 }
 
+// GetSessionChannel calls getSessionChannel on the remote Binder endpoint.
+//
+// Example: call GetSessionChannel on the IPower service using the caller's context.
 func (p *PowerProxy) GetSessionChannel(
 	ctx context.Context,
 	tgid int32,
@@ -655,7 +721,10 @@ func (p *PowerProxy) GetSessionChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetSessionChannel, "request", _cleanupErr)
 		}
@@ -684,7 +753,10 @@ func (p *PowerProxy) GetSessionChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetSessionChannel, "reply", _cleanupErr)
 			}
@@ -714,6 +786,9 @@ func (p *PowerProxy) GetSessionChannel(
 	return _result, nil
 }
 
+// CloseSessionChannel calls closeSessionChannel on the remote Binder endpoint.
+//
+// Example: call CloseSessionChannel on the IPower service using the caller's context.
 func (p *PowerProxy) CloseSessionChannel(
 	ctx context.Context,
 	tgid int32,
@@ -735,7 +810,10 @@ func (p *PowerProxy) CloseSessionChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCloseSessionChannel, "request", _cleanupErr)
 		}
@@ -764,7 +842,10 @@ func (p *PowerProxy) CloseSessionChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCloseSessionChannel, "reply", _cleanupErr)
 			}

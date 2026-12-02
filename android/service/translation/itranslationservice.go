@@ -52,6 +52,9 @@ func (p *TranslationServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationService = (*TranslationServiceProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the ITranslationService service using the caller's context.
 func (p *TranslationServiceProxy) OnConnected(
 	ctx context.Context,
 	callback binder.IBinder,
@@ -71,7 +74,10 @@ func (p *TranslationServiceProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *TranslationServiceProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *TranslationServiceProxy) OnConnected(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the ITranslationService service using the caller's context.
 func (p *TranslationServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -130,7 +142,10 @@ func (p *TranslationServiceProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, "request", _cleanupErr)
 		}
@@ -153,7 +168,10 @@ func (p *TranslationServiceProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, "reply", _cleanupErr)
 			}
@@ -162,6 +180,9 @@ func (p *TranslationServiceProxy) OnDisconnected(
 	return _err
 }
 
+// OnCreateTranslationSession calls onCreateTranslationSession on the remote Binder endpoint.
+//
+// Example: call OnCreateTranslationSession on the ITranslationService service using the caller's context.
 func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	ctx context.Context,
 	translationContext types.TranslationContext,
@@ -183,7 +204,10 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, "reply", _cleanupErr)
 			}
@@ -235,6 +262,9 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	return _err
 }
 
+// OnTranslationCapabilitiesRequest calls onTranslationCapabilitiesRequest on the remote Binder endpoint.
+//
+// Example: call OnTranslationCapabilitiesRequest on the ITranslationService service using the caller's context.
 func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	ctx context.Context,
 	sourceFormat int32,
@@ -256,7 +286,10 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, "request", _cleanupErr)
 		}
@@ -295,7 +328,10 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, "reply", _cleanupErr)
 			}

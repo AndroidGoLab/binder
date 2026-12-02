@@ -43,6 +43,9 @@ func (p *WallpaperManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperManagerCallback = (*WallpaperManagerCallbackProxy)(nil)
 
+// OnWallpaperChanged calls onWallpaperChanged on the remote Binder endpoint.
+//
+// Example: call OnWallpaperChanged on the IWallpaperManagerCallback service using the caller's context.
 func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperManagerCallback+"."+MethodIWallpaperManagerCallbackOnWallpaperChanged, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperManagerCallback+"."+MethodIWallpaperManagerCallbackOnWallpaperChanged, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	return _err
 }
 
+// OnWallpaperColorsChanged calls onWallpaperColorsChanged on the remote Binder endpoint.
+//
+// Example: call OnWallpaperColorsChanged on the IWallpaperManagerCallback service using the caller's context.
 func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors WallpaperColors,
@@ -116,7 +128,10 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperManagerCallback+"."+MethodIWallpaperManagerCallbackOnWallpaperColorsChanged, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperManagerCallback+"."+MethodIWallpaperManagerCallbackOnWallpaperColorsChanged, "reply", _cleanupErr)
 			}

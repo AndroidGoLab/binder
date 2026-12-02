@@ -64,6 +64,9 @@ func (p *DemuxProxy) AsBinder() binder.IBinder {
 
 var _ IDemux = (*DemuxProxy)(nil)
 
+// SetFrontendDataSource calls setFrontendDataSource on the remote Binder endpoint.
+//
+// Example: call SetFrontendDataSource on the IDemux service using the caller's context.
 func (p *DemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontendId int32,
@@ -84,7 +87,10 @@ func (p *DemuxProxy) SetFrontendDataSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	return nil
 }
 
+// OpenFilter calls openFilter on the remote Binder endpoint.
+//
+// Example: call OpenFilter on the IDemux service using the caller's context.
 func (p *DemuxProxy) OpenFilter(
 	ctx context.Context,
 	type_ DemuxFilterType,
@@ -151,7 +163,10 @@ func (p *DemuxProxy) OpenFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenFilter, "request", _cleanupErr)
 		}
@@ -194,7 +209,10 @@ func (p *DemuxProxy) OpenFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenFilter, "reply", _cleanupErr)
 			}
@@ -230,6 +248,9 @@ func (p *DemuxProxy) OpenFilter(
 	return _result, nil
 }
 
+// OpenTimeFilter calls openTimeFilter on the remote Binder endpoint.
+//
+// Example: call OpenTimeFilter on the IDemux service using the caller's context.
 func (p *DemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITimeFilter, _err error) {
@@ -248,7 +269,10 @@ func (p *DemuxProxy) OpenTimeFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, "request", _cleanupErr)
 		}
@@ -272,7 +296,10 @@ func (p *DemuxProxy) OpenTimeFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, "reply", _cleanupErr)
 			}
@@ -308,6 +335,9 @@ func (p *DemuxProxy) OpenTimeFilter(
 	return _result, nil
 }
 
+// GetAvSyncHwId calls getAvSyncHwId on the remote Binder endpoint.
+//
+// Example: call GetAvSyncHwId on the IDemux service using the caller's context.
 func (p *DemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	filter IFilter,
@@ -327,7 +357,10 @@ func (p *DemuxProxy) GetAvSyncHwId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, "request", _cleanupErr)
 		}
@@ -358,7 +391,10 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, "reply", _cleanupErr)
 			}
@@ -391,6 +427,9 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	return _result, nil
 }
 
+// GetAvSyncTime calls getAvSyncTime on the remote Binder endpoint.
+//
+// Example: call GetAvSyncTime on the IDemux service using the caller's context.
 func (p *DemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -411,7 +450,10 @@ func (p *DemuxProxy) GetAvSyncTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, "request", _cleanupErr)
 		}
@@ -437,7 +479,10 @@ func (p *DemuxProxy) GetAvSyncTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, "reply", _cleanupErr)
 			}
@@ -462,6 +507,9 @@ func (p *DemuxProxy) GetAvSyncTime(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IDemux service using the caller's context.
 func (p *DemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -481,7 +529,10 @@ func (p *DemuxProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxClose, "request", _cleanupErr)
 		}
@@ -504,7 +555,10 @@ func (p *DemuxProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxClose, "reply", _cleanupErr)
 			}
@@ -524,6 +578,9 @@ func (p *DemuxProxy) Close(
 	return nil
 }
 
+// OpenDvr calls openDvr on the remote Binder endpoint.
+//
+// Example: call OpenDvr on the IDemux service using the caller's context.
 func (p *DemuxProxy) OpenDvr(
 	ctx context.Context,
 	type_ DvrType,
@@ -545,7 +602,10 @@ func (p *DemuxProxy) OpenDvr(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenDvr, "request", _cleanupErr)
 		}
@@ -582,7 +642,10 @@ func (p *DemuxProxy) OpenDvr(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenDvr, "reply", _cleanupErr)
 			}
@@ -618,6 +681,9 @@ func (p *DemuxProxy) OpenDvr(
 	return _result, nil
 }
 
+// ConnectCiCam calls connectCiCam on the remote Binder endpoint.
+//
+// Example: call ConnectCiCam on the IDemux service using the caller's context.
 func (p *DemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -638,7 +704,10 @@ func (p *DemuxProxy) ConnectCiCam(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxConnectCiCam, "request", _cleanupErr)
 		}
@@ -664,7 +733,10 @@ func (p *DemuxProxy) ConnectCiCam(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxConnectCiCam, "reply", _cleanupErr)
 			}
@@ -684,6 +756,9 @@ func (p *DemuxProxy) ConnectCiCam(
 	return nil
 }
 
+// DisconnectCiCam calls disconnectCiCam on the remote Binder endpoint.
+//
+// Example: call DisconnectCiCam on the IDemux service using the caller's context.
 func (p *DemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {
@@ -703,7 +778,10 @@ func (p *DemuxProxy) DisconnectCiCam(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, "request", _cleanupErr)
 		}
@@ -726,7 +804,10 @@ func (p *DemuxProxy) DisconnectCiCam(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, "reply", _cleanupErr)
 			}

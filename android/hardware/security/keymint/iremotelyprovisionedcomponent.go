@@ -58,6 +58,9 @@ func (p *RemotelyProvisionedComponentProxy) AsBinder() binder.IBinder {
 
 var _ IRemotelyProvisionedComponent = (*RemotelyProvisionedComponentProxy)(nil)
 
+// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+//
+// Example: call GetHardwareInfo on the IRemotelyProvisionedComponent service using the caller's context.
 func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result RpcHardwareInfo, _err error) {
@@ -77,7 +80,10 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	return _result, nil
 }
 
+// GenerateEcdsaP256KeyPair calls generateEcdsaP256KeyPair on the remote Binder endpoint.
+//
+// Example: call GenerateEcdsaP256KeyPair on the IRemotelyProvisionedComponent service using the caller's context.
 func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
@@ -150,7 +162,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, "reply", _cleanupErr)
 			}
@@ -232,6 +250,9 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	return _result, _outMacedPublicKey, nil
 }
 
+// GenerateCertificateRequest calls generateCertificateRequest on the remote Binder endpoint.
+//
+// Example: call GenerateCertificateRequest on the IRemotelyProvisionedComponent service using the caller's context.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	ctx context.Context,
 	testMode bool,
@@ -255,7 +276,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, "request", _cleanupErr)
 		}
@@ -324,7 +348,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, "reply", _cleanupErr)
 			}
@@ -402,6 +429,9 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	return _result, _outDeviceInfo, _outProtectedData, nil
 }
 
+// GenerateCertificateRequestV2 calls generateCertificateRequestV2 on the remote Binder endpoint.
+//
+// Example: call GenerateCertificateRequestV2 on the IRemotelyProvisionedComponent service using the caller's context.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	ctx context.Context,
 	keysToSign []MacedPublicKey,
@@ -423,7 +453,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, "request", _cleanupErr)
 		}
@@ -476,7 +509,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, "reply", _cleanupErr)
 			}

@@ -74,6 +74,9 @@ func (p *TrustAgentServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITrustAgentService = (*TrustAgentServiceProxy)(nil)
 
+// OnUnlockAttempt calls onUnlockAttempt on the remote Binder endpoint.
+//
+// Example: call OnUnlockAttempt on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	ctx context.Context,
 	successful bool,
@@ -94,7 +97,10 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockAttempt, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockAttempt, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	return _err
 }
 
+// OnUserRequestedUnlock calls onUserRequestedUnlock on the remote Binder endpoint.
+//
+// Example: call OnUserRequestedUnlock on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	ctx context.Context,
 	dismissKeyguard bool,
@@ -149,7 +161,10 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserRequestedUnlock, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserRequestedUnlock, "reply", _cleanupErr)
 			}
@@ -184,6 +202,9 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	return _err
 }
 
+// OnUserMayRequestUnlock calls onUserMayRequestUnlock on the remote Binder endpoint.
+//
+// Example: call OnUserMayRequestUnlock on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	ctx context.Context,
 ) (_err error) {
@@ -203,7 +224,10 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserMayRequestUnlock, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserMayRequestUnlock, "reply", _cleanupErr)
 			}
@@ -235,6 +262,9 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	return _err
 }
 
+// OnUnlockLockout calls onUnlockLockout on the remote Binder endpoint.
+//
+// Example: call OnUnlockLockout on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	ctx context.Context,
 	timeoutMs int32,
@@ -255,7 +285,10 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockLockout, "request", _cleanupErr)
 		}
@@ -281,7 +314,10 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockLockout, "reply", _cleanupErr)
 			}
@@ -290,6 +326,9 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	return _err
 }
 
+// OnTrustTimeout calls onTrustTimeout on the remote Binder endpoint.
+//
+// Example: call OnTrustTimeout on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	ctx context.Context,
 ) (_err error) {
@@ -309,7 +348,10 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTrustTimeout, "request", _cleanupErr)
 		}
@@ -332,7 +374,10 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTrustTimeout, "reply", _cleanupErr)
 			}
@@ -341,6 +386,9 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	return _err
 }
 
+// OnDeviceLocked calls onDeviceLocked on the remote Binder endpoint.
+//
+// Example: call OnDeviceLocked on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	ctx context.Context,
 ) (_err error) {
@@ -360,7 +408,10 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceLocked, "request", _cleanupErr)
 		}
@@ -383,7 +434,10 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceLocked, "reply", _cleanupErr)
 			}
@@ -392,6 +446,9 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	return _err
 }
 
+// OnDeviceUnlocked calls onDeviceUnlocked on the remote Binder endpoint.
+//
+// Example: call OnDeviceUnlocked on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	ctx context.Context,
 ) (_err error) {
@@ -411,7 +468,10 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceUnlocked, "request", _cleanupErr)
 		}
@@ -434,7 +494,10 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceUnlocked, "reply", _cleanupErr)
 			}
@@ -443,6 +506,9 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	return _err
 }
 
+// OnConfigure calls onConfigure on the remote Binder endpoint.
+//
+// Example: call OnConfigure on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnConfigure(
 	ctx context.Context,
 	options []os.PersistableBundle,
@@ -463,7 +529,10 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnConfigure, "request", _cleanupErr)
 		}
@@ -517,7 +586,10 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnConfigure, "reply", _cleanupErr)
 			}
@@ -526,6 +598,9 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 	return _err
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) SetCallback(
 	ctx context.Context,
 	callback ITrustAgentServiceCallback,
@@ -545,7 +620,10 @@ func (p *TrustAgentServiceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceSetCallback, "request", _cleanupErr)
 		}
@@ -576,7 +654,10 @@ func (p *TrustAgentServiceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceSetCallback, "reply", _cleanupErr)
 			}
@@ -585,6 +666,9 @@ func (p *TrustAgentServiceProxy) SetCallback(
 	return _err
 }
 
+// OnEscrowTokenAdded calls onEscrowTokenAdded on the remote Binder endpoint.
+//
+// Example: call OnEscrowTokenAdded on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	ctx context.Context,
 	token []byte,
@@ -607,7 +691,10 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenAdded, "request", _cleanupErr)
 		}
@@ -645,7 +732,10 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenAdded, "reply", _cleanupErr)
 			}
@@ -654,6 +744,9 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	return _err
 }
 
+// OnTokenStateReceived calls onTokenStateReceived on the remote Binder endpoint.
+//
+// Example: call OnTokenStateReceived on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	ctx context.Context,
 	handle int64,
@@ -675,7 +768,10 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTokenStateReceived, "request", _cleanupErr)
 		}
@@ -704,7 +800,10 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTokenStateReceived, "reply", _cleanupErr)
 			}
@@ -713,6 +812,9 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	return _err
 }
 
+// OnEscrowTokenRemoved calls onEscrowTokenRemoved on the remote Binder endpoint.
+//
+// Example: call OnEscrowTokenRemoved on the ITrustAgentService service using the caller's context.
 func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,
@@ -734,7 +836,10 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenRemoved, "request", _cleanupErr)
 		}
@@ -763,7 +868,10 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenRemoved, "reply", _cleanupErr)
 			}

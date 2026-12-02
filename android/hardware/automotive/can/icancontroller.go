@@ -49,6 +49,9 @@ func (p *CanControllerProxy) AsBinder() binder.IBinder {
 
 var _ ICanController = (*CanControllerProxy)(nil)
 
+// GetSupportedInterfaceTypes calls getSupportedInterfaceTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedInterfaceTypes on the ICanController service using the caller's context.
 func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	ctx context.Context,
 ) (_result []InterfaceType, _err error) {
@@ -68,7 +71,10 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	return _result, nil
 }
 
+// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+//
+// Example: call GetInterfaceName on the ICanController service using the caller's context.
 func (p *CanControllerProxy) GetInterfaceName(
 	ctx context.Context,
 	busName string,
@@ -150,7 +162,10 @@ func (p *CanControllerProxy) GetInterfaceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetInterfaceName, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *CanControllerProxy) GetInterfaceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetInterfaceName, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *CanControllerProxy) GetInterfaceName(
 	return _result, nil
 }
 
+// UpBus calls upBus on the remote Binder endpoint.
+//
+// Example: call UpBus on the ICanController service using the caller's context.
 func (p *CanControllerProxy) UpBus(
 	ctx context.Context,
 	config BusConfig,
@@ -221,7 +242,10 @@ func (p *CanControllerProxy) UpBus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerUpBus, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *CanControllerProxy) UpBus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerUpBus, "reply", _cleanupErr)
 			}
@@ -278,6 +305,9 @@ func (p *CanControllerProxy) UpBus(
 	return _result, nil
 }
 
+// DownBus calls downBus on the remote Binder endpoint.
+//
+// Example: call DownBus on the ICanController service using the caller's context.
 func (p *CanControllerProxy) DownBus(
 	ctx context.Context,
 	name string,
@@ -298,7 +328,10 @@ func (p *CanControllerProxy) DownBus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerDownBus, "request", _cleanupErr)
 		}
@@ -324,7 +357,10 @@ func (p *CanControllerProxy) DownBus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerDownBus, "reply", _cleanupErr)
 			}

@@ -41,6 +41,9 @@ func (p *SatelliteDatagramCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteDatagramCallback = (*SatelliteDatagramCallbackProxy)(nil)
 
+// OnSatelliteDatagramReceived calls onSatelliteDatagramReceived on the remote Binder endpoint.
+//
+// Example: call OnSatelliteDatagramReceived on the ISatelliteDatagramCallback service using the caller's context.
 func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 	ctx context.Context,
 	datagramId int64,
@@ -63,7 +66,10 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteDatagramCallback+"."+MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteDatagramCallback+"."+MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived, "reply", _cleanupErr)
 			}

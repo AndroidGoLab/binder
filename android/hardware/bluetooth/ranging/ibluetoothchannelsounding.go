@@ -49,6 +49,9 @@ func (p *BluetoothChannelSoundingProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 
+// GetVendorSpecificData calls getVendorSpecificData on the remote Binder endpoint.
+//
+// Example: call GetVendorSpecificData on the IBluetoothChannelSounding service using the caller's context.
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
@@ -68,7 +71,10 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	return _result, nil
 }
 
+// GetSupportedSessionTypes calls getSupportedSessionTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedSessionTypes on the IBluetoothChannelSounding service using the caller's context.
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
 ) (_result []SessionType, _err error) {
@@ -153,7 +165,10 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, "reply", _cleanupErr)
 			}
@@ -215,6 +233,9 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	return _result, nil
 }
 
+// GetMaxSupportedCsSecurityLevel calls getMaxSupportedCsSecurityLevel on the remote Binder endpoint.
+//
+// Example: call GetMaxSupportedCsSecurityLevel on the IBluetoothChannelSounding service using the caller's context.
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
 ) (_result CsSecurityLevel, _err error) {
@@ -234,7 +255,10 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, "reply", _cleanupErr)
 			}
@@ -283,6 +310,9 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	return _result, nil
 }
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the IBluetoothChannelSounding service using the caller's context.
 func (p *BluetoothChannelSoundingProxy) OpenSession(
 	ctx context.Context,
 	params BluetoothChannelSoundingParameters,
@@ -303,7 +333,10 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, "request", _cleanupErr)
 		}
@@ -343,7 +376,10 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, "reply", _cleanupErr)
 			}

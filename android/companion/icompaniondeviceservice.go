@@ -46,6 +46,9 @@ func (p *CompanionDeviceServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICompanionDeviceService = (*CompanionDeviceServiceProxy)(nil)
 
+// OnDeviceAppeared calls onDeviceAppeared on the remote Binder endpoint.
+//
+// Example: call OnDeviceAppeared on the ICompanionDeviceService service using the caller's context.
 func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -66,7 +69,10 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceAppeared, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceAppeared, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	return _err
 }
 
+// OnDeviceDisappeared calls onDeviceDisappeared on the remote Binder endpoint.
+//
+// Example: call OnDeviceDisappeared on the ICompanionDeviceService service using the caller's context.
 func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -127,7 +139,10 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceDisappeared, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceDisappeared, "reply", _cleanupErr)
 			}
@@ -168,6 +186,9 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	return _err
 }
 
+// OnDevicePresenceEvent calls onDevicePresenceEvent on the remote Binder endpoint.
+//
+// Example: call OnDevicePresenceEvent on the ICompanionDeviceService service using the caller's context.
 func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 	ctx context.Context,
 	event DevicePresenceEvent,
@@ -188,7 +209,10 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDevicePresenceEvent, "request", _cleanupErr)
 		}
@@ -220,7 +244,10 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDevicePresenceEvent, "reply", _cleanupErr)
 			}

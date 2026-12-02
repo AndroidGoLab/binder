@@ -114,6 +114,9 @@ func (p *KeyguardServiceProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardService = (*KeyguardServiceProxy)(nil)
 
+// SetOccluded calls setOccluded on the remote Binder endpoint.
+//
+// Example: call SetOccluded on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) SetOccluded(
 	ctx context.Context,
 	isOccluded bool,
@@ -135,7 +138,10 @@ func (p *KeyguardServiceProxy) SetOccluded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, "request", _cleanupErr)
 		}
@@ -164,7 +170,10 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, "reply", _cleanupErr)
 			}
@@ -173,6 +182,9 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	return _err
 }
 
+// AddStateMonitorCallback calls addStateMonitorCallback on the remote Binder endpoint.
+//
+// Example: call AddStateMonitorCallback on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	ctx context.Context,
 	callback IKeyguardStateCallback,
@@ -192,7 +204,10 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, "request", _cleanupErr)
 		}
@@ -223,7 +238,10 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, "reply", _cleanupErr)
 			}
@@ -232,6 +250,9 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	return _err
 }
 
+// VerifyUnlock calls verifyUnlock on the remote Binder endpoint.
+//
+// Example: call VerifyUnlock on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) VerifyUnlock(
 	ctx context.Context,
 	callback IKeyguardExitCallback,
@@ -251,7 +272,10 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, "request", _cleanupErr)
 		}
@@ -282,7 +306,10 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, "reply", _cleanupErr)
 			}
@@ -291,6 +318,9 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	return _err
 }
 
+// Dismiss calls dismiss on the remote Binder endpoint.
+//
+// Example: call Dismiss on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) Dismiss(
 	ctx context.Context,
 	callback IKeyguardDismissCallback,
@@ -311,7 +341,10 @@ func (p *KeyguardServiceProxy) Dismiss(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *KeyguardServiceProxy) Dismiss(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, "reply", _cleanupErr)
 			}
@@ -354,6 +390,9 @@ func (p *KeyguardServiceProxy) Dismiss(
 	return _err
 }
 
+// OnDreamingStarted calls onDreamingStarted on the remote Binder endpoint.
+//
+// Example: call OnDreamingStarted on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnDreamingStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -373,7 +412,10 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, "request", _cleanupErr)
 		}
@@ -396,7 +438,10 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, "reply", _cleanupErr)
 			}
@@ -405,6 +450,9 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 	return _err
 }
 
+// OnDreamingStopped calls onDreamingStopped on the remote Binder endpoint.
+//
+// Example: call OnDreamingStopped on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnDreamingStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -424,7 +472,10 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, "request", _cleanupErr)
 		}
@@ -447,7 +498,10 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, "reply", _cleanupErr)
 			}
@@ -456,6 +510,9 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 	return _err
 }
 
+// OnStartedGoingToSleep calls onStartedGoingToSleep on the remote Binder endpoint.
+//
+// Example: call OnStartedGoingToSleep on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
@@ -476,7 +533,10 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, "request", _cleanupErr)
 		}
@@ -502,7 +562,10 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, "reply", _cleanupErr)
 			}
@@ -511,6 +574,9 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	return _err
 }
 
+// OnFinishedGoingToSleep calls onFinishedGoingToSleep on the remote Binder endpoint.
+//
+// Example: call OnFinishedGoingToSleep on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
@@ -532,7 +598,10 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, "request", _cleanupErr)
 		}
@@ -561,7 +630,10 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, "reply", _cleanupErr)
 			}
@@ -570,6 +642,9 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	return _err
 }
 
+// OnStartedWakingUp calls onStartedWakingUp on the remote Binder endpoint.
+//
+// Example: call OnStartedWakingUp on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	ctx context.Context,
 	pmWakeReason int32,
@@ -591,7 +666,10 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, "request", _cleanupErr)
 		}
@@ -620,7 +698,10 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, "reply", _cleanupErr)
 			}
@@ -629,6 +710,9 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	return _err
 }
 
+// OnFinishedWakingUp calls onFinishedWakingUp on the remote Binder endpoint.
+//
+// Example: call OnFinishedWakingUp on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	ctx context.Context,
 ) (_err error) {
@@ -648,7 +732,10 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, "request", _cleanupErr)
 		}
@@ -671,7 +758,10 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, "reply", _cleanupErr)
 			}
@@ -680,6 +770,9 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	return _err
 }
 
+// OnScreenTurningOn calls onScreenTurningOn on the remote Binder endpoint.
+//
+// Example: call OnScreenTurningOn on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	ctx context.Context,
 	callback IKeyguardDrawnCallback,
@@ -699,7 +792,10 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, "request", _cleanupErr)
 		}
@@ -730,7 +826,10 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, "reply", _cleanupErr)
 			}
@@ -739,6 +838,9 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	return _err
 }
 
+// OnScreenTurnedOn calls onScreenTurnedOn on the remote Binder endpoint.
+//
+// Example: call OnScreenTurnedOn on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	ctx context.Context,
 ) (_err error) {
@@ -758,7 +860,10 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, "request", _cleanupErr)
 		}
@@ -781,7 +886,10 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, "reply", _cleanupErr)
 			}
@@ -790,6 +898,9 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	return _err
 }
 
+// OnScreenTurningOff calls onScreenTurningOff on the remote Binder endpoint.
+//
+// Example: call OnScreenTurningOff on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	ctx context.Context,
 ) (_err error) {
@@ -809,7 +920,10 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, "request", _cleanupErr)
 		}
@@ -832,7 +946,10 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, "reply", _cleanupErr)
 			}
@@ -841,6 +958,9 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	return _err
 }
 
+// OnScreenTurnedOff calls onScreenTurnedOff on the remote Binder endpoint.
+//
+// Example: call OnScreenTurnedOff on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	ctx context.Context,
 ) (_err error) {
@@ -860,7 +980,10 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, "request", _cleanupErr)
 		}
@@ -883,7 +1006,10 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, "reply", _cleanupErr)
 			}
@@ -892,6 +1018,9 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	return _err
 }
 
+// SetKeyguardEnabled calls setKeyguardEnabled on the remote Binder endpoint.
+//
+// Example: call SetKeyguardEnabled on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -912,7 +1041,10 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, "request", _cleanupErr)
 		}
@@ -938,7 +1070,10 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, "reply", _cleanupErr)
 			}
@@ -947,6 +1082,9 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	return _err
 }
 
+// OnSystemReady calls onSystemReady on the remote Binder endpoint.
+//
+// Example: call OnSystemReady on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnSystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -966,7 +1104,10 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, "request", _cleanupErr)
 		}
@@ -989,7 +1130,10 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, "reply", _cleanupErr)
 			}
@@ -998,6 +1142,9 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 	return _err
 }
 
+// DoKeyguardTimeout calls doKeyguardTimeout on the remote Binder endpoint.
+//
+// Example: call DoKeyguardTimeout on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	ctx context.Context,
 	options types.Bundle,
@@ -1017,7 +1164,10 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, "request", _cleanupErr)
 		}
@@ -1050,7 +1200,10 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, "reply", _cleanupErr)
 			}
@@ -1059,6 +1212,9 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	return _err
 }
 
+// SetSwitchingUser calls setSwitchingUser on the remote Binder endpoint.
+//
+// Example: call SetSwitchingUser on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) SetSwitchingUser(
 	ctx context.Context,
 	switching bool,
@@ -1079,7 +1235,10 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, "request", _cleanupErr)
 		}
@@ -1105,7 +1264,10 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, "reply", _cleanupErr)
 			}
@@ -1114,6 +1276,9 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 	return _err
 }
 
+// SetCurrentUser calls setCurrentUser on the remote Binder endpoint.
+//
+// Example: call SetCurrentUser on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) SetCurrentUser(
 	ctx context.Context,
 ) (_err error) {
@@ -1134,7 +1299,10 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, "request", _cleanupErr)
 		}
@@ -1160,7 +1328,10 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, "reply", _cleanupErr)
 			}
@@ -1169,6 +1340,9 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 	return _err
 }
 
+// OnBootCompleted calls onBootCompleted on the remote Binder endpoint.
+//
+// Example: call OnBootCompleted on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnBootCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -1188,7 +1362,10 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, "request", _cleanupErr)
 		}
@@ -1211,7 +1388,10 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, "reply", _cleanupErr)
 			}
@@ -1220,6 +1400,9 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 	return _err
 }
 
+// StartKeyguardExitAnimation calls startKeyguardExitAnimation on the remote Binder endpoint.
+//
+// Example: call StartKeyguardExitAnimation on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	ctx context.Context,
 	startTime int64,
@@ -1241,7 +1424,10 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, "request", _cleanupErr)
 		}
@@ -1270,7 +1456,10 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, "reply", _cleanupErr)
 			}
@@ -1279,6 +1468,9 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	return _err
 }
 
+// OnShortPowerPressedGoHome calls onShortPowerPressedGoHome on the remote Binder endpoint.
+//
+// Example: call OnShortPowerPressedGoHome on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	ctx context.Context,
 ) (_err error) {
@@ -1298,7 +1490,10 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, "request", _cleanupErr)
 		}
@@ -1321,7 +1516,10 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, "reply", _cleanupErr)
 			}
@@ -1330,6 +1528,9 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	return _err
 }
 
+// DismissKeyguardToLaunch calls dismissKeyguardToLaunch on the remote Binder endpoint.
+//
+// Example: call DismissKeyguardToLaunch on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	ctx context.Context,
 	intentToLaunch contentTypes.Intent,
@@ -1349,7 +1550,10 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, "request", _cleanupErr)
 		}
@@ -1382,7 +1586,10 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, "reply", _cleanupErr)
 			}
@@ -1391,6 +1598,9 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	return _err
 }
 
+// OnSystemKeyPressed calls onSystemKeyPressed on the remote Binder endpoint.
+//
+// Example: call OnSystemKeyPressed on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	ctx context.Context,
 	keycode int32,
@@ -1411,7 +1621,10 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, "request", _cleanupErr)
 		}
@@ -1437,7 +1650,10 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, "reply", _cleanupErr)
 			}
@@ -1446,6 +1662,9 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	return _err
 }
 
+// ShowDismissibleKeyguard calls showDismissibleKeyguard on the remote Binder endpoint.
+//
+// Example: call ShowDismissibleKeyguard on the IKeyguardService service using the caller's context.
 func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	ctx context.Context,
 ) (_err error) {
@@ -1465,7 +1684,10 @@ func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, "request", _cleanupErr)
 		}
@@ -1488,7 +1710,10 @@ func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, "reply", _cleanupErr)
 			}

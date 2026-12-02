@@ -118,6 +118,9 @@ func (p *UiModeManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUiModeManager = (*UiModeManagerProxy)(nil)
 
+// AddCallback calls addCallback on the remote Binder endpoint.
+//
+// Example: call AddCallback on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IUiModeManagerCallback,
@@ -137,7 +140,10 @@ func (p *UiModeManagerProxy) AddCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, "request", _cleanupErr)
 		}
@@ -168,7 +174,10 @@ func (p *UiModeManagerProxy) AddCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, "reply", _cleanupErr)
 			}
@@ -196,6 +205,9 @@ func (p *UiModeManagerProxy) AddCallback(
 	return nil
 }
 
+// EnableCarMode calls enableCarMode on the remote Binder endpoint.
+//
+// Example: call EnableCarMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) EnableCarMode(
 	ctx context.Context,
 	flags int32,
@@ -218,7 +230,10 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, "request", _cleanupErr)
 		}
@@ -250,7 +265,10 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, "reply", _cleanupErr)
 			}
@@ -270,6 +288,9 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	return nil
 }
 
+// DisableCarMode calls disableCarMode on the remote Binder endpoint.
+//
+// Example: call DisableCarMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) DisableCarMode(
 	ctx context.Context,
 	flags int32,
@@ -290,7 +311,10 @@ func (p *UiModeManagerProxy) DisableCarMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, "request", _cleanupErr)
 		}
@@ -316,7 +340,10 @@ func (p *UiModeManagerProxy) DisableCarMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, "reply", _cleanupErr)
 			}
@@ -336,6 +363,9 @@ func (p *UiModeManagerProxy) DisableCarMode(
 	return nil
 }
 
+// DisableCarModeByCallingPackage calls disableCarModeByCallingPackage on the remote Binder endpoint.
+//
+// Example: call DisableCarModeByCallingPackage on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	ctx context.Context,
 	flags int32,
@@ -357,7 +387,10 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, "reply", _cleanupErr)
 			}
@@ -406,6 +442,9 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	return nil
 }
 
+// GetCurrentModeType calls getCurrentModeType on the remote Binder endpoint.
+//
+// Example: call GetCurrentModeType on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetCurrentModeType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -425,7 +464,10 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, "request", _cleanupErr)
 		}
@@ -448,7 +490,10 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, "reply", _cleanupErr)
 			}
@@ -473,6 +518,9 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 	return _result, nil
 }
 
+// SetNightMode calls setNightMode on the remote Binder endpoint.
+//
+// Example: call SetNightMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetNightMode(
 	ctx context.Context,
 	mode int32,
@@ -493,7 +541,10 @@ func (p *UiModeManagerProxy) SetNightMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, "request", _cleanupErr)
 		}
@@ -519,7 +570,10 @@ func (p *UiModeManagerProxy) SetNightMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, "reply", _cleanupErr)
 			}
@@ -539,6 +593,9 @@ func (p *UiModeManagerProxy) SetNightMode(
 	return nil
 }
 
+// GetNightMode calls getNightMode on the remote Binder endpoint.
+//
+// Example: call GetNightMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetNightMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -558,7 +615,10 @@ func (p *UiModeManagerProxy) GetNightMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, "request", _cleanupErr)
 		}
@@ -581,7 +641,10 @@ func (p *UiModeManagerProxy) GetNightMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, "reply", _cleanupErr)
 			}
@@ -606,6 +669,9 @@ func (p *UiModeManagerProxy) GetNightMode(
 	return _result, nil
 }
 
+// SetNightModeCustomType calls setNightModeCustomType on the remote Binder endpoint.
+//
+// Example: call SetNightModeCustomType on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetNightModeCustomType(
 	ctx context.Context,
 	nightModeCustomType int32,
@@ -626,7 +692,10 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, "request", _cleanupErr)
 		}
@@ -652,7 +721,10 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, "reply", _cleanupErr)
 			}
@@ -672,6 +744,9 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 	return nil
 }
 
+// GetNightModeCustomType calls getNightModeCustomType on the remote Binder endpoint.
+//
+// Example: call GetNightModeCustomType on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetNightModeCustomType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -691,7 +766,10 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, "request", _cleanupErr)
 		}
@@ -714,7 +792,10 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, "reply", _cleanupErr)
 			}
@@ -739,6 +820,9 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 	return _result, nil
 }
 
+// SetAttentionModeThemeOverlay calls setAttentionModeThemeOverlay on the remote Binder endpoint.
+//
+// Example: call SetAttentionModeThemeOverlay on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	ctx context.Context,
 	attentionModeThemeOverlayType int32,
@@ -759,7 +843,10 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, "request", _cleanupErr)
 		}
@@ -785,7 +872,10 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, "reply", _cleanupErr)
 			}
@@ -805,6 +895,9 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	return nil
 }
 
+// GetAttentionModeThemeOverlay calls getAttentionModeThemeOverlay on the remote Binder endpoint.
+//
+// Example: call GetAttentionModeThemeOverlay on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -824,7 +917,10 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, "request", _cleanupErr)
 		}
@@ -847,7 +943,10 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, "reply", _cleanupErr)
 			}
@@ -872,6 +971,9 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	return _result, nil
 }
 
+// SetApplicationNightMode calls setApplicationNightMode on the remote Binder endpoint.
+//
+// Example: call SetApplicationNightMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetApplicationNightMode(
 	ctx context.Context,
 	mode int32,
@@ -892,7 +994,10 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, "request", _cleanupErr)
 		}
@@ -918,7 +1023,10 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, "reply", _cleanupErr)
 			}
@@ -938,6 +1046,9 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 	return nil
 }
 
+// IsUiModeLocked calls isUiModeLocked on the remote Binder endpoint.
+//
+// Example: call IsUiModeLocked on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) IsUiModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -957,7 +1068,10 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, "request", _cleanupErr)
 		}
@@ -980,7 +1094,10 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, "reply", _cleanupErr)
 			}
@@ -1005,6 +1122,9 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 	return _result, nil
 }
 
+// IsNightModeLocked calls isNightModeLocked on the remote Binder endpoint.
+//
+// Example: call IsNightModeLocked on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) IsNightModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1024,7 +1144,10 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, "request", _cleanupErr)
 		}
@@ -1047,7 +1170,10 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, "reply", _cleanupErr)
 			}
@@ -1072,6 +1198,9 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 	return _result, nil
 }
 
+// SetNightModeActivatedForCustomMode calls setNightModeActivatedForCustomMode on the remote Binder endpoint.
+//
+// Example: call SetNightModeActivatedForCustomMode on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	ctx context.Context,
 	nightModeCustom int32,
@@ -1093,7 +1222,10 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, "request", _cleanupErr)
 		}
@@ -1122,7 +1254,10 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, "reply", _cleanupErr)
 			}
@@ -1147,6 +1282,9 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	return _result, nil
 }
 
+// SetNightModeActivated calls setNightModeActivated on the remote Binder endpoint.
+//
+// Example: call SetNightModeActivated on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetNightModeActivated(
 	ctx context.Context,
 	active bool,
@@ -1167,7 +1305,10 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, "request", _cleanupErr)
 		}
@@ -1193,7 +1334,10 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, "reply", _cleanupErr)
 			}
@@ -1218,6 +1362,9 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 	return _result, nil
 }
 
+// GetCustomNightModeStart calls getCustomNightModeStart on the remote Binder endpoint.
+//
+// Example: call GetCustomNightModeStart on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1237,7 +1384,10 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, "request", _cleanupErr)
 		}
@@ -1260,7 +1410,10 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, "reply", _cleanupErr)
 			}
@@ -1285,6 +1438,9 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	return _result, nil
 }
 
+// SetCustomNightModeStart calls setCustomNightModeStart on the remote Binder endpoint.
+//
+// Example: call SetCustomNightModeStart on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	ctx context.Context,
 	time int64,
@@ -1305,7 +1461,10 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, "request", _cleanupErr)
 		}
@@ -1331,7 +1490,10 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, "reply", _cleanupErr)
 			}
@@ -1351,6 +1513,9 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	return nil
 }
 
+// GetCustomNightModeEnd calls getCustomNightModeEnd on the remote Binder endpoint.
+//
+// Example: call GetCustomNightModeEnd on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1370,7 +1535,10 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, "request", _cleanupErr)
 		}
@@ -1393,7 +1561,10 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, "reply", _cleanupErr)
 			}
@@ -1418,6 +1589,9 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	return _result, nil
 }
 
+// SetCustomNightModeEnd calls setCustomNightModeEnd on the remote Binder endpoint.
+//
+// Example: call SetCustomNightModeEnd on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	ctx context.Context,
 	time int64,
@@ -1438,7 +1612,10 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, "request", _cleanupErr)
 		}
@@ -1464,7 +1641,10 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, "reply", _cleanupErr)
 			}
@@ -1484,6 +1664,9 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	return nil
 }
 
+// RequestProjection calls requestProjection on the remote Binder endpoint.
+//
+// Example: call RequestProjection on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) RequestProjection(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -1505,7 +1688,10 @@ func (p *UiModeManagerProxy) RequestProjection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, "request", _cleanupErr)
 		}
@@ -1542,7 +1728,10 @@ func (p *UiModeManagerProxy) RequestProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, "reply", _cleanupErr)
 			}
@@ -1575,6 +1764,9 @@ func (p *UiModeManagerProxy) RequestProjection(
 	return _result, nil
 }
 
+// ReleaseProjection calls releaseProjection on the remote Binder endpoint.
+//
+// Example: call ReleaseProjection on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) ReleaseProjection(
 	ctx context.Context,
 	projectionType int32,
@@ -1596,7 +1788,10 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, "request", _cleanupErr)
 		}
@@ -1625,7 +1820,10 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, "reply", _cleanupErr)
 			}
@@ -1650,6 +1848,9 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	return _result, nil
 }
 
+// AddOnProjectionStateChangedListener calls addOnProjectionStateChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnProjectionStateChangedListener on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
@@ -1670,7 +1871,10 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, "request", _cleanupErr)
 		}
@@ -1704,7 +1908,10 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, "reply", _cleanupErr)
 			}
@@ -1732,6 +1939,9 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	return nil
 }
 
+// RemoveOnProjectionStateChangedListener calls removeOnProjectionStateChangedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnProjectionStateChangedListener on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
@@ -1751,7 +1961,10 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, "request", _cleanupErr)
 		}
@@ -1782,7 +1995,10 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, "reply", _cleanupErr)
 			}
@@ -1810,6 +2026,9 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	return nil
 }
 
+// GetProjectingPackages calls getProjectingPackages on the remote Binder endpoint.
+//
+// Example: call GetProjectingPackages on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetProjectingPackages(
 	ctx context.Context,
 	projectionType int32,
@@ -1830,7 +2049,10 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, "request", _cleanupErr)
 		}
@@ -1856,7 +2078,10 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, "reply", _cleanupErr)
 			}
@@ -1894,6 +2119,9 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 	return _result, nil
 }
 
+// GetActiveProjectionTypes calls getActiveProjectionTypes on the remote Binder endpoint.
+//
+// Example: call GetActiveProjectionTypes on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1913,7 +2141,10 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, "request", _cleanupErr)
 		}
@@ -1936,7 +2167,10 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, "reply", _cleanupErr)
 			}
@@ -1961,6 +2195,9 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	return _result, nil
 }
 
+// GetContrast calls getContrast on the remote Binder endpoint.
+//
+// Example: call GetContrast on the IUiModeManager service using the caller's context.
 func (p *UiModeManagerProxy) GetContrast(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1980,7 +2217,10 @@ func (p *UiModeManagerProxy) GetContrast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, "request", _cleanupErr)
 		}
@@ -2003,7 +2243,10 @@ func (p *UiModeManagerProxy) GetContrast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, "reply", _cleanupErr)
 			}

@@ -56,6 +56,9 @@ func (p *LauncherUnlockAnimationControllerProxy) AsBinder() binder.IBinder {
 
 var _ ILauncherUnlockAnimationController = (*LauncherUnlockAnimationControllerProxy)(nil)
 
+// PrepareForUnlock calls prepareForUnlock on the remote Binder endpoint.
+//
+// Example: call PrepareForUnlock on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	ctx context.Context,
 	animateSmartspace bool,
@@ -78,7 +81,10 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	return nil
 }
 
+// SetUnlockAmount calls setUnlockAmount on the remote Binder endpoint.
+//
+// Example: call SetUnlockAmount on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	ctx context.Context,
 	amount float32,
@@ -157,7 +169,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	return _err
 }
 
+// PlayUnlockAnimation calls playUnlockAnimation on the remote Binder endpoint.
+//
+// Example: call PlayUnlockAnimation on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	ctx context.Context,
 	unlocked bool,
@@ -217,7 +238,10 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, "request", _cleanupErr)
 		}
@@ -249,7 +273,10 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, "reply", _cleanupErr)
 			}
@@ -258,6 +285,9 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	return _err
 }
 
+// SetSmartspaceSelectedPage calls setSmartspaceSelectedPage on the remote Binder endpoint.
+//
+// Example: call SetSmartspaceSelectedPage on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	ctx context.Context,
 	selectedPage int32,
@@ -278,7 +308,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, "request", _cleanupErr)
 		}
@@ -304,7 +337,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, "reply", _cleanupErr)
 			}
@@ -313,6 +349,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	return _err
 }
 
+// SetSmartspaceVisibility calls setSmartspaceVisibility on the remote Binder endpoint.
+//
+// Example: call SetSmartspaceVisibility on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	ctx context.Context,
 	visibility int32,
@@ -333,7 +372,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, "request", _cleanupErr)
 		}
@@ -359,7 +401,10 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, "reply", _cleanupErr)
 			}
@@ -379,6 +424,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	return nil
 }
 
+// DispatchSmartspaceStateToSysui calls dispatchSmartspaceStateToSysui on the remote Binder endpoint.
+//
+// Example: call DispatchSmartspaceStateToSysui on the ILauncherUnlockAnimationController service using the caller's context.
 func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	ctx context.Context,
 ) (_err error) {
@@ -398,7 +446,10 @@ func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, "request", _cleanupErr)
 		}
@@ -421,7 +472,10 @@ func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, "reply", _cleanupErr)
 			}

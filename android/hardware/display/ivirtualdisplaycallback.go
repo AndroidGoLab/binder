@@ -46,6 +46,9 @@ func (p *VirtualDisplayCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDisplayCallback = (*VirtualDisplayCallbackProxy)(nil)
 
+// OnPaused calls onPaused on the remote Binder endpoint.
+//
+// Example: call OnPaused on the IVirtualDisplayCallback service using the caller's context.
 func (p *VirtualDisplayCallbackProxy) OnPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *VirtualDisplayCallbackProxy) OnPaused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnPaused, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *VirtualDisplayCallbackProxy) OnPaused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnPaused, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *VirtualDisplayCallbackProxy) OnPaused(
 	return _err
 }
 
+// OnResumed calls onResumed on the remote Binder endpoint.
+//
+// Example: call OnResumed on the IVirtualDisplayCallback service using the caller's context.
 func (p *VirtualDisplayCallbackProxy) OnResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -116,7 +128,10 @@ func (p *VirtualDisplayCallbackProxy) OnResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnResumed, "request", _cleanupErr)
 		}
@@ -139,7 +154,10 @@ func (p *VirtualDisplayCallbackProxy) OnResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnResumed, "reply", _cleanupErr)
 			}
@@ -148,6 +166,9 @@ func (p *VirtualDisplayCallbackProxy) OnResumed(
 	return _err
 }
 
+// OnStopped calls onStopped on the remote Binder endpoint.
+//
+// Example: call OnStopped on the IVirtualDisplayCallback service using the caller's context.
 func (p *VirtualDisplayCallbackProxy) OnStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -167,7 +188,10 @@ func (p *VirtualDisplayCallbackProxy) OnStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnStopped, "request", _cleanupErr)
 		}
@@ -190,7 +214,10 @@ func (p *VirtualDisplayCallbackProxy) OnStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnStopped, "reply", _cleanupErr)
 			}

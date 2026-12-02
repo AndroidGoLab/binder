@@ -65,6 +65,9 @@ func (p *TimeZoneDetectorServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 
+// GetCapabilitiesAndConfig calls getCapabilitiesAndConfig on the remote Binder endpoint.
+//
+// Example: call GetCapabilitiesAndConfig on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
@@ -84,7 +87,10 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	return _result, nil
 }
 
+// AddListener calls addListener on the remote Binder endpoint.
+//
+// Example: call AddListener on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -156,7 +168,10 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, "reply", _cleanupErr)
 			}
@@ -215,6 +233,9 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	return nil
 }
 
+// RemoveListener calls removeListener on the remote Binder endpoint.
+//
+// Example: call RemoveListener on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -234,7 +255,10 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, "reply", _cleanupErr)
 			}
@@ -293,6 +320,9 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	return nil
 }
 
+// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdateConfiguration on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	configuration time.TimeZoneConfiguration,
@@ -313,7 +343,10 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, "reply", _cleanupErr)
 			}
@@ -370,6 +406,9 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	return _result, nil
 }
 
+// GetTimeZoneState calls getTimeZoneState on the remote Binder endpoint.
+//
+// Example: call GetTimeZoneState on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
 ) (_result time.TimeZoneState, _err error) {
@@ -389,7 +428,10 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, "request", _cleanupErr)
 		}
@@ -412,7 +454,10 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, "reply", _cleanupErr)
 			}
@@ -442,6 +487,9 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	return _result, nil
 }
 
+// ConfirmTimeZone calls confirmTimeZone on the remote Binder endpoint.
+//
+// Example: call ConfirmTimeZone on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	ctx context.Context,
 	timeZoneId string,
@@ -462,7 +510,10 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, "request", _cleanupErr)
 		}
@@ -488,7 +539,10 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, "reply", _cleanupErr)
 			}
@@ -513,6 +567,9 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	return _result, nil
 }
 
+// SetManualTimeZone calls setManualTimeZone on the remote Binder endpoint.
+//
+// Example: call SetManualTimeZone on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -533,7 +590,10 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, "request", _cleanupErr)
 		}
@@ -565,7 +625,10 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, "reply", _cleanupErr)
 			}
@@ -590,6 +653,9 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	return _result, nil
 }
 
+// SuggestManualTimeZone calls suggestManualTimeZone on the remote Binder endpoint.
+//
+// Example: call SuggestManualTimeZone on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -610,7 +676,10 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, "request", _cleanupErr)
 		}
@@ -642,7 +711,10 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, "reply", _cleanupErr)
 			}
@@ -667,6 +739,9 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	return _result, nil
 }
 
+// SuggestTelephonyTimeZone calls suggestTelephonyTimeZone on the remote Binder endpoint.
+//
+// Example: call SuggestTelephonyTimeZone on the ITimeZoneDetectorService service using the caller's context.
 func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion TelephonyTimeZoneSuggestion,
@@ -687,7 +762,10 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, "request", _cleanupErr)
 		}
@@ -719,7 +797,10 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, "reply", _cleanupErr)
 			}

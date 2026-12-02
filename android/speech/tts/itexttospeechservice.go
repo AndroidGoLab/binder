@@ -84,6 +84,9 @@ func (p *TextToSpeechServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechService = (*TextToSpeechServiceProxy)(nil)
 
+// Speak calls speak on the remote Binder endpoint.
+//
+// Example: call Speak on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) Speak(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -107,7 +110,10 @@ func (p *TextToSpeechServiceProxy) Speak(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, "request", _cleanupErr)
 		}
@@ -156,7 +162,10 @@ func (p *TextToSpeechServiceProxy) Speak(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, "reply", _cleanupErr)
 			}
@@ -189,6 +198,9 @@ func (p *TextToSpeechServiceProxy) Speak(
 	return _result, nil
 }
 
+// SynthesizeToFileDescriptor calls synthesizeToFileDescriptor on the remote Binder endpoint.
+//
+// Example: call SynthesizeToFileDescriptor on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -212,7 +224,10 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, "request", _cleanupErr)
 		}
@@ -261,7 +276,10 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, "reply", _cleanupErr)
 			}
@@ -294,6 +312,9 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	return _result, nil
 }
 
+// PlayAudio calls playAudio on the remote Binder endpoint.
+//
+// Example: call PlayAudio on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) PlayAudio(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -317,7 +338,10 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, "request", _cleanupErr)
 		}
@@ -372,7 +396,10 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, "reply", _cleanupErr)
 			}
@@ -405,6 +432,9 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	return _result, nil
 }
 
+// PlaySilence calls playSilence on the remote Binder endpoint.
+//
+// Example: call PlaySilence on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) PlaySilence(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -427,7 +457,10 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, "request", _cleanupErr)
 		}
@@ -467,7 +500,10 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, "reply", _cleanupErr)
 			}
@@ -500,6 +536,9 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	return _result, nil
 }
 
+// IsSpeaking calls isSpeaking on the remote Binder endpoint.
+//
+// Example: call IsSpeaking on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) IsSpeaking(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -519,7 +558,10 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, "request", _cleanupErr)
 		}
@@ -542,7 +584,10 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, "reply", _cleanupErr)
 			}
@@ -567,6 +612,9 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	return _result, nil
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) Stop(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -586,7 +634,10 @@ func (p *TextToSpeechServiceProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, "request", _cleanupErr)
 		}
@@ -617,7 +668,10 @@ func (p *TextToSpeechServiceProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, "reply", _cleanupErr)
 			}
@@ -650,6 +704,9 @@ func (p *TextToSpeechServiceProxy) Stop(
 	return _result, nil
 }
 
+// GetLanguage calls getLanguage on the remote Binder endpoint.
+//
+// Example: call GetLanguage on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) GetLanguage(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -669,7 +726,10 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, "request", _cleanupErr)
 		}
@@ -692,7 +752,10 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, "reply", _cleanupErr)
 			}
@@ -730,6 +793,9 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	return _result, nil
 }
 
+// GetClientDefaultLanguage calls getClientDefaultLanguage on the remote Binder endpoint.
+//
+// Example: call GetClientDefaultLanguage on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -749,7 +815,10 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, "request", _cleanupErr)
 		}
@@ -772,7 +841,10 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, "reply", _cleanupErr)
 			}
@@ -810,6 +882,9 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	return _result, nil
 }
 
+// IsLanguageAvailable calls isLanguageAvailable on the remote Binder endpoint.
+//
+// Example: call IsLanguageAvailable on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	ctx context.Context,
 	lang string,
@@ -832,7 +907,10 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, "request", _cleanupErr)
 		}
@@ -864,7 +942,10 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, "reply", _cleanupErr)
 			}
@@ -889,6 +970,9 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	return _result, nil
 }
 
+// GetFeaturesForLanguage calls getFeaturesForLanguage on the remote Binder endpoint.
+//
+// Example: call GetFeaturesForLanguage on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	ctx context.Context,
 	lang string,
@@ -911,7 +995,10 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, "request", _cleanupErr)
 		}
@@ -943,7 +1030,10 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, "reply", _cleanupErr)
 			}
@@ -981,6 +1071,9 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	return _result, nil
 }
 
+// LoadLanguage calls loadLanguage on the remote Binder endpoint.
+//
+// Example: call LoadLanguage on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) LoadLanguage(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1003,7 +1096,10 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, "request", _cleanupErr)
 		}
@@ -1043,7 +1139,10 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, "reply", _cleanupErr)
 			}
@@ -1076,6 +1175,9 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) SetCallback(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1096,7 +1198,10 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, "request", _cleanupErr)
 		}
@@ -1134,7 +1239,10 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, "reply", _cleanupErr)
 			}
@@ -1162,6 +1270,9 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	return nil
 }
 
+// GetVoices calls getVoices on the remote Binder endpoint.
+//
+// Example: call GetVoices on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) GetVoices(
 	ctx context.Context,
 ) (_result []Voice, _err error) {
@@ -1181,7 +1292,10 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, "request", _cleanupErr)
 		}
@@ -1204,7 +1318,10 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, "reply", _cleanupErr)
 			}
@@ -1247,6 +1364,9 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	return _result, nil
 }
 
+// LoadVoice calls loadVoice on the remote Binder endpoint.
+//
+// Example: call LoadVoice on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) LoadVoice(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1267,7 +1387,10 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, "request", _cleanupErr)
 		}
@@ -1301,7 +1424,10 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, "reply", _cleanupErr)
 			}
@@ -1334,6 +1460,9 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	return _result, nil
 }
 
+// GetDefaultVoiceNameFor calls getDefaultVoiceNameFor on the remote Binder endpoint.
+//
+// Example: call GetDefaultVoiceNameFor on the ITextToSpeechService service using the caller's context.
 func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	ctx context.Context,
 	lang string,
@@ -1356,7 +1485,10 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, "request", _cleanupErr)
 		}
@@ -1388,7 +1520,10 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, "reply", _cleanupErr)
 			}

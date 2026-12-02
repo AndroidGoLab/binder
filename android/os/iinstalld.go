@@ -210,6 +210,9 @@ func (p *InstalldProxy) AsBinder() binder.IBinder {
 
 var _ IInstalld = (*InstalldProxy)(nil)
 
+// CreateUserData calls createUserData on the remote Binder endpoint.
+//
+// Example: call CreateUserData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateUserData(
 	ctx context.Context,
 	uuid string,
@@ -233,7 +236,10 @@ func (p *InstalldProxy) CreateUserData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateUserData, "request", _cleanupErr)
 		}
@@ -268,7 +274,10 @@ func (p *InstalldProxy) CreateUserData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateUserData, "reply", _cleanupErr)
 			}
@@ -288,6 +297,9 @@ func (p *InstalldProxy) CreateUserData(
 	return nil
 }
 
+// DestroyUserData calls destroyUserData on the remote Binder endpoint.
+//
+// Example: call DestroyUserData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyUserData(
 	ctx context.Context,
 	uuid string,
@@ -310,7 +322,10 @@ func (p *InstalldProxy) DestroyUserData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyUserData, "request", _cleanupErr)
 		}
@@ -342,7 +357,10 @@ func (p *InstalldProxy) DestroyUserData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyUserData, "reply", _cleanupErr)
 			}
@@ -362,6 +380,9 @@ func (p *InstalldProxy) DestroyUserData(
 	return nil
 }
 
+// SetFirstBoot calls setFirstBoot on the remote Binder endpoint.
+//
+// Example: call SetFirstBoot on the IInstalld service using the caller's context.
 func (p *InstalldProxy) SetFirstBoot(
 	ctx context.Context,
 ) (_err error) {
@@ -381,7 +402,10 @@ func (p *InstalldProxy) SetFirstBoot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSetFirstBoot, "request", _cleanupErr)
 		}
@@ -404,7 +428,10 @@ func (p *InstalldProxy) SetFirstBoot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSetFirstBoot, "reply", _cleanupErr)
 			}
@@ -424,6 +451,9 @@ func (p *InstalldProxy) SetFirstBoot(
 	return nil
 }
 
+// CreateAppData calls createAppData on the remote Binder endpoint.
+//
+// Example: call CreateAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateAppData(
 	ctx context.Context,
 	args CreateAppDataArgs,
@@ -444,7 +474,10 @@ func (p *InstalldProxy) CreateAppData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateAppData, "request", _cleanupErr)
 		}
@@ -476,7 +509,10 @@ func (p *InstalldProxy) CreateAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateAppData, "reply", _cleanupErr)
 			}
@@ -506,6 +542,9 @@ func (p *InstalldProxy) CreateAppData(
 	return _result, nil
 }
 
+// CreateAppDataBatched calls createAppDataBatched on the remote Binder endpoint.
+//
+// Example: call CreateAppDataBatched on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateAppDataBatched(
 	ctx context.Context,
 	args []CreateAppDataArgs,
@@ -526,7 +565,10 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, "request", _cleanupErr)
 		}
@@ -568,7 +610,10 @@ func (p *InstalldProxy) CreateAppDataBatched(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, "reply", _cleanupErr)
 			}
@@ -611,6 +656,9 @@ func (p *InstalldProxy) CreateAppDataBatched(
 	return _result, nil
 }
 
+// ReconcileSdkData calls reconcileSdkData on the remote Binder endpoint.
+//
+// Example: call ReconcileSdkData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) ReconcileSdkData(
 	ctx context.Context,
 	args ReconcileSdkDataArgs,
@@ -631,7 +679,10 @@ func (p *InstalldProxy) ReconcileSdkData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldReconcileSdkData, "request", _cleanupErr)
 		}
@@ -663,7 +714,10 @@ func (p *InstalldProxy) ReconcileSdkData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldReconcileSdkData, "reply", _cleanupErr)
 			}
@@ -683,6 +737,9 @@ func (p *InstalldProxy) ReconcileSdkData(
 	return nil
 }
 
+// RestoreconAppData calls restoreconAppData on the remote Binder endpoint.
+//
+// Example: call RestoreconAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) RestoreconAppData(
 	ctx context.Context,
 	uuid string,
@@ -708,7 +765,10 @@ func (p *InstalldProxy) RestoreconAppData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRestoreconAppData, "request", _cleanupErr)
 		}
@@ -749,7 +809,10 @@ func (p *InstalldProxy) RestoreconAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRestoreconAppData, "reply", _cleanupErr)
 			}
@@ -769,6 +832,9 @@ func (p *InstalldProxy) RestoreconAppData(
 	return nil
 }
 
+// MigrateAppData calls migrateAppData on the remote Binder endpoint.
+//
+// Example: call MigrateAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) MigrateAppData(
 	ctx context.Context,
 	uuid string,
@@ -792,7 +858,10 @@ func (p *InstalldProxy) MigrateAppData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMigrateAppData, "request", _cleanupErr)
 		}
@@ -827,7 +896,10 @@ func (p *InstalldProxy) MigrateAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMigrateAppData, "reply", _cleanupErr)
 			}
@@ -847,6 +919,9 @@ func (p *InstalldProxy) MigrateAppData(
 	return nil
 }
 
+// ClearAppData calls clearAppData on the remote Binder endpoint.
+//
+// Example: call ClearAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) ClearAppData(
 	ctx context.Context,
 	uuid string,
@@ -871,7 +946,10 @@ func (p *InstalldProxy) ClearAppData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldClearAppData, "request", _cleanupErr)
 		}
@@ -909,7 +987,10 @@ func (p *InstalldProxy) ClearAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldClearAppData, "reply", _cleanupErr)
 			}
@@ -929,6 +1010,9 @@ func (p *InstalldProxy) ClearAppData(
 	return nil
 }
 
+// DestroyAppData calls destroyAppData on the remote Binder endpoint.
+//
+// Example: call DestroyAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyAppData(
 	ctx context.Context,
 	uuid string,
@@ -953,7 +1037,10 @@ func (p *InstalldProxy) DestroyAppData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppData, "request", _cleanupErr)
 		}
@@ -991,7 +1078,10 @@ func (p *InstalldProxy) DestroyAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppData, "reply", _cleanupErr)
 			}
@@ -1011,6 +1101,9 @@ func (p *InstalldProxy) DestroyAppData(
 	return nil
 }
 
+// FixupAppData calls fixupAppData on the remote Binder endpoint.
+//
+// Example: call FixupAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) FixupAppData(
 	ctx context.Context,
 	uuid string,
@@ -1032,7 +1125,10 @@ func (p *InstalldProxy) FixupAppData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldFixupAppData, "request", _cleanupErr)
 		}
@@ -1061,7 +1157,10 @@ func (p *InstalldProxy) FixupAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldFixupAppData, "reply", _cleanupErr)
 			}
@@ -1081,6 +1180,9 @@ func (p *InstalldProxy) FixupAppData(
 	return nil
 }
 
+// GetAppSize calls getAppSize on the remote Binder endpoint.
+//
+// Example: call GetAppSize on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetAppSize(
 	ctx context.Context,
 	uuid string,
@@ -1107,7 +1209,10 @@ func (p *InstalldProxy) GetAppSize(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetAppSize, "request", _cleanupErr)
 		}
@@ -1181,7 +1286,10 @@ func (p *InstalldProxy) GetAppSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetAppSize, "reply", _cleanupErr)
 			}
@@ -1219,6 +1327,9 @@ func (p *InstalldProxy) GetAppSize(
 	return _result, nil
 }
 
+// GetUserSize calls getUserSize on the remote Binder endpoint.
+//
+// Example: call GetUserSize on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetUserSize(
 	ctx context.Context,
 	uuid string,
@@ -1242,7 +1353,10 @@ func (p *InstalldProxy) GetUserSize(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetUserSize, "request", _cleanupErr)
 		}
@@ -1287,7 +1401,10 @@ func (p *InstalldProxy) GetUserSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetUserSize, "reply", _cleanupErr)
 			}
@@ -1325,6 +1442,9 @@ func (p *InstalldProxy) GetUserSize(
 	return _result, nil
 }
 
+// GetExternalSize calls getExternalSize on the remote Binder endpoint.
+//
+// Example: call GetExternalSize on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetExternalSize(
 	ctx context.Context,
 	uuid string,
@@ -1348,7 +1468,10 @@ func (p *InstalldProxy) GetExternalSize(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, "request", _cleanupErr)
 		}
@@ -1393,7 +1516,10 @@ func (p *InstalldProxy) GetExternalSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, "reply", _cleanupErr)
 			}
@@ -1431,6 +1557,9 @@ func (p *InstalldProxy) GetExternalSize(
 	return _result, nil
 }
 
+// GetAppCrates calls getAppCrates on the remote Binder endpoint.
+//
+// Example: call GetAppCrates on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetAppCrates(
 	ctx context.Context,
 	uuid string,
@@ -1453,7 +1582,10 @@ func (p *InstalldProxy) GetAppCrates(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, "request", _cleanupErr)
 		}
@@ -1495,7 +1627,10 @@ func (p *InstalldProxy) GetAppCrates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, "reply", _cleanupErr)
 			}
@@ -1538,6 +1673,9 @@ func (p *InstalldProxy) GetAppCrates(
 	return _result, nil
 }
 
+// GetUserCrates calls getUserCrates on the remote Binder endpoint.
+//
+// Example: call GetUserCrates on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetUserCrates(
 	ctx context.Context,
 	uuid string,
@@ -1559,7 +1697,10 @@ func (p *InstalldProxy) GetUserCrates(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, "request", _cleanupErr)
 		}
@@ -1588,7 +1729,10 @@ func (p *InstalldProxy) GetUserCrates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, "reply", _cleanupErr)
 			}
@@ -1631,6 +1775,9 @@ func (p *InstalldProxy) GetUserCrates(
 	return _result, nil
 }
 
+// SetAppQuota calls setAppQuota on the remote Binder endpoint.
+//
+// Example: call SetAppQuota on the IInstalld service using the caller's context.
 func (p *InstalldProxy) SetAppQuota(
 	ctx context.Context,
 	uuid string,
@@ -1654,7 +1801,10 @@ func (p *InstalldProxy) SetAppQuota(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSetAppQuota, "request", _cleanupErr)
 		}
@@ -1689,7 +1839,10 @@ func (p *InstalldProxy) SetAppQuota(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSetAppQuota, "reply", _cleanupErr)
 			}
@@ -1709,6 +1862,9 @@ func (p *InstalldProxy) SetAppQuota(
 	return nil
 }
 
+// MoveCompleteApp calls moveCompleteApp on the remote Binder endpoint.
+//
+// Example: call MoveCompleteApp on the IInstalld service using the caller's context.
 func (p *InstalldProxy) MoveCompleteApp(
 	ctx context.Context,
 	fromUuid string,
@@ -1735,7 +1891,10 @@ func (p *InstalldProxy) MoveCompleteApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMoveCompleteApp, "request", _cleanupErr)
 		}
@@ -1779,7 +1938,10 @@ func (p *InstalldProxy) MoveCompleteApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMoveCompleteApp, "reply", _cleanupErr)
 			}
@@ -1799,6 +1961,9 @@ func (p *InstalldProxy) MoveCompleteApp(
 	return nil
 }
 
+// Dexopt calls dexopt on the remote Binder endpoint.
+//
+// Example: call Dexopt on the IInstalld service using the caller's context.
 func (p *InstalldProxy) Dexopt(
 	ctx context.Context,
 	apkPath string,
@@ -1834,7 +1999,10 @@ func (p *InstalldProxy) Dexopt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDexopt, "request", _cleanupErr)
 		}
@@ -1905,7 +2073,10 @@ func (p *InstalldProxy) Dexopt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDexopt, "reply", _cleanupErr)
 			}
@@ -1930,6 +2101,9 @@ func (p *InstalldProxy) Dexopt(
 	return _result, nil
 }
 
+// ControlDexOptBlocking calls controlDexOptBlocking on the remote Binder endpoint.
+//
+// Example: call ControlDexOptBlocking on the IInstalld service using the caller's context.
 func (p *InstalldProxy) ControlDexOptBlocking(
 	ctx context.Context,
 	block bool,
@@ -1950,7 +2124,10 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldControlDexOptBlocking, "request", _cleanupErr)
 		}
@@ -1976,7 +2153,10 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldControlDexOptBlocking, "reply", _cleanupErr)
 			}
@@ -1996,6 +2176,9 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 	return nil
 }
 
+// Rmdex calls rmdex on the remote Binder endpoint.
+//
+// Example: call Rmdex on the IInstalld service using the caller's context.
 func (p *InstalldProxy) Rmdex(
 	ctx context.Context,
 	codePath string,
@@ -2017,7 +2200,10 @@ func (p *InstalldProxy) Rmdex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRmdex, "request", _cleanupErr)
 		}
@@ -2046,7 +2232,10 @@ func (p *InstalldProxy) Rmdex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRmdex, "reply", _cleanupErr)
 			}
@@ -2066,6 +2255,9 @@ func (p *InstalldProxy) Rmdex(
 	return nil
 }
 
+// MergeProfiles calls mergeProfiles on the remote Binder endpoint.
+//
+// Example: call MergeProfiles on the IInstalld service using the caller's context.
 func (p *InstalldProxy) MergeProfiles(
 	ctx context.Context,
 	uid int32,
@@ -2088,7 +2280,10 @@ func (p *InstalldProxy) MergeProfiles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMergeProfiles, "request", _cleanupErr)
 		}
@@ -2120,7 +2315,10 @@ func (p *InstalldProxy) MergeProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMergeProfiles, "reply", _cleanupErr)
 			}
@@ -2145,6 +2343,9 @@ func (p *InstalldProxy) MergeProfiles(
 	return _result, nil
 }
 
+// DumpProfiles calls dumpProfiles on the remote Binder endpoint.
+//
+// Example: call DumpProfiles on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DumpProfiles(
 	ctx context.Context,
 	uid int32,
@@ -2169,7 +2370,10 @@ func (p *InstalldProxy) DumpProfiles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDumpProfiles, "request", _cleanupErr)
 		}
@@ -2207,7 +2411,10 @@ func (p *InstalldProxy) DumpProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDumpProfiles, "reply", _cleanupErr)
 			}
@@ -2232,6 +2439,9 @@ func (p *InstalldProxy) DumpProfiles(
 	return _result, nil
 }
 
+// CopySystemProfile calls copySystemProfile on the remote Binder endpoint.
+//
+// Example: call CopySystemProfile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CopySystemProfile(
 	ctx context.Context,
 	systemProfile string,
@@ -2255,7 +2465,10 @@ func (p *InstalldProxy) CopySystemProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCopySystemProfile, "request", _cleanupErr)
 		}
@@ -2290,7 +2503,10 @@ func (p *InstalldProxy) CopySystemProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCopySystemProfile, "reply", _cleanupErr)
 			}
@@ -2315,6 +2531,9 @@ func (p *InstalldProxy) CopySystemProfile(
 	return _result, nil
 }
 
+// ClearAppProfiles calls clearAppProfiles on the remote Binder endpoint.
+//
+// Example: call ClearAppProfiles on the IInstalld service using the caller's context.
 func (p *InstalldProxy) ClearAppProfiles(
 	ctx context.Context,
 	packageName string,
@@ -2336,7 +2555,10 @@ func (p *InstalldProxy) ClearAppProfiles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldClearAppProfiles, "request", _cleanupErr)
 		}
@@ -2365,7 +2587,10 @@ func (p *InstalldProxy) ClearAppProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldClearAppProfiles, "reply", _cleanupErr)
 			}
@@ -2385,6 +2610,9 @@ func (p *InstalldProxy) ClearAppProfiles(
 	return nil
 }
 
+// DestroyAppProfiles calls destroyAppProfiles on the remote Binder endpoint.
+//
+// Example: call DestroyAppProfiles on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyAppProfiles(
 	ctx context.Context,
 	packageName string,
@@ -2405,7 +2633,10 @@ func (p *InstalldProxy) DestroyAppProfiles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppProfiles, "request", _cleanupErr)
 		}
@@ -2431,7 +2662,10 @@ func (p *InstalldProxy) DestroyAppProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppProfiles, "reply", _cleanupErr)
 			}
@@ -2451,6 +2685,9 @@ func (p *InstalldProxy) DestroyAppProfiles(
 	return nil
 }
 
+// DeleteReferenceProfile calls deleteReferenceProfile on the remote Binder endpoint.
+//
+// Example: call DeleteReferenceProfile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DeleteReferenceProfile(
 	ctx context.Context,
 	packageName string,
@@ -2472,7 +2709,10 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDeleteReferenceProfile, "request", _cleanupErr)
 		}
@@ -2501,7 +2741,10 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDeleteReferenceProfile, "reply", _cleanupErr)
 			}
@@ -2521,6 +2764,9 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 	return nil
 }
 
+// CreateProfileSnapshot calls createProfileSnapshot on the remote Binder endpoint.
+//
+// Example: call CreateProfileSnapshot on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateProfileSnapshot(
 	ctx context.Context,
 	appId int32,
@@ -2544,7 +2790,10 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateProfileSnapshot, "request", _cleanupErr)
 		}
@@ -2579,7 +2828,10 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateProfileSnapshot, "reply", _cleanupErr)
 			}
@@ -2604,6 +2856,9 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 	return _result, nil
 }
 
+// DestroyProfileSnapshot calls destroyProfileSnapshot on the remote Binder endpoint.
+//
+// Example: call DestroyProfileSnapshot on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyProfileSnapshot(
 	ctx context.Context,
 	packageName string,
@@ -2625,7 +2880,10 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyProfileSnapshot, "request", _cleanupErr)
 		}
@@ -2654,7 +2912,10 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyProfileSnapshot, "reply", _cleanupErr)
 			}
@@ -2674,6 +2935,9 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 	return nil
 }
 
+// RmPackageDir calls rmPackageDir on the remote Binder endpoint.
+//
+// Example: call RmPackageDir on the IInstalld service using the caller's context.
 func (p *InstalldProxy) RmPackageDir(
 	ctx context.Context,
 	packageName string,
@@ -2695,7 +2959,10 @@ func (p *InstalldProxy) RmPackageDir(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRmPackageDir, "request", _cleanupErr)
 		}
@@ -2724,7 +2991,10 @@ func (p *InstalldProxy) RmPackageDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRmPackageDir, "reply", _cleanupErr)
 			}
@@ -2744,6 +3014,9 @@ func (p *InstalldProxy) RmPackageDir(
 	return nil
 }
 
+// FreeCache calls freeCache on the remote Binder endpoint.
+//
+// Example: call FreeCache on the IInstalld service using the caller's context.
 func (p *InstalldProxy) FreeCache(
 	ctx context.Context,
 	uuid string,
@@ -2766,7 +3039,10 @@ func (p *InstalldProxy) FreeCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldFreeCache, "request", _cleanupErr)
 		}
@@ -2798,7 +3074,10 @@ func (p *InstalldProxy) FreeCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldFreeCache, "reply", _cleanupErr)
 			}
@@ -2818,6 +3097,9 @@ func (p *InstalldProxy) FreeCache(
 	return nil
 }
 
+// LinkNativeLibraryDirectory calls linkNativeLibraryDirectory on the remote Binder endpoint.
+//
+// Example: call LinkNativeLibraryDirectory on the IInstalld service using the caller's context.
 func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	ctx context.Context,
 	uuid string,
@@ -2841,7 +3123,10 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldLinkNativeLibraryDirectory, "request", _cleanupErr)
 		}
@@ -2876,7 +3161,10 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldLinkNativeLibraryDirectory, "reply", _cleanupErr)
 			}
@@ -2896,6 +3184,9 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	return nil
 }
 
+// CreateOatDir calls createOatDir on the remote Binder endpoint.
+//
+// Example: call CreateOatDir on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateOatDir(
 	ctx context.Context,
 	packageName string,
@@ -2918,7 +3209,10 @@ func (p *InstalldProxy) CreateOatDir(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateOatDir, "request", _cleanupErr)
 		}
@@ -2950,7 +3244,10 @@ func (p *InstalldProxy) CreateOatDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateOatDir, "reply", _cleanupErr)
 			}
@@ -2970,6 +3267,9 @@ func (p *InstalldProxy) CreateOatDir(
 	return nil
 }
 
+// LinkFile calls linkFile on the remote Binder endpoint.
+//
+// Example: call LinkFile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) LinkFile(
 	ctx context.Context,
 	packageName string,
@@ -2993,7 +3293,10 @@ func (p *InstalldProxy) LinkFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldLinkFile, "request", _cleanupErr)
 		}
@@ -3028,7 +3331,10 @@ func (p *InstalldProxy) LinkFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldLinkFile, "reply", _cleanupErr)
 			}
@@ -3048,6 +3354,9 @@ func (p *InstalldProxy) LinkFile(
 	return nil
 }
 
+// MoveAb calls moveAb on the remote Binder endpoint.
+//
+// Example: call MoveAb on the IInstalld service using the caller's context.
 func (p *InstalldProxy) MoveAb(
 	ctx context.Context,
 	packageName string,
@@ -3071,7 +3380,10 @@ func (p *InstalldProxy) MoveAb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMoveAb, "request", _cleanupErr)
 		}
@@ -3106,7 +3418,10 @@ func (p *InstalldProxy) MoveAb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMoveAb, "reply", _cleanupErr)
 			}
@@ -3126,6 +3441,9 @@ func (p *InstalldProxy) MoveAb(
 	return nil
 }
 
+// DeleteOdex calls deleteOdex on the remote Binder endpoint.
+//
+// Example: call DeleteOdex on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DeleteOdex(
 	ctx context.Context,
 	packageName string,
@@ -3149,7 +3467,10 @@ func (p *InstalldProxy) DeleteOdex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDeleteOdex, "request", _cleanupErr)
 		}
@@ -3184,7 +3505,10 @@ func (p *InstalldProxy) DeleteOdex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDeleteOdex, "reply", _cleanupErr)
 			}
@@ -3209,6 +3533,9 @@ func (p *InstalldProxy) DeleteOdex(
 	return _result, nil
 }
 
+// ReconcileSecondaryDexFile calls reconcileSecondaryDexFile on the remote Binder endpoint.
+//
+// Example: call ReconcileSecondaryDexFile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	ctx context.Context,
 	dexPath string,
@@ -3234,7 +3561,10 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldReconcileSecondaryDexFile, "request", _cleanupErr)
 		}
@@ -3285,7 +3615,10 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldReconcileSecondaryDexFile, "reply", _cleanupErr)
 			}
@@ -3310,6 +3643,9 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	return _result, nil
 }
 
+// HashSecondaryDexFile calls hashSecondaryDexFile on the remote Binder endpoint.
+//
+// Example: call HashSecondaryDexFile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) HashSecondaryDexFile(
 	ctx context.Context,
 	dexPath string,
@@ -3334,7 +3670,10 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, "request", _cleanupErr)
 		}
@@ -3372,7 +3711,10 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, "reply", _cleanupErr)
 			}
@@ -3397,6 +3739,9 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 	return _result, nil
 }
 
+// InvalidateMounts calls invalidateMounts on the remote Binder endpoint.
+//
+// Example: call InvalidateMounts on the IInstalld service using the caller's context.
 func (p *InstalldProxy) InvalidateMounts(
 	ctx context.Context,
 ) (_err error) {
@@ -3416,7 +3761,10 @@ func (p *InstalldProxy) InvalidateMounts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldInvalidateMounts, "request", _cleanupErr)
 		}
@@ -3439,7 +3787,10 @@ func (p *InstalldProxy) InvalidateMounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldInvalidateMounts, "reply", _cleanupErr)
 			}
@@ -3459,6 +3810,9 @@ func (p *InstalldProxy) InvalidateMounts(
 	return nil
 }
 
+// IsQuotaSupported calls isQuotaSupported on the remote Binder endpoint.
+//
+// Example: call IsQuotaSupported on the IInstalld service using the caller's context.
 func (p *InstalldProxy) IsQuotaSupported(
 	ctx context.Context,
 	uuid string,
@@ -3479,7 +3833,10 @@ func (p *InstalldProxy) IsQuotaSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldIsQuotaSupported, "request", _cleanupErr)
 		}
@@ -3505,7 +3862,10 @@ func (p *InstalldProxy) IsQuotaSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldIsQuotaSupported, "reply", _cleanupErr)
 			}
@@ -3530,6 +3890,9 @@ func (p *InstalldProxy) IsQuotaSupported(
 	return _result, nil
 }
 
+// PrepareAppProfile calls prepareAppProfile on the remote Binder endpoint.
+//
+// Example: call PrepareAppProfile on the IInstalld service using the caller's context.
 func (p *InstalldProxy) PrepareAppProfile(
 	ctx context.Context,
 	packageName string,
@@ -3555,7 +3918,10 @@ func (p *InstalldProxy) PrepareAppProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldPrepareAppProfile, "request", _cleanupErr)
 		}
@@ -3596,7 +3962,10 @@ func (p *InstalldProxy) PrepareAppProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldPrepareAppProfile, "reply", _cleanupErr)
 			}
@@ -3621,6 +3990,9 @@ func (p *InstalldProxy) PrepareAppProfile(
 	return _result, nil
 }
 
+// SnapshotAppData calls snapshotAppData on the remote Binder endpoint.
+//
+// Example: call SnapshotAppData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) SnapshotAppData(
 	ctx context.Context,
 	uuid string,
@@ -3645,7 +4017,10 @@ func (p *InstalldProxy) SnapshotAppData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSnapshotAppData, "request", _cleanupErr)
 		}
@@ -3683,7 +4058,10 @@ func (p *InstalldProxy) SnapshotAppData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldSnapshotAppData, "reply", _cleanupErr)
 			}
@@ -3708,6 +4086,9 @@ func (p *InstalldProxy) SnapshotAppData(
 	return _result, nil
 }
 
+// RestoreAppDataSnapshot calls restoreAppDataSnapshot on the remote Binder endpoint.
+//
+// Example: call RestoreAppDataSnapshot on the IInstalld service using the caller's context.
 func (p *InstalldProxy) RestoreAppDataSnapshot(
 	ctx context.Context,
 	uuid string,
@@ -3734,7 +4115,10 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRestoreAppDataSnapshot, "request", _cleanupErr)
 		}
@@ -3778,7 +4162,10 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldRestoreAppDataSnapshot, "reply", _cleanupErr)
 			}
@@ -3798,6 +4185,9 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 	return nil
 }
 
+// DestroyAppDataSnapshot calls destroyAppDataSnapshot on the remote Binder endpoint.
+//
+// Example: call DestroyAppDataSnapshot on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyAppDataSnapshot(
 	ctx context.Context,
 	uuid string,
@@ -3823,7 +4213,10 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppDataSnapshot, "request", _cleanupErr)
 		}
@@ -3864,7 +4257,10 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyAppDataSnapshot, "reply", _cleanupErr)
 			}
@@ -3884,6 +4280,9 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 	return nil
 }
 
+// DestroyCeSnapshotsNotSpecified calls destroyCeSnapshotsNotSpecified on the remote Binder endpoint.
+//
+// Example: call DestroyCeSnapshotsNotSpecified on the IInstalld service using the caller's context.
 func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	ctx context.Context,
 	uuid string,
@@ -3906,7 +4305,10 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyCeSnapshotsNotSpecified, "request", _cleanupErr)
 		}
@@ -3948,7 +4350,10 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldDestroyCeSnapshotsNotSpecified, "reply", _cleanupErr)
 			}
@@ -3968,6 +4373,9 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	return nil
 }
 
+// TryMountDataMirror calls tryMountDataMirror on the remote Binder endpoint.
+//
+// Example: call TryMountDataMirror on the IInstalld service using the caller's context.
 func (p *InstalldProxy) TryMountDataMirror(
 	ctx context.Context,
 	volumeUuid string,
@@ -3988,7 +4396,10 @@ func (p *InstalldProxy) TryMountDataMirror(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldTryMountDataMirror, "request", _cleanupErr)
 		}
@@ -4014,7 +4425,10 @@ func (p *InstalldProxy) TryMountDataMirror(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldTryMountDataMirror, "reply", _cleanupErr)
 			}
@@ -4034,6 +4448,9 @@ func (p *InstalldProxy) TryMountDataMirror(
 	return nil
 }
 
+// OnPrivateVolumeRemoved calls onPrivateVolumeRemoved on the remote Binder endpoint.
+//
+// Example: call OnPrivateVolumeRemoved on the IInstalld service using the caller's context.
 func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	ctx context.Context,
 	volumeUuid string,
@@ -4054,7 +4471,10 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldOnPrivateVolumeRemoved, "request", _cleanupErr)
 		}
@@ -4080,7 +4500,10 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldOnPrivateVolumeRemoved, "reply", _cleanupErr)
 			}
@@ -4100,6 +4523,9 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	return nil
 }
 
+// MigrateLegacyObbData calls migrateLegacyObbData on the remote Binder endpoint.
+//
+// Example: call MigrateLegacyObbData on the IInstalld service using the caller's context.
 func (p *InstalldProxy) MigrateLegacyObbData(
 	ctx context.Context,
 ) (_err error) {
@@ -4119,7 +4545,10 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMigrateLegacyObbData, "request", _cleanupErr)
 		}
@@ -4142,7 +4571,10 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldMigrateLegacyObbData, "reply", _cleanupErr)
 			}
@@ -4162,6 +4594,9 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 	return nil
 }
 
+// CleanupInvalidPackageDirs calls cleanupInvalidPackageDirs on the remote Binder endpoint.
+//
+// Example: call CleanupInvalidPackageDirs on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	ctx context.Context,
 	uuid string,
@@ -4184,7 +4619,10 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCleanupInvalidPackageDirs, "request", _cleanupErr)
 		}
@@ -4216,7 +4654,10 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCleanupInvalidPackageDirs, "reply", _cleanupErr)
 			}
@@ -4236,6 +4677,9 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	return nil
 }
 
+// GetOdexVisibility calls getOdexVisibility on the remote Binder endpoint.
+//
+// Example: call GetOdexVisibility on the IInstalld service using the caller's context.
 func (p *InstalldProxy) GetOdexVisibility(
 	ctx context.Context,
 	packageName string,
@@ -4259,7 +4703,10 @@ func (p *InstalldProxy) GetOdexVisibility(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetOdexVisibility, "request", _cleanupErr)
 		}
@@ -4294,7 +4741,10 @@ func (p *InstalldProxy) GetOdexVisibility(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldGetOdexVisibility, "reply", _cleanupErr)
 			}
@@ -4319,6 +4769,9 @@ func (p *InstalldProxy) GetOdexVisibility(
 	return _result, nil
 }
 
+// CreateFsveritySetupAuthToken calls createFsveritySetupAuthToken on the remote Binder endpoint.
+//
+// Example: call CreateFsveritySetupAuthToken on the IInstalld service using the caller's context.
 func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	ctx context.Context,
 	authFd int32,
@@ -4339,7 +4792,10 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, "request", _cleanupErr)
 		}
@@ -4369,7 +4825,10 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, "reply", _cleanupErr)
 			}
@@ -4405,6 +4864,9 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	return _result, nil
 }
 
+// EnableFsverity calls enableFsverity on the remote Binder endpoint.
+//
+// Example: call EnableFsverity on the IInstalld service using the caller's context.
 func (p *InstalldProxy) EnableFsverity(
 	ctx context.Context,
 	authToken IInstalldIFsveritySetupAuthToken,
@@ -4426,7 +4888,10 @@ func (p *InstalldProxy) EnableFsverity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldEnableFsverity, "request", _cleanupErr)
 		}
@@ -4463,7 +4928,10 @@ func (p *InstalldProxy) EnableFsverity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstalld+"."+MethodIInstalldEnableFsverity, "reply", _cleanupErr)
 			}

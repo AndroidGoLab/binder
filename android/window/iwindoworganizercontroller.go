@@ -74,6 +74,9 @@ func (p *WindowOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ IWindowOrganizerController = (*WindowOrganizerControllerProxy)(nil)
 
+// ApplyTransaction calls applyTransaction on the remote Binder endpoint.
+//
+// Example: call ApplyTransaction on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	ctx context.Context,
 	t WindowContainerTransaction,
@@ -93,7 +96,10 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplyTransaction, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplyTransaction, "reply", _cleanupErr)
 			}
@@ -154,6 +163,9 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	return nil
 }
 
+// ApplySyncTransaction calls applySyncTransaction on the remote Binder endpoint.
+//
+// Example: call ApplySyncTransaction on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	ctx context.Context,
 	t WindowContainerTransaction,
@@ -174,7 +186,10 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplySyncTransaction, "request", _cleanupErr)
 		}
@@ -214,7 +229,10 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplySyncTransaction, "reply", _cleanupErr)
 			}
@@ -247,6 +265,9 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	return _result, nil
 }
 
+// StartNewTransition calls startNewTransition on the remote Binder endpoint.
+//
+// Example: call StartNewTransition on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	ctx context.Context,
 	type_ int32,
@@ -267,7 +288,10 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartNewTransition, "request", _cleanupErr)
 		}
@@ -311,7 +335,10 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartNewTransition, "reply", _cleanupErr)
 			}
@@ -345,6 +372,9 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	return _result, nil
 }
 
+// StartTransition calls startTransition on the remote Binder endpoint.
+//
+// Example: call StartTransition on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) StartTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,
@@ -365,7 +395,10 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartTransition, "request", _cleanupErr)
 		}
@@ -413,7 +446,10 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartTransition, "reply", _cleanupErr)
 			}
@@ -441,6 +477,9 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 	return nil
 }
 
+// StartLegacyTransition calls startLegacyTransition on the remote Binder endpoint.
+//
+// Example: call StartLegacyTransition on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	ctx context.Context,
 	type_ int32,
@@ -463,7 +502,10 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartLegacyTransition, "request", _cleanupErr)
 		}
@@ -515,7 +557,10 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartLegacyTransition, "reply", _cleanupErr)
 			}
@@ -548,6 +593,9 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	return _result, nil
 }
 
+// FinishTransition calls finishTransition on the remote Binder endpoint.
+//
+// Example: call FinishTransition on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) FinishTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,
@@ -568,7 +616,10 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerFinishTransition, "request", _cleanupErr)
 		}
@@ -616,7 +667,10 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerFinishTransition, "reply", _cleanupErr)
 			}
@@ -644,6 +698,9 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 	return nil
 }
 
+// GetTaskOrganizerController calls getTaskOrganizerController on the remote Binder endpoint.
+//
+// Example: call GetTaskOrganizerController on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	ctx context.Context,
 ) (_result ITaskOrganizerController, _err error) {
@@ -662,7 +719,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, "request", _cleanupErr)
 		}
@@ -686,7 +746,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, "reply", _cleanupErr)
 			}
@@ -722,6 +785,9 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	return _result, nil
 }
 
+// GetDisplayAreaOrganizerController calls getDisplayAreaOrganizerController on the remote Binder endpoint.
+//
+// Example: call GetDisplayAreaOrganizerController on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	ctx context.Context,
 ) (_result IDisplayAreaOrganizerController, _err error) {
@@ -740,7 +806,10 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, "request", _cleanupErr)
 		}
@@ -764,7 +833,10 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, "reply", _cleanupErr)
 			}
@@ -800,6 +872,9 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	return _result, nil
 }
 
+// GetTaskFragmentOrganizerController calls getTaskFragmentOrganizerController on the remote Binder endpoint.
+//
+// Example: call GetTaskFragmentOrganizerController on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	ctx context.Context,
 ) (_result ITaskFragmentOrganizerController, _err error) {
@@ -818,7 +893,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, "request", _cleanupErr)
 		}
@@ -842,7 +920,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, "reply", _cleanupErr)
 			}
@@ -878,6 +959,9 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	return _result, nil
 }
 
+// RegisterTransitionPlayer calls registerTransitionPlayer on the remote Binder endpoint.
+//
+// Example: call RegisterTransitionPlayer on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	ctx context.Context,
 	player ITransitionPlayer,
@@ -897,7 +981,10 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerRegisterTransitionPlayer, "request", _cleanupErr)
 		}
@@ -928,7 +1015,10 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerRegisterTransitionPlayer, "reply", _cleanupErr)
 			}
@@ -956,6 +1046,9 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	return nil
 }
 
+// GetTransitionMetricsReporter calls getTransitionMetricsReporter on the remote Binder endpoint.
+//
+// Example: call GetTransitionMetricsReporter on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	ctx context.Context,
 ) (_result ITransitionMetricsReporter, _err error) {
@@ -974,7 +1067,10 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, "request", _cleanupErr)
 		}
@@ -998,7 +1094,10 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, "reply", _cleanupErr)
 			}
@@ -1034,6 +1133,9 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	return _result, nil
 }
 
+// GetApplyToken calls getApplyToken on the remote Binder endpoint.
+//
+// Example: call GetApplyToken on the IWindowOrganizerController service using the caller's context.
 func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -1052,7 +1154,10 @@ func (p *WindowOrganizerControllerProxy) GetApplyToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetApplyToken, "request", _cleanupErr)
 		}
@@ -1076,7 +1181,10 @@ func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetApplyToken, "reply", _cleanupErr)
 			}

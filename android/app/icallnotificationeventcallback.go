@@ -44,6 +44,9 @@ func (p *CallNotificationEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICallNotificationEventCallback = (*CallNotificationEventCallbackProxy)(nil)
 
+// OnCallNotificationPosted calls onCallNotificationPosted on the remote Binder endpoint.
+//
+// Example: call OnCallNotificationPosted on the ICallNotificationEventCallback service using the caller's context.
 func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	ctx context.Context,
 	packageName string,
@@ -65,7 +68,10 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationPosted, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationPosted, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	return _err
 }
 
+// OnCallNotificationRemoved calls onCallNotificationRemoved on the remote Binder endpoint.
+//
+// Example: call OnCallNotificationRemoved on the ICallNotificationEventCallback service using the caller's context.
 func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 	ctx context.Context,
 	packageName string,
@@ -130,7 +142,10 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationRemoved, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationRemoved, "reply", _cleanupErr)
 			}

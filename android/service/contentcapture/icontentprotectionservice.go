@@ -44,6 +44,9 @@ func (p *ContentProtectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentProtectionService = (*ContentProtectionServiceProxy)(nil)
 
+// OnLoginDetected calls onLoginDetected on the remote Binder endpoint.
+//
+// Example: call OnLoginDetected on the IContentProtectionService service using the caller's context.
 func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	ctx context.Context,
 	events pm.ParceledListSlice,
@@ -64,7 +67,10 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionService+"."+MethodIContentProtectionServiceOnLoginDetected, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionService+"."+MethodIContentProtectionServiceOnLoginDetected, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	return _err
 }
 
+// OnUpdateAllowlistRequest calls onUpdateAllowlistRequest on the remote Binder endpoint.
+//
+// Example: call OnUpdateAllowlistRequest on the IContentProtectionService service using the caller's context.
 func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 	ctx context.Context,
 	callback binder.IBinder,
@@ -124,7 +136,10 @@ func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionService+"."+MethodIContentProtectionServiceOnUpdateAllowlistRequest, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionService+"."+MethodIContentProtectionServiceOnUpdateAllowlistRequest, "reply", _cleanupErr)
 			}

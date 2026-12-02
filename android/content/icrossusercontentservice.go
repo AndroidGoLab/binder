@@ -44,6 +44,9 @@ func (p *CrossUserContentServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICrossUserContentService = (*CrossUserContentServiceProxy)(nil)
 
+// UpdateContent calls updateContent on the remote Binder endpoint.
+//
+// Example: call UpdateContent on the ICrossUserContentService service using the caller's context.
 func (p *CrossUserContentServiceProxy) UpdateContent(
 	ctx context.Context,
 	uri net.Uri,
@@ -65,7 +68,10 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	return nil
 }
 
+// NotifyForUriAsUser calls notifyForUriAsUser on the remote Binder endpoint.
+//
+// Example: call NotifyForUriAsUser on the ICrossUserContentService service using the caller's context.
 func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	ctx context.Context,
 	uri net.Uri,
@@ -152,7 +164,10 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, "reply", _cleanupErr)
 			}

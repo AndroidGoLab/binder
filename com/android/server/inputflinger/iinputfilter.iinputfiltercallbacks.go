@@ -46,6 +46,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilterIInputFilterCallbacks = (*InputFilterIInputFilterCallbacksProxy)(nil)
 
+// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+//
+// Example: call SendKeyEvent on the IInputFilterIInputFilterCallbacks service using the caller's context.
 func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	ctx context.Context,
 	event KeyEvent,
@@ -66,7 +69,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksSendKeyEvent, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksSendKeyEvent, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	return nil
 }
 
+// OnModifierStateChanged calls onModifierStateChanged on the remote Binder endpoint.
+//
+// Example: call OnModifierStateChanged on the IInputFilterIInputFilterCallbacks service using the caller's context.
 func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	ctx context.Context,
 	modifierState int32,
@@ -139,7 +151,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	return nil
 }
 
+// CreateInputFilterThread calls createInputFilterThread on the remote Binder endpoint.
+//
+// Example: call CreateInputFilterThread on the IInputFilterIInputFilterCallbacks service using the caller's context.
 func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	ctx context.Context,
 	callback IInputThreadIInputThreadCallback,
@@ -207,7 +228,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, "reply", _cleanupErr)
 			}

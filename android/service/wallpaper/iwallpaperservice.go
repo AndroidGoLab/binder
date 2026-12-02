@@ -45,6 +45,9 @@ func (p *WallpaperServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperService = (*WallpaperServiceProxy)(nil)
 
+// Attach calls attach on the remote Binder endpoint.
+//
+// Example: call Attach on the IWallpaperService service using the caller's context.
 func (p *WallpaperServiceProxy) Attach(
 	ctx context.Context,
 	connection IWallpaperConnection,
@@ -73,7 +76,10 @@ func (p *WallpaperServiceProxy) Attach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperService+"."+MethodIWallpaperServiceAttach, "request", _cleanupErr)
 		}
@@ -147,7 +153,10 @@ func (p *WallpaperServiceProxy) Attach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperService+"."+MethodIWallpaperServiceAttach, "reply", _cleanupErr)
 			}
@@ -156,6 +165,9 @@ func (p *WallpaperServiceProxy) Attach(
 	return _err
 }
 
+// Detach calls detach on the remote Binder endpoint.
+//
+// Example: call Detach on the IWallpaperService service using the caller's context.
 func (p *WallpaperServiceProxy) Detach(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -175,7 +187,10 @@ func (p *WallpaperServiceProxy) Detach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperService+"."+MethodIWallpaperServiceDetach, "request", _cleanupErr)
 		}
@@ -206,7 +221,10 @@ func (p *WallpaperServiceProxy) Detach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperService+"."+MethodIWallpaperServiceDetach, "reply", _cleanupErr)
 			}

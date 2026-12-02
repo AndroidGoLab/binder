@@ -150,6 +150,9 @@ func (p *RemoteInputConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteInputConnection = (*RemoteInputConnectionProxy)(nil)
 
+// GetTextBeforeCursor calls getTextBeforeCursor on the remote Binder endpoint.
+//
+// Example: call GetTextBeforeCursor on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -173,7 +176,10 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, "request", _cleanupErr)
 		}
@@ -220,7 +226,10 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, "reply", _cleanupErr)
 			}
@@ -229,6 +238,9 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 	return _err
 }
 
+// GetTextAfterCursor calls getTextAfterCursor on the remote Binder endpoint.
+//
+// Example: call GetTextAfterCursor on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -252,7 +264,10 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, "request", _cleanupErr)
 		}
@@ -299,7 +314,10 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, "reply", _cleanupErr)
 			}
@@ -308,6 +326,9 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 	return _err
 }
 
+// GetCursorCapsMode calls getCursorCapsMode on the remote Binder endpoint.
+//
+// Example: call GetCursorCapsMode on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -330,7 +351,10 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, "request", _cleanupErr)
 		}
@@ -374,7 +398,10 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, "reply", _cleanupErr)
 			}
@@ -383,6 +410,9 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 	return _err
 }
 
+// GetExtractedText calls getExtractedText on the remote Binder endpoint.
+//
+// Example: call GetExtractedText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetExtractedText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -406,7 +436,10 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, "request", _cleanupErr)
 		}
@@ -459,7 +492,10 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, "reply", _cleanupErr)
 			}
@@ -468,6 +504,9 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 	return _err
 }
 
+// DeleteSurroundingText calls deleteSurroundingText on the remote Binder endpoint.
+//
+// Example: call DeleteSurroundingText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -490,7 +529,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, "request", _cleanupErr)
 		}
@@ -528,7 +570,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, "reply", _cleanupErr)
 			}
@@ -537,6 +582,9 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 	return _err
 }
 
+// DeleteSurroundingTextInCodePoints calls deleteSurroundingTextInCodePoints on the remote Binder endpoint.
+//
+// Example: call DeleteSurroundingTextInCodePoints on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -559,7 +607,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, "request", _cleanupErr)
 		}
@@ -597,7 +648,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, "reply", _cleanupErr)
 			}
@@ -606,6 +660,9 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 	return _err
 }
 
+// SetComposingText calls setComposingText on the remote Binder endpoint.
+//
+// Example: call SetComposingText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetComposingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -627,7 +684,10 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, "request", _cleanupErr)
 		}
@@ -666,7 +726,10 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, "reply", _cleanupErr)
 			}
@@ -675,6 +738,9 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 	return _err
 }
 
+// SetComposingTextWithTextAttribute calls setComposingTextWithTextAttribute on the remote Binder endpoint.
+//
+// Example: call SetComposingTextWithTextAttribute on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -697,7 +763,10 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, "request", _cleanupErr)
 		}
@@ -745,7 +814,10 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, "reply", _cleanupErr)
 			}
@@ -754,6 +826,9 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 	return _err
 }
 
+// FinishComposingText calls finishComposingText on the remote Binder endpoint.
+//
+// Example: call FinishComposingText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) FinishComposingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -774,7 +849,10 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, "request", _cleanupErr)
 		}
@@ -806,7 +884,10 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, "reply", _cleanupErr)
 			}
@@ -815,6 +896,9 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 	return _err
 }
 
+// CommitText calls commitText on the remote Binder endpoint.
+//
+// Example: call CommitText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CommitText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -836,7 +920,10 @@ func (p *RemoteInputConnectionProxy) CommitText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, "request", _cleanupErr)
 		}
@@ -875,7 +962,10 @@ func (p *RemoteInputConnectionProxy) CommitText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, "reply", _cleanupErr)
 			}
@@ -884,6 +974,9 @@ func (p *RemoteInputConnectionProxy) CommitText(
 	return _err
 }
 
+// CommitTextWithTextAttribute calls commitTextWithTextAttribute on the remote Binder endpoint.
+//
+// Example: call CommitTextWithTextAttribute on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -906,7 +999,10 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, "request", _cleanupErr)
 		}
@@ -954,7 +1050,10 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, "reply", _cleanupErr)
 			}
@@ -963,6 +1062,9 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 	return _err
 }
 
+// CommitCompletion calls commitCompletion on the remote Binder endpoint.
+//
+// Example: call CommitCompletion on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CommitCompletion(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -983,7 +1085,10 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, "request", _cleanupErr)
 		}
@@ -1025,7 +1130,10 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, "reply", _cleanupErr)
 			}
@@ -1034,6 +1142,9 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 	return _err
 }
 
+// CommitCorrection calls commitCorrection on the remote Binder endpoint.
+//
+// Example: call CommitCorrection on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CommitCorrection(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1054,7 +1165,10 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, "request", _cleanupErr)
 		}
@@ -1096,7 +1210,10 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, "reply", _cleanupErr)
 			}
@@ -1105,6 +1222,9 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 	return _err
 }
 
+// SetSelection calls setSelection on the remote Binder endpoint.
+//
+// Example: call SetSelection on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetSelection(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1127,7 +1247,10 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, "request", _cleanupErr)
 		}
@@ -1165,7 +1288,10 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, "reply", _cleanupErr)
 			}
@@ -1174,6 +1300,9 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 	return _err
 }
 
+// PerformEditorAction calls performEditorAction on the remote Binder endpoint.
+//
+// Example: call PerformEditorAction on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PerformEditorAction(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1195,7 +1324,10 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, "request", _cleanupErr)
 		}
@@ -1230,7 +1362,10 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, "reply", _cleanupErr)
 			}
@@ -1239,6 +1374,9 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 	return _err
 }
 
+// PerformContextMenuAction calls performContextMenuAction on the remote Binder endpoint.
+//
+// Example: call PerformContextMenuAction on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1260,7 +1398,10 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, "request", _cleanupErr)
 		}
@@ -1295,7 +1436,10 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, "reply", _cleanupErr)
 			}
@@ -1304,6 +1448,9 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 	return _err
 }
 
+// BeginBatchEdit calls beginBatchEdit on the remote Binder endpoint.
+//
+// Example: call BeginBatchEdit on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1324,7 +1471,10 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, "request", _cleanupErr)
 		}
@@ -1356,7 +1506,10 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, "reply", _cleanupErr)
 			}
@@ -1365,6 +1518,9 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 	return _err
 }
 
+// EndBatchEdit calls endBatchEdit on the remote Binder endpoint.
+//
+// Example: call EndBatchEdit on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) EndBatchEdit(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1385,7 +1541,10 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, "request", _cleanupErr)
 		}
@@ -1417,7 +1576,10 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, "reply", _cleanupErr)
 			}
@@ -1426,6 +1588,9 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 	return _err
 }
 
+// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+//
+// Example: call SendKeyEvent on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SendKeyEvent(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1447,7 +1612,10 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, "request", _cleanupErr)
 		}
@@ -1488,7 +1656,10 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, "reply", _cleanupErr)
 			}
@@ -1497,6 +1668,9 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 	return _err
 }
 
+// ClearMetaKeyStates calls clearMetaKeyStates on the remote Binder endpoint.
+//
+// Example: call ClearMetaKeyStates on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1518,7 +1692,10 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, "request", _cleanupErr)
 		}
@@ -1553,7 +1730,10 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, "reply", _cleanupErr)
 			}
@@ -1562,6 +1742,9 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 	return _err
 }
 
+// PerformSpellCheck calls performSpellCheck on the remote Binder endpoint.
+//
+// Example: call PerformSpellCheck on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1582,7 +1765,10 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, "request", _cleanupErr)
 		}
@@ -1614,7 +1800,10 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, "reply", _cleanupErr)
 			}
@@ -1623,6 +1812,9 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 	return _err
 }
 
+// PerformPrivateCommand calls performPrivateCommand on the remote Binder endpoint.
+//
+// Example: call PerformPrivateCommand on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1644,7 +1836,10 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, "request", _cleanupErr)
 		}
@@ -1689,7 +1884,10 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, "reply", _cleanupErr)
 			}
@@ -1698,6 +1896,9 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 	return _err
 }
 
+// PerformHandwritingGesture calls performHandwritingGesture on the remote Binder endpoint.
+//
+// Example: call PerformHandwritingGesture on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1719,7 +1920,10 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, "request", _cleanupErr)
 		}
@@ -1770,7 +1974,10 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, "reply", _cleanupErr)
 			}
@@ -1779,6 +1986,9 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 	return _err
 }
 
+// PreviewHandwritingGesture calls previewHandwritingGesture on the remote Binder endpoint.
+//
+// Example: call PreviewHandwritingGesture on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1800,7 +2010,10 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, "request", _cleanupErr)
 		}
@@ -1849,7 +2062,10 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, "reply", _cleanupErr)
 			}
@@ -1858,6 +2074,9 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 	return _err
 }
 
+// SetComposingRegion calls setComposingRegion on the remote Binder endpoint.
+//
+// Example: call SetComposingRegion on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetComposingRegion(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1880,7 +2099,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, "request", _cleanupErr)
 		}
@@ -1918,7 +2140,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, "reply", _cleanupErr)
 			}
@@ -1927,6 +2152,9 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 	return _err
 }
 
+// SetComposingRegionWithTextAttribute calls setComposingRegionWithTextAttribute on the remote Binder endpoint.
+//
+// Example: call SetComposingRegionWithTextAttribute on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -1950,7 +2178,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, "request", _cleanupErr)
 		}
@@ -1997,7 +2228,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, "reply", _cleanupErr)
 			}
@@ -2006,6 +2240,9 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 	return _err
 }
 
+// GetSelectedText calls getSelectedText on the remote Binder endpoint.
+//
+// Example: call GetSelectedText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetSelectedText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2028,7 +2265,10 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, "request", _cleanupErr)
 		}
@@ -2072,7 +2312,10 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, "reply", _cleanupErr)
 			}
@@ -2081,6 +2324,9 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 	return _err
 }
 
+// RequestCursorUpdates calls requestCursorUpdates on the remote Binder endpoint.
+//
+// Example: call RequestCursorUpdates on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2104,7 +2350,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, "request", _cleanupErr)
 		}
@@ -2151,7 +2400,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, "reply", _cleanupErr)
 			}
@@ -2160,6 +2412,9 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 	return _err
 }
 
+// RequestCursorUpdatesWithFilter calls requestCursorUpdatesWithFilter on the remote Binder endpoint.
+//
+// Example: call RequestCursorUpdatesWithFilter on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2184,7 +2439,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, "request", _cleanupErr)
 		}
@@ -2234,7 +2492,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, "reply", _cleanupErr)
 			}
@@ -2243,6 +2504,9 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 	return _err
 }
 
+// RequestTextBoundsInfo calls requestTextBoundsInfo on the remote Binder endpoint.
+//
+// Example: call RequestTextBoundsInfo on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2264,7 +2528,10 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, "request", _cleanupErr)
 		}
@@ -2315,7 +2582,10 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, "reply", _cleanupErr)
 			}
@@ -2324,6 +2594,9 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 	return _err
 }
 
+// CommitContent calls commitContent on the remote Binder endpoint.
+//
+// Example: call CommitContent on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CommitContent(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2347,7 +2620,10 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, "request", _cleanupErr)
 		}
@@ -2410,7 +2686,10 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, "reply", _cleanupErr)
 			}
@@ -2419,6 +2698,9 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 	return _err
 }
 
+// GetSurroundingText calls getSurroundingText on the remote Binder endpoint.
+//
+// Example: call GetSurroundingText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) GetSurroundingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2443,7 +2725,10 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, "request", _cleanupErr)
 		}
@@ -2493,7 +2778,10 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, "reply", _cleanupErr)
 			}
@@ -2502,6 +2790,9 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 	return _err
 }
 
+// SetImeConsumesInput calls setImeConsumesInput on the remote Binder endpoint.
+//
+// Example: call SetImeConsumesInput on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2523,7 +2814,10 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, "request", _cleanupErr)
 		}
@@ -2558,7 +2852,10 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, "reply", _cleanupErr)
 			}
@@ -2567,6 +2864,9 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 	return _err
 }
 
+// ReplaceText calls replaceText on the remote Binder endpoint.
+//
+// Example: call ReplaceText on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) ReplaceText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -2591,7 +2891,10 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, "request", _cleanupErr)
 		}
@@ -2645,7 +2948,10 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, "reply", _cleanupErr)
 			}
@@ -2654,6 +2960,9 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 	return _err
 }
 
+// CancelCancellationSignal calls cancelCancellationSignal on the remote Binder endpoint.
+//
+// Example: call CancelCancellationSignal on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2673,7 +2982,10 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, "request", _cleanupErr)
 		}
@@ -2704,7 +3016,10 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, "reply", _cleanupErr)
 			}
@@ -2713,6 +3028,9 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 	return _err
 }
 
+// ForgetCancellationSignal calls forgetCancellationSignal on the remote Binder endpoint.
+//
+// Example: call ForgetCancellationSignal on the IRemoteInputConnection service using the caller's context.
 func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2732,7 +3050,10 @@ func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, "request", _cleanupErr)
 		}
@@ -2763,7 +3084,10 @@ func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, "reply", _cleanupErr)
 			}

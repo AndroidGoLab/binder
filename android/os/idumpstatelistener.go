@@ -61,6 +61,9 @@ func (p *DumpstateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstateListener = (*DumpstateListenerProxy)(nil)
 
+// OnProgress calls onProgress on the remote Binder endpoint.
+//
+// Example: call OnProgress on the IDumpstateListener service using the caller's context.
 func (p *DumpstateListenerProxy) OnProgress(
 	ctx context.Context,
 	progress int32,
@@ -81,7 +84,10 @@ func (p *DumpstateListenerProxy) OnProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnProgress, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *DumpstateListenerProxy) OnProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnProgress, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *DumpstateListenerProxy) OnProgress(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IDumpstateListener service using the caller's context.
 func (p *DumpstateListenerProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -136,7 +148,10 @@ func (p *DumpstateListenerProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnError, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *DumpstateListenerProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnError, "reply", _cleanupErr)
 			}
@@ -171,6 +189,9 @@ func (p *DumpstateListenerProxy) OnError(
 	return _err
 }
 
+// OnFinished calls onFinished on the remote Binder endpoint.
+//
+// Example: call OnFinished on the IDumpstateListener service using the caller's context.
 func (p *DumpstateListenerProxy) OnFinished(
 	ctx context.Context,
 	bugreportFile string,
@@ -191,7 +212,10 @@ func (p *DumpstateListenerProxy) OnFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnFinished, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *DumpstateListenerProxy) OnFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnFinished, "reply", _cleanupErr)
 			}
@@ -226,6 +253,9 @@ func (p *DumpstateListenerProxy) OnFinished(
 	return _err
 }
 
+// OnScreenshotTaken calls onScreenshotTaken on the remote Binder endpoint.
+//
+// Example: call OnScreenshotTaken on the IDumpstateListener service using the caller's context.
 func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	ctx context.Context,
 	success bool,
@@ -246,7 +276,10 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnScreenshotTaken, "request", _cleanupErr)
 		}
@@ -272,7 +305,10 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnScreenshotTaken, "reply", _cleanupErr)
 			}
@@ -281,6 +317,9 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	return _err
 }
 
+// OnUiIntensiveBugreportDumpsFinished calls onUiIntensiveBugreportDumpsFinished on the remote Binder endpoint.
+//
+// Example: call OnUiIntensiveBugreportDumpsFinished on the IDumpstateListener service using the caller's context.
 func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -300,7 +339,10 @@ func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, "request", _cleanupErr)
 		}
@@ -323,7 +365,10 @@ func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, "reply", _cleanupErr)
 			}

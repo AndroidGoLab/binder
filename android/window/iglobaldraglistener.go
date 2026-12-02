@@ -45,6 +45,9 @@ func (p *GlobalDragListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGlobalDragListener = (*GlobalDragListenerProxy)(nil)
 
+// OnCrossWindowDrop calls onCrossWindowDrop on the remote Binder endpoint.
+//
+// Example: call OnCrossWindowDrop on the IGlobalDragListener service using the caller's context.
 func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -65,7 +68,10 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	return _err
 }
 
+// OnUnhandledDrop calls onUnhandledDrop on the remote Binder endpoint.
+//
+// Example: call OnUnhandledDrop on the IGlobalDragListener service using the caller's context.
 func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 	ctx context.Context,
 	event viewTypes.DragEvent,
@@ -126,7 +138,10 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, "reply", _cleanupErr)
 			}

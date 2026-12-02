@@ -43,6 +43,9 @@ func (p *GnssPsdsProxy) AsBinder() binder.IBinder {
 
 var _ IGnssPsds = (*GnssPsdsProxy)(nil)
 
+// InjectPsdsData calls injectPsdsData on the remote Binder endpoint.
+//
+// Example: call InjectPsdsData on the IGnssPsds service using the caller's context.
 func (p *GnssPsdsProxy) InjectPsdsData(
 	ctx context.Context,
 	psdsType PsdsType,
@@ -64,7 +67,10 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	return nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IGnssPsds service using the caller's context.
 func (p *GnssPsdsProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPsdsCallback,
@@ -140,7 +152,10 @@ func (p *GnssPsdsProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *GnssPsdsProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, "reply", _cleanupErr)
 			}

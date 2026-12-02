@@ -44,6 +44,9 @@ func (p *ConfigProxy) AsBinder() binder.IBinder {
 
 var _ IConfig = (*ConfigProxy)(nil)
 
+// GetSurroundSoundConfig calls getSurroundSoundConfig on the remote Binder endpoint.
+//
+// Example: call GetSurroundSoundConfig on the IConfig service using the caller's context.
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
 ) (_result SurroundSoundConfig, _err error) {
@@ -63,7 +66,10 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 	return _result, nil
 }
 
+// GetEngineConfig calls getEngineConfig on the remote Binder endpoint.
+//
+// Example: call GetEngineConfig on the IConfig service using the caller's context.
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
 ) (_result common.AudioHalEngineConfig, _err error) {
@@ -135,7 +147,10 @@ func (p *ConfigProxy) GetEngineConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetEngineConfig, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *ConfigProxy) GetEngineConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetEngineConfig, "reply", _cleanupErr)
 			}

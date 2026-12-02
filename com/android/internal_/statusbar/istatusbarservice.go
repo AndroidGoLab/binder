@@ -266,6 +266,9 @@ func (p *StatusBarServiceProxy) AsBinder() binder.IBinder {
 
 var _ IStatusBarService = (*StatusBarServiceProxy)(nil)
 
+// ExpandNotificationsPanel calls expandNotificationsPanel on the remote Binder endpoint.
+//
+// Example: call ExpandNotificationsPanel on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	ctx context.Context,
 ) (_err error) {
@@ -285,7 +288,10 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandNotificationsPanel, "request", _cleanupErr)
 		}
@@ -308,7 +314,10 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandNotificationsPanel, "reply", _cleanupErr)
 			}
@@ -328,6 +337,9 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	return nil
 }
 
+// CollapsePanels calls collapsePanels on the remote Binder endpoint.
+//
+// Example: call CollapsePanels on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) CollapsePanels(
 	ctx context.Context,
 ) (_err error) {
@@ -347,7 +359,10 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCollapsePanels, "request", _cleanupErr)
 		}
@@ -370,7 +385,10 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCollapsePanels, "reply", _cleanupErr)
 			}
@@ -390,6 +408,9 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 	return nil
 }
 
+// TogglePanel calls togglePanel on the remote Binder endpoint.
+//
+// Example: call TogglePanel on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) TogglePanel(
 	ctx context.Context,
 ) (_err error) {
@@ -409,7 +430,10 @@ func (p *StatusBarServiceProxy) TogglePanel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceTogglePanel, "request", _cleanupErr)
 		}
@@ -432,7 +456,10 @@ func (p *StatusBarServiceProxy) TogglePanel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceTogglePanel, "reply", _cleanupErr)
 			}
@@ -452,6 +479,9 @@ func (p *StatusBarServiceProxy) TogglePanel(
 	return nil
 }
 
+// Disable calls disable on the remote Binder endpoint.
+//
+// Example: call Disable on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Disable(
 	ctx context.Context,
 	what int32,
@@ -473,7 +503,10 @@ func (p *StatusBarServiceProxy) Disable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable, "request", _cleanupErr)
 		}
@@ -510,7 +543,10 @@ func (p *StatusBarServiceProxy) Disable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable, "reply", _cleanupErr)
 			}
@@ -538,6 +574,9 @@ func (p *StatusBarServiceProxy) Disable(
 	return nil
 }
 
+// DisableForUser calls disableForUser on the remote Binder endpoint.
+//
+// Example: call DisableForUser on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) DisableForUser(
 	ctx context.Context,
 	what int32,
@@ -560,7 +599,10 @@ func (p *StatusBarServiceProxy) DisableForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisableForUser, "request", _cleanupErr)
 		}
@@ -600,7 +642,10 @@ func (p *StatusBarServiceProxy) DisableForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisableForUser, "reply", _cleanupErr)
 			}
@@ -628,6 +673,9 @@ func (p *StatusBarServiceProxy) DisableForUser(
 	return nil
 }
 
+// Disable2 calls disable2 on the remote Binder endpoint.
+//
+// Example: call Disable2 on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Disable2(
 	ctx context.Context,
 	what int32,
@@ -649,7 +697,10 @@ func (p *StatusBarServiceProxy) Disable2(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2, "request", _cleanupErr)
 		}
@@ -686,7 +737,10 @@ func (p *StatusBarServiceProxy) Disable2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2, "reply", _cleanupErr)
 			}
@@ -714,6 +768,9 @@ func (p *StatusBarServiceProxy) Disable2(
 	return nil
 }
 
+// Disable2ForUser calls disable2ForUser on the remote Binder endpoint.
+//
+// Example: call Disable2ForUser on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Disable2ForUser(
 	ctx context.Context,
 	what int32,
@@ -736,7 +793,10 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2ForUser, "request", _cleanupErr)
 		}
@@ -776,7 +836,10 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2ForUser, "reply", _cleanupErr)
 			}
@@ -804,6 +867,9 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 	return nil
 }
 
+// GetDisableFlags calls getDisableFlags on the remote Binder endpoint.
+//
+// Example: call GetDisableFlags on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) GetDisableFlags(
 	ctx context.Context,
 	token binder.IBinder,
@@ -824,7 +890,10 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetDisableFlags, "request", _cleanupErr)
 		}
@@ -858,7 +927,10 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetDisableFlags, "reply", _cleanupErr)
 			}
@@ -904,6 +976,9 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 	return _result, nil
 }
 
+// SetIcon calls setIcon on the remote Binder endpoint.
+//
+// Example: call SetIcon on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetIcon(
 	ctx context.Context,
 	slot string,
@@ -928,7 +1003,10 @@ func (p *StatusBarServiceProxy) SetIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIcon, "request", _cleanupErr)
 		}
@@ -966,7 +1044,10 @@ func (p *StatusBarServiceProxy) SetIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIcon, "reply", _cleanupErr)
 			}
@@ -986,6 +1067,9 @@ func (p *StatusBarServiceProxy) SetIcon(
 	return nil
 }
 
+// SetIconVisibility calls setIconVisibility on the remote Binder endpoint.
+//
+// Example: call SetIconVisibility on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetIconVisibility(
 	ctx context.Context,
 	slot string,
@@ -1007,7 +1091,10 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIconVisibility, "request", _cleanupErr)
 		}
@@ -1036,7 +1123,10 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIconVisibility, "reply", _cleanupErr)
 			}
@@ -1056,6 +1146,9 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 	return nil
 }
 
+// RemoveIcon calls removeIcon on the remote Binder endpoint.
+//
+// Example: call RemoveIcon on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RemoveIcon(
 	ctx context.Context,
 	slot string,
@@ -1076,7 +1169,10 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemoveIcon, "request", _cleanupErr)
 		}
@@ -1102,7 +1198,10 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemoveIcon, "reply", _cleanupErr)
 			}
@@ -1122,6 +1221,9 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 	return nil
 }
 
+// SetImeWindowStatus calls setImeWindowStatus on the remote Binder endpoint.
+//
+// Example: call SetImeWindowStatus on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	ctx context.Context,
 	displayId int32,
@@ -1145,7 +1247,10 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetImeWindowStatus, "request", _cleanupErr)
 		}
@@ -1188,7 +1293,10 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetImeWindowStatus, "reply", _cleanupErr)
 			}
@@ -1216,6 +1324,9 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	return nil
 }
 
+// ExpandSettingsPanel calls expandSettingsPanel on the remote Binder endpoint.
+//
+// Example: call ExpandSettingsPanel on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	ctx context.Context,
 	subPanel string,
@@ -1236,7 +1347,10 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandSettingsPanel, "request", _cleanupErr)
 		}
@@ -1262,7 +1376,10 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandSettingsPanel, "reply", _cleanupErr)
 			}
@@ -1282,6 +1399,9 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	return nil
 }
 
+// RegisterStatusBar calls registerStatusBar on the remote Binder endpoint.
+//
+// Example: call RegisterStatusBar on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RegisterStatusBar(
 	ctx context.Context,
 	callbacks IStatusBar,
@@ -1301,7 +1421,10 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterStatusBar, "request", _cleanupErr)
 		}
@@ -1332,7 +1455,10 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterStatusBar, "reply", _cleanupErr)
 			}
@@ -1370,6 +1496,9 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 	return _result, nil
 }
 
+// OnPanelRevealed calls onPanelRevealed on the remote Binder endpoint.
+//
+// Example: call OnPanelRevealed on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnPanelRevealed(
 	ctx context.Context,
 	clearNotificationEffects bool,
@@ -1391,7 +1520,10 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelRevealed, "request", _cleanupErr)
 		}
@@ -1420,7 +1552,10 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelRevealed, "reply", _cleanupErr)
 			}
@@ -1440,6 +1575,9 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 	return nil
 }
 
+// OnPanelHidden calls onPanelHidden on the remote Binder endpoint.
+//
+// Example: call OnPanelHidden on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnPanelHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -1459,7 +1597,10 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelHidden, "request", _cleanupErr)
 		}
@@ -1482,7 +1623,10 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelHidden, "reply", _cleanupErr)
 			}
@@ -1502,6 +1646,9 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 	return nil
 }
 
+// ClearNotificationEffects calls clearNotificationEffects on the remote Binder endpoint.
+//
+// Example: call ClearNotificationEffects on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ClearNotificationEffects(
 	ctx context.Context,
 ) (_err error) {
@@ -1521,7 +1668,10 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearNotificationEffects, "request", _cleanupErr)
 		}
@@ -1544,7 +1694,10 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearNotificationEffects, "reply", _cleanupErr)
 			}
@@ -1553,6 +1706,9 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 	return _err
 }
 
+// OnNotificationClick calls onNotificationClick on the remote Binder endpoint.
+//
+// Example: call OnNotificationClick on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationClick(
 	ctx context.Context,
 	key string,
@@ -1574,7 +1730,10 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClick, "request", _cleanupErr)
 		}
@@ -1609,7 +1768,10 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClick, "reply", _cleanupErr)
 			}
@@ -1629,6 +1791,9 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 	return nil
 }
 
+// OnNotificationActionClick calls onNotificationActionClick on the remote Binder endpoint.
+//
+// Example: call OnNotificationActionClick on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	ctx context.Context,
 	key string,
@@ -1653,7 +1818,10 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationActionClick, "request", _cleanupErr)
 		}
@@ -1703,7 +1871,10 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationActionClick, "reply", _cleanupErr)
 			}
@@ -1723,6 +1894,9 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	return nil
 }
 
+// OnNotificationError calls onNotificationError on the remote Binder endpoint.
+//
+// Example: call OnNotificationError on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationError(
 	ctx context.Context,
 	pkg string,
@@ -1749,7 +1923,10 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationError, "request", _cleanupErr)
 		}
@@ -1793,7 +1970,10 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationError, "reply", _cleanupErr)
 			}
@@ -1813,6 +1993,9 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 	return nil
 }
 
+// OnClearAllNotifications calls onClearAllNotifications on the remote Binder endpoint.
+//
+// Example: call OnClearAllNotifications on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	ctx context.Context,
 ) (_err error) {
@@ -1833,7 +2016,10 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnClearAllNotifications, "request", _cleanupErr)
 		}
@@ -1859,7 +2045,10 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnClearAllNotifications, "reply", _cleanupErr)
 			}
@@ -1879,6 +2068,9 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	return nil
 }
 
+// OnNotificationClear calls onNotificationClear on the remote Binder endpoint.
+//
+// Example: call OnNotificationClear on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationClear(
 	ctx context.Context,
 	pkg string,
@@ -1904,7 +2096,10 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClear, "request", _cleanupErr)
 		}
@@ -1951,7 +2146,10 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClear, "reply", _cleanupErr)
 			}
@@ -1971,6 +2169,9 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 	return nil
 }
 
+// OnNotificationVisibilityChanged calls onNotificationVisibilityChanged on the remote Binder endpoint.
+//
+// Example: call OnNotificationVisibilityChanged on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	ctx context.Context,
 	newlyVisibleKeys []NotificationVisibility,
@@ -1992,7 +2193,10 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationVisibilityChanged, "request", _cleanupErr)
 		}
@@ -2061,7 +2265,10 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationVisibilityChanged, "reply", _cleanupErr)
 			}
@@ -2081,6 +2288,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	return nil
 }
 
+// OnNotificationExpansionChanged calls onNotificationExpansionChanged on the remote Binder endpoint.
+//
+// Example: call OnNotificationExpansionChanged on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	ctx context.Context,
 	key string,
@@ -2104,7 +2314,10 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationExpansionChanged, "request", _cleanupErr)
 		}
@@ -2139,7 +2352,10 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationExpansionChanged, "reply", _cleanupErr)
 			}
@@ -2159,6 +2375,9 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	return nil
 }
 
+// OnNotificationDirectReplied calls onNotificationDirectReplied on the remote Binder endpoint.
+//
+// Example: call OnNotificationDirectReplied on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	ctx context.Context,
 	key string,
@@ -2179,7 +2398,10 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationDirectReplied, "request", _cleanupErr)
 		}
@@ -2205,7 +2427,10 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationDirectReplied, "reply", _cleanupErr)
 			}
@@ -2225,6 +2450,9 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	return nil
 }
 
+// OnNotificationSmartSuggestionsAdded calls onNotificationSmartSuggestionsAdded on the remote Binder endpoint.
+//
+// Example: call OnNotificationSmartSuggestionsAdded on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	ctx context.Context,
 	key string,
@@ -2249,7 +2477,10 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, "request", _cleanupErr)
 		}
@@ -2287,7 +2518,10 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, "reply", _cleanupErr)
 			}
@@ -2307,6 +2541,9 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	return nil
 }
 
+// OnNotificationSmartReplySent calls onNotificationSmartReplySent on the remote Binder endpoint.
+//
+// Example: call OnNotificationSmartReplySent on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	ctx context.Context,
 	key string,
@@ -2330,7 +2567,10 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartReplySent, "request", _cleanupErr)
 		}
@@ -2369,7 +2609,10 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartReplySent, "reply", _cleanupErr)
 			}
@@ -2397,6 +2640,9 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	return nil
 }
 
+// OnNotificationSettingsViewed calls onNotificationSettingsViewed on the remote Binder endpoint.
+//
+// Example: call OnNotificationSettingsViewed on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	ctx context.Context,
 	key string,
@@ -2417,7 +2663,10 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSettingsViewed, "request", _cleanupErr)
 		}
@@ -2443,7 +2692,10 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSettingsViewed, "reply", _cleanupErr)
 			}
@@ -2463,6 +2715,9 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	return nil
 }
 
+// OnNotificationBubbleChanged calls onNotificationBubbleChanged on the remote Binder endpoint.
+//
+// Example: call OnNotificationBubbleChanged on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	ctx context.Context,
 	key string,
@@ -2485,7 +2740,10 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationBubbleChanged, "request", _cleanupErr)
 		}
@@ -2517,7 +2775,10 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationBubbleChanged, "reply", _cleanupErr)
 			}
@@ -2537,6 +2798,9 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	return nil
 }
 
+// OnBubbleMetadataFlagChanged calls onBubbleMetadataFlagChanged on the remote Binder endpoint.
+//
+// Example: call OnBubbleMetadataFlagChanged on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	ctx context.Context,
 	key string,
@@ -2558,7 +2822,10 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBubbleMetadataFlagChanged, "request", _cleanupErr)
 		}
@@ -2587,7 +2854,10 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBubbleMetadataFlagChanged, "reply", _cleanupErr)
 			}
@@ -2607,6 +2877,9 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	return nil
 }
 
+// HideCurrentInputMethodForBubbles calls hideCurrentInputMethodForBubbles on the remote Binder endpoint.
+//
+// Example: call HideCurrentInputMethodForBubbles on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	ctx context.Context,
 	displayId int32,
@@ -2627,7 +2900,10 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideCurrentInputMethodForBubbles, "request", _cleanupErr)
 		}
@@ -2653,7 +2929,10 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideCurrentInputMethodForBubbles, "reply", _cleanupErr)
 			}
@@ -2673,6 +2952,9 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	return nil
 }
 
+// GrantInlineReplyUriPermission calls grantInlineReplyUriPermission on the remote Binder endpoint.
+//
+// Example: call GrantInlineReplyUriPermission on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	ctx context.Context,
 	key string,
@@ -2695,7 +2977,10 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGrantInlineReplyUriPermission, "request", _cleanupErr)
 		}
@@ -2743,7 +3028,10 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGrantInlineReplyUriPermission, "reply", _cleanupErr)
 			}
@@ -2771,6 +3059,9 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	return nil
 }
 
+// ClearInlineReplyUriPermissions calls clearInlineReplyUriPermissions on the remote Binder endpoint.
+//
+// Example: call ClearInlineReplyUriPermissions on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 	ctx context.Context,
 	key string,
@@ -2791,7 +3082,10 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearInlineReplyUriPermissions, "request", _cleanupErr)
 		}
@@ -2817,7 +3111,10 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearInlineReplyUriPermissions, "reply", _cleanupErr)
 			}
@@ -2826,6 +3123,9 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 	return _err
 }
 
+// OnNotificationFeedbackReceived calls onNotificationFeedbackReceived on the remote Binder endpoint.
+//
+// Example: call OnNotificationFeedbackReceived on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	ctx context.Context,
 	key string,
@@ -2846,7 +3146,10 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationFeedbackReceived, "request", _cleanupErr)
 		}
@@ -2882,7 +3185,10 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationFeedbackReceived, "reply", _cleanupErr)
 			}
@@ -2910,6 +3216,9 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	return nil
 }
 
+// OnGlobalActionsShown calls onGlobalActionsShown on the remote Binder endpoint.
+//
+// Example: call OnGlobalActionsShown on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	ctx context.Context,
 ) (_err error) {
@@ -2929,7 +3238,10 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsShown, "request", _cleanupErr)
 		}
@@ -2952,7 +3264,10 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsShown, "reply", _cleanupErr)
 			}
@@ -2972,6 +3287,9 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	return nil
 }
 
+// OnGlobalActionsHidden calls onGlobalActionsHidden on the remote Binder endpoint.
+//
+// Example: call OnGlobalActionsHidden on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -2991,7 +3309,10 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsHidden, "request", _cleanupErr)
 		}
@@ -3014,7 +3335,10 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsHidden, "reply", _cleanupErr)
 			}
@@ -3034,6 +3358,9 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	return nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -3053,7 +3380,10 @@ func (p *StatusBarServiceProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShutdown, "request", _cleanupErr)
 		}
@@ -3076,7 +3406,10 @@ func (p *StatusBarServiceProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShutdown, "reply", _cleanupErr)
 			}
@@ -3096,6 +3429,9 @@ func (p *StatusBarServiceProxy) Shutdown(
 	return nil
 }
 
+// Reboot calls reboot on the remote Binder endpoint.
+//
+// Example: call Reboot on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Reboot(
 	ctx context.Context,
 	safeMode bool,
@@ -3116,7 +3452,10 @@ func (p *StatusBarServiceProxy) Reboot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceReboot, "request", _cleanupErr)
 		}
@@ -3142,7 +3481,10 @@ func (p *StatusBarServiceProxy) Reboot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceReboot, "reply", _cleanupErr)
 			}
@@ -3162,6 +3504,9 @@ func (p *StatusBarServiceProxy) Reboot(
 	return nil
 }
 
+// Restart calls restart on the remote Binder endpoint.
+//
+// Example: call Restart on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) Restart(
 	ctx context.Context,
 ) (_err error) {
@@ -3181,7 +3526,10 @@ func (p *StatusBarServiceProxy) Restart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRestart, "request", _cleanupErr)
 		}
@@ -3204,7 +3552,10 @@ func (p *StatusBarServiceProxy) Restart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRestart, "reply", _cleanupErr)
 			}
@@ -3224,6 +3575,9 @@ func (p *StatusBarServiceProxy) Restart(
 	return nil
 }
 
+// AddTile calls addTile on the remote Binder endpoint.
+//
+// Example: call AddTile on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) AddTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3244,7 +3598,10 @@ func (p *StatusBarServiceProxy) AddTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceAddTile, "request", _cleanupErr)
 		}
@@ -3276,7 +3633,10 @@ func (p *StatusBarServiceProxy) AddTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceAddTile, "reply", _cleanupErr)
 			}
@@ -3296,6 +3656,9 @@ func (p *StatusBarServiceProxy) AddTile(
 	return nil
 }
 
+// RemTile calls remTile on the remote Binder endpoint.
+//
+// Example: call RemTile on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RemTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3316,7 +3679,10 @@ func (p *StatusBarServiceProxy) RemTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemTile, "request", _cleanupErr)
 		}
@@ -3348,7 +3714,10 @@ func (p *StatusBarServiceProxy) RemTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemTile, "reply", _cleanupErr)
 			}
@@ -3368,6 +3737,9 @@ func (p *StatusBarServiceProxy) RemTile(
 	return nil
 }
 
+// ClickTile calls clickTile on the remote Binder endpoint.
+//
+// Example: call ClickTile on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ClickTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3388,7 +3760,10 @@ func (p *StatusBarServiceProxy) ClickTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClickTile, "request", _cleanupErr)
 		}
@@ -3420,7 +3795,10 @@ func (p *StatusBarServiceProxy) ClickTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClickTile, "reply", _cleanupErr)
 			}
@@ -3440,6 +3818,9 @@ func (p *StatusBarServiceProxy) ClickTile(
 	return nil
 }
 
+// HandleSystemKey calls handleSystemKey on the remote Binder endpoint.
+//
+// Example: call HandleSystemKey on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) HandleSystemKey(
 	ctx context.Context,
 	key view.KeyEvent,
@@ -3460,7 +3841,10 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHandleSystemKey, "request", _cleanupErr)
 		}
@@ -3492,7 +3876,10 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHandleSystemKey, "reply", _cleanupErr)
 			}
@@ -3512,6 +3899,9 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 	return nil
 }
 
+// GetLastSystemKey calls getLastSystemKey on the remote Binder endpoint.
+//
+// Example: call GetLastSystemKey on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) GetLastSystemKey(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3531,7 +3921,10 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetLastSystemKey, "request", _cleanupErr)
 		}
@@ -3554,7 +3947,10 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetLastSystemKey, "reply", _cleanupErr)
 			}
@@ -3579,6 +3975,9 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 	return _result, nil
 }
 
+// ShowPinningEnterExitToast calls showPinningEnterExitToast on the remote Binder endpoint.
+//
+// Example: call ShowPinningEnterExitToast on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	ctx context.Context,
 	entering bool,
@@ -3599,7 +3998,10 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEnterExitToast, "request", _cleanupErr)
 		}
@@ -3625,7 +4027,10 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEnterExitToast, "reply", _cleanupErr)
 			}
@@ -3645,6 +4050,9 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	return nil
 }
 
+// ShowPinningEscapeToast calls showPinningEscapeToast on the remote Binder endpoint.
+//
+// Example: call ShowPinningEscapeToast on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	ctx context.Context,
 ) (_err error) {
@@ -3664,7 +4072,10 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEscapeToast, "request", _cleanupErr)
 		}
@@ -3687,7 +4098,10 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEscapeToast, "reply", _cleanupErr)
 			}
@@ -3707,6 +4121,9 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	return nil
 }
 
+// ShowAuthenticationDialog calls showAuthenticationDialog on the remote Binder endpoint.
+//
+// Example: call ShowAuthenticationDialog on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	ctx context.Context,
 	promptInfo biometrics.PromptInfo,
@@ -3733,7 +4150,10 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowAuthenticationDialog, "request", _cleanupErr)
 		}
@@ -3808,7 +4228,10 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowAuthenticationDialog, "reply", _cleanupErr)
 			}
@@ -3836,6 +4259,9 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	return nil
 }
 
+// OnBiometricAuthenticated calls onBiometricAuthenticated on the remote Binder endpoint.
+//
+// Example: call OnBiometricAuthenticated on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	ctx context.Context,
 	modality int32,
@@ -3856,7 +4282,10 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricAuthenticated, "request", _cleanupErr)
 		}
@@ -3882,7 +4311,10 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricAuthenticated, "reply", _cleanupErr)
 			}
@@ -3902,6 +4334,9 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	return nil
 }
 
+// OnBiometricHelp calls onBiometricHelp on the remote Binder endpoint.
+//
+// Example: call OnBiometricHelp on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnBiometricHelp(
 	ctx context.Context,
 	modality int32,
@@ -3923,7 +4358,10 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricHelp, "request", _cleanupErr)
 		}
@@ -3952,7 +4390,10 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricHelp, "reply", _cleanupErr)
 			}
@@ -3972,6 +4413,9 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 	return nil
 }
 
+// OnBiometricError calls onBiometricError on the remote Binder endpoint.
+//
+// Example: call OnBiometricError on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnBiometricError(
 	ctx context.Context,
 	modality int32,
@@ -3994,7 +4438,10 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricError, "request", _cleanupErr)
 		}
@@ -4026,7 +4473,10 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricError, "reply", _cleanupErr)
 			}
@@ -4046,6 +4496,9 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 	return nil
 }
 
+// HideAuthenticationDialog calls hideAuthenticationDialog on the remote Binder endpoint.
+//
+// Example: call HideAuthenticationDialog on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	ctx context.Context,
 	requestId int64,
@@ -4066,7 +4519,10 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideAuthenticationDialog, "request", _cleanupErr)
 		}
@@ -4092,7 +4548,10 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideAuthenticationDialog, "reply", _cleanupErr)
 			}
@@ -4112,6 +4571,9 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	return nil
 }
 
+// SetBiometicContextListener calls setBiometicContextListener on the remote Binder endpoint.
+//
+// Example: call SetBiometicContextListener on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	ctx context.Context,
 	listener biometrics.IBiometricContextListener,
@@ -4131,7 +4593,10 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetBiometicContextListener, "request", _cleanupErr)
 		}
@@ -4162,7 +4627,10 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetBiometicContextListener, "reply", _cleanupErr)
 			}
@@ -4190,6 +4658,9 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	return nil
 }
 
+// SetUdfpsRefreshRateCallback calls setUdfpsRefreshRateCallback on the remote Binder endpoint.
+//
+// Example: call SetUdfpsRefreshRateCallback on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	ctx context.Context,
 	callback fingerprint.IUdfpsRefreshRateRequestCallback,
@@ -4209,7 +4680,10 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetUdfpsRefreshRateCallback, "request", _cleanupErr)
 		}
@@ -4240,7 +4714,10 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetUdfpsRefreshRateCallback, "reply", _cleanupErr)
 			}
@@ -4268,6 +4745,9 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	return nil
 }
 
+// ShowInattentiveSleepWarning calls showInattentiveSleepWarning on the remote Binder endpoint.
+//
+// Example: call ShowInattentiveSleepWarning on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	ctx context.Context,
 ) (_err error) {
@@ -4287,7 +4767,10 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowInattentiveSleepWarning, "request", _cleanupErr)
 		}
@@ -4310,7 +4793,10 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowInattentiveSleepWarning, "reply", _cleanupErr)
 			}
@@ -4330,6 +4816,9 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	return nil
 }
 
+// DismissInattentiveSleepWarning calls dismissInattentiveSleepWarning on the remote Binder endpoint.
+//
+// Example: call DismissInattentiveSleepWarning on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	ctx context.Context,
 	animated bool,
@@ -4350,7 +4839,10 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDismissInattentiveSleepWarning, "request", _cleanupErr)
 		}
@@ -4376,7 +4868,10 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDismissInattentiveSleepWarning, "reply", _cleanupErr)
 			}
@@ -4396,6 +4891,9 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	return nil
 }
 
+// StartTracing calls startTracing on the remote Binder endpoint.
+//
+// Example: call StartTracing on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) StartTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -4415,7 +4913,10 @@ func (p *StatusBarServiceProxy) StartTracing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStartTracing, "request", _cleanupErr)
 		}
@@ -4438,7 +4939,10 @@ func (p *StatusBarServiceProxy) StartTracing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStartTracing, "reply", _cleanupErr)
 			}
@@ -4458,6 +4962,9 @@ func (p *StatusBarServiceProxy) StartTracing(
 	return nil
 }
 
+// StopTracing calls stopTracing on the remote Binder endpoint.
+//
+// Example: call StopTracing on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) StopTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -4477,7 +4984,10 @@ func (p *StatusBarServiceProxy) StopTracing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStopTracing, "request", _cleanupErr)
 		}
@@ -4500,7 +5010,10 @@ func (p *StatusBarServiceProxy) StopTracing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStopTracing, "reply", _cleanupErr)
 			}
@@ -4520,6 +5033,9 @@ func (p *StatusBarServiceProxy) StopTracing(
 	return nil
 }
 
+// IsTracing calls isTracing on the remote Binder endpoint.
+//
+// Example: call IsTracing on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) IsTracing(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4539,7 +5055,10 @@ func (p *StatusBarServiceProxy) IsTracing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceIsTracing, "request", _cleanupErr)
 		}
@@ -4562,7 +5081,10 @@ func (p *StatusBarServiceProxy) IsTracing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceIsTracing, "reply", _cleanupErr)
 			}
@@ -4587,6 +5109,9 @@ func (p *StatusBarServiceProxy) IsTracing(
 	return _result, nil
 }
 
+// SuppressAmbientDisplay calls suppressAmbientDisplay on the remote Binder endpoint.
+//
+// Example: call SuppressAmbientDisplay on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	suppress bool,
@@ -4607,7 +5132,10 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSuppressAmbientDisplay, "request", _cleanupErr)
 		}
@@ -4633,7 +5161,10 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSuppressAmbientDisplay, "reply", _cleanupErr)
 			}
@@ -4653,6 +5184,9 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	return nil
 }
 
+// RequestTileServiceListeningState calls requestTileServiceListeningState on the remote Binder endpoint.
+//
+// Example: call RequestTileServiceListeningState on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -4674,7 +5208,10 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestTileServiceListeningState, "request", _cleanupErr)
 		}
@@ -4709,7 +5246,10 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestTileServiceListeningState, "reply", _cleanupErr)
 			}
@@ -4729,6 +5269,9 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	return nil
 }
 
+// RequestAddTile calls requestAddTile on the remote Binder endpoint.
+//
+// Example: call RequestAddTile on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RequestAddTile(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -4752,7 +5295,10 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestAddTile, "request", _cleanupErr)
 		}
@@ -4807,7 +5353,10 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestAddTile, "reply", _cleanupErr)
 			}
@@ -4835,6 +5384,9 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 	return nil
 }
 
+// CancelRequestAddTile calls cancelRequestAddTile on the remote Binder endpoint.
+//
+// Example: call CancelRequestAddTile on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	ctx context.Context,
 	packageName string,
@@ -4855,7 +5407,10 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCancelRequestAddTile, "request", _cleanupErr)
 		}
@@ -4881,7 +5436,10 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCancelRequestAddTile, "reply", _cleanupErr)
 			}
@@ -4901,6 +5459,9 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	return nil
 }
 
+// SetNavBarMode calls setNavBarMode on the remote Binder endpoint.
+//
+// Example: call SetNavBarMode on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) SetNavBarMode(
 	ctx context.Context,
 	navBarMode int32,
@@ -4921,7 +5482,10 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetNavBarMode, "request", _cleanupErr)
 		}
@@ -4947,7 +5511,10 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetNavBarMode, "reply", _cleanupErr)
 			}
@@ -4967,6 +5534,9 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 	return nil
 }
 
+// GetNavBarMode calls getNavBarMode on the remote Binder endpoint.
+//
+// Example: call GetNavBarMode on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) GetNavBarMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4986,7 +5556,10 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetNavBarMode, "request", _cleanupErr)
 		}
@@ -5009,7 +5582,10 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetNavBarMode, "reply", _cleanupErr)
 			}
@@ -5034,6 +5610,9 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 	return _result, nil
 }
 
+// RegisterSessionListener calls registerSessionListener on the remote Binder endpoint.
+//
+// Example: call RegisterSessionListener on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RegisterSessionListener(
 	ctx context.Context,
 	sessionFlags int32,
@@ -5054,7 +5633,10 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterSessionListener, "request", _cleanupErr)
 		}
@@ -5088,7 +5670,10 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterSessionListener, "reply", _cleanupErr)
 			}
@@ -5116,6 +5701,9 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 	return nil
 }
 
+// UnregisterSessionListener calls unregisterSessionListener on the remote Binder endpoint.
+//
+// Example: call UnregisterSessionListener on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	ctx context.Context,
 	sessionFlags int32,
@@ -5136,7 +5724,10 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterSessionListener, "request", _cleanupErr)
 		}
@@ -5170,7 +5761,10 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterSessionListener, "reply", _cleanupErr)
 			}
@@ -5198,6 +5792,9 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	return nil
 }
 
+// OnSessionStarted calls onSessionStarted on the remote Binder endpoint.
+//
+// Example: call OnSessionStarted on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnSessionStarted(
 	ctx context.Context,
 	sessionType int32,
@@ -5219,7 +5816,10 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionStarted, "request", _cleanupErr)
 		}
@@ -5254,7 +5854,10 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionStarted, "reply", _cleanupErr)
 			}
@@ -5274,6 +5877,9 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 	return nil
 }
 
+// OnSessionEnded calls onSessionEnded on the remote Binder endpoint.
+//
+// Example: call OnSessionEnded on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) OnSessionEnded(
 	ctx context.Context,
 	sessionType int32,
@@ -5295,7 +5901,10 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionEnded, "request", _cleanupErr)
 		}
@@ -5330,7 +5939,10 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionEnded, "reply", _cleanupErr)
 			}
@@ -5350,6 +5962,9 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 	return nil
 }
 
+// UpdateMediaTapToTransferSenderDisplay calls updateMediaTapToTransferSenderDisplay on the remote Binder endpoint.
+//
+// Example: call UpdateMediaTapToTransferSenderDisplay on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -5371,7 +5986,10 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, "request", _cleanupErr)
 		}
@@ -5414,7 +6032,10 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, "reply", _cleanupErr)
 			}
@@ -5442,6 +6063,9 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	return nil
 }
 
+// UpdateMediaTapToTransferReceiverDisplay calls updateMediaTapToTransferReceiverDisplay on the remote Binder endpoint.
+//
+// Example: call UpdateMediaTapToTransferReceiverDisplay on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -5464,7 +6088,10 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, "request", _cleanupErr)
 		}
@@ -5512,7 +6139,10 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, "reply", _cleanupErr)
 			}
@@ -5540,6 +6170,9 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	return nil
 }
 
+// RegisterNearbyMediaDevicesProvider calls registerNearbyMediaDevicesProvider on the remote Binder endpoint.
+//
+// Example: call RegisterNearbyMediaDevicesProvider on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -5559,7 +6192,10 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, "request", _cleanupErr)
 		}
@@ -5590,7 +6226,10 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, "reply", _cleanupErr)
 			}
@@ -5618,6 +6257,9 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	return nil
 }
 
+// UnregisterNearbyMediaDevicesProvider calls unregisterNearbyMediaDevicesProvider on the remote Binder endpoint.
+//
+// Example: call UnregisterNearbyMediaDevicesProvider on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -5637,7 +6279,10 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, "request", _cleanupErr)
 		}
@@ -5668,7 +6313,10 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, "reply", _cleanupErr)
 			}
@@ -5696,6 +6344,9 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	return nil
 }
 
+// ShowRearDisplayDialog calls showRearDisplayDialog on the remote Binder endpoint.
+//
+// Example: call ShowRearDisplayDialog on the IStatusBarService service using the caller's context.
 func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 	ctx context.Context,
 	currentBaseState int32,
@@ -5716,7 +6367,10 @@ func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowRearDisplayDialog, "request", _cleanupErr)
 		}
@@ -5742,7 +6396,10 @@ func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowRearDisplayDialog, "reply", _cleanupErr)
 			}

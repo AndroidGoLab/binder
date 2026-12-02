@@ -75,6 +75,9 @@ func (p *BootControlProxy) AsBinder() binder.IBinder {
 
 var _ IBootControl = (*BootControlProxy)(nil)
 
+// GetActiveBootSlot calls getActiveBootSlot on the remote Binder endpoint.
+//
+// Example: call GetActiveBootSlot on the IBootControl service using the caller's context.
 func (p *BootControlProxy) GetActiveBootSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -94,7 +97,10 @@ func (p *BootControlProxy) GetActiveBootSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	return _result, nil
 }
 
+// GetCurrentSlot calls getCurrentSlot on the remote Binder endpoint.
+//
+// Example: call GetCurrentSlot on the IBootControl service using the caller's context.
 func (p *BootControlProxy) GetCurrentSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -161,7 +173,10 @@ func (p *BootControlProxy) GetCurrentSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *BootControlProxy) GetCurrentSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *BootControlProxy) GetCurrentSlot(
 	return _result, nil
 }
 
+// GetNumberSlots calls getNumberSlots on the remote Binder endpoint.
+//
+// Example: call GetNumberSlots on the IBootControl service using the caller's context.
 func (p *BootControlProxy) GetNumberSlots(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -228,7 +249,10 @@ func (p *BootControlProxy) GetNumberSlots(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *BootControlProxy) GetNumberSlots(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *BootControlProxy) GetNumberSlots(
 	return _result, nil
 }
 
+// GetSnapshotMergeStatus calls getSnapshotMergeStatus on the remote Binder endpoint.
+//
+// Example: call GetSnapshotMergeStatus on the IBootControl service using the caller's context.
 func (p *BootControlProxy) GetSnapshotMergeStatus(
 	ctx context.Context,
 ) (_result MergeStatus, _err error) {
@@ -295,7 +325,10 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, "request", _cleanupErr)
 		}
@@ -318,7 +351,10 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, "reply", _cleanupErr)
 			}
@@ -344,6 +380,9 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 	return _result, nil
 }
 
+// GetSuffix calls getSuffix on the remote Binder endpoint.
+//
+// Example: call GetSuffix on the IBootControl service using the caller's context.
 func (p *BootControlProxy) GetSuffix(
 	ctx context.Context,
 	slot int32,
@@ -364,7 +403,10 @@ func (p *BootControlProxy) GetSuffix(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSuffix, "request", _cleanupErr)
 		}
@@ -390,7 +432,10 @@ func (p *BootControlProxy) GetSuffix(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSuffix, "reply", _cleanupErr)
 			}
@@ -415,6 +460,9 @@ func (p *BootControlProxy) GetSuffix(
 	return _result, nil
 }
 
+// IsSlotBootable calls isSlotBootable on the remote Binder endpoint.
+//
+// Example: call IsSlotBootable on the IBootControl service using the caller's context.
 func (p *BootControlProxy) IsSlotBootable(
 	ctx context.Context,
 	slot int32,
@@ -435,7 +483,10 @@ func (p *BootControlProxy) IsSlotBootable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, "request", _cleanupErr)
 		}
@@ -461,7 +512,10 @@ func (p *BootControlProxy) IsSlotBootable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, "reply", _cleanupErr)
 			}
@@ -486,6 +540,9 @@ func (p *BootControlProxy) IsSlotBootable(
 	return _result, nil
 }
 
+// IsSlotMarkedSuccessful calls isSlotMarkedSuccessful on the remote Binder endpoint.
+//
+// Example: call IsSlotMarkedSuccessful on the IBootControl service using the caller's context.
 func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	ctx context.Context,
 	slot int32,
@@ -506,7 +563,10 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, "request", _cleanupErr)
 		}
@@ -532,7 +592,10 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, "reply", _cleanupErr)
 			}
@@ -557,6 +620,9 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	return _result, nil
 }
 
+// MarkBootSuccessful calls markBootSuccessful on the remote Binder endpoint.
+//
+// Example: call MarkBootSuccessful on the IBootControl service using the caller's context.
 func (p *BootControlProxy) MarkBootSuccessful(
 	ctx context.Context,
 ) (_err error) {
@@ -576,7 +642,10 @@ func (p *BootControlProxy) MarkBootSuccessful(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, "request", _cleanupErr)
 		}
@@ -599,7 +668,10 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, "reply", _cleanupErr)
 			}
@@ -619,6 +691,9 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	return nil
 }
 
+// SetActiveBootSlot calls setActiveBootSlot on the remote Binder endpoint.
+//
+// Example: call SetActiveBootSlot on the IBootControl service using the caller's context.
 func (p *BootControlProxy) SetActiveBootSlot(
 	ctx context.Context,
 	slot int32,
@@ -639,7 +714,10 @@ func (p *BootControlProxy) SetActiveBootSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, "request", _cleanupErr)
 		}
@@ -665,7 +743,10 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, "reply", _cleanupErr)
 			}
@@ -685,6 +766,9 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	return nil
 }
 
+// SetSlotAsUnbootable calls setSlotAsUnbootable on the remote Binder endpoint.
+//
+// Example: call SetSlotAsUnbootable on the IBootControl service using the caller's context.
 func (p *BootControlProxy) SetSlotAsUnbootable(
 	ctx context.Context,
 	slot int32,
@@ -705,7 +789,10 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, "request", _cleanupErr)
 		}
@@ -731,7 +818,10 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, "reply", _cleanupErr)
 			}
@@ -751,6 +841,9 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	return nil
 }
 
+// SetSnapshotMergeStatus calls setSnapshotMergeStatus on the remote Binder endpoint.
+//
+// Example: call SetSnapshotMergeStatus on the IBootControl service using the caller's context.
 func (p *BootControlProxy) SetSnapshotMergeStatus(
 	ctx context.Context,
 	status MergeStatus,
@@ -771,7 +864,10 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, "request", _cleanupErr)
 		}
@@ -797,7 +893,10 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, "reply", _cleanupErr)
 			}

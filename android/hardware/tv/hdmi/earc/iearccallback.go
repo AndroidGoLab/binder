@@ -43,6 +43,9 @@ func (p *EArcCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IEArcCallback = (*EArcCallbackProxy)(nil)
 
+// OnStateChange calls onStateChange on the remote Binder endpoint.
+//
+// Example: call OnStateChange on the IEArcCallback service using the caller's context.
 func (p *EArcCallbackProxy) OnStateChange(
 	ctx context.Context,
 	status IEArcStatus,
@@ -64,7 +67,10 @@ func (p *EArcCallbackProxy) OnStateChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *EArcCallbackProxy) OnStateChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *EArcCallbackProxy) OnStateChange(
 	return _err
 }
 
+// OnCapabilitiesReported calls onCapabilitiesReported on the remote Binder endpoint.
+//
+// Example: call OnCapabilitiesReported on the IEArcCallback service using the caller's context.
 func (p *EArcCallbackProxy) OnCapabilitiesReported(
 	ctx context.Context,
 	rawCapabilities []byte,
@@ -123,7 +135,10 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, "reply", _cleanupErr)
 			}

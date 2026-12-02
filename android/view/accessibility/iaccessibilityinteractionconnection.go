@@ -71,6 +71,9 @@ func (p *AccessibilityInteractionConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityInteractionConnection = (*AccessibilityInteractionConnectionProxy)(nil)
 
+// FindAccessibilityNodeInfoByAccessibilityId calls findAccessibilityNodeInfoByAccessibilityId on the remote Binder endpoint.
+//
+// Example: call FindAccessibilityNodeInfoByAccessibilityId on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAccessibilityId(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -99,7 +102,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId, "request", _cleanupErr)
 		}
@@ -189,7 +195,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId, "reply", _cleanupErr)
 			}
@@ -198,6 +207,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 	return _err
 }
 
+// FindAccessibilityNodeInfosByViewId calls findAccessibilityNodeInfosByViewId on the remote Binder endpoint.
+//
+// Example: call FindAccessibilityNodeInfosByViewId on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByViewId(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -226,7 +238,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId, "request", _cleanupErr)
 		}
@@ -310,7 +325,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId, "reply", _cleanupErr)
 			}
@@ -319,6 +337,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 	return _err
 }
 
+// FindAccessibilityNodeInfosByText calls findAccessibilityNodeInfosByText on the remote Binder endpoint.
+//
+// Example: call FindAccessibilityNodeInfosByText on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByText(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -347,7 +368,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText, "request", _cleanupErr)
 		}
@@ -431,7 +455,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText, "reply", _cleanupErr)
 			}
@@ -440,6 +467,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 	return _err
 }
 
+// FindFocus calls findFocus on the remote Binder endpoint.
+//
+// Example: call FindFocus on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -468,7 +498,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindFocus, "request", _cleanupErr)
 		}
@@ -552,7 +585,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindFocus, "reply", _cleanupErr)
 			}
@@ -561,6 +597,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	return _err
 }
 
+// FocusSearch calls focusSearch on the remote Binder endpoint.
+//
+// Example: call FocusSearch on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -589,7 +628,10 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFocusSearch, "request", _cleanupErr)
 		}
@@ -673,7 +715,10 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFocusSearch, "reply", _cleanupErr)
 			}
@@ -682,6 +727,9 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	return _err
 }
 
+// PerformAccessibilityAction calls performAccessibilityAction on the remote Binder endpoint.
+//
+// Example: call PerformAccessibilityAction on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -708,7 +756,10 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionPerformAccessibilityAction, "request", _cleanupErr)
 		}
@@ -766,7 +817,10 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionPerformAccessibilityAction, "reply", _cleanupErr)
 			}
@@ -775,6 +829,9 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	return _err
 }
 
+// ClearAccessibilityFocus calls clearAccessibilityFocus on the remote Binder endpoint.
+//
+// Example: call ClearAccessibilityFocus on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	ctx context.Context,
 ) (_err error) {
@@ -794,7 +851,10 @@ func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionClearAccessibilityFocus, "request", _cleanupErr)
 		}
@@ -817,7 +877,10 @@ func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionClearAccessibilityFocus, "reply", _cleanupErr)
 			}
@@ -826,6 +889,9 @@ func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	return _err
 }
 
+// NotifyOutsideTouch calls notifyOutsideTouch on the remote Binder endpoint.
+//
+// Example: call NotifyOutsideTouch on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	ctx context.Context,
 ) (_err error) {
@@ -845,7 +911,10 @@ func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionNotifyOutsideTouch, "request", _cleanupErr)
 		}
@@ -868,7 +937,10 @@ func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionNotifyOutsideTouch, "reply", _cleanupErr)
 			}
@@ -877,6 +949,9 @@ func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	return _err
 }
 
+// TakeScreenshotOfWindow calls takeScreenshotOfWindow on the remote Binder endpoint.
+//
+// Example: call TakeScreenshotOfWindow on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	ctx context.Context,
 	interactionId int32,
@@ -898,7 +973,10 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow, "request", _cleanupErr)
 		}
@@ -941,7 +1019,10 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow, "reply", _cleanupErr)
 			}
@@ -950,6 +1031,9 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	return _err
 }
 
+// AttachAccessibilityOverlayToWindow calls attachAccessibilityOverlayToWindow on the remote Binder endpoint.
+//
+// Example: call AttachAccessibilityOverlayToWindow on the IAccessibilityInteractionConnection service using the caller's context.
 func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWindow(
 	ctx context.Context,
 	sc view.SurfaceControl,
@@ -971,7 +1055,10 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow, "request", _cleanupErr)
 		}
@@ -1014,7 +1101,10 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow, "reply", _cleanupErr)
 			}

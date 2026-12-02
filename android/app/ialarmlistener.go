@@ -40,6 +40,9 @@ func (p *AlarmListenerProxy) AsBinder() binder.IBinder {
 
 var _ IAlarmListener = (*AlarmListenerProxy)(nil)
 
+// DoAlarm calls doAlarm on the remote Binder endpoint.
+//
+// Example: call DoAlarm on the IAlarmListener service using the caller's context.
 func (p *AlarmListenerProxy) DoAlarm(
 	ctx context.Context,
 	callback IAlarmCompleteListener,
@@ -59,7 +62,10 @@ func (p *AlarmListenerProxy) DoAlarm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmListener+"."+MethodIAlarmListenerDoAlarm, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *AlarmListenerProxy) DoAlarm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmListener+"."+MethodIAlarmListenerDoAlarm, "reply", _cleanupErr)
 			}

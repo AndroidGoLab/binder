@@ -52,6 +52,9 @@ func (p *FileProxy) AsBinder() binder.IBinder {
 
 var _ IFile = (*FileProxy)(nil)
 
+// Read calls read on the remote Binder endpoint.
+//
+// Example: call Read on the IFile service using the caller's context.
 func (p *FileProxy) Read(
 	ctx context.Context,
 	size int64,
@@ -73,7 +76,10 @@ func (p *FileProxy) Read(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileRead, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *FileProxy) Read(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileRead, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *FileProxy) Read(
 	return _result, nil
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IFile service using the caller's context.
 func (p *FileProxy) Write(
 	ctx context.Context,
 	offset int64,
@@ -148,7 +160,10 @@ func (p *FileProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileWrite, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *FileProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileWrite, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *FileProxy) Write(
 	return _result, nil
 }
 
+// GetSize calls getSize on the remote Binder endpoint.
+//
+// Example: call GetSize on the IFile service using the caller's context.
 func (p *FileProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -229,7 +250,10 @@ func (p *FileProxy) GetSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileGetSize, "request", _cleanupErr)
 		}
@@ -252,7 +276,10 @@ func (p *FileProxy) GetSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileGetSize, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *FileProxy) GetSize(
 	return _result, nil
 }
 
+// SetSize calls setSize on the remote Binder endpoint.
+//
+// Example: call SetSize on the IFile service using the caller's context.
 func (p *FileProxy) SetSize(
 	ctx context.Context,
 	newSize int64,
@@ -297,7 +327,10 @@ func (p *FileProxy) SetSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileSetSize, "request", _cleanupErr)
 		}
@@ -323,7 +356,10 @@ func (p *FileProxy) SetSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileSetSize, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *FileProxy) SetSize(
 	return nil
 }
 
+// Rename calls rename on the remote Binder endpoint.
+//
+// Example: call Rename on the IFile service using the caller's context.
 func (p *FileProxy) Rename(
 	ctx context.Context,
 	destPath string,
@@ -364,7 +403,10 @@ func (p *FileProxy) Rename(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileRename, "request", _cleanupErr)
 		}
@@ -393,7 +435,10 @@ func (p *FileProxy) Rename(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFile+"."+MethodIFileRename, "reply", _cleanupErr)
 			}

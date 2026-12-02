@@ -55,6 +55,9 @@ func (p *LnbProxy) AsBinder() binder.IBinder {
 
 var _ ILnb = (*LnbProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ILnb service using the caller's context.
 func (p *LnbProxy) SetCallback(
 	ctx context.Context,
 	callback ILnbCallback,
@@ -74,7 +77,10 @@ func (p *LnbProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetCallback, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *LnbProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetCallback, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *LnbProxy) SetCallback(
 	return nil
 }
 
+// SetVoltage calls setVoltage on the remote Binder endpoint.
+//
+// Example: call SetVoltage on the ILnb service using the caller's context.
 func (p *LnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage LnbVoltage,
@@ -153,7 +165,10 @@ func (p *LnbProxy) SetVoltage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetVoltage, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *LnbProxy) SetVoltage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetVoltage, "reply", _cleanupErr)
 			}
@@ -199,6 +217,9 @@ func (p *LnbProxy) SetVoltage(
 	return nil
 }
 
+// SetTone calls setTone on the remote Binder endpoint.
+//
+// Example: call SetTone on the ILnb service using the caller's context.
 func (p *LnbProxy) SetTone(
 	ctx context.Context,
 	tone LnbTone,
@@ -219,7 +240,10 @@ func (p *LnbProxy) SetTone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetTone, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *LnbProxy) SetTone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetTone, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *LnbProxy) SetTone(
 	return nil
 }
 
+// SetSatellitePosition calls setSatellitePosition on the remote Binder endpoint.
+//
+// Example: call SetSatellitePosition on the ILnb service using the caller's context.
 func (p *LnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position LnbPosition,
@@ -285,7 +315,10 @@ func (p *LnbProxy) SetSatellitePosition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetSatellitePosition, "request", _cleanupErr)
 		}
@@ -311,7 +344,10 @@ func (p *LnbProxy) SetSatellitePosition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetSatellitePosition, "reply", _cleanupErr)
 			}
@@ -331,6 +367,9 @@ func (p *LnbProxy) SetSatellitePosition(
 	return nil
 }
 
+// SendDiseqcMessage calls sendDiseqcMessage on the remote Binder endpoint.
+//
+// Example: call SendDiseqcMessage on the ILnb service using the caller's context.
 func (p *LnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -351,7 +390,10 @@ func (p *LnbProxy) SendDiseqcMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSendDiseqcMessage, "request", _cleanupErr)
 		}
@@ -385,7 +427,10 @@ func (p *LnbProxy) SendDiseqcMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSendDiseqcMessage, "reply", _cleanupErr)
 			}
@@ -405,6 +450,9 @@ func (p *LnbProxy) SendDiseqcMessage(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the ILnb service using the caller's context.
 func (p *LnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -424,7 +472,10 @@ func (p *LnbProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbClose, "request", _cleanupErr)
 		}
@@ -447,7 +498,10 @@ func (p *LnbProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbClose, "reply", _cleanupErr)
 			}

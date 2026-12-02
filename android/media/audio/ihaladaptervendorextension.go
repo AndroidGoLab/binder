@@ -53,6 +53,9 @@ func (p *HalAdapterVendorExtensionProxy) AsBinder() binder.IBinder {
 
 var _ IHalAdapterVendorExtension = (*HalAdapterVendorExtensionProxy)(nil)
 
+// ParseVendorParameterIds calls parseVendorParameterIds on the remote Binder endpoint.
+//
+// Example: call ParseVendorParameterIds on the IHalAdapterVendorExtension service using the caller's context.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -74,7 +77,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	return _result, nil
 }
 
+// ParseVendorParameters calls parseVendorParameters on the remote Binder endpoint.
+//
+// Example: call ParseVendorParameters on the IHalAdapterVendorExtension service using the caller's context.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -164,7 +176,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, "reply", _cleanupErr)
 			}
@@ -308,6 +326,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	return _outSyncParameters, _outAsyncParameters, nil
 }
 
+// ParseBluetoothA2dpReconfigureOffload calls parseBluetoothA2dpReconfigureOffload on the remote Binder endpoint.
+//
+// Example: call ParseBluetoothA2dpReconfigureOffload on the IHalAdapterVendorExtension service using the caller's context.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -328,7 +349,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, "request", _cleanupErr)
 		}
@@ -354,7 +378,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, "reply", _cleanupErr)
 			}
@@ -397,6 +424,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	return _result, nil
 }
 
+// ParseBluetoothLeReconfigureOffload calls parseBluetoothLeReconfigureOffload on the remote Binder endpoint.
+//
+// Example: call ParseBluetoothLeReconfigureOffload on the IHalAdapterVendorExtension service using the caller's context.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -417,7 +447,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, "request", _cleanupErr)
 		}
@@ -443,7 +476,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, "reply", _cleanupErr)
 			}
@@ -486,6 +522,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	return _result, nil
 }
 
+// ProcessVendorParameters calls processVendorParameters on the remote Binder endpoint.
+//
+// Example: call ProcessVendorParameters on the IHalAdapterVendorExtension service using the caller's context.
 func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -507,7 +546,10 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, "request", _cleanupErr)
 		}
@@ -552,7 +594,10 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, "reply", _cleanupErr)
 			}

@@ -49,6 +49,9 @@ func (p *HdmiRecordListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiRecordListener = (*HdmiRecordListenerProxy)(nil)
 
+// GetOneTouchRecordSource calls getOneTouchRecordSource on the remote Binder endpoint.
+//
+// Example: call GetOneTouchRecordSource on the IHdmiRecordListener service using the caller's context.
 func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	ctx context.Context,
 	recorderAddress int32,
@@ -69,7 +72,10 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	return _result, nil
 }
 
+// OnOneTouchRecordResult calls onOneTouchRecordResult on the remote Binder endpoint.
+//
+// Example: call OnOneTouchRecordResult on the IHdmiRecordListener service using the caller's context.
 func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -141,7 +153,10 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, "request", _cleanupErr)
 		}
@@ -170,7 +185,10 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, "reply", _cleanupErr)
 			}
@@ -190,6 +208,9 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	return nil
 }
 
+// OnTimerRecordingResult calls onTimerRecordingResult on the remote Binder endpoint.
+//
+// Example: call OnTimerRecordingResult on the IHdmiRecordListener service using the caller's context.
 func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -211,7 +232,10 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, "request", _cleanupErr)
 		}
@@ -240,7 +264,10 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, "reply", _cleanupErr)
 			}
@@ -260,6 +287,9 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	return nil
 }
 
+// OnClearTimerRecordingResult calls onClearTimerRecordingResult on the remote Binder endpoint.
+//
+// Example: call OnClearTimerRecordingResult on the IHdmiRecordListener service using the caller's context.
 func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -281,7 +311,10 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, "request", _cleanupErr)
 		}
@@ -310,7 +343,10 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, "reply", _cleanupErr)
 			}

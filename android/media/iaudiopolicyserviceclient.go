@@ -59,6 +59,9 @@ func (p *AudioPolicyServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ IAudioPolicyServiceClient = (*AudioPolicyServiceClientProxy)(nil)
 
+// OnAudioVolumeGroupChanged calls onAudioVolumeGroupChanged on the remote Binder endpoint.
+//
+// Example: call OnAudioVolumeGroupChanged on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	ctx context.Context,
 	group int32,
@@ -80,7 +83,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	return _err
 }
 
+// OnAudioPortListUpdate calls onAudioPortListUpdate on the remote Binder endpoint.
+//
+// Example: call OnAudioPortListUpdate on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -137,7 +149,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPortListUpdate, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPortListUpdate, "reply", _cleanupErr)
 			}
@@ -169,6 +187,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	return _err
 }
 
+// OnAudioPatchListUpdate calls onAudioPatchListUpdate on the remote Binder endpoint.
+//
+// Example: call OnAudioPatchListUpdate on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -188,7 +209,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, "request", _cleanupErr)
 		}
@@ -211,7 +235,10 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, "reply", _cleanupErr)
 			}
@@ -220,6 +247,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	return _err
 }
 
+// OnDynamicPolicyMixStateUpdate calls onDynamicPolicyMixStateUpdate on the remote Binder endpoint.
+//
+// Example: call OnDynamicPolicyMixStateUpdate on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	ctx context.Context,
 	regId string,
@@ -241,7 +271,10 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, "request", _cleanupErr)
 		}
@@ -270,7 +303,10 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, "reply", _cleanupErr)
 			}
@@ -279,6 +315,9 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	return _err
 }
 
+// OnRecordingConfigurationUpdate calls onRecordingConfigurationUpdate on the remote Binder endpoint.
+//
+// Example: call OnRecordingConfigurationUpdate on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	ctx context.Context,
 	event int32,
@@ -306,7 +345,10 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, "request", _cleanupErr)
 		}
@@ -403,7 +445,10 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, "reply", _cleanupErr)
 			}
@@ -412,6 +457,9 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	return _err
 }
 
+// OnRoutingUpdated calls onRoutingUpdated on the remote Binder endpoint.
+//
+// Example: call OnRoutingUpdated on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	ctx context.Context,
 ) (_err error) {
@@ -431,7 +479,10 @@ func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRoutingUpdated, "request", _cleanupErr)
 		}
@@ -454,7 +505,10 @@ func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRoutingUpdated, "reply", _cleanupErr)
 			}
@@ -463,6 +517,9 @@ func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	return _err
 }
 
+// OnVolumeRangeInitRequest calls onVolumeRangeInitRequest on the remote Binder endpoint.
+//
+// Example: call OnVolumeRangeInitRequest on the IAudioPolicyServiceClient service using the caller's context.
 func (p *AudioPolicyServiceClientProxy) OnVolumeRangeInitRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -482,7 +539,10 @@ func (p *AudioPolicyServiceClientProxy) OnVolumeRangeInitRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, "request", _cleanupErr)
 		}
@@ -505,7 +565,10 @@ func (p *AudioPolicyServiceClientProxy) OnVolumeRangeInitRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, "reply", _cleanupErr)
 			}

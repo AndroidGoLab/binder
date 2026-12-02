@@ -85,6 +85,9 @@ func (p *SensorPrivacyManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISensorPrivacyManager = (*SensorPrivacyManagerProxy)(nil)
 
+// SupportsSensorToggle calls supportsSensorToggle on the remote Binder endpoint.
+//
+// Example: call SupportsSensorToggle on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	ctx context.Context,
 	toggleType int32,
@@ -106,7 +109,10 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, "request", _cleanupErr)
 		}
@@ -135,7 +141,10 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, "reply", _cleanupErr)
 			}
@@ -160,6 +169,9 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	return _result, nil
 }
 
+// AddSensorPrivacyListener calls addSensorPrivacyListener on the remote Binder endpoint.
+//
+// Example: call AddSensorPrivacyListener on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -179,7 +191,10 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, "request", _cleanupErr)
 		}
@@ -210,7 +225,10 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	return nil
 }
 
+// AddToggleSensorPrivacyListener calls addToggleSensorPrivacyListener on the remote Binder endpoint.
+//
+// Example: call AddToggleSensorPrivacyListener on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -257,7 +278,10 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, "request", _cleanupErr)
 		}
@@ -288,7 +312,10 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, "reply", _cleanupErr)
 			}
@@ -316,6 +343,9 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	return nil
 }
 
+// RemoveSensorPrivacyListener calls removeSensorPrivacyListener on the remote Binder endpoint.
+//
+// Example: call RemoveSensorPrivacyListener on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -335,7 +365,10 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, "request", _cleanupErr)
 		}
@@ -366,7 +399,10 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, "reply", _cleanupErr)
 			}
@@ -394,6 +430,9 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	return nil
 }
 
+// RemoveToggleSensorPrivacyListener calls removeToggleSensorPrivacyListener on the remote Binder endpoint.
+//
+// Example: call RemoveToggleSensorPrivacyListener on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -413,7 +452,10 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, "request", _cleanupErr)
 		}
@@ -444,7 +486,10 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, "reply", _cleanupErr)
 			}
@@ -472,6 +517,9 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	return nil
 }
 
+// IsSensorPrivacyEnabled calls isSensorPrivacyEnabled on the remote Binder endpoint.
+//
+// Example: call IsSensorPrivacyEnabled on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -491,7 +539,10 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, "request", _cleanupErr)
 		}
@@ -514,7 +565,10 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, "reply", _cleanupErr)
 			}
@@ -539,6 +593,9 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	return _result, nil
 }
 
+// IsCombinedToggleSensorPrivacyEnabled calls isCombinedToggleSensorPrivacyEnabled on the remote Binder endpoint.
+//
+// Example: call IsCombinedToggleSensorPrivacyEnabled on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	sensor int32,
@@ -559,7 +616,10 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, "request", _cleanupErr)
 		}
@@ -585,7 +645,10 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, "reply", _cleanupErr)
 			}
@@ -610,6 +673,9 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	return _result, nil
 }
 
+// IsToggleSensorPrivacyEnabled calls isToggleSensorPrivacyEnabled on the remote Binder endpoint.
+//
+// Example: call IsToggleSensorPrivacyEnabled on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	toggleType int32,
@@ -631,7 +697,10 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, "request", _cleanupErr)
 		}
@@ -660,7 +729,10 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, "reply", _cleanupErr)
 			}
@@ -685,6 +757,9 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	return _result, nil
 }
 
+// SetSensorPrivacy calls setSensorPrivacy on the remote Binder endpoint.
+//
+// Example: call SetSensorPrivacy on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	ctx context.Context,
 	enable bool,
@@ -705,7 +780,10 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, "request", _cleanupErr)
 		}
@@ -731,7 +809,10 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, "reply", _cleanupErr)
 			}
@@ -751,6 +832,9 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	return nil
 }
 
+// SetToggleSensorPrivacy calls setToggleSensorPrivacy on the remote Binder endpoint.
+//
+// Example: call SetToggleSensorPrivacy on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	ctx context.Context,
 	source int32,
@@ -774,7 +858,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, "request", _cleanupErr)
 		}
@@ -809,7 +896,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, "reply", _cleanupErr)
 			}
@@ -829,6 +919,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	return nil
 }
 
+// SetToggleSensorPrivacyForProfileGroup calls setToggleSensorPrivacyForProfileGroup on the remote Binder endpoint.
+//
+// Example: call SetToggleSensorPrivacyForProfileGroup on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	ctx context.Context,
 	source int32,
@@ -852,7 +945,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, "request", _cleanupErr)
 		}
@@ -887,7 +983,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, "reply", _cleanupErr)
 			}
@@ -907,6 +1006,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	return nil
 }
 
+// GetCameraPrivacyAllowlist calls getCameraPrivacyAllowlist on the remote Binder endpoint.
+//
+// Example: call GetCameraPrivacyAllowlist on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	ctx context.Context,
 ) (_result []CameraPrivacyAllowlistEntry, _err error) {
@@ -926,7 +1028,10 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, "request", _cleanupErr)
 		}
@@ -949,7 +1054,10 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, "reply", _cleanupErr)
 			}
@@ -992,6 +1100,9 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	return _result, nil
 }
 
+// GetToggleSensorPrivacyState calls getToggleSensorPrivacyState on the remote Binder endpoint.
+//
+// Example: call GetToggleSensorPrivacyState on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	ctx context.Context,
 	toggleType int32,
@@ -1013,7 +1124,10 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, "request", _cleanupErr)
 		}
@@ -1042,7 +1156,10 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, "reply", _cleanupErr)
 			}
@@ -1067,6 +1184,9 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	return _result, nil
 }
 
+// SetToggleSensorPrivacyState calls setToggleSensorPrivacyState on the remote Binder endpoint.
+//
+// Example: call SetToggleSensorPrivacyState on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	ctx context.Context,
 	source int32,
@@ -1090,7 +1210,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, "request", _cleanupErr)
 		}
@@ -1125,7 +1248,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, "reply", _cleanupErr)
 			}
@@ -1145,6 +1271,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	return nil
 }
 
+// SetToggleSensorPrivacyStateForProfileGroup calls setToggleSensorPrivacyStateForProfileGroup on the remote Binder endpoint.
+//
+// Example: call SetToggleSensorPrivacyStateForProfileGroup on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	ctx context.Context,
 	source int32,
@@ -1168,7 +1297,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, "request", _cleanupErr)
 		}
@@ -1203,7 +1335,10 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, "reply", _cleanupErr)
 			}
@@ -1223,6 +1358,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	return nil
 }
 
+// IsCameraPrivacyEnabled calls isCameraPrivacyEnabled on the remote Binder endpoint.
+//
+// Example: call IsCameraPrivacyEnabled on the ISensorPrivacyManager service using the caller's context.
 func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	ctx context.Context,
 	packageName string,
@@ -1243,7 +1381,10 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, "request", _cleanupErr)
 		}
@@ -1269,7 +1410,10 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, "reply", _cleanupErr)
 			}

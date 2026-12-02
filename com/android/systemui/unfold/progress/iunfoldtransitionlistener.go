@@ -46,6 +46,9 @@ func (p *UnfoldTransitionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IUnfoldTransitionListener = (*UnfoldTransitionListenerProxy)(nil)
 
+// OnTransitionStarted calls onTransitionStarted on the remote Binder endpoint.
+//
+// Example: call OnTransitionStarted on the IUnfoldTransitionListener service using the caller's context.
 func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	return _err
 }
 
+// OnTransitionProgress calls onTransitionProgress on the remote Binder endpoint.
+//
+// Example: call OnTransitionProgress on the IUnfoldTransitionListener service using the caller's context.
 func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	ctx context.Context,
 	progress float32,
@@ -117,7 +129,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, "request", _cleanupErr)
 		}
@@ -143,7 +158,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, "reply", _cleanupErr)
 			}
@@ -152,6 +170,9 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	return _err
 }
 
+// OnTransitionFinished calls onTransitionFinished on the remote Binder endpoint.
+//
+// Example: call OnTransitionFinished on the IUnfoldTransitionListener service using the caller's context.
 func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -171,7 +192,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, "request", _cleanupErr)
 		}
@@ -194,7 +218,10 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, "reply", _cleanupErr)
 			}

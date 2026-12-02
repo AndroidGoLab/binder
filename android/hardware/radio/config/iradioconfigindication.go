@@ -44,6 +44,9 @@ func (p *RadioConfigIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioConfigIndication = (*RadioConfigIndicationProxy)(nil)
 
+// SimSlotsStatusChanged calls simSlotsStatusChanged on the remote Binder endpoint.
+//
+// Example: call SimSlotsStatusChanged on the IRadioConfigIndication service using the caller's context.
 func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -65,7 +68,10 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationSimSlotsStatusChanged, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationSimSlotsStatusChanged, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	return _err
 }
 
+// OnSimultaneousCallingSupportChanged calls onSimultaneousCallingSupportChanged on the remote Binder endpoint.
+//
+// Example: call OnSimultaneousCallingSupportChanged on the IRadioConfigIndication service using the caller's context.
 func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 	ctx context.Context,
 	enabledLogicalSlots []int32,
@@ -139,7 +151,10 @@ func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, "reply", _cleanupErr)
 			}

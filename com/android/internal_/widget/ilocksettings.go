@@ -211,6 +211,9 @@ func (p *LockSettingsProxy) AsBinder() binder.IBinder {
 
 var _ ILockSettings = (*LockSettingsProxy)(nil)
 
+// SetBoolean calls setBoolean on the remote Binder endpoint.
+//
+// Example: call SetBoolean on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetBoolean(
 	ctx context.Context,
 	key string,
@@ -233,7 +236,10 @@ func (p *LockSettingsProxy) SetBoolean(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetBoolean, "request", _cleanupErr)
 		}
@@ -265,7 +271,10 @@ func (p *LockSettingsProxy) SetBoolean(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetBoolean, "reply", _cleanupErr)
 			}
@@ -285,6 +294,9 @@ func (p *LockSettingsProxy) SetBoolean(
 	return nil
 }
 
+// SetLong calls setLong on the remote Binder endpoint.
+//
+// Example: call SetLong on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetLong(
 	ctx context.Context,
 	key string,
@@ -307,7 +319,10 @@ func (p *LockSettingsProxy) SetLong(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetLong, "request", _cleanupErr)
 		}
@@ -339,7 +354,10 @@ func (p *LockSettingsProxy) SetLong(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetLong, "reply", _cleanupErr)
 			}
@@ -359,6 +377,9 @@ func (p *LockSettingsProxy) SetLong(
 	return nil
 }
 
+// SetString calls setString on the remote Binder endpoint.
+//
+// Example: call SetString on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetString(
 	ctx context.Context,
 	key string,
@@ -381,7 +402,10 @@ func (p *LockSettingsProxy) SetString(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetString, "request", _cleanupErr)
 		}
@@ -413,7 +437,10 @@ func (p *LockSettingsProxy) SetString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetString, "reply", _cleanupErr)
 			}
@@ -433,6 +460,9 @@ func (p *LockSettingsProxy) SetString(
 	return nil
 }
 
+// GetBoolean calls getBoolean on the remote Binder endpoint.
+//
+// Example: call GetBoolean on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetBoolean(
 	ctx context.Context,
 	key string,
@@ -455,7 +485,10 @@ func (p *LockSettingsProxy) GetBoolean(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetBoolean, "request", _cleanupErr)
 		}
@@ -487,7 +520,10 @@ func (p *LockSettingsProxy) GetBoolean(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetBoolean, "reply", _cleanupErr)
 			}
@@ -512,6 +548,9 @@ func (p *LockSettingsProxy) GetBoolean(
 	return _result, nil
 }
 
+// GetLong calls getLong on the remote Binder endpoint.
+//
+// Example: call GetLong on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetLong(
 	ctx context.Context,
 	key string,
@@ -534,7 +573,10 @@ func (p *LockSettingsProxy) GetLong(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetLong, "request", _cleanupErr)
 		}
@@ -566,7 +608,10 @@ func (p *LockSettingsProxy) GetLong(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetLong, "reply", _cleanupErr)
 			}
@@ -591,6 +636,9 @@ func (p *LockSettingsProxy) GetLong(
 	return _result, nil
 }
 
+// GetString calls getString on the remote Binder endpoint.
+//
+// Example: call GetString on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetString(
 	ctx context.Context,
 	key string,
@@ -613,7 +661,10 @@ func (p *LockSettingsProxy) GetString(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetString, "request", _cleanupErr)
 		}
@@ -645,7 +696,10 @@ func (p *LockSettingsProxy) GetString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetString, "reply", _cleanupErr)
 			}
@@ -670,6 +724,9 @@ func (p *LockSettingsProxy) GetString(
 	return _result, nil
 }
 
+// SetLockCredential calls setLockCredential on the remote Binder endpoint.
+//
+// Example: call SetLockCredential on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetLockCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -692,7 +749,10 @@ func (p *LockSettingsProxy) SetLockCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetLockCredential, "request", _cleanupErr)
 		}
@@ -736,7 +796,10 @@ func (p *LockSettingsProxy) SetLockCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetLockCredential, "reply", _cleanupErr)
 			}
@@ -761,6 +824,9 @@ func (p *LockSettingsProxy) SetLockCredential(
 	return _result, nil
 }
 
+// ResetKeyStore calls resetKeyStore on the remote Binder endpoint.
+//
+// Example: call ResetKeyStore on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ResetKeyStore(
 	ctx context.Context,
 ) (_err error) {
@@ -781,7 +847,10 @@ func (p *LockSettingsProxy) ResetKeyStore(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsResetKeyStore, "request", _cleanupErr)
 		}
@@ -807,7 +876,10 @@ func (p *LockSettingsProxy) ResetKeyStore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsResetKeyStore, "reply", _cleanupErr)
 			}
@@ -827,6 +899,9 @@ func (p *LockSettingsProxy) ResetKeyStore(
 	return nil
 }
 
+// CheckCredential calls checkCredential on the remote Binder endpoint.
+//
+// Example: call CheckCredential on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) CheckCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -848,7 +923,10 @@ func (p *LockSettingsProxy) CheckCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, "request", _cleanupErr)
 		}
@@ -891,7 +969,10 @@ func (p *LockSettingsProxy) CheckCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, "reply", _cleanupErr)
 			}
@@ -929,6 +1010,9 @@ func (p *LockSettingsProxy) CheckCredential(
 	return _result, nil
 }
 
+// VerifyCredential calls verifyCredential on the remote Binder endpoint.
+//
+// Example: call VerifyCredential on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) VerifyCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -951,7 +1035,10 @@ func (p *LockSettingsProxy) VerifyCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyCredential, "request", _cleanupErr)
 		}
@@ -989,7 +1076,10 @@ func (p *LockSettingsProxy) VerifyCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyCredential, "reply", _cleanupErr)
 			}
@@ -1019,6 +1109,9 @@ func (p *LockSettingsProxy) VerifyCredential(
 	return _result, nil
 }
 
+// VerifyTiedProfileChallenge calls verifyTiedProfileChallenge on the remote Binder endpoint.
+//
+// Example: call VerifyTiedProfileChallenge on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -1041,7 +1134,10 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyTiedProfileChallenge, "request", _cleanupErr)
 		}
@@ -1079,7 +1175,10 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyTiedProfileChallenge, "reply", _cleanupErr)
 			}
@@ -1109,6 +1208,9 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	return _result, nil
 }
 
+// VerifyGatekeeperPasswordHandle calls verifyGatekeeperPasswordHandle on the remote Binder endpoint.
+//
+// Example: call VerifyGatekeeperPasswordHandle on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	ctx context.Context,
 	gatekeeperPasswordHandle int64,
@@ -1131,7 +1233,10 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyGatekeeperPasswordHandle, "request", _cleanupErr)
 		}
@@ -1163,7 +1268,10 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsVerifyGatekeeperPasswordHandle, "reply", _cleanupErr)
 			}
@@ -1193,6 +1301,9 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	return _result, nil
 }
 
+// RemoveGatekeeperPasswordHandle calls removeGatekeeperPasswordHandle on the remote Binder endpoint.
+//
+// Example: call RemoveGatekeeperPasswordHandle on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	ctx context.Context,
 	gatekeeperPasswordHandle int64,
@@ -1213,7 +1324,10 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveGatekeeperPasswordHandle, "request", _cleanupErr)
 		}
@@ -1239,7 +1353,10 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveGatekeeperPasswordHandle, "reply", _cleanupErr)
 			}
@@ -1259,6 +1376,9 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	return nil
 }
 
+// GetCredentialType calls getCredentialType on the remote Binder endpoint.
+//
+// Example: call GetCredentialType on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetCredentialType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1279,7 +1399,10 @@ func (p *LockSettingsProxy) GetCredentialType(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetCredentialType, "request", _cleanupErr)
 		}
@@ -1305,7 +1428,10 @@ func (p *LockSettingsProxy) GetCredentialType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetCredentialType, "reply", _cleanupErr)
 			}
@@ -1330,6 +1456,9 @@ func (p *LockSettingsProxy) GetCredentialType(
 	return _result, nil
 }
 
+// GetPinLength calls getPinLength on the remote Binder endpoint.
+//
+// Example: call GetPinLength on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetPinLength(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1350,7 +1479,10 @@ func (p *LockSettingsProxy) GetPinLength(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetPinLength, "request", _cleanupErr)
 		}
@@ -1376,7 +1508,10 @@ func (p *LockSettingsProxy) GetPinLength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetPinLength, "reply", _cleanupErr)
 			}
@@ -1401,6 +1536,9 @@ func (p *LockSettingsProxy) GetPinLength(
 	return _result, nil
 }
 
+// RefreshStoredPinLength calls refreshStoredPinLength on the remote Binder endpoint.
+//
+// Example: call RefreshStoredPinLength on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RefreshStoredPinLength(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1421,7 +1559,10 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRefreshStoredPinLength, "request", _cleanupErr)
 		}
@@ -1447,7 +1588,10 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRefreshStoredPinLength, "reply", _cleanupErr)
 			}
@@ -1472,6 +1616,9 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 	return _result, nil
 }
 
+// GetHashFactor calls getHashFactor on the remote Binder endpoint.
+//
+// Example: call GetHashFactor on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetHashFactor(
 	ctx context.Context,
 	currentCredential LockscreenCredential,
@@ -1493,7 +1640,10 @@ func (p *LockSettingsProxy) GetHashFactor(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetHashFactor, "request", _cleanupErr)
 		}
@@ -1528,7 +1678,10 @@ func (p *LockSettingsProxy) GetHashFactor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetHashFactor, "reply", _cleanupErr)
 			}
@@ -1553,6 +1706,9 @@ func (p *LockSettingsProxy) GetHashFactor(
 	return _result, nil
 }
 
+// SetSeparateProfileChallengeEnabled calls setSeparateProfileChallengeEnabled on the remote Binder endpoint.
+//
+// Example: call SetSeparateProfileChallengeEnabled on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1575,7 +1731,10 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetSeparateProfileChallengeEnabled, "request", _cleanupErr)
 		}
@@ -1613,7 +1772,10 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetSeparateProfileChallengeEnabled, "reply", _cleanupErr)
 			}
@@ -1633,6 +1795,9 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	return nil
 }
 
+// GetSeparateProfileChallengeEnabled calls getSeparateProfileChallengeEnabled on the remote Binder endpoint.
+//
+// Example: call GetSeparateProfileChallengeEnabled on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1653,7 +1818,10 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetSeparateProfileChallengeEnabled, "request", _cleanupErr)
 		}
@@ -1679,7 +1847,10 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetSeparateProfileChallengeEnabled, "reply", _cleanupErr)
 			}
@@ -1704,6 +1875,9 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	return _result, nil
 }
 
+// RegisterStrongAuthTracker calls registerStrongAuthTracker on the remote Binder endpoint.
+//
+// Example: call RegisterStrongAuthTracker on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
@@ -1723,7 +1897,10 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, "request", _cleanupErr)
 		}
@@ -1754,7 +1931,10 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, "reply", _cleanupErr)
 			}
@@ -1782,6 +1962,9 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	return nil
 }
 
+// UnregisterStrongAuthTracker calls unregisterStrongAuthTracker on the remote Binder endpoint.
+//
+// Example: call UnregisterStrongAuthTracker on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
@@ -1801,7 +1984,10 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, "request", _cleanupErr)
 		}
@@ -1832,7 +2018,10 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, "reply", _cleanupErr)
 			}
@@ -1860,6 +2049,9 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	return nil
 }
 
+// RequireStrongAuth calls requireStrongAuth on the remote Binder endpoint.
+//
+// Example: call RequireStrongAuth on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RequireStrongAuth(
 	ctx context.Context,
 	strongAuthReason int32,
@@ -1881,7 +2073,10 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRequireStrongAuth, "request", _cleanupErr)
 		}
@@ -1910,7 +2105,10 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRequireStrongAuth, "reply", _cleanupErr)
 			}
@@ -1930,6 +2128,9 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 	return nil
 }
 
+// ReportSuccessfulBiometricUnlock calls reportSuccessfulBiometricUnlock on the remote Binder endpoint.
+//
+// Example: call ReportSuccessfulBiometricUnlock on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	ctx context.Context,
 	isStrongBiometric bool,
@@ -1951,7 +2152,10 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsReportSuccessfulBiometricUnlock, "request", _cleanupErr)
 		}
@@ -1980,7 +2184,10 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsReportSuccessfulBiometricUnlock, "reply", _cleanupErr)
 			}
@@ -2000,6 +2207,9 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	return nil
 }
 
+// ScheduleNonStrongBiometricIdleTimeout calls scheduleNonStrongBiometricIdleTimeout on the remote Binder endpoint.
+//
+// Example: call ScheduleNonStrongBiometricIdleTimeout on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	ctx context.Context,
 ) (_err error) {
@@ -2020,7 +2230,10 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, "request", _cleanupErr)
 		}
@@ -2046,7 +2259,10 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, "reply", _cleanupErr)
 			}
@@ -2066,6 +2282,9 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	return nil
 }
 
+// SystemReady calls systemReady on the remote Binder endpoint.
+//
+// Example: call SystemReady on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -2085,7 +2304,10 @@ func (p *LockSettingsProxy) SystemReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSystemReady, "request", _cleanupErr)
 		}
@@ -2108,7 +2330,10 @@ func (p *LockSettingsProxy) SystemReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSystemReady, "reply", _cleanupErr)
 			}
@@ -2128,6 +2353,9 @@ func (p *LockSettingsProxy) SystemReady(
 	return nil
 }
 
+// UserPresent calls userPresent on the remote Binder endpoint.
+//
+// Example: call UserPresent on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) UserPresent(
 	ctx context.Context,
 ) (_err error) {
@@ -2148,7 +2376,10 @@ func (p *LockSettingsProxy) UserPresent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUserPresent, "request", _cleanupErr)
 		}
@@ -2174,7 +2405,10 @@ func (p *LockSettingsProxy) UserPresent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUserPresent, "reply", _cleanupErr)
 			}
@@ -2194,6 +2428,9 @@ func (p *LockSettingsProxy) UserPresent(
 	return nil
 }
 
+// GetStrongAuthForUser calls getStrongAuthForUser on the remote Binder endpoint.
+//
+// Example: call GetStrongAuthForUser on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetStrongAuthForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2214,7 +2451,10 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetStrongAuthForUser, "request", _cleanupErr)
 		}
@@ -2240,7 +2480,10 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetStrongAuthForUser, "reply", _cleanupErr)
 			}
@@ -2265,6 +2508,9 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 	return _result, nil
 }
 
+// HasPendingEscrowToken calls hasPendingEscrowToken on the remote Binder endpoint.
+//
+// Example: call HasPendingEscrowToken on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) HasPendingEscrowToken(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2285,7 +2531,10 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsHasPendingEscrowToken, "request", _cleanupErr)
 		}
@@ -2311,7 +2560,10 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsHasPendingEscrowToken, "reply", _cleanupErr)
 			}
@@ -2336,6 +2588,9 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 	return _result, nil
 }
 
+// InitRecoveryServiceWithSigFile calls initRecoveryServiceWithSigFile on the remote Binder endpoint.
+//
+// Example: call InitRecoveryServiceWithSigFile on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	ctx context.Context,
 	rootCertificateAlias string,
@@ -2358,7 +2613,10 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsInitRecoveryServiceWithSigFile, "request", _cleanupErr)
 		}
@@ -2390,7 +2648,10 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsInitRecoveryServiceWithSigFile, "reply", _cleanupErr)
 			}
@@ -2410,6 +2671,9 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	return nil
 }
 
+// GetKeyChainSnapshot calls getKeyChainSnapshot on the remote Binder endpoint.
+//
+// Example: call GetKeyChainSnapshot on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	ctx context.Context,
 ) (_result recovery.KeyChainSnapshot, _err error) {
@@ -2429,7 +2693,10 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetKeyChainSnapshot, "request", _cleanupErr)
 		}
@@ -2452,7 +2719,10 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetKeyChainSnapshot, "reply", _cleanupErr)
 			}
@@ -2482,6 +2752,9 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	return _result, nil
 }
 
+// GenerateKey calls generateKey on the remote Binder endpoint.
+//
+// Example: call GenerateKey on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GenerateKey(
 	ctx context.Context,
 	alias string,
@@ -2502,7 +2775,10 @@ func (p *LockSettingsProxy) GenerateKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGenerateKey, "request", _cleanupErr)
 		}
@@ -2528,7 +2804,10 @@ func (p *LockSettingsProxy) GenerateKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGenerateKey, "reply", _cleanupErr)
 			}
@@ -2553,6 +2832,9 @@ func (p *LockSettingsProxy) GenerateKey(
 	return _result, nil
 }
 
+// GenerateKeyWithMetadata calls generateKeyWithMetadata on the remote Binder endpoint.
+//
+// Example: call GenerateKeyWithMetadata on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	ctx context.Context,
 	alias string,
@@ -2574,7 +2856,10 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGenerateKeyWithMetadata, "request", _cleanupErr)
 		}
@@ -2603,7 +2888,10 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGenerateKeyWithMetadata, "reply", _cleanupErr)
 			}
@@ -2628,6 +2916,9 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	return _result, nil
 }
 
+// ImportKey calls importKey on the remote Binder endpoint.
+//
+// Example: call ImportKey on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ImportKey(
 	ctx context.Context,
 	alias string,
@@ -2649,7 +2940,10 @@ func (p *LockSettingsProxy) ImportKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsImportKey, "request", _cleanupErr)
 		}
@@ -2678,7 +2972,10 @@ func (p *LockSettingsProxy) ImportKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsImportKey, "reply", _cleanupErr)
 			}
@@ -2703,6 +3000,9 @@ func (p *LockSettingsProxy) ImportKey(
 	return _result, nil
 }
 
+// ImportKeyWithMetadata calls importKeyWithMetadata on the remote Binder endpoint.
+//
+// Example: call ImportKeyWithMetadata on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	ctx context.Context,
 	alias string,
@@ -2725,7 +3025,10 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsImportKeyWithMetadata, "request", _cleanupErr)
 		}
@@ -2757,7 +3060,10 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsImportKeyWithMetadata, "reply", _cleanupErr)
 			}
@@ -2782,6 +3088,9 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	return _result, nil
 }
 
+// GetKey calls getKey on the remote Binder endpoint.
+//
+// Example: call GetKey on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetKey(
 	ctx context.Context,
 	alias string,
@@ -2802,7 +3111,10 @@ func (p *LockSettingsProxy) GetKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetKey, "request", _cleanupErr)
 		}
@@ -2828,7 +3140,10 @@ func (p *LockSettingsProxy) GetKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetKey, "reply", _cleanupErr)
 			}
@@ -2853,6 +3168,9 @@ func (p *LockSettingsProxy) GetKey(
 	return _result, nil
 }
 
+// RemoveKey calls removeKey on the remote Binder endpoint.
+//
+// Example: call RemoveKey on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RemoveKey(
 	ctx context.Context,
 	alias string,
@@ -2873,7 +3191,10 @@ func (p *LockSettingsProxy) RemoveKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveKey, "request", _cleanupErr)
 		}
@@ -2899,7 +3220,10 @@ func (p *LockSettingsProxy) RemoveKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveKey, "reply", _cleanupErr)
 			}
@@ -2919,6 +3243,9 @@ func (p *LockSettingsProxy) RemoveKey(
 	return nil
 }
 
+// SetSnapshotCreatedPendingIntent calls setSnapshotCreatedPendingIntent on the remote Binder endpoint.
+//
+// Example: call SetSnapshotCreatedPendingIntent on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -2938,7 +3265,10 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, "request", _cleanupErr)
 		}
@@ -2971,7 +3301,10 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, "reply", _cleanupErr)
 			}
@@ -2999,6 +3332,9 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	return nil
 }
 
+// SetServerParams calls setServerParams on the remote Binder endpoint.
+//
+// Example: call SetServerParams on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetServerParams(
 	ctx context.Context,
 	serverParams []byte,
@@ -3019,7 +3355,10 @@ func (p *LockSettingsProxy) SetServerParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetServerParams, "request", _cleanupErr)
 		}
@@ -3045,7 +3384,10 @@ func (p *LockSettingsProxy) SetServerParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetServerParams, "reply", _cleanupErr)
 			}
@@ -3065,6 +3407,9 @@ func (p *LockSettingsProxy) SetServerParams(
 	return nil
 }
 
+// SetRecoveryStatus calls setRecoveryStatus on the remote Binder endpoint.
+//
+// Example: call SetRecoveryStatus on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetRecoveryStatus(
 	ctx context.Context,
 	alias string,
@@ -3086,7 +3431,10 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetRecoveryStatus, "request", _cleanupErr)
 		}
@@ -3115,7 +3463,10 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetRecoveryStatus, "reply", _cleanupErr)
 			}
@@ -3135,6 +3486,9 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 	return nil
 }
 
+// GetRecoveryStatus calls getRecoveryStatus on the remote Binder endpoint.
+//
+// Example: call GetRecoveryStatus on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetRecoveryStatus(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -3154,7 +3508,10 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetRecoveryStatus, "request", _cleanupErr)
 		}
@@ -3177,7 +3534,10 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetRecoveryStatus, "reply", _cleanupErr)
 			}
@@ -3218,6 +3578,9 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 	return _result, nil
 }
 
+// SetRecoverySecretTypes calls setRecoverySecretTypes on the remote Binder endpoint.
+//
+// Example: call SetRecoverySecretTypes on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	ctx context.Context,
 	secretTypes []int32,
@@ -3238,7 +3601,10 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetRecoverySecretTypes, "request", _cleanupErr)
 		}
@@ -3278,7 +3644,10 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetRecoverySecretTypes, "reply", _cleanupErr)
 			}
@@ -3298,6 +3667,9 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	return nil
 }
 
+// GetRecoverySecretTypes calls getRecoverySecretTypes on the remote Binder endpoint.
+//
+// Example: call GetRecoverySecretTypes on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -3317,7 +3689,10 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetRecoverySecretTypes, "request", _cleanupErr)
 		}
@@ -3340,7 +3715,10 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsGetRecoverySecretTypes, "reply", _cleanupErr)
 			}
@@ -3378,6 +3756,9 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	return _result, nil
 }
 
+// StartRecoverySessionWithCertPath calls startRecoverySessionWithCertPath on the remote Binder endpoint.
+//
+// Example: call StartRecoverySessionWithCertPath on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	ctx context.Context,
 	sessionId string,
@@ -3403,7 +3784,10 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsStartRecoverySessionWithCertPath, "request", _cleanupErr)
 		}
@@ -3470,7 +3854,10 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsStartRecoverySessionWithCertPath, "reply", _cleanupErr)
 			}
@@ -3495,6 +3882,9 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	return _result, nil
 }
 
+// RecoverKeyChainSnapshot calls recoverKeyChainSnapshot on the remote Binder endpoint.
+//
+// Example: call RecoverKeyChainSnapshot on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	ctx context.Context,
 	sessionId string,
@@ -3517,7 +3907,10 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRecoverKeyChainSnapshot, "request", _cleanupErr)
 		}
@@ -3569,7 +3962,10 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRecoverKeyChainSnapshot, "reply", _cleanupErr)
 			}
@@ -3610,6 +4006,9 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	return _result, nil
 }
 
+// CloseSession calls closeSession on the remote Binder endpoint.
+//
+// Example: call CloseSession on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) CloseSession(
 	ctx context.Context,
 	sessionId string,
@@ -3630,7 +4029,10 @@ func (p *LockSettingsProxy) CloseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsCloseSession, "request", _cleanupErr)
 		}
@@ -3656,7 +4058,10 @@ func (p *LockSettingsProxy) CloseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsCloseSession, "reply", _cleanupErr)
 			}
@@ -3676,6 +4081,9 @@ func (p *LockSettingsProxy) CloseSession(
 	return nil
 }
 
+// StartRemoteLockscreenValidation calls startRemoteLockscreenValidation on the remote Binder endpoint.
+//
+// Example: call StartRemoteLockscreenValidation on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	ctx context.Context,
 ) (_result app.RemoteLockscreenValidationSession, _err error) {
@@ -3695,7 +4103,10 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsStartRemoteLockscreenValidation, "request", _cleanupErr)
 		}
@@ -3718,7 +4129,10 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsStartRemoteLockscreenValidation, "reply", _cleanupErr)
 			}
@@ -3748,6 +4162,9 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	return _result, nil
 }
 
+// ValidateRemoteLockscreen calls validateRemoteLockscreen on the remote Binder endpoint.
+//
+// Example: call ValidateRemoteLockscreen on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	ctx context.Context,
 	encryptedCredential []byte,
@@ -3768,7 +4185,10 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsValidateRemoteLockscreen, "request", _cleanupErr)
 		}
@@ -3794,7 +4214,10 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsValidateRemoteLockscreen, "reply", _cleanupErr)
 			}
@@ -3824,6 +4247,9 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	return _result, nil
 }
 
+// HasSecureLockScreen calls hasSecureLockScreen on the remote Binder endpoint.
+//
+// Example: call HasSecureLockScreen on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) HasSecureLockScreen(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3843,7 +4269,10 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsHasSecureLockScreen, "request", _cleanupErr)
 		}
@@ -3866,7 +4295,10 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsHasSecureLockScreen, "reply", _cleanupErr)
 			}
@@ -3891,6 +4323,9 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 	return _result, nil
 }
 
+// TryUnlockWithCachedUnifiedChallenge calls tryUnlockWithCachedUnifiedChallenge on the remote Binder endpoint.
+//
+// Example: call TryUnlockWithCachedUnifiedChallenge on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3911,7 +4346,10 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, "request", _cleanupErr)
 		}
@@ -3937,7 +4375,10 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, "reply", _cleanupErr)
 			}
@@ -3962,6 +4403,9 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	return _result, nil
 }
 
+// RemoveCachedUnifiedChallenge calls removeCachedUnifiedChallenge on the remote Binder endpoint.
+//
+// Example: call RemoveCachedUnifiedChallenge on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_err error) {
@@ -3982,7 +4426,10 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveCachedUnifiedChallenge, "request", _cleanupErr)
 		}
@@ -4008,7 +4455,10 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveCachedUnifiedChallenge, "reply", _cleanupErr)
 			}
@@ -4028,6 +4478,9 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	return nil
 }
 
+// RegisterWeakEscrowTokenRemovedListener calls registerWeakEscrowTokenRemovedListener on the remote Binder endpoint.
+//
+// Example: call RegisterWeakEscrowTokenRemovedListener on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
@@ -4047,7 +4500,10 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, "request", _cleanupErr)
 		}
@@ -4078,7 +4534,10 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, "reply", _cleanupErr)
 			}
@@ -4111,6 +4570,9 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	return _result, nil
 }
 
+// UnregisterWeakEscrowTokenRemovedListener calls unregisterWeakEscrowTokenRemovedListener on the remote Binder endpoint.
+//
+// Example: call UnregisterWeakEscrowTokenRemovedListener on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
@@ -4130,7 +4592,10 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, "request", _cleanupErr)
 		}
@@ -4161,7 +4626,10 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, "reply", _cleanupErr)
 			}
@@ -4194,6 +4662,9 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	return _result, nil
 }
 
+// AddWeakEscrowToken calls addWeakEscrowToken on the remote Binder endpoint.
+//
+// Example: call AddWeakEscrowToken on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) AddWeakEscrowToken(
 	ctx context.Context,
 	token []byte,
@@ -4215,7 +4686,10 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, "request", _cleanupErr)
 		}
@@ -4252,7 +4726,10 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, "reply", _cleanupErr)
 			}
@@ -4285,6 +4762,9 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	return _result, nil
 }
 
+// RemoveWeakEscrowToken calls removeWeakEscrowToken on the remote Binder endpoint.
+//
+// Example: call RemoveWeakEscrowToken on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	ctx context.Context,
 	handle int64,
@@ -4306,7 +4786,10 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveWeakEscrowToken, "request", _cleanupErr)
 		}
@@ -4335,7 +4818,10 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRemoveWeakEscrowToken, "reply", _cleanupErr)
 			}
@@ -4360,6 +4846,9 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	return _result, nil
 }
 
+// IsWeakEscrowTokenActive calls isWeakEscrowTokenActive on the remote Binder endpoint.
+//
+// Example: call IsWeakEscrowTokenActive on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	ctx context.Context,
 	handle int64,
@@ -4381,7 +4870,10 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenActive, "request", _cleanupErr)
 		}
@@ -4410,7 +4902,10 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenActive, "reply", _cleanupErr)
 			}
@@ -4435,6 +4930,9 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	return _result, nil
 }
 
+// IsWeakEscrowTokenValid calls isWeakEscrowTokenValid on the remote Binder endpoint.
+//
+// Example: call IsWeakEscrowTokenValid on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	ctx context.Context,
 	handle int64,
@@ -4457,7 +4955,10 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenValid, "request", _cleanupErr)
 		}
@@ -4489,7 +4990,10 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenValid, "reply", _cleanupErr)
 			}
@@ -4514,6 +5018,9 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	return _result, nil
 }
 
+// UnlockUserKeyIfUnsecured calls unlockUserKeyIfUnsecured on the remote Binder endpoint.
+//
+// Example: call UnlockUserKeyIfUnsecured on the ILockSettings service using the caller's context.
 func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	ctx context.Context,
 ) (_err error) {
@@ -4534,7 +5041,10 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnlockUserKeyIfUnsecured, "request", _cleanupErr)
 		}
@@ -4560,7 +5070,10 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnlockUserKeyIfUnsecured, "reply", _cleanupErr)
 			}

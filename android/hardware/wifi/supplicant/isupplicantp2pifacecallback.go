@@ -112,6 +112,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantP2pIfaceCallback = (*SupplicantP2pIfaceCallbackProxy)(nil)
 
+// OnDeviceFound calls onDeviceFound on the remote Binder endpoint.
+//
+// Example: call OnDeviceFound on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	ctx context.Context,
 	srcAddress []byte,
@@ -139,7 +142,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFound, "request", _cleanupErr)
 		}
@@ -218,7 +224,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFound, "reply", _cleanupErr)
 			}
@@ -227,6 +236,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	return _err
 }
 
+// OnDeviceLost calls onDeviceLost on the remote Binder endpoint.
+//
+// Example: call OnDeviceLost on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	ctx context.Context,
 	p2pDeviceAddress []byte,
@@ -247,7 +259,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceLost, "request", _cleanupErr)
 		}
@@ -281,7 +296,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceLost, "reply", _cleanupErr)
 			}
@@ -290,6 +308,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	return _err
 }
 
+// OnFindStopped calls onFindStopped on the remote Binder endpoint.
+//
+// Example: call OnFindStopped on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -309,7 +330,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnFindStopped, "request", _cleanupErr)
 		}
@@ -332,7 +356,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnFindStopped, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	return _err
 }
 
+// OnGoNegotiationCompleted calls onGoNegotiationCompleted on the remote Binder endpoint.
+//
+// Example: call OnGoNegotiationCompleted on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	ctx context.Context,
 	status P2pStatusCode,
@@ -361,7 +391,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, "request", _cleanupErr)
 		}
@@ -387,7 +420,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, "reply", _cleanupErr)
 			}
@@ -396,6 +432,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	return _err
 }
 
+// OnGoNegotiationRequest calls onGoNegotiationRequest on the remote Binder endpoint.
+//
+// Example: call OnGoNegotiationRequest on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	ctx context.Context,
 	srcAddress []byte,
@@ -417,7 +456,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, "request", _cleanupErr)
 		}
@@ -454,7 +496,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, "reply", _cleanupErr)
 			}
@@ -463,6 +508,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	return _err
 }
 
+// OnGroupFormationFailure calls onGroupFormationFailure on the remote Binder endpoint.
+//
+// Example: call OnGroupFormationFailure on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	ctx context.Context,
 	failureReason string,
@@ -483,7 +531,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, "request", _cleanupErr)
 		}
@@ -509,7 +560,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, "reply", _cleanupErr)
 			}
@@ -518,6 +572,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	return _err
 }
 
+// OnGroupFormationSuccess calls onGroupFormationSuccess on the remote Binder endpoint.
+//
+// Example: call OnGroupFormationSuccess on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -537,7 +594,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, "request", _cleanupErr)
 		}
@@ -560,7 +620,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, "reply", _cleanupErr)
 			}
@@ -569,6 +632,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	return _err
 }
 
+// OnGroupRemoved calls onGroupRemoved on the remote Binder endpoint.
+//
+// Example: call OnGroupRemoved on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	ctx context.Context,
 	groupIfname string,
@@ -590,7 +656,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupRemoved, "request", _cleanupErr)
 		}
@@ -619,7 +688,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupRemoved, "reply", _cleanupErr)
 			}
@@ -628,6 +700,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	return _err
 }
 
+// OnGroupStarted calls onGroupStarted on the remote Binder endpoint.
+//
+// Example: call OnGroupStarted on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	ctx context.Context,
 	groupIfname string,
@@ -655,7 +730,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStarted, "request", _cleanupErr)
 		}
@@ -726,7 +804,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStarted, "reply", _cleanupErr)
 			}
@@ -735,6 +816,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	return _err
 }
 
+// OnInvitationReceived calls onInvitationReceived on the remote Binder endpoint.
+//
+// Example: call OnInvitationReceived on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	ctx context.Context,
 	srcAddress []byte,
@@ -759,7 +843,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceived, "request", _cleanupErr)
 		}
@@ -821,7 +908,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceived, "reply", _cleanupErr)
 			}
@@ -830,6 +920,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	return _err
 }
 
+// OnInvitationResult calls onInvitationResult on the remote Binder endpoint.
+//
+// Example: call OnInvitationResult on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	ctx context.Context,
 	bssid []byte,
@@ -851,7 +944,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationResult, "request", _cleanupErr)
 		}
@@ -888,7 +984,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationResult, "reply", _cleanupErr)
 			}
@@ -897,6 +996,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	return _err
 }
 
+// OnProvisionDiscoveryCompleted calls onProvisionDiscoveryCompleted on the remote Binder endpoint.
+//
+// Example: call OnProvisionDiscoveryCompleted on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	ctx context.Context,
 	p2pDeviceAddress []byte,
@@ -921,7 +1023,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, "request", _cleanupErr)
 		}
@@ -967,7 +1072,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, "reply", _cleanupErr)
 			}
@@ -976,6 +1084,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	return _err
 }
 
+// OnR2DeviceFound calls onR2DeviceFound on the remote Binder endpoint.
+//
+// Example: call OnR2DeviceFound on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1004,7 +1115,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, "request", _cleanupErr)
 		}
@@ -1094,7 +1208,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, "reply", _cleanupErr)
 			}
@@ -1103,6 +1220,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	return _err
 }
 
+// OnServiceDiscoveryResponse calls onServiceDiscoveryResponse on the remote Binder endpoint.
+//
+// Example: call OnServiceDiscoveryResponse on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1125,7 +1245,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, "request", _cleanupErr)
 		}
@@ -1173,7 +1296,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, "reply", _cleanupErr)
 			}
@@ -1182,6 +1308,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	return _err
 }
 
+// OnStaAuthorized calls onStaAuthorized on the remote Binder endpoint.
+//
+// Example: call OnStaAuthorized on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1203,7 +1332,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaAuthorized, "request", _cleanupErr)
 		}
@@ -1248,7 +1380,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaAuthorized, "reply", _cleanupErr)
 			}
@@ -1257,6 +1392,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	return _err
 }
 
+// OnStaDeauthorized calls onStaDeauthorized on the remote Binder endpoint.
+//
+// Example: call OnStaDeauthorized on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1278,7 +1416,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, "request", _cleanupErr)
 		}
@@ -1323,7 +1464,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, "reply", _cleanupErr)
 			}
@@ -1332,6 +1476,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	return _err
 }
 
+// OnGroupFrequencyChanged calls onGroupFrequencyChanged on the remote Binder endpoint.
+//
+// Example: call OnGroupFrequencyChanged on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	ctx context.Context,
 	groupIfname string,
@@ -1353,7 +1500,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, "request", _cleanupErr)
 		}
@@ -1382,7 +1532,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, "reply", _cleanupErr)
 			}
@@ -1391,6 +1544,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	return _err
 }
 
+// OnDeviceFoundWithVendorElements calls onDeviceFoundWithVendorElements on the remote Binder endpoint.
+//
+// Example: call OnDeviceFoundWithVendorElements on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1420,7 +1576,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, "request", _cleanupErr)
 		}
@@ -1521,7 +1680,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, "reply", _cleanupErr)
 			}
@@ -1530,6 +1692,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	return _err
 }
 
+// OnGroupStartedWithParams calls onGroupStartedWithParams on the remote Binder endpoint.
+//
+// Example: call OnGroupStartedWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	ctx context.Context,
 	groupStartedEventParams P2pGroupStartedEventParams,
@@ -1550,7 +1715,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, "request", _cleanupErr)
 		}
@@ -1582,7 +1750,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, "reply", _cleanupErr)
 			}
@@ -1591,6 +1762,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	return _err
 }
 
+// OnPeerClientJoined calls onPeerClientJoined on the remote Binder endpoint.
+//
+// Example: call OnPeerClientJoined on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	ctx context.Context,
 	clientJoinedEventParams P2pPeerClientJoinedEventParams,
@@ -1611,7 +1785,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, "request", _cleanupErr)
 		}
@@ -1643,7 +1820,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, "reply", _cleanupErr)
 			}
@@ -1652,6 +1832,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	return _err
 }
 
+// OnPeerClientDisconnected calls onPeerClientDisconnected on the remote Binder endpoint.
+//
+// Example: call OnPeerClientDisconnected on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	ctx context.Context,
 	clientDisconnectedEventParams P2pPeerClientDisconnectedEventParams,
@@ -1672,7 +1855,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, "request", _cleanupErr)
 		}
@@ -1704,7 +1890,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, "reply", _cleanupErr)
 			}
@@ -1713,6 +1902,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	return _err
 }
 
+// OnProvisionDiscoveryCompletedEvent calls onProvisionDiscoveryCompletedEvent on the remote Binder endpoint.
+//
+// Example: call OnProvisionDiscoveryCompletedEvent on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	ctx context.Context,
 	provisionDiscoveryCompletedEventParams P2pProvisionDiscoveryCompletedEventParams,
@@ -1733,7 +1925,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, "request", _cleanupErr)
 		}
@@ -1765,7 +1960,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, "reply", _cleanupErr)
 			}
@@ -1774,6 +1972,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	return _err
 }
 
+// OnDeviceFoundWithParams calls onDeviceFoundWithParams on the remote Binder endpoint.
+//
+// Example: call OnDeviceFoundWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	ctx context.Context,
 	deviceFoundEventParams P2pDeviceFoundEventParams,
@@ -1794,7 +1995,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, "request", _cleanupErr)
 		}
@@ -1826,7 +2030,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, "reply", _cleanupErr)
 			}
@@ -1835,6 +2042,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	return _err
 }
 
+// OnGoNegotiationRequestWithParams calls onGoNegotiationRequestWithParams on the remote Binder endpoint.
+//
+// Example: call OnGoNegotiationRequestWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	ctx context.Context,
 	params P2pGoNegotiationReqEventParams,
@@ -1855,7 +2065,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, "request", _cleanupErr)
 		}
@@ -1887,7 +2100,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, "reply", _cleanupErr)
 			}
@@ -1896,6 +2112,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	return _err
 }
 
+// OnInvitationReceivedWithParams calls onInvitationReceivedWithParams on the remote Binder endpoint.
+//
+// Example: call OnInvitationReceivedWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 	ctx context.Context,
 	params P2pInvitationEventParams,
@@ -1916,7 +2135,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, "request", _cleanupErr)
 		}
@@ -1948,7 +2170,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, "reply", _cleanupErr)
 			}

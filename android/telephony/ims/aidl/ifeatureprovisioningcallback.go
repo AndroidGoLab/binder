@@ -43,6 +43,9 @@ func (p *FeatureProvisioningCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureProvisioningCallback = (*FeatureProvisioningCallbackProxy)(nil)
 
+// OnFeatureProvisioningChanged calls onFeatureProvisioningChanged on the remote Binder endpoint.
+//
+// Example: call OnFeatureProvisioningChanged on the IFeatureProvisioningCallback service using the caller's context.
 func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	ctx context.Context,
 	capability int32,
@@ -65,7 +68,10 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	return _err
 }
 
+// OnRcsFeatureProvisioningChanged calls onRcsFeatureProvisioningChanged on the remote Binder endpoint.
+//
+// Example: call OnRcsFeatureProvisioningChanged on the IFeatureProvisioningCallback service using the caller's context.
 func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 	ctx context.Context,
 	capability int32,
@@ -128,7 +140,10 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, "reply", _cleanupErr)
 			}

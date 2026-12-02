@@ -53,6 +53,9 @@ func (p *MbmsGroupCallServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsGroupCallService = (*MbmsGroupCallServiceProxy)(nil)
 
+// Initialize calls initialize on the remote Binder endpoint.
+//
+// Example: call Initialize on the IMbmsGroupCallService service using the caller's context.
 func (p *MbmsGroupCallServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsGroupCallSessionCallback,
@@ -73,7 +76,10 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, "reply", _cleanupErr)
 			}
@@ -140,6 +149,9 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	return _result, nil
 }
 
+// StopGroupCall calls stopGroupCall on the remote Binder endpoint.
+//
+// Example: call StopGroupCall on the IMbmsGroupCallService service using the caller's context.
 func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	ctx context.Context,
 	subId int32,
@@ -161,7 +173,10 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	return nil
 }
 
+// UpdateGroupCall calls updateGroupCall on the remote Binder endpoint.
+//
+// Example: call UpdateGroupCall on the IMbmsGroupCallService service using the caller's context.
 func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -233,7 +254,10 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, "request", _cleanupErr)
 		}
@@ -284,7 +308,10 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, "reply", _cleanupErr)
 			}
@@ -304,6 +331,9 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	return nil
 }
 
+// StartGroupCall calls startGroupCall on the remote Binder endpoint.
+//
+// Example: call StartGroupCall on the IMbmsGroupCallService service using the caller's context.
 func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -327,7 +357,10 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, "reply", _cleanupErr)
 			}
@@ -419,6 +455,9 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	return _result, nil
 }
 
+// Dispose calls dispose on the remote Binder endpoint.
+//
+// Example: call Dispose on the IMbmsGroupCallService service using the caller's context.
 func (p *MbmsGroupCallServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
@@ -439,7 +478,10 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, "request", _cleanupErr)
 		}
@@ -465,7 +507,10 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, "reply", _cleanupErr)
 			}

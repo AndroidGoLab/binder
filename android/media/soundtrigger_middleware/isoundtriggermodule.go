@@ -68,6 +68,9 @@ func (p *SoundTriggerModuleProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerModule = (*SoundTriggerModuleProxy)(nil)
 
+// LoadModel calls loadModel on the remote Binder endpoint.
+//
+// Example: call LoadModel on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) LoadModel(
 	ctx context.Context,
 	model soundtrigger.SoundModel,
@@ -88,7 +91,10 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadModel, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadModel, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	return _result, nil
 }
 
+// LoadPhraseModel calls loadPhraseModel on the remote Binder endpoint.
+//
+// Example: call LoadPhraseModel on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	ctx context.Context,
 	model soundtrigger.PhraseSoundModel,
@@ -165,7 +177,10 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadPhraseModel, "request", _cleanupErr)
 		}
@@ -197,7 +212,10 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadPhraseModel, "reply", _cleanupErr)
 			}
@@ -222,6 +240,9 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	return _result, nil
 }
 
+// UnloadModel calls unloadModel on the remote Binder endpoint.
+//
+// Example: call UnloadModel on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) UnloadModel(
 	ctx context.Context,
 	modelHandle int32,
@@ -242,7 +263,10 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleUnloadModel, "request", _cleanupErr)
 		}
@@ -268,7 +292,10 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleUnloadModel, "reply", _cleanupErr)
 			}
@@ -288,6 +315,9 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 	return nil
 }
 
+// StartRecognition calls startRecognition on the remote Binder endpoint.
+//
+// Example: call StartRecognition on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) StartRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -308,7 +338,10 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStartRecognition, "request", _cleanupErr)
 		}
@@ -344,7 +377,10 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStartRecognition, "reply", _cleanupErr)
 			}
@@ -378,6 +414,9 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 	return _result, nil
 }
 
+// StopRecognition calls stopRecognition on the remote Binder endpoint.
+//
+// Example: call StopRecognition on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) StopRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -398,7 +437,10 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStopRecognition, "request", _cleanupErr)
 		}
@@ -424,7 +466,10 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStopRecognition, "reply", _cleanupErr)
 			}
@@ -444,6 +489,9 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 	return nil
 }
 
+// ForceRecognitionEvent calls forceRecognitionEvent on the remote Binder endpoint.
+//
+// Example: call ForceRecognitionEvent on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	ctx context.Context,
 	modelHandle int32,
@@ -464,7 +512,10 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleForceRecognitionEvent, "request", _cleanupErr)
 		}
@@ -490,7 +541,10 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleForceRecognitionEvent, "reply", _cleanupErr)
 			}
@@ -510,6 +564,9 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	return nil
 }
 
+// SetModelParameter calls setModelParameter on the remote Binder endpoint.
+//
+// Example: call SetModelParameter on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) SetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -532,7 +589,10 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleSetModelParameter, "request", _cleanupErr)
 		}
@@ -564,7 +624,10 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleSetModelParameter, "reply", _cleanupErr)
 			}
@@ -584,6 +647,9 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 	return nil
 }
 
+// GetModelParameter calls getModelParameter on the remote Binder endpoint.
+//
+// Example: call GetModelParameter on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) GetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -605,7 +671,10 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleGetModelParameter, "request", _cleanupErr)
 		}
@@ -634,7 +703,10 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleGetModelParameter, "reply", _cleanupErr)
 			}
@@ -659,6 +731,9 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 	return _result, nil
 }
 
+// QueryModelParameterSupport calls queryModelParameterSupport on the remote Binder endpoint.
+//
+// Example: call QueryModelParameterSupport on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	ctx context.Context,
 	modelHandle int32,
@@ -680,7 +755,10 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleQueryModelParameterSupport, "request", _cleanupErr)
 		}
@@ -709,7 +787,10 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleQueryModelParameterSupport, "reply", _cleanupErr)
 			}
@@ -739,6 +820,9 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	return _result, nil
 }
 
+// Detach calls detach on the remote Binder endpoint.
+//
+// Example: call Detach on the ISoundTriggerModule service using the caller's context.
 func (p *SoundTriggerModuleProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -758,7 +842,10 @@ func (p *SoundTriggerModuleProxy) Detach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleDetach, "request", _cleanupErr)
 		}
@@ -781,7 +868,10 @@ func (p *SoundTriggerModuleProxy) Detach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleDetach, "reply", _cleanupErr)
 			}

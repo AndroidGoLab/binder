@@ -41,6 +41,9 @@ func (p *SearchCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISearchCallback = (*SearchCallbackProxy)(nil)
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the ISearchCallback service using the caller's context.
 func (p *SearchCallbackProxy) OnResult(
 	ctx context.Context,
 	result pm.ParceledListSlice,
@@ -61,7 +64,10 @@ func (p *SearchCallbackProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchCallback+"."+MethodISearchCallbackOnResult, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *SearchCallbackProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchCallback+"."+MethodISearchCallbackOnResult, "reply", _cleanupErr)
 			}

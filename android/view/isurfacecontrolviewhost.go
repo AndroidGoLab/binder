@@ -55,6 +55,9 @@ func (p *SurfaceControlViewHostProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceControlViewHost = (*SurfaceControlViewHostProxy)(nil)
 
+// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call OnConfigurationChanged on the ISurfaceControlViewHost service using the caller's context.
 func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	ctx context.Context,
 	newConfig res.Configuration,
@@ -75,7 +78,10 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	return _err
 }
 
+// OnDispatchDetachedFromWindow calls onDispatchDetachedFromWindow on the remote Binder endpoint.
+//
+// Example: call OnDispatchDetachedFromWindow on the ISurfaceControlViewHost service using the caller's context.
 func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	ctx context.Context,
 ) (_err error) {
@@ -135,7 +147,10 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	return _err
 }
 
+// OnInsetsChanged calls onInsetsChanged on the remote Binder endpoint.
+//
+// Example: call OnInsetsChanged on the ISurfaceControlViewHost service using the caller's context.
 func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	ctx context.Context,
 	state InsetsState,
@@ -188,7 +209,10 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, "request", _cleanupErr)
 		}
@@ -229,7 +253,10 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, "reply", _cleanupErr)
 			}
@@ -238,6 +265,9 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	return _err
 }
 
+// GetSurfaceSyncGroup calls getSurfaceSyncGroup on the remote Binder endpoint.
+//
+// Example: call GetSurfaceSyncGroup on the ISurfaceControlViewHost service using the caller's context.
 func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	ctx context.Context,
 ) (_result window.ISurfaceSyncGroup, _err error) {
@@ -256,7 +286,10 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, "request", _cleanupErr)
 		}
@@ -280,7 +313,10 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, "reply", _cleanupErr)
 			}
@@ -316,6 +352,9 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	return _result, nil
 }
 
+// AttachParentInterface calls attachParentInterface on the remote Binder endpoint.
+//
+// Example: call AttachParentInterface on the ISurfaceControlViewHost service using the caller's context.
 func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	ctx context.Context,
 	parentInterface ISurfaceControlViewHostParent,
@@ -335,7 +374,10 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, "request", _cleanupErr)
 		}
@@ -366,7 +408,10 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, "reply", _cleanupErr)
 			}

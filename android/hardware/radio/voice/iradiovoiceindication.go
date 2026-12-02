@@ -83,6 +83,9 @@ func (p *RadioVoiceIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioVoiceIndication = (*RadioVoiceIndicationProxy)(nil)
 
+// CallRing calls callRing on the remote Binder endpoint.
+//
+// Example: call CallRing on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CallRing(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -105,7 +108,10 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallRing, "request", _cleanupErr)
 		}
@@ -143,7 +149,10 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallRing, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 	return _err
 }
 
+// CallStateChanged calls callStateChanged on the remote Binder endpoint.
+//
+// Example: call CallStateChanged on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -172,7 +184,10 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallStateChanged, "request", _cleanupErr)
 		}
@@ -198,7 +213,10 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallStateChanged, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	return _err
 }
 
+// CdmaCallWaiting calls cdmaCallWaiting on the remote Binder endpoint.
+//
+// Example: call CdmaCallWaiting on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -228,7 +249,10 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaCallWaiting, "request", _cleanupErr)
 		}
@@ -263,7 +287,10 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaCallWaiting, "reply", _cleanupErr)
 			}
@@ -272,6 +299,9 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	return _err
 }
 
+// CdmaInfoRec calls cdmaInfoRec on the remote Binder endpoint.
+//
+// Example: call CdmaInfoRec on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -293,7 +323,10 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaInfoRec, "request", _cleanupErr)
 		}
@@ -338,7 +371,10 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaInfoRec, "reply", _cleanupErr)
 			}
@@ -347,6 +383,9 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	return _err
 }
 
+// CdmaOtaProvisionStatus calls cdmaOtaProvisionStatus on the remote Binder endpoint.
+//
+// Example: call CdmaOtaProvisionStatus on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -368,7 +407,10 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, "request", _cleanupErr)
 		}
@@ -397,7 +439,10 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, "reply", _cleanupErr)
 			}
@@ -406,6 +451,9 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	return _err
 }
 
+// CurrentEmergencyNumberList calls currentEmergencyNumberList on the remote Binder endpoint.
+//
+// Example: call CurrentEmergencyNumberList on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -427,7 +475,10 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCurrentEmergencyNumberList, "request", _cleanupErr)
 		}
@@ -472,7 +523,10 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCurrentEmergencyNumberList, "reply", _cleanupErr)
 			}
@@ -481,6 +535,9 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	return _err
 }
 
+// EnterEmergencyCallbackMode calls enterEmergencyCallbackMode on the remote Binder endpoint.
+//
+// Example: call EnterEmergencyCallbackMode on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -501,7 +558,10 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, "request", _cleanupErr)
 		}
@@ -527,7 +587,10 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, "reply", _cleanupErr)
 			}
@@ -536,6 +599,9 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	return _err
 }
 
+// ExitEmergencyCallbackMode calls exitEmergencyCallbackMode on the remote Binder endpoint.
+//
+// Example: call ExitEmergencyCallbackMode on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -556,7 +622,10 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationExitEmergencyCallbackMode, "request", _cleanupErr)
 		}
@@ -582,7 +651,10 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationExitEmergencyCallbackMode, "reply", _cleanupErr)
 			}
@@ -591,6 +663,9 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	return _err
 }
 
+// IndicateRingbackTone calls indicateRingbackTone on the remote Binder endpoint.
+//
+// Example: call IndicateRingbackTone on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -612,7 +687,10 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationIndicateRingbackTone, "request", _cleanupErr)
 		}
@@ -641,7 +719,10 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationIndicateRingbackTone, "reply", _cleanupErr)
 			}
@@ -650,6 +731,9 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	return _err
 }
 
+// OnSupplementaryServiceIndication calls onSupplementaryServiceIndication on the remote Binder endpoint.
+//
+// Example: call OnSupplementaryServiceIndication on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -671,7 +755,10 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, "request", _cleanupErr)
 		}
@@ -706,7 +793,10 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, "reply", _cleanupErr)
 			}
@@ -715,6 +805,9 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	return _err
 }
 
+// OnUssd calls onUssd on the remote Binder endpoint.
+//
+// Example: call OnUssd on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) OnUssd(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -737,7 +830,10 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnUssd, "request", _cleanupErr)
 		}
@@ -769,7 +865,10 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnUssd, "reply", _cleanupErr)
 			}
@@ -778,6 +877,9 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 	return _err
 }
 
+// ResendIncallMute calls resendIncallMute on the remote Binder endpoint.
+//
+// Example: call ResendIncallMute on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -798,7 +900,10 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationResendIncallMute, "request", _cleanupErr)
 		}
@@ -824,7 +929,10 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationResendIncallMute, "reply", _cleanupErr)
 			}
@@ -833,6 +941,9 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	return _err
 }
 
+// SrvccStateNotify calls srvccStateNotify on the remote Binder endpoint.
+//
+// Example: call SrvccStateNotify on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -854,7 +965,10 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationSrvccStateNotify, "request", _cleanupErr)
 		}
@@ -883,7 +997,10 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationSrvccStateNotify, "reply", _cleanupErr)
 			}
@@ -892,6 +1009,9 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	return _err
 }
 
+// StkCallControlAlphaNotify calls stkCallControlAlphaNotify on the remote Binder endpoint.
+//
+// Example: call StkCallControlAlphaNotify on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -913,7 +1033,10 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallControlAlphaNotify, "request", _cleanupErr)
 		}
@@ -942,7 +1065,10 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallControlAlphaNotify, "reply", _cleanupErr)
 			}
@@ -951,6 +1077,9 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	return _err
 }
 
+// StkCallSetup calls stkCallSetup on the remote Binder endpoint.
+//
+// Example: call StkCallSetup on the IRadioVoiceIndication service using the caller's context.
 func (p *RadioVoiceIndicationProxy) StkCallSetup(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -972,7 +1101,10 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallSetup, "request", _cleanupErr)
 		}
@@ -1001,7 +1133,10 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallSetup, "reply", _cleanupErr)
 			}

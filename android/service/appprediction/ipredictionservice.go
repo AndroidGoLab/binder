@@ -67,6 +67,9 @@ func (p *PredictionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPredictionService = (*PredictionServiceProxy)(nil)
 
+// OnCreatePredictionSession calls onCreatePredictionSession on the remote Binder endpoint.
+//
+// Example: call OnCreatePredictionSession on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	ctx context.Context,
 	context_ prediction.AppPredictionContext,
@@ -88,7 +91,10 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	return _err
 }
 
+// NotifyAppTargetEvent calls notifyAppTargetEvent on the remote Binder endpoint.
+//
+// Example: call NotifyAppTargetEvent on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -159,7 +171,10 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, "request", _cleanupErr)
 		}
@@ -200,7 +215,10 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	return _err
 }
 
+// NotifyLaunchLocationShown calls notifyLaunchLocationShown on the remote Binder endpoint.
+//
+// Example: call NotifyLaunchLocationShown on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -231,7 +252,10 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, "reply", _cleanupErr)
 			}
@@ -284,6 +311,9 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	return _err
 }
 
+// SortAppTargets calls sortAppTargets on the remote Binder endpoint.
+//
+// Example: call SortAppTargets on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) SortAppTargets(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -305,7 +335,10 @@ func (p *PredictionServiceProxy) SortAppTargets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, "request", _cleanupErr)
 		}
@@ -354,7 +387,10 @@ func (p *PredictionServiceProxy) SortAppTargets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, "reply", _cleanupErr)
 			}
@@ -363,6 +399,9 @@ func (p *PredictionServiceProxy) SortAppTargets(
 	return _err
 }
 
+// RegisterPredictionUpdates calls registerPredictionUpdates on the remote Binder endpoint.
+//
+// Example: call RegisterPredictionUpdates on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -383,7 +422,10 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, "request", _cleanupErr)
 		}
@@ -423,7 +465,10 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, "reply", _cleanupErr)
 			}
@@ -432,6 +477,9 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	return _err
 }
 
+// UnregisterPredictionUpdates calls unregisterPredictionUpdates on the remote Binder endpoint.
+//
+// Example: call UnregisterPredictionUpdates on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -452,7 +500,10 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, "request", _cleanupErr)
 		}
@@ -492,7 +543,10 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, "reply", _cleanupErr)
 			}
@@ -501,6 +555,9 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	return _err
 }
 
+// RequestPredictionUpdate calls requestPredictionUpdate on the remote Binder endpoint.
+//
+// Example: call RequestPredictionUpdate on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -521,7 +578,10 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, "request", _cleanupErr)
 		}
@@ -553,7 +613,10 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, "reply", _cleanupErr)
 			}
@@ -562,6 +625,9 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	return _err
 }
 
+// OnDestroyPredictionSession calls onDestroyPredictionSession on the remote Binder endpoint.
+//
+// Example: call OnDestroyPredictionSession on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -582,7 +648,10 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, "request", _cleanupErr)
 		}
@@ -614,7 +683,10 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, "reply", _cleanupErr)
 			}
@@ -623,6 +695,9 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	return _err
 }
 
+// RequestServiceFeatures calls requestServiceFeatures on the remote Binder endpoint.
+//
+// Example: call RequestServiceFeatures on the IPredictionService service using the caller's context.
 func (p *PredictionServiceProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -643,7 +718,10 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, "request", _cleanupErr)
 		}
@@ -683,7 +761,10 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, "reply", _cleanupErr)
 			}

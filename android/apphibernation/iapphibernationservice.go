@@ -58,6 +58,9 @@ func (p *AppHibernationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppHibernationService = (*AppHibernationServiceProxy)(nil)
 
+// IsHibernatingForUser calls isHibernatingForUser on the remote Binder endpoint.
+//
+// Example: call IsHibernatingForUser on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	ctx context.Context,
 	packageName string,
@@ -79,7 +82,10 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	return _result, nil
 }
 
+// SetHibernatingForUser calls setHibernatingForUser on the remote Binder endpoint.
+//
+// Example: call SetHibernatingForUser on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	ctx context.Context,
 	packageName string,
@@ -155,7 +167,10 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	return nil
 }
 
+// IsHibernatingGlobally calls isHibernatingGlobally on the remote Binder endpoint.
+//
+// Example: call IsHibernatingGlobally on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
@@ -227,7 +248,10 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, "reply", _cleanupErr)
 			}
@@ -278,6 +305,9 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	return _result, nil
 }
 
+// SetHibernatingGlobally calls setHibernatingGlobally on the remote Binder endpoint.
+//
+// Example: call SetHibernatingGlobally on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
@@ -299,7 +329,10 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, "request", _cleanupErr)
 		}
@@ -328,7 +361,10 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	return nil
 }
 
+// GetHibernatingPackagesForUser calls getHibernatingPackagesForUser on the remote Binder endpoint.
+//
+// Example: call GetHibernatingPackagesForUser on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -368,7 +407,10 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, "request", _cleanupErr)
 		}
@@ -394,7 +436,10 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, "reply", _cleanupErr)
 			}
@@ -432,6 +477,9 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	return _result, nil
 }
 
+// GetHibernationStatsForUser calls getHibernationStatsForUser on the remote Binder endpoint.
+//
+// Example: call GetHibernationStatsForUser on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	ctx context.Context,
 	packageNames []string,
@@ -453,7 +501,10 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, "request", _cleanupErr)
 		}
@@ -496,7 +547,10 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, "reply", _cleanupErr)
 			}
@@ -540,6 +594,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	return _result, nil
 }
 
+// IsOatArtifactDeletionEnabled calls isOatArtifactDeletionEnabled on the remote Binder endpoint.
+//
+// Example: call IsOatArtifactDeletionEnabled on the IAppHibernationService service using the caller's context.
 func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -559,7 +616,10 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, "request", _cleanupErr)
 		}
@@ -582,7 +642,10 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, "reply", _cleanupErr)
 			}

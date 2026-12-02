@@ -49,6 +49,9 @@ func (p *DataShareWriteAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IDataShareWriteAdapter = (*DataShareWriteAdapterProxy)(nil)
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IDataShareWriteAdapter service using the caller's context.
 func (p *DataShareWriteAdapterProxy) Write(
 	ctx context.Context,
 	destination int32,
@@ -69,7 +72,10 @@ func (p *DataShareWriteAdapterProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterWrite, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *DataShareWriteAdapterProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterWrite, "reply", _cleanupErr)
 			}
@@ -104,6 +113,9 @@ func (p *DataShareWriteAdapterProxy) Write(
 	return _err
 }
 
+// Error calls error on the remote Binder endpoint.
+//
+// Example: call Error on the IDataShareWriteAdapter service using the caller's context.
 func (p *DataShareWriteAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
@@ -124,7 +136,10 @@ func (p *DataShareWriteAdapterProxy) Error(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterError, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *DataShareWriteAdapterProxy) Error(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterError, "reply", _cleanupErr)
 			}
@@ -159,6 +177,9 @@ func (p *DataShareWriteAdapterProxy) Error(
 	return _err
 }
 
+// Rejected calls rejected on the remote Binder endpoint.
+//
+// Example: call Rejected on the IDataShareWriteAdapter service using the caller's context.
 func (p *DataShareWriteAdapterProxy) Rejected(
 	ctx context.Context,
 ) (_err error) {
@@ -178,7 +199,10 @@ func (p *DataShareWriteAdapterProxy) Rejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterRejected, "request", _cleanupErr)
 		}
@@ -201,7 +225,10 @@ func (p *DataShareWriteAdapterProxy) Rejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterRejected, "reply", _cleanupErr)
 			}
@@ -210,6 +237,9 @@ func (p *DataShareWriteAdapterProxy) Rejected(
 	return _err
 }
 
+// Finish calls finish on the remote Binder endpoint.
+//
+// Example: call Finish on the IDataShareWriteAdapter service using the caller's context.
 func (p *DataShareWriteAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {
@@ -229,7 +259,10 @@ func (p *DataShareWriteAdapterProxy) Finish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterFinish, "request", _cleanupErr)
 		}
@@ -252,7 +285,10 @@ func (p *DataShareWriteAdapterProxy) Finish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterFinish, "reply", _cleanupErr)
 			}

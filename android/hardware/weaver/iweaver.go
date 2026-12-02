@@ -52,6 +52,9 @@ func (p *WeaverProxy) AsBinder() binder.IBinder {
 
 var _ IWeaver = (*WeaverProxy)(nil)
 
+// GetConfig calls getConfig on the remote Binder endpoint.
+//
+// Example: call GetConfig on the IWeaver service using the caller's context.
 func (p *WeaverProxy) GetConfig(
 	ctx context.Context,
 ) (_result WeaverConfig, _err error) {
@@ -71,7 +74,10 @@ func (p *WeaverProxy) GetConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverGetConfig, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *WeaverProxy) GetConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverGetConfig, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *WeaverProxy) GetConfig(
 	return _result, nil
 }
 
+// Read calls read on the remote Binder endpoint.
+//
+// Example: call Read on the IWeaver service using the caller's context.
 func (p *WeaverProxy) Read(
 	ctx context.Context,
 	slotId int32,
@@ -145,7 +157,10 @@ func (p *WeaverProxy) Read(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverRead, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *WeaverProxy) Read(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverRead, "reply", _cleanupErr)
 			}
@@ -212,6 +230,9 @@ func (p *WeaverProxy) Read(
 	return _result, nil
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IWeaver service using the caller's context.
 func (p *WeaverProxy) Write(
 	ctx context.Context,
 	slotId int32,
@@ -234,7 +255,10 @@ func (p *WeaverProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverWrite, "request", _cleanupErr)
 		}
@@ -282,7 +306,10 @@ func (p *WeaverProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverWrite, "reply", _cleanupErr)
 			}

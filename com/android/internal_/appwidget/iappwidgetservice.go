@@ -139,6 +139,9 @@ func (p *AppWidgetServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppWidgetService = (*AppWidgetServiceProxy)(nil)
 
+// StartListening calls startListening on the remote Binder endpoint.
+//
+// Example: call StartListening on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) StartListening(
 	ctx context.Context,
 	host IAppWidgetHost,
@@ -161,7 +164,10 @@ func (p *AppWidgetServiceProxy) StartListening(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, "request", _cleanupErr)
 		}
@@ -215,7 +221,10 @@ func (p *AppWidgetServiceProxy) StartListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, "reply", _cleanupErr)
 			}
@@ -253,6 +262,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 	return _result, nil
 }
 
+// StopListening calls stopListening on the remote Binder endpoint.
+//
+// Example: call StopListening on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) StopListening(
 	ctx context.Context,
 	hostId int32,
@@ -274,7 +286,10 @@ func (p *AppWidgetServiceProxy) StopListening(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStopListening, "request", _cleanupErr)
 		}
@@ -303,7 +318,10 @@ func (p *AppWidgetServiceProxy) StopListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStopListening, "reply", _cleanupErr)
 			}
@@ -323,6 +341,9 @@ func (p *AppWidgetServiceProxy) StopListening(
 	return nil
 }
 
+// AllocateAppWidgetId calls allocateAppWidgetId on the remote Binder endpoint.
+//
+// Example: call AllocateAppWidgetId on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	ctx context.Context,
 	hostId int32,
@@ -344,7 +365,10 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceAllocateAppWidgetId, "request", _cleanupErr)
 		}
@@ -373,7 +397,10 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceAllocateAppWidgetId, "reply", _cleanupErr)
 			}
@@ -398,6 +425,9 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	return _result, nil
 }
 
+// DeleteAppWidgetId calls deleteAppWidgetId on the remote Binder endpoint.
+//
+// Example: call DeleteAppWidgetId on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	ctx context.Context,
 	appWidgetId int32,
@@ -419,7 +449,10 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAppWidgetId, "request", _cleanupErr)
 		}
@@ -448,7 +481,10 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAppWidgetId, "reply", _cleanupErr)
 			}
@@ -468,6 +504,9 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	return nil
 }
 
+// DeleteHost calls deleteHost on the remote Binder endpoint.
+//
+// Example: call DeleteHost on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) DeleteHost(
 	ctx context.Context,
 	packageName string,
@@ -489,7 +528,10 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteHost, "request", _cleanupErr)
 		}
@@ -518,7 +560,10 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteHost, "reply", _cleanupErr)
 			}
@@ -538,6 +583,9 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	return nil
 }
 
+// DeleteAllHosts calls deleteAllHosts on the remote Binder endpoint.
+//
+// Example: call DeleteAllHosts on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	ctx context.Context,
 ) (_err error) {
@@ -557,7 +605,10 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAllHosts, "request", _cleanupErr)
 		}
@@ -580,7 +631,10 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAllHosts, "reply", _cleanupErr)
 			}
@@ -600,6 +654,9 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	return nil
 }
 
+// GetAppWidgetViews calls getAppWidgetViews on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetViews on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	ctx context.Context,
 	appWidgetId int32,
@@ -621,7 +678,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, "request", _cleanupErr)
 		}
@@ -650,7 +710,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, "reply", _cleanupErr)
 			}
@@ -680,6 +743,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	return _result, nil
 }
 
+// GetAppWidgetIdsForHost calls getAppWidgetIdsForHost on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetIdsForHost on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	ctx context.Context,
 	hostId int32,
@@ -701,7 +767,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, "request", _cleanupErr)
 		}
@@ -730,7 +799,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, "reply", _cleanupErr)
 			}
@@ -768,6 +840,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	return _result, nil
 }
 
+// SetAppWidgetHidden calls setAppWidgetHidden on the remote Binder endpoint.
+//
+// Example: call SetAppWidgetHidden on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	ctx context.Context,
 	hostId int32,
@@ -789,7 +864,10 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetAppWidgetHidden, "request", _cleanupErr)
 		}
@@ -818,7 +896,10 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetAppWidgetHidden, "reply", _cleanupErr)
 			}
@@ -838,6 +919,9 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	return nil
 }
 
+// CreateAppWidgetConfigIntentSender calls createAppWidgetConfigIntentSender on the remote Binder endpoint.
+//
+// Example: call CreateAppWidgetConfigIntentSender on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	ctx context.Context,
 	appWidgetId int32,
@@ -859,7 +943,10 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, "request", _cleanupErr)
 		}
@@ -892,7 +979,10 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, "reply", _cleanupErr)
 			}
@@ -930,6 +1020,9 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	return _result, nil
 }
 
+// UpdateAppWidgetIds calls updateAppWidgetIds on the remote Binder endpoint.
+//
+// Example: call UpdateAppWidgetIds on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
@@ -952,7 +1045,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetIds, "request", _cleanupErr)
 		}
@@ -1004,7 +1100,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetIds, "reply", _cleanupErr)
 			}
@@ -1024,6 +1123,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	return nil
 }
 
+// UpdateAppWidgetOptions calls updateAppWidgetOptions on the remote Binder endpoint.
+//
+// Example: call UpdateAppWidgetOptions on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1045,7 +1147,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetOptions, "request", _cleanupErr)
 		}
@@ -1084,7 +1189,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetOptions, "reply", _cleanupErr)
 			}
@@ -1112,6 +1220,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	return nil
 }
 
+// GetAppWidgetOptions calls getAppWidgetOptions on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetOptions on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1132,7 +1243,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, "request", _cleanupErr)
 		}
@@ -1162,7 +1276,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, "reply", _cleanupErr)
 			}
@@ -1200,6 +1317,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	return _result, nil
 }
 
+// PartiallyUpdateAppWidgetIds calls partiallyUpdateAppWidgetIds on the remote Binder endpoint.
+//
+// Example: call PartiallyUpdateAppWidgetIds on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
@@ -1222,7 +1342,10 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, "request", _cleanupErr)
 		}
@@ -1274,7 +1397,10 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, "reply", _cleanupErr)
 			}
@@ -1294,6 +1420,9 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	return nil
 }
 
+// UpdateAppWidgetProvider calls updateAppWidgetProvider on the remote Binder endpoint.
+//
+// Example: call UpdateAppWidgetProvider on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	ctx context.Context,
 	provider content.ComponentName,
@@ -1315,7 +1444,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProvider, "request", _cleanupErr)
 		}
@@ -1356,7 +1488,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProvider, "reply", _cleanupErr)
 			}
@@ -1376,6 +1511,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	return nil
 }
 
+// UpdateAppWidgetProviderInfo calls updateAppWidgetProviderInfo on the remote Binder endpoint.
+//
+// Example: call UpdateAppWidgetProviderInfo on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	ctx context.Context,
 	provider content.ComponentName,
@@ -1397,7 +1535,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, "request", _cleanupErr)
 		}
@@ -1432,7 +1573,10 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, "reply", _cleanupErr)
 			}
@@ -1452,6 +1596,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	return nil
 }
 
+// NotifyAppWidgetViewDataChanged calls notifyAppWidgetViewDataChanged on the remote Binder endpoint.
+//
+// Example: call NotifyAppWidgetViewDataChanged on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	ctx context.Context,
 	packageName string,
@@ -1474,7 +1621,10 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, "request", _cleanupErr)
 		}
@@ -1520,7 +1670,10 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, "reply", _cleanupErr)
 			}
@@ -1540,6 +1693,9 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	return nil
 }
 
+// GetInstalledProvidersForProfile calls getInstalledProvidersForProfile on the remote Binder endpoint.
+//
+// Example: call GetInstalledProvidersForProfile on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	ctx context.Context,
 	categoryFilter int32,
@@ -1562,7 +1718,10 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, "request", _cleanupErr)
 		}
@@ -1594,7 +1753,10 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, "reply", _cleanupErr)
 			}
@@ -1624,6 +1786,9 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	return _result, nil
 }
 
+// GetAppWidgetInfo calls getAppWidgetInfo on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetInfo on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1645,7 +1810,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, "request", _cleanupErr)
 		}
@@ -1674,7 +1842,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, "reply", _cleanupErr)
 			}
@@ -1704,6 +1875,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	return _result, nil
 }
 
+// HasBindAppWidgetPermission calls hasBindAppWidgetPermission on the remote Binder endpoint.
+//
+// Example: call HasBindAppWidgetPermission on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
@@ -1725,7 +1899,10 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceHasBindAppWidgetPermission, "request", _cleanupErr)
 		}
@@ -1754,7 +1931,10 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceHasBindAppWidgetPermission, "reply", _cleanupErr)
 			}
@@ -1779,6 +1959,9 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	return _result, nil
 }
 
+// SetBindAppWidgetPermission calls setBindAppWidgetPermission on the remote Binder endpoint.
+//
+// Example: call SetBindAppWidgetPermission on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
@@ -1801,7 +1984,10 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetBindAppWidgetPermission, "request", _cleanupErr)
 		}
@@ -1833,7 +2019,10 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetBindAppWidgetPermission, "reply", _cleanupErr)
 			}
@@ -1853,6 +2042,9 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	return nil
 }
 
+// BindAppWidgetId calls bindAppWidgetId on the remote Binder endpoint.
+//
+// Example: call BindAppWidgetId on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1876,7 +2068,10 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindAppWidgetId, "request", _cleanupErr)
 		}
@@ -1927,7 +2122,10 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindAppWidgetId, "reply", _cleanupErr)
 			}
@@ -1960,6 +2158,9 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	return _result, nil
 }
 
+// BindRemoteViewsService calls bindRemoteViewsService on the remote Binder endpoint.
+//
+// Example: call BindRemoteViewsService on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1985,7 +2186,10 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindRemoteViewsService, "request", _cleanupErr)
 		}
@@ -2048,7 +2252,10 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindRemoteViewsService, "reply", _cleanupErr)
 			}
@@ -2081,6 +2288,9 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	return _result, nil
 }
 
+// NotifyProviderInheritance calls notifyProviderInheritance on the remote Binder endpoint.
+//
+// Example: call NotifyProviderInheritance on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -2101,7 +2311,10 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyProviderInheritance, "request", _cleanupErr)
 		}
@@ -2147,7 +2360,10 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyProviderInheritance, "reply", _cleanupErr)
 			}
@@ -2167,6 +2383,9 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	return nil
 }
 
+// GetAppWidgetIds calls getAppWidgetIds on the remote Binder endpoint.
+//
+// Example: call GetAppWidgetIds on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2187,7 +2406,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, "request", _cleanupErr)
 		}
@@ -2219,7 +2441,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, "reply", _cleanupErr)
 			}
@@ -2257,6 +2482,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	return _result, nil
 }
 
+// IsBoundWidgetPackage calls isBoundWidgetPackage on the remote Binder endpoint.
+//
+// Example: call IsBoundWidgetPackage on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	ctx context.Context,
 	packageName string,
@@ -2278,7 +2506,10 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsBoundWidgetPackage, "request", _cleanupErr)
 		}
@@ -2307,7 +2538,10 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsBoundWidgetPackage, "reply", _cleanupErr)
 			}
@@ -2332,6 +2566,9 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	return _result, nil
 }
 
+// RequestPinAppWidget calls requestPinAppWidget on the remote Binder endpoint.
+//
+// Example: call RequestPinAppWidget on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	ctx context.Context,
 	packageName string,
@@ -2354,7 +2591,10 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRequestPinAppWidget, "request", _cleanupErr)
 		}
@@ -2408,7 +2648,10 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRequestPinAppWidget, "reply", _cleanupErr)
 			}
@@ -2441,6 +2684,9 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	return _result, nil
 }
 
+// IsRequestPinAppWidgetSupported calls isRequestPinAppWidgetSupported on the remote Binder endpoint.
+//
+// Example: call IsRequestPinAppWidgetSupported on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2460,7 +2706,10 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, "request", _cleanupErr)
 		}
@@ -2483,7 +2732,10 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, "reply", _cleanupErr)
 			}
@@ -2508,6 +2760,9 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	return _result, nil
 }
 
+// NoteAppWidgetTapped calls noteAppWidgetTapped on the remote Binder endpoint.
+//
+// Example: call NoteAppWidgetTapped on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	ctx context.Context,
 	appWidgetId int32,
@@ -2529,7 +2784,10 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNoteAppWidgetTapped, "request", _cleanupErr)
 		}
@@ -2558,7 +2816,10 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNoteAppWidgetTapped, "reply", _cleanupErr)
 			}
@@ -2567,6 +2828,9 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	return _err
 }
 
+// SetWidgetPreview calls setWidgetPreview on the remote Binder endpoint.
+//
+// Example: call SetWidgetPreview on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2589,7 +2853,10 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetWidgetPreview, "request", _cleanupErr)
 		}
@@ -2633,7 +2900,10 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetWidgetPreview, "reply", _cleanupErr)
 			}
@@ -2653,6 +2923,9 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	return nil
 }
 
+// GetWidgetPreview calls getWidgetPreview on the remote Binder endpoint.
+//
+// Example: call GetWidgetPreview on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2676,7 +2949,10 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, "request", _cleanupErr)
 		}
@@ -2717,7 +2993,10 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, "reply", _cleanupErr)
 			}
@@ -2747,6 +3026,9 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	return _result, nil
 }
 
+// RemoveWidgetPreview calls removeWidgetPreview on the remote Binder endpoint.
+//
+// Example: call RemoveWidgetPreview on the IAppWidgetService service using the caller's context.
 func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2768,7 +3050,10 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRemoveWidgetPreview, "request", _cleanupErr)
 		}
@@ -2803,7 +3088,10 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRemoveWidgetPreview, "reply", _cleanupErr)
 			}

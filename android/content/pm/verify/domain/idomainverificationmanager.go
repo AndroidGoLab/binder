@@ -65,6 +65,9 @@ func (p *DomainVerificationManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDomainVerificationManager = (*DomainVerificationManagerProxy)(nil)
 
+// QueryValidVerificationPackageNames calls queryValidVerificationPackageNames on the remote Binder endpoint.
+//
+// Example: call QueryValidVerificationPackageNames on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -84,7 +87,10 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	return _result, nil
 }
 
+// GetDomainVerificationInfo calls getDomainVerificationInfo on the remote Binder endpoint.
+//
+// Example: call GetDomainVerificationInfo on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	ctx context.Context,
 	packageName string,
@@ -165,7 +177,10 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, "reply", _cleanupErr)
 			}
@@ -221,6 +239,9 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	return _result, nil
 }
 
+// GetDomainVerificationUserState calls getDomainVerificationUserState on the remote Binder endpoint.
+//
+// Example: call GetDomainVerificationUserState on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	ctx context.Context,
 	packageName string,
@@ -242,7 +263,10 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, "request", _cleanupErr)
 		}
@@ -271,7 +295,10 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, "reply", _cleanupErr)
 			}
@@ -301,6 +328,9 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	return _result, nil
 }
 
+// GetOwnersForDomain calls getOwnersForDomain on the remote Binder endpoint.
+//
+// Example: call GetOwnersForDomain on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	ctx context.Context,
 	domain string,
@@ -322,7 +352,10 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, "request", _cleanupErr)
 		}
@@ -351,7 +384,10 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, "reply", _cleanupErr)
 			}
@@ -394,6 +430,9 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	return _result, nil
 }
 
+// SetDomainVerificationStatus calls setDomainVerificationStatus on the remote Binder endpoint.
+//
+// Example: call SetDomainVerificationStatus on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	ctx context.Context,
 	domainSetId string,
@@ -416,7 +455,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, "request", _cleanupErr)
 		}
@@ -454,7 +496,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, "reply", _cleanupErr)
 			}
@@ -479,6 +524,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	return _result, nil
 }
 
+// SetDomainVerificationLinkHandlingAllowed calls setDomainVerificationLinkHandlingAllowed on the remote Binder endpoint.
+//
+// Example: call SetDomainVerificationLinkHandlingAllowed on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowed(
 	ctx context.Context,
 	packageName string,
@@ -501,7 +549,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, "request", _cleanupErr)
 		}
@@ -533,7 +584,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, "reply", _cleanupErr)
 			}
@@ -553,6 +607,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	return nil
 }
 
+// SetDomainVerificationUserSelection calls setDomainVerificationUserSelection on the remote Binder endpoint.
+//
+// Example: call SetDomainVerificationUserSelection on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	ctx context.Context,
 	domainSetId string,
@@ -576,7 +633,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, "request", _cleanupErr)
 		}
@@ -617,7 +677,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, "reply", _cleanupErr)
 			}
@@ -642,6 +705,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	return _result, nil
 }
 
+// SetUriRelativeFilterGroups calls setUriRelativeFilterGroups on the remote Binder endpoint.
+//
+// Example: call SetUriRelativeFilterGroups on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
@@ -662,7 +728,10 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, "request", _cleanupErr)
 		}
@@ -698,7 +767,10 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, "reply", _cleanupErr)
 			}
@@ -726,6 +798,9 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	return nil
 }
 
+// GetUriRelativeFilterGroups calls getUriRelativeFilterGroups on the remote Binder endpoint.
+//
+// Example: call GetUriRelativeFilterGroups on the IDomainVerificationManager service using the caller's context.
 func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
@@ -746,7 +821,10 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, "request", _cleanupErr)
 		}
@@ -790,7 +868,10 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, "reply", _cleanupErr)
 			}

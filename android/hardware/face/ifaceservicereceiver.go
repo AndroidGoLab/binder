@@ -73,6 +73,9 @@ func (p *FaceServiceReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IFaceServiceReceiver = (*FaceServiceReceiverProxy)(nil)
 
+// OnEnrollResult calls onEnrollResult on the remote Binder endpoint.
+//
+// Example: call OnEnrollResult on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	ctx context.Context,
 	face Face,
@@ -94,7 +97,10 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	return _err
 }
 
+// OnAcquired calls onAcquired on the remote Binder endpoint.
+//
+// Example: call OnAcquired on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
@@ -159,7 +171,10 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, "reply", _cleanupErr)
 			}
@@ -197,6 +215,9 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	return _err
 }
 
+// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationSucceeded on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	face Face,
@@ -219,7 +240,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
+// OnFaceDetected calls onFaceDetected on the remote Binder endpoint.
+//
+// Example: call OnFaceDetected on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -288,7 +318,10 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, "request", _cleanupErr)
 		}
@@ -320,7 +353,10 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, "reply", _cleanupErr)
 			}
@@ -329,6 +365,9 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	return _err
 }
 
+// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationFailed on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -348,7 +387,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, "request", _cleanupErr)
 		}
@@ -371,7 +413,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, "reply", _cleanupErr)
 			}
@@ -380,6 +425,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -401,7 +449,10 @@ func (p *FaceServiceReceiverProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, "request", _cleanupErr)
 		}
@@ -430,7 +481,10 @@ func (p *FaceServiceReceiverProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, "reply", _cleanupErr)
 			}
@@ -439,6 +493,9 @@ func (p *FaceServiceReceiverProxy) OnError(
 	return _err
 }
 
+// OnRemoved calls onRemoved on the remote Binder endpoint.
+//
+// Example: call OnRemoved on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnRemoved(
 	ctx context.Context,
 	face Face,
@@ -460,7 +517,10 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, "request", _cleanupErr)
 		}
@@ -495,7 +555,10 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, "reply", _cleanupErr)
 			}
@@ -504,6 +567,9 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	return _err
 }
 
+// OnFeatureSet calls onFeatureSet on the remote Binder endpoint.
+//
+// Example: call OnFeatureSet on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	ctx context.Context,
 	success bool,
@@ -525,7 +591,10 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, "request", _cleanupErr)
 		}
@@ -554,7 +623,10 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, "reply", _cleanupErr)
 			}
@@ -563,6 +635,9 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	return _err
 }
 
+// OnFeatureGet calls onFeatureGet on the remote Binder endpoint.
+//
+// Example: call OnFeatureGet on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	ctx context.Context,
 	success bool,
@@ -585,7 +660,10 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, "request", _cleanupErr)
 		}
@@ -645,7 +723,10 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, "reply", _cleanupErr)
 			}
@@ -654,6 +735,9 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	return _err
 }
 
+// OnChallengeGenerated calls onChallengeGenerated on the remote Binder endpoint.
+//
+// Example: call OnChallengeGenerated on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	ctx context.Context,
 	sensorId int32,
@@ -676,7 +760,10 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, "request", _cleanupErr)
 		}
@@ -708,7 +795,10 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, "reply", _cleanupErr)
 			}
@@ -717,6 +807,9 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	return _err
 }
 
+// OnAuthenticationFrame calls onAuthenticationFrame on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationFrame on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	ctx context.Context,
 	frame FaceAuthenticationFrame,
@@ -737,7 +830,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, "request", _cleanupErr)
 		}
@@ -769,7 +865,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, "reply", _cleanupErr)
 			}
@@ -778,6 +877,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	return _err
 }
 
+// OnEnrollmentFrame calls onEnrollmentFrame on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentFrame on the IFaceServiceReceiver service using the caller's context.
 func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	ctx context.Context,
 	frame FaceEnrollFrame,
@@ -798,7 +900,10 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, "request", _cleanupErr)
 		}
@@ -830,7 +935,10 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, "reply", _cleanupErr)
 			}

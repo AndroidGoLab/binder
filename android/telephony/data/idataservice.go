@@ -81,6 +81,9 @@ func (p *DataServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDataService = (*DataServiceProxy)(nil)
 
+// CreateDataServiceProvider calls createDataServiceProvider on the remote Binder endpoint.
+//
+// Example: call CreateDataServiceProvider on the IDataService service using the caller's context.
 func (p *DataServiceProxy) CreateDataServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -101,7 +104,10 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceCreateDataServiceProvider, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceCreateDataServiceProvider, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 	return _err
 }
 
+// RemoveDataServiceProvider calls removeDataServiceProvider on the remote Binder endpoint.
+//
+// Example: call RemoveDataServiceProvider on the IDataService service using the caller's context.
 func (p *DataServiceProxy) RemoveDataServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -156,7 +168,10 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRemoveDataServiceProvider, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRemoveDataServiceProvider, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 	return _err
 }
 
+// SetupDataCall calls setupDataCall on the remote Binder endpoint.
+//
+// Example: call SetupDataCall on the IDataService service using the caller's context.
 func (p *DataServiceProxy) SetupDataCall(
 	ctx context.Context,
 	slotId int32,
@@ -224,7 +245,10 @@ func (p *DataServiceProxy) SetupDataCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetupDataCall, "request", _cleanupErr)
 		}
@@ -306,7 +330,10 @@ func (p *DataServiceProxy) SetupDataCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetupDataCall, "reply", _cleanupErr)
 			}
@@ -315,6 +342,9 @@ func (p *DataServiceProxy) SetupDataCall(
 	return _err
 }
 
+// DeactivateDataCall calls deactivateDataCall on the remote Binder endpoint.
+//
+// Example: call DeactivateDataCall on the IDataService service using the caller's context.
 func (p *DataServiceProxy) DeactivateDataCall(
 	ctx context.Context,
 	slotId int32,
@@ -337,7 +367,10 @@ func (p *DataServiceProxy) DeactivateDataCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceDeactivateDataCall, "request", _cleanupErr)
 		}
@@ -377,7 +410,10 @@ func (p *DataServiceProxy) DeactivateDataCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceDeactivateDataCall, "reply", _cleanupErr)
 			}
@@ -386,6 +422,9 @@ func (p *DataServiceProxy) DeactivateDataCall(
 	return _err
 }
 
+// SetInitialAttachApn calls setInitialAttachApn on the remote Binder endpoint.
+//
+// Example: call SetInitialAttachApn on the IDataService service using the caller's context.
 func (p *DataServiceProxy) SetInitialAttachApn(
 	ctx context.Context,
 	slotId int32,
@@ -408,7 +447,10 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetInitialAttachApn, "request", _cleanupErr)
 		}
@@ -454,7 +496,10 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetInitialAttachApn, "reply", _cleanupErr)
 			}
@@ -463,6 +508,9 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	return _err
 }
 
+// SetDataProfile calls setDataProfile on the remote Binder endpoint.
+//
+// Example: call SetDataProfile on the IDataService service using the caller's context.
 func (p *DataServiceProxy) SetDataProfile(
 	ctx context.Context,
 	slotId int32,
@@ -485,7 +533,10 @@ func (p *DataServiceProxy) SetDataProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetDataProfile, "request", _cleanupErr)
 		}
@@ -545,7 +596,10 @@ func (p *DataServiceProxy) SetDataProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceSetDataProfile, "reply", _cleanupErr)
 			}
@@ -554,6 +608,9 @@ func (p *DataServiceProxy) SetDataProfile(
 	return _err
 }
 
+// RequestDataCallList calls requestDataCallList on the remote Binder endpoint.
+//
+// Example: call RequestDataCallList on the IDataService service using the caller's context.
 func (p *DataServiceProxy) RequestDataCallList(
 	ctx context.Context,
 	slotId int32,
@@ -574,7 +631,10 @@ func (p *DataServiceProxy) RequestDataCallList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRequestDataCallList, "request", _cleanupErr)
 		}
@@ -608,7 +668,10 @@ func (p *DataServiceProxy) RequestDataCallList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRequestDataCallList, "reply", _cleanupErr)
 			}
@@ -617,6 +680,9 @@ func (p *DataServiceProxy) RequestDataCallList(
 	return _err
 }
 
+// RegisterForDataCallListChanged calls registerForDataCallListChanged on the remote Binder endpoint.
+//
+// Example: call RegisterForDataCallListChanged on the IDataService service using the caller's context.
 func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	ctx context.Context,
 	slotId int32,
@@ -637,7 +703,10 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRegisterForDataCallListChanged, "request", _cleanupErr)
 		}
@@ -671,7 +740,10 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRegisterForDataCallListChanged, "reply", _cleanupErr)
 			}
@@ -680,6 +752,9 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	return _err
 }
 
+// UnregisterForDataCallListChanged calls unregisterForDataCallListChanged on the remote Binder endpoint.
+//
+// Example: call UnregisterForDataCallListChanged on the IDataService service using the caller's context.
 func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	ctx context.Context,
 	slotId int32,
@@ -700,7 +775,10 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceUnregisterForDataCallListChanged, "request", _cleanupErr)
 		}
@@ -734,7 +812,10 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceUnregisterForDataCallListChanged, "reply", _cleanupErr)
 			}
@@ -743,6 +824,9 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	return _err
 }
 
+// StartHandover calls startHandover on the remote Binder endpoint.
+//
+// Example: call StartHandover on the IDataService service using the caller's context.
 func (p *DataServiceProxy) StartHandover(
 	ctx context.Context,
 	slotId int32,
@@ -764,7 +848,10 @@ func (p *DataServiceProxy) StartHandover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceStartHandover, "request", _cleanupErr)
 		}
@@ -801,7 +888,10 @@ func (p *DataServiceProxy) StartHandover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceStartHandover, "reply", _cleanupErr)
 			}
@@ -810,6 +900,9 @@ func (p *DataServiceProxy) StartHandover(
 	return _err
 }
 
+// CancelHandover calls cancelHandover on the remote Binder endpoint.
+//
+// Example: call CancelHandover on the IDataService service using the caller's context.
 func (p *DataServiceProxy) CancelHandover(
 	ctx context.Context,
 	slotId int32,
@@ -831,7 +924,10 @@ func (p *DataServiceProxy) CancelHandover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceCancelHandover, "request", _cleanupErr)
 		}
@@ -868,7 +964,10 @@ func (p *DataServiceProxy) CancelHandover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceCancelHandover, "reply", _cleanupErr)
 			}
@@ -877,6 +976,9 @@ func (p *DataServiceProxy) CancelHandover(
 	return _err
 }
 
+// RegisterForUnthrottleApn calls registerForUnthrottleApn on the remote Binder endpoint.
+//
+// Example: call RegisterForUnthrottleApn on the IDataService service using the caller's context.
 func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	ctx context.Context,
 	slotIndex int32,
@@ -897,7 +999,10 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRegisterForUnthrottleApn, "request", _cleanupErr)
 		}
@@ -931,7 +1036,10 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRegisterForUnthrottleApn, "reply", _cleanupErr)
 			}
@@ -940,6 +1048,9 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	return _err
 }
 
+// UnregisterForUnthrottleApn calls unregisterForUnthrottleApn on the remote Binder endpoint.
+//
+// Example: call UnregisterForUnthrottleApn on the IDataService service using the caller's context.
 func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	ctx context.Context,
 	slotIndex int32,
@@ -960,7 +1071,10 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceUnregisterForUnthrottleApn, "request", _cleanupErr)
 		}
@@ -994,7 +1108,10 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceUnregisterForUnthrottleApn, "reply", _cleanupErr)
 			}
@@ -1003,6 +1120,9 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	return _err
 }
 
+// RequestNetworkValidation calls requestNetworkValidation on the remote Binder endpoint.
+//
+// Example: call RequestNetworkValidation on the IDataService service using the caller's context.
 func (p *DataServiceProxy) RequestNetworkValidation(
 	ctx context.Context,
 	slotId int32,
@@ -1024,7 +1144,10 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRequestNetworkValidation, "request", _cleanupErr)
 		}
@@ -1061,7 +1184,10 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRequestNetworkValidation, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *PipAnimationListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPipAnimationListener = (*PipAnimationListenerProxy)(nil)
 
+// OnPipAnimationStarted calls onPipAnimationStarted on the remote Binder endpoint.
+//
+// Example: call OnPipAnimationStarted on the IPipAnimationListener service using the caller's context.
 func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	return _err
 }
 
+// OnPipResourceDimensionsChanged calls onPipResourceDimensionsChanged on the remote Binder endpoint.
+//
+// Example: call OnPipResourceDimensionsChanged on the IPipAnimationListener service using the caller's context.
 func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	ctx context.Context,
 	cornerRadius int32,
@@ -118,7 +130,10 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	return _err
 }
 
+// OnExpandPip calls onExpandPip on the remote Binder endpoint.
+//
+// Example: call OnExpandPip on the IPipAnimationListener service using the caller's context.
 func (p *PipAnimationListenerProxy) OnExpandPip(
 	ctx context.Context,
 ) (_err error) {
@@ -175,7 +196,10 @@ func (p *PipAnimationListenerProxy) OnExpandPip(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, "request", _cleanupErr)
 		}
@@ -198,7 +222,10 @@ func (p *PipAnimationListenerProxy) OnExpandPip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, "reply", _cleanupErr)
 			}

@@ -160,6 +160,9 @@ func (p *CompanionDeviceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ICompanionDeviceManager = (*CompanionDeviceManagerProxy)(nil)
 
+// Associate calls associate on the remote Binder endpoint.
+//
+// Example: call Associate on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) Associate(
 	ctx context.Context,
 	request AssociationRequest,
@@ -181,7 +184,10 @@ func (p *CompanionDeviceManagerProxy) Associate(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAssociate, "request", _cleanupErr)
 		}
@@ -227,7 +233,10 @@ func (p *CompanionDeviceManagerProxy) Associate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAssociate, "reply", _cleanupErr)
 			}
@@ -255,6 +264,9 @@ func (p *CompanionDeviceManagerProxy) Associate(
 	return nil
 }
 
+// GetAssociations calls getAssociations on the remote Binder endpoint.
+//
+// Example: call GetAssociations on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) GetAssociations(
 	ctx context.Context,
 ) (_result []AssociationInfo, _err error) {
@@ -275,7 +287,10 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, "request", _cleanupErr)
 		}
@@ -304,7 +319,10 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, "reply", _cleanupErr)
 			}
@@ -347,6 +365,9 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 	return _result, nil
 }
 
+// GetAllAssociationsForUser calls getAllAssociationsForUser on the remote Binder endpoint.
+//
+// Example: call GetAllAssociationsForUser on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	ctx context.Context,
 ) (_result []AssociationInfo, _err error) {
@@ -367,7 +388,10 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, "request", _cleanupErr)
 		}
@@ -393,7 +417,10 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, "reply", _cleanupErr)
 			}
@@ -436,6 +463,9 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	return _result, nil
 }
 
+// LegacyDisassociate calls legacyDisassociate on the remote Binder endpoint.
+//
+// Example: call LegacyDisassociate on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	ctx context.Context,
 	deviceMacAddress string,
@@ -457,7 +487,10 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerLegacyDisassociate, "request", _cleanupErr)
 		}
@@ -489,7 +522,10 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerLegacyDisassociate, "reply", _cleanupErr)
 			}
@@ -509,6 +545,9 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	return nil
 }
 
+// Disassociate calls disassociate on the remote Binder endpoint.
+//
+// Example: call Disassociate on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) Disassociate(
 	ctx context.Context,
 	associationId int32,
@@ -529,7 +568,10 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisassociate, "request", _cleanupErr)
 		}
@@ -555,7 +597,10 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisassociate, "reply", _cleanupErr)
 			}
@@ -575,6 +620,9 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 	return nil
 }
 
+// HasNotificationAccess calls hasNotificationAccess on the remote Binder endpoint.
+//
+// Example: call HasNotificationAccess on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 	ctx context.Context,
 	component content.ComponentName,
@@ -595,7 +643,10 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerHasNotificationAccess, "request", _cleanupErr)
 		}
@@ -627,7 +678,10 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerHasNotificationAccess, "reply", _cleanupErr)
 			}
@@ -652,6 +706,9 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 	return _result, nil
 }
 
+// RequestNotificationAccess calls requestNotificationAccess on the remote Binder endpoint.
+//
+// Example: call RequestNotificationAccess on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	ctx context.Context,
 	component content.ComponentName,
@@ -672,7 +729,10 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, "request", _cleanupErr)
 		}
@@ -708,7 +768,10 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, "reply", _cleanupErr)
 			}
@@ -746,6 +809,9 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	return _result, nil
 }
 
+// IsDeviceAssociatedForWifiConnection calls isDeviceAssociatedForWifiConnection on the remote Binder endpoint.
+//
+// Example: call IsDeviceAssociatedForWifiConnection on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	ctx context.Context,
 	packageName string,
@@ -768,7 +834,10 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsDeviceAssociatedForWifiConnection, "request", _cleanupErr)
 		}
@@ -800,7 +869,10 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsDeviceAssociatedForWifiConnection, "reply", _cleanupErr)
 			}
@@ -825,6 +897,9 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	return _result, nil
 }
 
+// RegisterDevicePresenceListenerService calls registerDevicePresenceListenerService on the remote Binder endpoint.
+//
+// Example: call RegisterDevicePresenceListenerService on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	ctx context.Context,
 	deviceAddress string,
@@ -846,7 +921,10 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRegisterDevicePresenceListenerService, "request", _cleanupErr)
 		}
@@ -878,7 +956,10 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRegisterDevicePresenceListenerService, "reply", _cleanupErr)
 			}
@@ -898,6 +979,9 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	return nil
 }
 
+// UnregisterDevicePresenceListenerService calls unregisterDevicePresenceListenerService on the remote Binder endpoint.
+//
+// Example: call UnregisterDevicePresenceListenerService on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	ctx context.Context,
 	deviceAddress string,
@@ -919,7 +1003,10 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerUnregisterDevicePresenceListenerService, "request", _cleanupErr)
 		}
@@ -951,7 +1038,10 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerUnregisterDevicePresenceListenerService, "reply", _cleanupErr)
 			}
@@ -971,6 +1061,9 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	return nil
 }
 
+// CanPairWithoutPrompt calls canPairWithoutPrompt on the remote Binder endpoint.
+//
+// Example: call CanPairWithoutPrompt on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	ctx context.Context,
 	packageName string,
@@ -993,7 +1086,10 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerCanPairWithoutPrompt, "request", _cleanupErr)
 		}
@@ -1025,7 +1121,10 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerCanPairWithoutPrompt, "reply", _cleanupErr)
 			}
@@ -1050,6 +1149,9 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	return _result, nil
 }
 
+// CreateAssociation calls createAssociation on the remote Binder endpoint.
+//
+// Example: call CreateAssociation on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	ctx context.Context,
 	packageName string,
@@ -1073,7 +1175,10 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerCreateAssociation, "request", _cleanupErr)
 		}
@@ -1108,7 +1213,10 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerCreateAssociation, "reply", _cleanupErr)
 			}
@@ -1128,6 +1236,9 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	return nil
 }
 
+// AddOnAssociationsChangedListener calls addOnAssociationsChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnAssociationsChangedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	ctx context.Context,
 	listener IOnAssociationsChangedListener,
@@ -1148,7 +1259,10 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnAssociationsChangedListener, "request", _cleanupErr)
 		}
@@ -1182,7 +1296,10 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnAssociationsChangedListener, "reply", _cleanupErr)
 			}
@@ -1210,6 +1327,9 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	return nil
 }
 
+// RemoveOnAssociationsChangedListener calls removeOnAssociationsChangedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnAssociationsChangedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	ctx context.Context,
 	listener IOnAssociationsChangedListener,
@@ -1230,7 +1350,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnAssociationsChangedListener, "request", _cleanupErr)
 		}
@@ -1264,7 +1387,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnAssociationsChangedListener, "reply", _cleanupErr)
 			}
@@ -1292,6 +1418,9 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	return nil
 }
 
+// AddOnTransportsChangedListener calls addOnTransportsChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnTransportsChangedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 	ctx context.Context,
 	listener IOnTransportsChangedListener,
@@ -1311,7 +1440,10 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnTransportsChangedListener, "request", _cleanupErr)
 		}
@@ -1342,7 +1474,10 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnTransportsChangedListener, "reply", _cleanupErr)
 			}
@@ -1370,6 +1505,9 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 	return nil
 }
 
+// RemoveOnTransportsChangedListener calls removeOnTransportsChangedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnTransportsChangedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 	ctx context.Context,
 	listener IOnTransportsChangedListener,
@@ -1389,7 +1527,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnTransportsChangedListener, "request", _cleanupErr)
 		}
@@ -1420,7 +1561,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnTransportsChangedListener, "reply", _cleanupErr)
 			}
@@ -1448,6 +1592,9 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 	return nil
 }
 
+// SendMessage calls sendMessage on the remote Binder endpoint.
+//
+// Example: call SendMessage on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) SendMessage(
 	ctx context.Context,
 	messageType int32,
@@ -1470,7 +1617,10 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerSendMessage, "request", _cleanupErr)
 		}
@@ -1516,7 +1666,10 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerSendMessage, "reply", _cleanupErr)
 			}
@@ -1536,6 +1689,9 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 	return nil
 }
 
+// AddOnMessageReceivedListener calls addOnMessageReceivedListener on the remote Binder endpoint.
+//
+// Example: call AddOnMessageReceivedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 	ctx context.Context,
 	messageType int32,
@@ -1556,7 +1712,10 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnMessageReceivedListener, "request", _cleanupErr)
 		}
@@ -1590,7 +1749,10 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAddOnMessageReceivedListener, "reply", _cleanupErr)
 			}
@@ -1618,6 +1780,9 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 	return nil
 }
 
+// RemoveOnMessageReceivedListener calls removeOnMessageReceivedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnMessageReceivedListener on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 	ctx context.Context,
 	messageType int32,
@@ -1638,7 +1803,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnMessageReceivedListener, "request", _cleanupErr)
 		}
@@ -1672,7 +1840,10 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRemoveOnMessageReceivedListener, "reply", _cleanupErr)
 			}
@@ -1700,6 +1871,9 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 	return nil
 }
 
+// NotifyDeviceAppeared calls notifyDeviceAppeared on the remote Binder endpoint.
+//
+// Example: call NotifyDeviceAppeared on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 	ctx context.Context,
 	associationId int32,
@@ -1720,7 +1894,10 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerNotifyDeviceAppeared, "request", _cleanupErr)
 		}
@@ -1746,7 +1923,10 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerNotifyDeviceAppeared, "reply", _cleanupErr)
 			}
@@ -1766,6 +1946,9 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 	return nil
 }
 
+// NotifyDeviceDisappeared calls notifyDeviceDisappeared on the remote Binder endpoint.
+//
+// Example: call NotifyDeviceDisappeared on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 	ctx context.Context,
 	associationId int32,
@@ -1786,7 +1969,10 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerNotifyDeviceDisappeared, "request", _cleanupErr)
 		}
@@ -1812,7 +1998,10 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerNotifyDeviceDisappeared, "reply", _cleanupErr)
 			}
@@ -1832,6 +2021,9 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 	return nil
 }
 
+// BuildPermissionTransferUserConsentIntent calls buildPermissionTransferUserConsentIntent on the remote Binder endpoint.
+//
+// Example: call BuildPermissionTransferUserConsentIntent on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	ctx context.Context,
 	associationId int32,
@@ -1852,7 +2044,10 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, "request", _cleanupErr)
 		}
@@ -1885,7 +2080,10 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, "reply", _cleanupErr)
 			}
@@ -1923,6 +2121,9 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	return _result, nil
 }
 
+// IsPermissionTransferUserConsented calls isPermissionTransferUserConsented on the remote Binder endpoint.
+//
+// Example: call IsPermissionTransferUserConsented on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	ctx context.Context,
 	associationId int32,
@@ -1944,7 +2145,10 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsPermissionTransferUserConsented, "request", _cleanupErr)
 		}
@@ -1976,7 +2180,10 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsPermissionTransferUserConsented, "reply", _cleanupErr)
 			}
@@ -2001,6 +2208,9 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	return _result, nil
 }
 
+// StartSystemDataTransfer calls startSystemDataTransfer on the remote Binder endpoint.
+//
+// Example: call StartSystemDataTransfer on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	ctx context.Context,
 	packageName string,
@@ -2023,7 +2233,10 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStartSystemDataTransfer, "request", _cleanupErr)
 		}
@@ -2063,7 +2276,10 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStartSystemDataTransfer, "reply", _cleanupErr)
 			}
@@ -2091,6 +2307,9 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	return nil
 }
 
+// AttachSystemDataTransport calls attachSystemDataTransport on the remote Binder endpoint.
+//
+// Example: call AttachSystemDataTransport on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	ctx context.Context,
 	packageName string,
@@ -2114,7 +2333,10 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAttachSystemDataTransport, "request", _cleanupErr)
 		}
@@ -2149,7 +2371,10 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerAttachSystemDataTransport, "reply", _cleanupErr)
 			}
@@ -2169,6 +2394,9 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	return nil
 }
 
+// DetachSystemDataTransport calls detachSystemDataTransport on the remote Binder endpoint.
+//
+// Example: call DetachSystemDataTransport on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	ctx context.Context,
 	packageName string,
@@ -2191,7 +2419,10 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDetachSystemDataTransport, "request", _cleanupErr)
 		}
@@ -2223,7 +2454,10 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDetachSystemDataTransport, "reply", _cleanupErr)
 			}
@@ -2243,6 +2477,9 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	return nil
 }
 
+// IsCompanionApplicationBound calls isCompanionApplicationBound on the remote Binder endpoint.
+//
+// Example: call IsCompanionApplicationBound on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	ctx context.Context,
 	packageName string,
@@ -2264,7 +2501,10 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsCompanionApplicationBound, "request", _cleanupErr)
 		}
@@ -2293,7 +2533,10 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerIsCompanionApplicationBound, "reply", _cleanupErr)
 			}
@@ -2318,6 +2561,9 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	return _result, nil
 }
 
+// BuildAssociationCancellationIntent calls buildAssociationCancellationIntent on the remote Binder endpoint.
+//
+// Example: call BuildAssociationCancellationIntent on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	ctx context.Context,
 ) (_result app.PendingIntent, _err error) {
@@ -2337,7 +2583,10 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, "request", _cleanupErr)
 		}
@@ -2367,7 +2616,10 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, "reply", _cleanupErr)
 			}
@@ -2405,6 +2657,9 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	return _result, nil
 }
 
+// EnableSystemDataSync calls enableSystemDataSync on the remote Binder endpoint.
+//
+// Example: call EnableSystemDataSync on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 	ctx context.Context,
 	associationId int32,
@@ -2426,7 +2681,10 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnableSystemDataSync, "request", _cleanupErr)
 		}
@@ -2455,7 +2713,10 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnableSystemDataSync, "reply", _cleanupErr)
 			}
@@ -2475,6 +2736,9 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 	return nil
 }
 
+// DisableSystemDataSync calls disableSystemDataSync on the remote Binder endpoint.
+//
+// Example: call DisableSystemDataSync on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 	ctx context.Context,
 	associationId int32,
@@ -2496,7 +2760,10 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisableSystemDataSync, "request", _cleanupErr)
 		}
@@ -2525,7 +2792,10 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisableSystemDataSync, "reply", _cleanupErr)
 			}
@@ -2545,6 +2815,9 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 	return nil
 }
 
+// EnablePermissionsSync calls enablePermissionsSync on the remote Binder endpoint.
+//
+// Example: call EnablePermissionsSync on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 	ctx context.Context,
 	associationId int32,
@@ -2565,7 +2838,10 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnablePermissionsSync, "request", _cleanupErr)
 		}
@@ -2591,7 +2867,10 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnablePermissionsSync, "reply", _cleanupErr)
 			}
@@ -2611,6 +2890,9 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 	return nil
 }
 
+// DisablePermissionsSync calls disablePermissionsSync on the remote Binder endpoint.
+//
+// Example: call DisablePermissionsSync on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 	ctx context.Context,
 	associationId int32,
@@ -2631,7 +2913,10 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisablePermissionsSync, "request", _cleanupErr)
 		}
@@ -2657,7 +2942,10 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerDisablePermissionsSync, "reply", _cleanupErr)
 			}
@@ -2677,6 +2965,9 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 	return nil
 }
 
+// GetPermissionSyncRequest calls getPermissionSyncRequest on the remote Binder endpoint.
+//
+// Example: call GetPermissionSyncRequest on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 	ctx context.Context,
 	associationId int32,
@@ -2697,7 +2988,10 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, "request", _cleanupErr)
 		}
@@ -2723,7 +3017,10 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, "reply", _cleanupErr)
 			}
@@ -2753,6 +3050,9 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 	return _result, nil
 }
 
+// EnableSecureTransport calls enableSecureTransport on the remote Binder endpoint.
+//
+// Example: call EnableSecureTransport on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 	ctx context.Context,
 	enabled bool,
@@ -2773,7 +3073,10 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnableSecureTransport, "request", _cleanupErr)
 		}
@@ -2799,7 +3102,10 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerEnableSecureTransport, "reply", _cleanupErr)
 			}
@@ -2819,6 +3125,9 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 	return nil
 }
 
+// SetAssociationTag calls setAssociationTag on the remote Binder endpoint.
+//
+// Example: call SetAssociationTag on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 	ctx context.Context,
 	associationId int32,
@@ -2840,7 +3149,10 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerSetAssociationTag, "request", _cleanupErr)
 		}
@@ -2869,7 +3181,10 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerSetAssociationTag, "reply", _cleanupErr)
 			}
@@ -2889,6 +3204,9 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 	return nil
 }
 
+// ClearAssociationTag calls clearAssociationTag on the remote Binder endpoint.
+//
+// Example: call ClearAssociationTag on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 	ctx context.Context,
 	associationId int32,
@@ -2909,7 +3227,10 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerClearAssociationTag, "request", _cleanupErr)
 		}
@@ -2935,7 +3256,10 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerClearAssociationTag, "reply", _cleanupErr)
 			}
@@ -2955,6 +3279,9 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 	return nil
 }
 
+// GetBackupPayload calls getBackupPayload on the remote Binder endpoint.
+//
+// Example: call GetBackupPayload on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -2975,7 +3302,10 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, "request", _cleanupErr)
 		}
@@ -3001,7 +3331,10 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, "reply", _cleanupErr)
 			}
@@ -3026,6 +3359,9 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	return _result, nil
 }
 
+// ApplyRestoredPayload calls applyRestoredPayload on the remote Binder endpoint.
+//
+// Example: call ApplyRestoredPayload on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	ctx context.Context,
 	payload []byte,
@@ -3047,7 +3383,10 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerApplyRestoredPayload, "request", _cleanupErr)
 		}
@@ -3076,7 +3415,10 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerApplyRestoredPayload, "reply", _cleanupErr)
 			}
@@ -3096,6 +3438,9 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	return nil
 }
 
+// StartObservingDevicePresence calls startObservingDevicePresence on the remote Binder endpoint.
+//
+// Example: call StartObservingDevicePresence on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	ctx context.Context,
 	request ObservingDevicePresenceRequest,
@@ -3118,7 +3463,10 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStartObservingDevicePresence, "request", _cleanupErr)
 		}
@@ -3156,7 +3504,10 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStartObservingDevicePresence, "reply", _cleanupErr)
 			}
@@ -3176,6 +3527,9 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	return nil
 }
 
+// StopObservingDevicePresence calls stopObservingDevicePresence on the remote Binder endpoint.
+//
+// Example: call StopObservingDevicePresence on the ICompanionDeviceManager service using the caller's context.
 func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 	ctx context.Context,
 	request ObservingDevicePresenceRequest,
@@ -3198,7 +3552,10 @@ func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStopObservingDevicePresence, "request", _cleanupErr)
 		}
@@ -3236,7 +3593,10 @@ func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerStopObservingDevicePresence, "reply", _cleanupErr)
 			}

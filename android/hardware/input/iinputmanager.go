@@ -257,6 +257,9 @@ func (p *InputManagerProxy) AsBinder() binder.IBinder {
 
 var _ IInputManager = (*InputManagerProxy)(nil)
 
+// GetVelocityTrackerStrategy calls getVelocityTrackerStrategy on the remote Binder endpoint.
+//
+// Example: call GetVelocityTrackerStrategy on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -276,7 +279,10 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, "request", _cleanupErr)
 		}
@@ -299,7 +305,10 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, "reply", _cleanupErr)
 			}
@@ -324,6 +333,9 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	return _result, nil
 }
 
+// GetInputDevice calls getInputDevice on the remote Binder endpoint.
+//
+// Example: call GetInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -343,7 +355,10 @@ func (p *InputManagerProxy) GetInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, "request", _cleanupErr)
 		}
@@ -370,7 +385,10 @@ func (p *InputManagerProxy) GetInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, "reply", _cleanupErr)
 			}
@@ -408,6 +426,9 @@ func (p *InputManagerProxy) GetInputDevice(
 	return _result, nil
 }
 
+// GetInputDeviceIds calls getInputDeviceIds on the remote Binder endpoint.
+//
+// Example: call GetInputDeviceIds on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetInputDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -427,7 +448,10 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, "request", _cleanupErr)
 		}
@@ -450,7 +474,10 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, "reply", _cleanupErr)
 			}
@@ -488,6 +515,9 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	return _result, nil
 }
 
+// IsInputDeviceEnabled calls isInputDeviceEnabled on the remote Binder endpoint.
+//
+// Example: call IsInputDeviceEnabled on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) IsInputDeviceEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -508,7 +538,10 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, "request", _cleanupErr)
 		}
@@ -534,7 +567,10 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, "reply", _cleanupErr)
 			}
@@ -559,6 +595,9 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	return _result, nil
 }
 
+// EnableInputDevice calls enableInputDevice on the remote Binder endpoint.
+//
+// Example: call EnableInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) EnableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -579,7 +618,10 @@ func (p *InputManagerProxy) EnableInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, "request", _cleanupErr)
 		}
@@ -605,7 +647,10 @@ func (p *InputManagerProxy) EnableInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, "reply", _cleanupErr)
 			}
@@ -625,6 +670,9 @@ func (p *InputManagerProxy) EnableInputDevice(
 	return nil
 }
 
+// DisableInputDevice calls disableInputDevice on the remote Binder endpoint.
+//
+// Example: call DisableInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) DisableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -645,7 +693,10 @@ func (p *InputManagerProxy) DisableInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, "request", _cleanupErr)
 		}
@@ -671,7 +722,10 @@ func (p *InputManagerProxy) DisableInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, "reply", _cleanupErr)
 			}
@@ -691,6 +745,9 @@ func (p *InputManagerProxy) DisableInputDevice(
 	return nil
 }
 
+// HasKeys calls hasKeys on the remote Binder endpoint.
+//
+// Example: call HasKeys on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) HasKeys(
 	ctx context.Context,
 	deviceId int32,
@@ -714,7 +771,10 @@ func (p *InputManagerProxy) HasKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerHasKeys, "request", _cleanupErr)
 		}
@@ -763,7 +823,10 @@ func (p *InputManagerProxy) HasKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerHasKeys, "reply", _cleanupErr)
 			}
@@ -832,6 +895,9 @@ func (p *InputManagerProxy) HasKeys(
 	return _result, _outKeyExists, nil
 }
 
+// GetKeyCodeForKeyLocation calls getKeyCodeForKeyLocation on the remote Binder endpoint.
+//
+// Example: call GetKeyCodeForKeyLocation on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	ctx context.Context,
 	deviceId int32,
@@ -853,7 +919,10 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, "request", _cleanupErr)
 		}
@@ -882,7 +951,10 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, "reply", _cleanupErr)
 			}
@@ -907,6 +979,9 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	return _result, nil
 }
 
+// GetKeyCharacterMap calls getKeyCharacterMap on the remote Binder endpoint.
+//
+// Example: call GetKeyCharacterMap on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyCharacterMap(
 	ctx context.Context,
 	layoutDescriptor string,
@@ -926,7 +1001,10 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, "request", _cleanupErr)
 		}
@@ -953,7 +1031,10 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, "reply", _cleanupErr)
 			}
@@ -991,6 +1072,9 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	return _result, nil
 }
 
+// GetMousePointerSpeed calls getMousePointerSpeed on the remote Binder endpoint.
+//
+// Example: call GetMousePointerSpeed on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetMousePointerSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1010,7 +1094,10 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, "request", _cleanupErr)
 		}
@@ -1033,7 +1120,10 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, "reply", _cleanupErr)
 			}
@@ -1058,6 +1148,9 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	return _result, nil
 }
 
+// TryPointerSpeed calls tryPointerSpeed on the remote Binder endpoint.
+//
+// Example: call TryPointerSpeed on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) TryPointerSpeed(
 	ctx context.Context,
 	speed int32,
@@ -1078,7 +1171,10 @@ func (p *InputManagerProxy) TryPointerSpeed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, "request", _cleanupErr)
 		}
@@ -1104,7 +1200,10 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, "reply", _cleanupErr)
 			}
@@ -1124,6 +1223,9 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	return nil
 }
 
+// InjectInputEvent calls injectInputEvent on the remote Binder endpoint.
+//
+// Example: call InjectInputEvent on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) InjectInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1145,7 +1247,10 @@ func (p *InputManagerProxy) InjectInputEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, "request", _cleanupErr)
 		}
@@ -1180,7 +1285,10 @@ func (p *InputManagerProxy) InjectInputEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, "reply", _cleanupErr)
 			}
@@ -1205,6 +1313,9 @@ func (p *InputManagerProxy) InjectInputEvent(
 	return _result, nil
 }
 
+// InjectInputEventToTarget calls injectInputEventToTarget on the remote Binder endpoint.
+//
+// Example: call InjectInputEventToTarget on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) InjectInputEventToTarget(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1227,7 +1338,10 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, "request", _cleanupErr)
 		}
@@ -1265,7 +1379,10 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, "reply", _cleanupErr)
 			}
@@ -1290,6 +1407,9 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	return _result, nil
 }
 
+// VerifyInputEvent calls verifyInputEvent on the remote Binder endpoint.
+//
+// Example: call VerifyInputEvent on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) VerifyInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1310,7 +1430,10 @@ func (p *InputManagerProxy) VerifyInputEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, "request", _cleanupErr)
 		}
@@ -1342,7 +1465,10 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, "reply", _cleanupErr)
 			}
@@ -1372,6 +1498,9 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	return _result, nil
 }
 
+// GetTouchCalibrationForInputDevice calls getTouchCalibrationForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetTouchCalibrationForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1393,7 +1522,10 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, "request", _cleanupErr)
 		}
@@ -1422,7 +1554,10 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, "reply", _cleanupErr)
 			}
@@ -1452,6 +1587,9 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	return _result, nil
 }
 
+// SetTouchCalibrationForInputDevice calls setTouchCalibrationForInputDevice on the remote Binder endpoint.
+//
+// Example: call SetTouchCalibrationForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1474,7 +1612,10 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, "request", _cleanupErr)
 		}
@@ -1512,7 +1653,10 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, "reply", _cleanupErr)
 			}
@@ -1532,6 +1676,9 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	return nil
 }
 
+// GetKeyboardLayouts calls getKeyboardLayouts on the remote Binder endpoint.
+//
+// Example: call GetKeyboardLayouts on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyboardLayouts(
 	ctx context.Context,
 ) (_result []KeyboardLayout, _err error) {
@@ -1551,7 +1698,10 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, "request", _cleanupErr)
 		}
@@ -1574,7 +1724,10 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, "reply", _cleanupErr)
 			}
@@ -1617,6 +1770,9 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	return _result, nil
 }
 
+// GetKeyboardLayoutsForInputDevice calls getKeyboardLayoutsForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetKeyboardLayoutsForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1637,7 +1793,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, "request", _cleanupErr)
 		}
@@ -1669,7 +1828,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, "reply", _cleanupErr)
 			}
@@ -1712,6 +1874,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	return _result, nil
 }
 
+// GetKeyboardLayout calls getKeyboardLayout on the remote Binder endpoint.
+//
+// Example: call GetKeyboardLayout on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyboardLayout(
 	ctx context.Context,
 	keyboardLayoutDescriptor string,
@@ -1732,7 +1897,10 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, "request", _cleanupErr)
 		}
@@ -1758,7 +1926,10 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, "reply", _cleanupErr)
 			}
@@ -1788,6 +1959,9 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	return _result, nil
 }
 
+// GetCurrentKeyboardLayoutForInputDevice calls getCurrentKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetCurrentKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1808,7 +1982,10 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -1840,7 +2017,10 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -1865,6 +2045,9 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	return _result, nil
 }
 
+// SetCurrentKeyboardLayoutForInputDevice calls setCurrentKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call SetCurrentKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1886,7 +2069,10 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -1921,7 +2107,10 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -1941,6 +2130,9 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	return nil
 }
 
+// GetEnabledKeyboardLayoutsForInputDevice calls getEnabledKeyboardLayoutsForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetEnabledKeyboardLayoutsForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1961,7 +2153,10 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, "request", _cleanupErr)
 		}
@@ -1993,7 +2188,10 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, "reply", _cleanupErr)
 			}
@@ -2031,6 +2229,9 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	return _result, nil
 }
 
+// AddKeyboardLayoutForInputDevice calls addKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call AddKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2052,7 +2253,10 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -2087,7 +2291,10 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -2107,6 +2314,9 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	return nil
 }
 
+// RemoveKeyboardLayoutForInputDevice calls removeKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call RemoveKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2128,7 +2338,10 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -2163,7 +2376,10 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -2183,6 +2399,9 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	return nil
 }
 
+// GetKeyboardLayoutForInputDevice calls getKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2205,7 +2424,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -2259,7 +2481,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -2297,6 +2522,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	return _result, nil
 }
 
+// SetKeyboardLayoutForInputDevice calls setKeyboardLayoutForInputDevice on the remote Binder endpoint.
+//
+// Example: call SetKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2320,7 +2548,10 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
@@ -2377,7 +2608,10 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, "reply", _cleanupErr)
 			}
@@ -2405,6 +2639,9 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	return nil
 }
 
+// GetKeyboardLayoutListForInputDevice calls getKeyboardLayoutListForInputDevice on the remote Binder endpoint.
+//
+// Example: call GetKeyboardLayoutListForInputDevice on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2427,7 +2664,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, "request", _cleanupErr)
 		}
@@ -2481,7 +2721,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, "reply", _cleanupErr)
 			}
@@ -2532,6 +2775,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	return _result, nil
 }
 
+// RemapModifierKey calls remapModifierKey on the remote Binder endpoint.
+//
+// Example: call RemapModifierKey on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RemapModifierKey(
 	ctx context.Context,
 	fromKey int32,
@@ -2553,7 +2799,10 @@ func (p *InputManagerProxy) RemapModifierKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, "request", _cleanupErr)
 		}
@@ -2582,7 +2831,10 @@ func (p *InputManagerProxy) RemapModifierKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, "reply", _cleanupErr)
 			}
@@ -2602,6 +2854,9 @@ func (p *InputManagerProxy) RemapModifierKey(
 	return nil
 }
 
+// ClearAllModifierKeyRemappings calls clearAllModifierKeyRemappings on the remote Binder endpoint.
+//
+// Example: call ClearAllModifierKeyRemappings on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	ctx context.Context,
 ) (_err error) {
@@ -2621,7 +2876,10 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, "request", _cleanupErr)
 		}
@@ -2644,7 +2902,10 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, "reply", _cleanupErr)
 			}
@@ -2664,6 +2925,9 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	return nil
 }
 
+// GetModifierKeyRemapping calls getModifierKeyRemapping on the remote Binder endpoint.
+//
+// Example: call GetModifierKeyRemapping on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetModifierKeyRemapping(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -2683,7 +2947,10 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, "request", _cleanupErr)
 		}
@@ -2706,7 +2973,10 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, "reply", _cleanupErr)
 			}
@@ -2747,6 +3017,9 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	return _result, nil
 }
 
+// RegisterInputDevicesChangedListener calls registerInputDevicesChangedListener on the remote Binder endpoint.
+//
+// Example: call RegisterInputDevicesChangedListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	ctx context.Context,
 	listener IInputDevicesChangedListener,
@@ -2766,7 +3039,10 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, "request", _cleanupErr)
 		}
@@ -2797,7 +3073,10 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, "reply", _cleanupErr)
 			}
@@ -2825,6 +3104,9 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	return nil
 }
 
+// IsInTabletMode calls isInTabletMode on the remote Binder endpoint.
+//
+// Example: call IsInTabletMode on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) IsInTabletMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2844,7 +3126,10 @@ func (p *InputManagerProxy) IsInTabletMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, "request", _cleanupErr)
 		}
@@ -2867,7 +3152,10 @@ func (p *InputManagerProxy) IsInTabletMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, "reply", _cleanupErr)
 			}
@@ -2892,6 +3180,9 @@ func (p *InputManagerProxy) IsInTabletMode(
 	return _result, nil
 }
 
+// RegisterTabletModeChangedListener calls registerTabletModeChangedListener on the remote Binder endpoint.
+//
+// Example: call RegisterTabletModeChangedListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	ctx context.Context,
 	listener ITabletModeChangedListener,
@@ -2911,7 +3202,10 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, "request", _cleanupErr)
 		}
@@ -2942,7 +3236,10 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, "reply", _cleanupErr)
 			}
@@ -2970,6 +3267,9 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	return nil
 }
 
+// IsMicMuted calls isMicMuted on the remote Binder endpoint.
+//
+// Example: call IsMicMuted on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) IsMicMuted(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2989,7 +3289,10 @@ func (p *InputManagerProxy) IsMicMuted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, "request", _cleanupErr)
 		}
@@ -3012,7 +3315,10 @@ func (p *InputManagerProxy) IsMicMuted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, "reply", _cleanupErr)
 			}
@@ -3037,6 +3343,9 @@ func (p *InputManagerProxy) IsMicMuted(
 	return _result, nil
 }
 
+// Vibrate calls vibrate on the remote Binder endpoint.
+//
+// Example: call Vibrate on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) Vibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3058,7 +3367,10 @@ func (p *InputManagerProxy) Vibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrate, "request", _cleanupErr)
 		}
@@ -3101,7 +3413,10 @@ func (p *InputManagerProxy) Vibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrate, "reply", _cleanupErr)
 			}
@@ -3129,6 +3444,9 @@ func (p *InputManagerProxy) Vibrate(
 	return nil
 }
 
+// VibrateCombined calls vibrateCombined on the remote Binder endpoint.
+//
+// Example: call VibrateCombined on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) VibrateCombined(
 	ctx context.Context,
 	deviceId int32,
@@ -3150,7 +3468,10 @@ func (p *InputManagerProxy) VibrateCombined(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, "request", _cleanupErr)
 		}
@@ -3193,7 +3514,10 @@ func (p *InputManagerProxy) VibrateCombined(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, "reply", _cleanupErr)
 			}
@@ -3221,6 +3545,9 @@ func (p *InputManagerProxy) VibrateCombined(
 	return nil
 }
 
+// CancelVibrate calls cancelVibrate on the remote Binder endpoint.
+//
+// Example: call CancelVibrate on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) CancelVibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3241,7 +3568,10 @@ func (p *InputManagerProxy) CancelVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, "request", _cleanupErr)
 		}
@@ -3275,7 +3605,10 @@ func (p *InputManagerProxy) CancelVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, "reply", _cleanupErr)
 			}
@@ -3303,6 +3636,9 @@ func (p *InputManagerProxy) CancelVibrate(
 	return nil
 }
 
+// GetVibratorIds calls getVibratorIds on the remote Binder endpoint.
+//
+// Example: call GetVibratorIds on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetVibratorIds(
 	ctx context.Context,
 	deviceId int32,
@@ -3323,7 +3659,10 @@ func (p *InputManagerProxy) GetVibratorIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, "request", _cleanupErr)
 		}
@@ -3349,7 +3688,10 @@ func (p *InputManagerProxy) GetVibratorIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, "reply", _cleanupErr)
 			}
@@ -3387,6 +3729,9 @@ func (p *InputManagerProxy) GetVibratorIds(
 	return _result, nil
 }
 
+// IsVibrating calls isVibrating on the remote Binder endpoint.
+//
+// Example: call IsVibrating on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) IsVibrating(
 	ctx context.Context,
 	deviceId int32,
@@ -3407,7 +3752,10 @@ func (p *InputManagerProxy) IsVibrating(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, "request", _cleanupErr)
 		}
@@ -3433,7 +3781,10 @@ func (p *InputManagerProxy) IsVibrating(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, "reply", _cleanupErr)
 			}
@@ -3458,6 +3809,9 @@ func (p *InputManagerProxy) IsVibrating(
 	return _result, nil
 }
 
+// RegisterVibratorStateListener calls registerVibratorStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterVibratorStateListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -3478,7 +3832,10 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, "request", _cleanupErr)
 		}
@@ -3512,7 +3869,10 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, "reply", _cleanupErr)
 			}
@@ -3545,6 +3905,9 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	return _result, nil
 }
 
+// UnregisterVibratorStateListener calls unregisterVibratorStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterVibratorStateListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -3565,7 +3928,10 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, "request", _cleanupErr)
 		}
@@ -3599,7 +3965,10 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, "reply", _cleanupErr)
 			}
@@ -3632,6 +4001,9 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	return _result, nil
 }
 
+// GetBatteryState calls getBatteryState on the remote Binder endpoint.
+//
+// Example: call GetBatteryState on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetBatteryState(
 	ctx context.Context,
 	deviceId int32,
@@ -3652,7 +4024,10 @@ func (p *InputManagerProxy) GetBatteryState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, "request", _cleanupErr)
 		}
@@ -3678,7 +4053,10 @@ func (p *InputManagerProxy) GetBatteryState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, "reply", _cleanupErr)
 			}
@@ -3708,6 +4086,9 @@ func (p *InputManagerProxy) GetBatteryState(
 	return _result, nil
 }
 
+// SetPointerIconType calls setPointerIconType on the remote Binder endpoint.
+//
+// Example: call SetPointerIconType on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetPointerIconType(
 	ctx context.Context,
 	typeId int32,
@@ -3728,7 +4109,10 @@ func (p *InputManagerProxy) SetPointerIconType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, "request", _cleanupErr)
 		}
@@ -3754,7 +4138,10 @@ func (p *InputManagerProxy) SetPointerIconType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, "reply", _cleanupErr)
 			}
@@ -3774,6 +4161,9 @@ func (p *InputManagerProxy) SetPointerIconType(
 	return nil
 }
 
+// SetCustomPointerIcon calls setCustomPointerIcon on the remote Binder endpoint.
+//
+// Example: call SetCustomPointerIcon on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetCustomPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -3794,7 +4184,10 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, "request", _cleanupErr)
 		}
@@ -3826,7 +4219,10 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, "reply", _cleanupErr)
 			}
@@ -3846,6 +4242,9 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	return nil
 }
 
+// SetPointerIcon calls setPointerIcon on the remote Binder endpoint.
+//
+// Example: call SetPointerIcon on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -3869,7 +4268,10 @@ func (p *InputManagerProxy) SetPointerIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, "request", _cleanupErr)
 		}
@@ -3918,7 +4320,10 @@ func (p *InputManagerProxy) SetPointerIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, "reply", _cleanupErr)
 			}
@@ -3951,6 +4356,9 @@ func (p *InputManagerProxy) SetPointerIcon(
 	return _result, nil
 }
 
+// RequestPointerCapture calls requestPointerCapture on the remote Binder endpoint.
+//
+// Example: call RequestPointerCapture on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RequestPointerCapture(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
@@ -3971,7 +4379,10 @@ func (p *InputManagerProxy) RequestPointerCapture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, "request", _cleanupErr)
 		}
@@ -4005,7 +4416,10 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, "reply", _cleanupErr)
 			}
@@ -4014,6 +4428,9 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	return _err
 }
 
+// MonitorGestureInput calls monitorGestureInput on the remote Binder endpoint.
+//
+// Example: call MonitorGestureInput on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) MonitorGestureInput(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4035,7 +4452,10 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, "request", _cleanupErr)
 		}
@@ -4072,7 +4492,10 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, "reply", _cleanupErr)
 			}
@@ -4110,6 +4533,9 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	return _result, nil
 }
 
+// AddPortAssociation calls addPortAssociation on the remote Binder endpoint.
+//
+// Example: call AddPortAssociation on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) AddPortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4131,7 +4557,10 @@ func (p *InputManagerProxy) AddPortAssociation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, "request", _cleanupErr)
 		}
@@ -4160,7 +4589,10 @@ func (p *InputManagerProxy) AddPortAssociation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, "reply", _cleanupErr)
 			}
@@ -4180,6 +4612,9 @@ func (p *InputManagerProxy) AddPortAssociation(
 	return nil
 }
 
+// RemovePortAssociation calls removePortAssociation on the remote Binder endpoint.
+//
+// Example: call RemovePortAssociation on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RemovePortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4200,7 +4635,10 @@ func (p *InputManagerProxy) RemovePortAssociation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, "request", _cleanupErr)
 		}
@@ -4226,7 +4664,10 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, "reply", _cleanupErr)
 			}
@@ -4246,6 +4687,9 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	return nil
 }
 
+// AddUniqueIdAssociation calls addUniqueIdAssociation on the remote Binder endpoint.
+//
+// Example: call AddUniqueIdAssociation on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) AddUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4267,7 +4711,10 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, "request", _cleanupErr)
 		}
@@ -4296,7 +4743,10 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, "reply", _cleanupErr)
 			}
@@ -4316,6 +4766,9 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	return nil
 }
 
+// RemoveUniqueIdAssociation calls removeUniqueIdAssociation on the remote Binder endpoint.
+//
+// Example: call RemoveUniqueIdAssociation on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4336,7 +4789,10 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, "request", _cleanupErr)
 		}
@@ -4362,7 +4818,10 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, "reply", _cleanupErr)
 			}
@@ -4382,6 +4841,9 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	return nil
 }
 
+// GetSensorList calls getSensorList on the remote Binder endpoint.
+//
+// Example: call GetSensorList on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetSensorList(
 	ctx context.Context,
 	deviceId int32,
@@ -4402,7 +4864,10 @@ func (p *InputManagerProxy) GetSensorList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, "request", _cleanupErr)
 		}
@@ -4428,7 +4893,10 @@ func (p *InputManagerProxy) GetSensorList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, "reply", _cleanupErr)
 			}
@@ -4471,6 +4939,9 @@ func (p *InputManagerProxy) GetSensorList(
 	return _result, nil
 }
 
+// RegisterSensorListener calls registerSensorListener on the remote Binder endpoint.
+//
+// Example: call RegisterSensorListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -4490,7 +4961,10 @@ func (p *InputManagerProxy) RegisterSensorListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, "request", _cleanupErr)
 		}
@@ -4521,7 +4995,10 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, "reply", _cleanupErr)
 			}
@@ -4554,6 +5031,9 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	return _result, nil
 }
 
+// UnregisterSensorListener calls unregisterSensorListener on the remote Binder endpoint.
+//
+// Example: call UnregisterSensorListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) UnregisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -4573,7 +5053,10 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, "request", _cleanupErr)
 		}
@@ -4604,7 +5087,10 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, "reply", _cleanupErr)
 			}
@@ -4632,6 +5118,9 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	return nil
 }
 
+// EnableSensor calls enableSensor on the remote Binder endpoint.
+//
+// Example: call EnableSensor on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) EnableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -4655,7 +5144,10 @@ func (p *InputManagerProxy) EnableSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, "request", _cleanupErr)
 		}
@@ -4690,7 +5182,10 @@ func (p *InputManagerProxy) EnableSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, "reply", _cleanupErr)
 			}
@@ -4715,6 +5210,9 @@ func (p *InputManagerProxy) EnableSensor(
 	return _result, nil
 }
 
+// DisableSensor calls disableSensor on the remote Binder endpoint.
+//
+// Example: call DisableSensor on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) DisableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -4736,7 +5234,10 @@ func (p *InputManagerProxy) DisableSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, "request", _cleanupErr)
 		}
@@ -4765,7 +5266,10 @@ func (p *InputManagerProxy) DisableSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, "reply", _cleanupErr)
 			}
@@ -4785,6 +5289,9 @@ func (p *InputManagerProxy) DisableSensor(
 	return nil
 }
 
+// FlushSensor calls flushSensor on the remote Binder endpoint.
+//
+// Example: call FlushSensor on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) FlushSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -4806,7 +5313,10 @@ func (p *InputManagerProxy) FlushSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, "request", _cleanupErr)
 		}
@@ -4835,7 +5345,10 @@ func (p *InputManagerProxy) FlushSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, "reply", _cleanupErr)
 			}
@@ -4860,6 +5373,9 @@ func (p *InputManagerProxy) FlushSensor(
 	return _result, nil
 }
 
+// GetLights calls getLights on the remote Binder endpoint.
+//
+// Example: call GetLights on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetLights(
 	ctx context.Context,
 	deviceId int32,
@@ -4880,7 +5396,10 @@ func (p *InputManagerProxy) GetLights(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLights, "request", _cleanupErr)
 		}
@@ -4906,7 +5425,10 @@ func (p *InputManagerProxy) GetLights(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLights, "reply", _cleanupErr)
 			}
@@ -4949,6 +5471,9 @@ func (p *InputManagerProxy) GetLights(
 	return _result, nil
 }
 
+// GetLightState calls getLightState on the remote Binder endpoint.
+//
+// Example: call GetLightState on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetLightState(
 	ctx context.Context,
 	deviceId int32,
@@ -4970,7 +5495,10 @@ func (p *InputManagerProxy) GetLightState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLightState, "request", _cleanupErr)
 		}
@@ -4999,7 +5527,10 @@ func (p *InputManagerProxy) GetLightState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLightState, "reply", _cleanupErr)
 			}
@@ -5029,6 +5560,9 @@ func (p *InputManagerProxy) GetLightState(
 	return _result, nil
 }
 
+// SetLightStates calls setLightStates on the remote Binder endpoint.
+//
+// Example: call SetLightStates on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) SetLightStates(
 	ctx context.Context,
 	deviceId int32,
@@ -5051,7 +5585,10 @@ func (p *InputManagerProxy) SetLightStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, "request", _cleanupErr)
 		}
@@ -5125,7 +5662,10 @@ func (p *InputManagerProxy) SetLightStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, "reply", _cleanupErr)
 			}
@@ -5153,6 +5693,9 @@ func (p *InputManagerProxy) SetLightStates(
 	return nil
 }
 
+// OpenLightSession calls openLightSession on the remote Binder endpoint.
+//
+// Example: call OpenLightSession on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) OpenLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5174,7 +5717,10 @@ func (p *InputManagerProxy) OpenLightSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, "request", _cleanupErr)
 		}
@@ -5211,7 +5757,10 @@ func (p *InputManagerProxy) OpenLightSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, "reply", _cleanupErr)
 			}
@@ -5239,6 +5788,9 @@ func (p *InputManagerProxy) OpenLightSession(
 	return nil
 }
 
+// CloseLightSession calls closeLightSession on the remote Binder endpoint.
+//
+// Example: call CloseLightSession on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) CloseLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5259,7 +5811,10 @@ func (p *InputManagerProxy) CloseLightSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, "request", _cleanupErr)
 		}
@@ -5293,7 +5848,10 @@ func (p *InputManagerProxy) CloseLightSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, "reply", _cleanupErr)
 			}
@@ -5321,6 +5879,9 @@ func (p *InputManagerProxy) CloseLightSession(
 	return nil
 }
 
+// CancelCurrentTouch calls cancelCurrentTouch on the remote Binder endpoint.
+//
+// Example: call CancelCurrentTouch on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) CancelCurrentTouch(
 	ctx context.Context,
 ) (_err error) {
@@ -5340,7 +5901,10 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, "request", _cleanupErr)
 		}
@@ -5363,7 +5927,10 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, "reply", _cleanupErr)
 			}
@@ -5383,6 +5950,9 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	return nil
 }
 
+// RegisterBatteryListener calls registerBatteryListener on the remote Binder endpoint.
+//
+// Example: call RegisterBatteryListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -5403,7 +5973,10 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, "request", _cleanupErr)
 		}
@@ -5437,7 +6010,10 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, "reply", _cleanupErr)
 			}
@@ -5465,6 +6041,9 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	return nil
 }
 
+// UnregisterBatteryListener calls unregisterBatteryListener on the remote Binder endpoint.
+//
+// Example: call UnregisterBatteryListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) UnregisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -5485,7 +6064,10 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, "request", _cleanupErr)
 		}
@@ -5519,7 +6101,10 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, "reply", _cleanupErr)
 			}
@@ -5547,6 +6132,9 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	return nil
 }
 
+// GetInputDeviceBluetoothAddress calls getInputDeviceBluetoothAddress on the remote Binder endpoint.
+//
+// Example: call GetInputDeviceBluetoothAddress on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	ctx context.Context,
 	deviceId int32,
@@ -5567,7 +6155,10 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, "request", _cleanupErr)
 		}
@@ -5593,7 +6184,10 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, "reply", _cleanupErr)
 			}
@@ -5618,6 +6212,9 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	return _result, nil
 }
 
+// PilferPointers calls pilferPointers on the remote Binder endpoint.
+//
+// Example: call PilferPointers on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) PilferPointers(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
@@ -5637,7 +6234,10 @@ func (p *InputManagerProxy) PilferPointers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, "request", _cleanupErr)
 		}
@@ -5668,7 +6268,10 @@ func (p *InputManagerProxy) PilferPointers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, "reply", _cleanupErr)
 			}
@@ -5696,6 +6299,9 @@ func (p *InputManagerProxy) PilferPointers(
 	return nil
 }
 
+// RegisterKeyboardBacklightListener calls registerKeyboardBacklightListener on the remote Binder endpoint.
+//
+// Example: call RegisterKeyboardBacklightListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -5715,7 +6321,10 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, "request", _cleanupErr)
 		}
@@ -5746,7 +6355,10 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, "reply", _cleanupErr)
 			}
@@ -5774,6 +6386,9 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	return nil
 }
 
+// UnregisterKeyboardBacklightListener calls unregisterKeyboardBacklightListener on the remote Binder endpoint.
+//
+// Example: call UnregisterKeyboardBacklightListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -5793,7 +6408,10 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, "request", _cleanupErr)
 		}
@@ -5824,7 +6442,10 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, "reply", _cleanupErr)
 			}
@@ -5852,6 +6473,9 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	return nil
 }
 
+// GetHostUsiVersionFromDisplayConfig calls getHostUsiVersionFromDisplayConfig on the remote Binder endpoint.
+//
+// Example: call GetHostUsiVersionFromDisplayConfig on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	ctx context.Context,
 	displayId int32,
@@ -5872,7 +6496,10 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, "request", _cleanupErr)
 		}
@@ -5898,7 +6525,10 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, "reply", _cleanupErr)
 			}
@@ -5928,6 +6558,9 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	return _result, nil
 }
 
+// RegisterStickyModifierStateListener calls registerStickyModifierStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterStickyModifierStateListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
@@ -5947,7 +6580,10 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, "request", _cleanupErr)
 		}
@@ -5978,7 +6614,10 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, "reply", _cleanupErr)
 			}
@@ -6006,6 +6645,9 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	return nil
 }
 
+// UnregisterStickyModifierStateListener calls unregisterStickyModifierStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterStickyModifierStateListener on the IInputManager service using the caller's context.
 func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
@@ -6025,7 +6667,10 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, "request", _cleanupErr)
 		}
@@ -6056,7 +6701,10 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *JobServiceProxy) AsBinder() binder.IBinder {
 
 var _ IJobService = (*JobServiceProxy)(nil)
 
+// StartJob calls startJob on the remote Binder endpoint.
+//
+// Example: call StartJob on the IJobService service using the caller's context.
 func (p *JobServiceProxy) StartJob(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -71,7 +74,10 @@ func (p *JobServiceProxy) StartJob(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStartJob, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *JobServiceProxy) StartJob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStartJob, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *JobServiceProxy) StartJob(
 	return _err
 }
 
+// StopJob calls stopJob on the remote Binder endpoint.
+//
+// Example: call StopJob on the IJobService service using the caller's context.
 func (p *JobServiceProxy) StopJob(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -132,7 +144,10 @@ func (p *JobServiceProxy) StopJob(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStopJob, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *JobServiceProxy) StopJob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStopJob, "reply", _cleanupErr)
 			}
@@ -174,6 +192,9 @@ func (p *JobServiceProxy) StopJob(
 	return _err
 }
 
+// OnNetworkChanged calls onNetworkChanged on the remote Binder endpoint.
+//
+// Example: call OnNetworkChanged on the IJobService service using the caller's context.
 func (p *JobServiceProxy) OnNetworkChanged(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -193,7 +214,10 @@ func (p *JobServiceProxy) OnNetworkChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, "reply", _cleanupErr)
 			}
@@ -235,6 +262,9 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	return _err
 }
 
+// GetTransferredDownloadBytes calls getTransferredDownloadBytes on the remote Binder endpoint.
+//
+// Example: call GetTransferredDownloadBytes on the IJobService service using the caller's context.
 func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -255,7 +285,10 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, "request", _cleanupErr)
 		}
@@ -297,7 +330,10 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, "reply", _cleanupErr)
 			}
@@ -306,6 +342,9 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	return _err
 }
 
+// GetTransferredUploadBytes calls getTransferredUploadBytes on the remote Binder endpoint.
+//
+// Example: call GetTransferredUploadBytes on the IJobService service using the caller's context.
 func (p *JobServiceProxy) GetTransferredUploadBytes(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -326,7 +365,10 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, "request", _cleanupErr)
 		}
@@ -368,7 +410,10 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *IpConnectivityMetricsProxy) AsBinder() binder.IBinder {
 
 var _ IIpConnectivityMetrics = (*IpConnectivityMetricsProxy)(nil)
 
+// LogEvent calls logEvent on the remote Binder endpoint.
+//
+// Example: call LogEvent on the IIpConnectivityMetrics service using the caller's context.
 func (p *IpConnectivityMetricsProxy) LogEvent(
 	ctx context.Context,
 	event ConnectivityMetricsEvent,
@@ -72,7 +75,10 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	return _result, nil
 }
 
+// LogDefaultNetworkValidity calls logDefaultNetworkValidity on the remote Binder endpoint.
+//
+// Example: call LogDefaultNetworkValidity on the IIpConnectivityMetrics service using the caller's context.
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	ctx context.Context,
 	valid bool,
@@ -149,7 +161,10 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	return nil
 }
 
+// LogDefaultNetworkEvent calls logDefaultNetworkEvent on the remote Binder endpoint.
+//
+// Example: call LogDefaultNetworkEvent on the IIpConnectivityMetrics service using the caller's context.
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	ctx context.Context,
 	defaultNetwork Network,
@@ -235,7 +256,10 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, "request", _cleanupErr)
 		}
@@ -297,7 +321,10 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, "reply", _cleanupErr)
 			}
@@ -317,6 +344,9 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	return nil
 }
 
+// AddNetdEventCallback calls addNetdEventCallback on the remote Binder endpoint.
+//
+// Example: call AddNetdEventCallback on the IIpConnectivityMetrics service using the caller's context.
 func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
@@ -337,7 +367,10 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, "request", _cleanupErr)
 		}
@@ -371,7 +404,10 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, "reply", _cleanupErr)
 			}
@@ -404,6 +440,9 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	return _result, nil
 }
 
+// RemoveNetdEventCallback calls removeNetdEventCallback on the remote Binder endpoint.
+//
+// Example: call RemoveNetdEventCallback on the IIpConnectivityMetrics service using the caller's context.
 func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
@@ -424,7 +463,10 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, "request", _cleanupErr)
 		}
@@ -450,7 +492,10 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, "reply", _cleanupErr)
 			}

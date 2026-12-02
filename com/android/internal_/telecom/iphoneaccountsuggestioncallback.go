@@ -41,6 +41,9 @@ func (p *PhoneAccountSuggestionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneAccountSuggestionCallback = (*PhoneAccountSuggestionCallbackProxy)(nil)
 
+// SuggestPhoneAccounts calls suggestPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call SuggestPhoneAccounts on the IPhoneAccountSuggestionCallback service using the caller's context.
 func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 	ctx context.Context,
 	number string,
@@ -62,7 +65,10 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneAccountSuggestionCallback+"."+MethodIPhoneAccountSuggestionCallbackSuggestPhoneAccounts, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneAccountSuggestionCallback+"."+MethodIPhoneAccountSuggestionCallbackSuggestPhoneAccounts, "reply", _cleanupErr)
 			}

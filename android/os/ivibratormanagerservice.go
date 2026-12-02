@@ -64,6 +64,9 @@ func (p *VibratorManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorManagerService = (*VibratorManagerServiceProxy)(nil)
 
+// GetVibratorIds calls getVibratorIds on the remote Binder endpoint.
+//
+// Example: call GetVibratorIds on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -83,7 +86,10 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, "reply", _cleanupErr)
 			}
@@ -144,6 +153,9 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	return _result, nil
 }
 
+// GetVibratorInfo calls getVibratorInfo on the remote Binder endpoint.
+//
+// Example: call GetVibratorInfo on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	ctx context.Context,
 	vibratorId int32,
@@ -164,7 +176,10 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, "reply", _cleanupErr)
 			}
@@ -220,6 +238,9 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	return _result, nil
 }
 
+// IsVibrating calls isVibrating on the remote Binder endpoint.
+//
+// Example: call IsVibrating on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) IsVibrating(
 	ctx context.Context,
 	vibratorId int32,
@@ -240,7 +261,10 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceIsVibrating, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceIsVibrating, "reply", _cleanupErr)
 			}
@@ -291,6 +318,9 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	return _result, nil
 }
 
+// RegisterVibratorStateListener calls registerVibratorStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterVibratorStateListener on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -311,7 +341,10 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, "reply", _cleanupErr)
 			}
@@ -378,6 +414,9 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	return _result, nil
 }
 
+// UnregisterVibratorStateListener calls unregisterVibratorStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterVibratorStateListener on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -398,7 +437,10 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, "request", _cleanupErr)
 		}
@@ -432,7 +474,10 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, "reply", _cleanupErr)
 			}
@@ -465,6 +510,9 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	return _result, nil
 }
 
+// SetAlwaysOnEffect calls setAlwaysOnEffect on the remote Binder endpoint.
+//
+// Example: call SetAlwaysOnEffect on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	ctx context.Context,
 	uid int32,
@@ -489,7 +537,10 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceSetAlwaysOnEffect, "request", _cleanupErr)
 		}
@@ -539,7 +590,10 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceSetAlwaysOnEffect, "reply", _cleanupErr)
 			}
@@ -564,6 +618,9 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	return _result, nil
 }
 
+// Vibrate calls vibrate on the remote Binder endpoint.
+//
+// Example: call Vibrate on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) Vibrate(
 	ctx context.Context,
 	uid int32,
@@ -589,7 +646,10 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, "request", _cleanupErr)
 		}
@@ -650,7 +710,10 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, "reply", _cleanupErr)
 			}
@@ -678,6 +741,9 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	return nil
 }
 
+// CancelVibrate calls cancelVibrate on the remote Binder endpoint.
+//
+// Example: call CancelVibrate on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) CancelVibrate(
 	ctx context.Context,
 	usageFilter int32,
@@ -698,7 +764,10 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, "request", _cleanupErr)
 		}
@@ -732,7 +801,10 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, "reply", _cleanupErr)
 			}
@@ -760,6 +832,9 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	return nil
 }
 
+// PerformHapticFeedback calls performHapticFeedback on the remote Binder endpoint.
+//
+// Example: call PerformHapticFeedback on the IVibratorManagerService service using the caller's context.
 func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 	ctx context.Context,
 	uid int32,
@@ -786,7 +861,10 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServicePerformHapticFeedback, "request", _cleanupErr)
 		}
@@ -830,7 +908,10 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServicePerformHapticFeedback, "reply", _cleanupErr)
 			}

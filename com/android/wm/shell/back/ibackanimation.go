@@ -49,6 +49,9 @@ func (p *BackAnimationProxy) AsBinder() binder.IBinder {
 
 var _ IBackAnimation = (*BackAnimationProxy)(nil)
 
+// SetBackToLauncherCallback calls setBackToLauncherCallback on the remote Binder endpoint.
+//
+// Example: call SetBackToLauncherCallback on the IBackAnimation service using the caller's context.
 func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	ctx context.Context,
 	callback window.IOnBackInvokedCallback,
@@ -69,7 +72,10 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationSetBackToLauncherCallback, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationSetBackToLauncherCallback, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	return nil
 }
 
+// ClearBackToLauncherCallback calls clearBackToLauncherCallback on the remote Binder endpoint.
+//
+// Example: call ClearBackToLauncherCallback on the IBackAnimation service using the caller's context.
 func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	ctx context.Context,
 ) (_err error) {
@@ -154,7 +166,10 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationClearBackToLauncherCallback, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationClearBackToLauncherCallback, "reply", _cleanupErr)
 			}
@@ -197,6 +215,9 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	return nil
 }
 
+// CustomizeStatusBarAppearance calls customizeStatusBarAppearance on the remote Binder endpoint.
+//
+// Example: call CustomizeStatusBarAppearance on the IBackAnimation service using the caller's context.
 func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 	ctx context.Context,
 	appearance internalView.AppearanceRegion,
@@ -217,7 +238,10 @@ func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationCustomizeStatusBarAppearance, "request", _cleanupErr)
 		}
@@ -249,7 +273,10 @@ func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationCustomizeStatusBarAppearance, "reply", _cleanupErr)
 			}

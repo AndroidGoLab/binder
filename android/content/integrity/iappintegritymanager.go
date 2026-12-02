@@ -54,6 +54,9 @@ func (p *AppIntegrityManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAppIntegrityManager = (*AppIntegrityManagerProxy)(nil)
 
+// UpdateRuleSet calls updateRuleSet on the remote Binder endpoint.
+//
+// Example: call UpdateRuleSet on the IAppIntegrityManager service using the caller's context.
 func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	ctx context.Context,
 	version string,
@@ -75,7 +78,10 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, "reply", _cleanupErr)
 			}
@@ -148,6 +157,9 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	return nil
 }
 
+// GetCurrentRuleSetVersion calls getCurrentRuleSetVersion on the remote Binder endpoint.
+//
+// Example: call GetCurrentRuleSetVersion on the IAppIntegrityManager service using the caller's context.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -167,7 +179,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, "reply", _cleanupErr)
 			}
@@ -215,6 +233,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	return _result, nil
 }
 
+// GetCurrentRuleSetProvider calls getCurrentRuleSetProvider on the remote Binder endpoint.
+//
+// Example: call GetCurrentRuleSetProvider on the IAppIntegrityManager service using the caller's context.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -234,7 +255,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, "reply", _cleanupErr)
 			}
@@ -282,6 +309,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	return _result, nil
 }
 
+// GetCurrentRules calls getCurrentRules on the remote Binder endpoint.
+//
+// Example: call GetCurrentRules on the IAppIntegrityManager service using the caller's context.
 func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -301,7 +331,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, "request", _cleanupErr)
 		}
@@ -324,7 +357,10 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, "reply", _cleanupErr)
 			}
@@ -354,6 +390,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	return _result, nil
 }
 
+// GetWhitelistedRuleProviders calls getWhitelistedRuleProviders on the remote Binder endpoint.
+//
+// Example: call GetWhitelistedRuleProviders on the IAppIntegrityManager service using the caller's context.
 func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -373,7 +412,10 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, "request", _cleanupErr)
 		}
@@ -396,7 +438,10 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, "reply", _cleanupErr)
 			}

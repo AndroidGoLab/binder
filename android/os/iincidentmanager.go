@@ -67,6 +67,9 @@ func (p *IncidentManagerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentManager = (*IncidentManagerProxy)(nil)
 
+// ReportIncident calls reportIncident on the remote Binder endpoint.
+//
+// Example: call ReportIncident on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) ReportIncident(
 	ctx context.Context,
 	args IncidentReportArgs,
@@ -87,7 +90,10 @@ func (p *IncidentManagerProxy) ReportIncident(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, "request", _cleanupErr)
 		}
@@ -119,7 +125,10 @@ func (p *IncidentManagerProxy) ReportIncident(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *IncidentManagerProxy) ReportIncident(
 	return _err
 }
 
+// ReportIncidentToStream calls reportIncidentToStream on the remote Binder endpoint.
+//
+// Example: call ReportIncidentToStream on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) ReportIncidentToStream(
 	ctx context.Context,
 	args IncidentReportArgs,
@@ -149,7 +161,10 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, "request", _cleanupErr)
 		}
@@ -192,7 +207,10 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	return _err
 }
 
+// ReportIncidentToDumpstate calls reportIncidentToDumpstate on the remote Binder endpoint.
+//
+// Example: call ReportIncidentToDumpstate on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	ctx context.Context,
 	stream int32,
@@ -221,7 +242,10 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, "request", _cleanupErr)
 		}
@@ -255,7 +279,10 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, "reply", _cleanupErr)
 			}
@@ -264,6 +291,9 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	return _err
 }
 
+// RegisterSection calls registerSection on the remote Binder endpoint.
+//
+// Example: call RegisterSection on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) RegisterSection(
 	ctx context.Context,
 	id int32,
@@ -285,7 +315,10 @@ func (p *IncidentManagerProxy) RegisterSection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, "request", _cleanupErr)
 		}
@@ -322,7 +355,10 @@ func (p *IncidentManagerProxy) RegisterSection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, "reply", _cleanupErr)
 			}
@@ -331,6 +367,9 @@ func (p *IncidentManagerProxy) RegisterSection(
 	return _err
 }
 
+// UnregisterSection calls unregisterSection on the remote Binder endpoint.
+//
+// Example: call UnregisterSection on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) UnregisterSection(
 	ctx context.Context,
 	id int32,
@@ -351,7 +390,10 @@ func (p *IncidentManagerProxy) UnregisterSection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, "request", _cleanupErr)
 		}
@@ -377,7 +419,10 @@ func (p *IncidentManagerProxy) UnregisterSection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, "reply", _cleanupErr)
 			}
@@ -386,6 +431,9 @@ func (p *IncidentManagerProxy) UnregisterSection(
 	return _err
 }
 
+// SystemRunning calls systemRunning on the remote Binder endpoint.
+//
+// Example: call SystemRunning on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) SystemRunning(
 	ctx context.Context,
 ) (_err error) {
@@ -405,7 +453,10 @@ func (p *IncidentManagerProxy) SystemRunning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, "request", _cleanupErr)
 		}
@@ -428,7 +479,10 @@ func (p *IncidentManagerProxy) SystemRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, "reply", _cleanupErr)
 			}
@@ -437,6 +491,9 @@ func (p *IncidentManagerProxy) SystemRunning(
 	return _err
 }
 
+// GetIncidentReportList calls getIncidentReportList on the remote Binder endpoint.
+//
+// Example: call GetIncidentReportList on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
@@ -458,7 +515,10 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, "request", _cleanupErr)
 		}
@@ -487,7 +547,10 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, "reply", _cleanupErr)
 			}
@@ -525,6 +588,9 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	return _result, nil
 }
 
+// GetIncidentReport calls getIncidentReport on the remote Binder endpoint.
+//
+// Example: call GetIncidentReport on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) GetIncidentReport(
 	ctx context.Context,
 	pkg string,
@@ -547,7 +613,10 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, "request", _cleanupErr)
 		}
@@ -579,7 +648,10 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, "reply", _cleanupErr)
 			}
@@ -609,6 +681,9 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	return _result, nil
 }
 
+// DeleteIncidentReports calls deleteIncidentReports on the remote Binder endpoint.
+//
+// Example: call DeleteIncidentReports on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) DeleteIncidentReports(
 	ctx context.Context,
 	pkg string,
@@ -631,7 +706,10 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, "request", _cleanupErr)
 		}
@@ -663,7 +741,10 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, "reply", _cleanupErr)
 			}
@@ -683,6 +764,9 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	return nil
 }
 
+// DeleteAllIncidentReports calls deleteAllIncidentReports on the remote Binder endpoint.
+//
+// Example: call DeleteAllIncidentReports on the IIncidentManager service using the caller's context.
 func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,
@@ -703,7 +787,10 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, "request", _cleanupErr)
 		}
@@ -729,7 +816,10 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, "reply", _cleanupErr)
 			}

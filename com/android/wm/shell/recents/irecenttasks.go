@@ -57,6 +57,9 @@ func (p *RecentTasksProxy) AsBinder() binder.IBinder {
 
 var _ IRecentTasks = (*RecentTasksProxy)(nil)
 
+// RegisterRecentTasksListener calls registerRecentTasksListener on the remote Binder endpoint.
+//
+// Example: call RegisterRecentTasksListener on the IRecentTasks service using the caller's context.
 func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
@@ -76,7 +79,10 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	return _err
 }
 
+// UnregisterRecentTasksListener calls unregisterRecentTasksListener on the remote Binder endpoint.
+//
+// Example: call UnregisterRecentTasksListener on the IRecentTasks service using the caller's context.
 func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
@@ -135,7 +147,10 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, "reply", _cleanupErr)
 			}
@@ -175,6 +193,9 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	return _err
 }
 
+// GetRecentTasks calls getRecentTasks on the remote Binder endpoint.
+//
+// Example: call GetRecentTasks on the IRecentTasks service using the caller's context.
 func (p *RecentTasksProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -197,7 +218,10 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, "request", _cleanupErr)
 		}
@@ -229,7 +253,10 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	return _result, nil
 }
 
+// GetRunningTasks calls getRunningTasks on the remote Binder endpoint.
+//
+// Example: call GetRunningTasks on the IRecentTasks service using the caller's context.
 func (p *RecentTasksProxy) GetRunningTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -282,7 +312,10 @@ func (p *RecentTasksProxy) GetRunningTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, "reply", _cleanupErr)
 			}
@@ -351,6 +387,9 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	return _result, nil
 }
 
+// StartRecentsTransition calls startRecentsTransition on the remote Binder endpoint.
+//
+// Example: call StartRecentsTransition on the IRecentTasks service using the caller's context.
 func (p *RecentTasksProxy) StartRecentsTransition(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -374,7 +413,10 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, "request", _cleanupErr)
 		}
@@ -439,7 +481,10 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, "reply", _cleanupErr)
 			}

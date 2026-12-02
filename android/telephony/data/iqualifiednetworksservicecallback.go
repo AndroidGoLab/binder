@@ -47,6 +47,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IQualifiedNetworksServiceCallback = (*QualifiedNetworksServiceCallbackProxy)(nil)
 
+// OnQualifiedNetworkTypesChanged calls onQualifiedNetworkTypesChanged on the remote Binder endpoint.
+//
+// Example: call OnQualifiedNetworkTypesChanged on the IQualifiedNetworksServiceCallback service using the caller's context.
 func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	ctx context.Context,
 	apnTypes int32,
@@ -68,7 +71,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	return _err
 }
 
+// OnNetworkValidationRequested calls onNetworkValidationRequested on the remote Binder endpoint.
+//
+// Example: call OnNetworkValidationRequested on the IQualifiedNetworksServiceCallback service using the caller's context.
 func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 	ctx context.Context,
 	networkCapability int32,
@@ -140,7 +152,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 	return _err
 }
 
+// OnReconnectQualifedNetworkType calls onReconnectQualifedNetworkType on the remote Binder endpoint.
+//
+// Example: call OnReconnectQualifedNetworkType on the IQualifiedNetworksServiceCallback service using the caller's context.
 func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 	ctx context.Context,
 	apnTypes int32,
@@ -204,7 +225,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType, "reply", _cleanupErr)
 			}

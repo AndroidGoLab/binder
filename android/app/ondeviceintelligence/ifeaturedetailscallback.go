@@ -44,6 +44,9 @@ func (p *FeatureDetailsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureDetailsCallback = (*FeatureDetailsCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IFeatureDetailsCallback service using the caller's context.
 func (p *FeatureDetailsCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result FeatureDetails,
@@ -64,7 +67,10 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 	return nil
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IFeatureDetailsCallback service using the caller's context.
 func (p *FeatureDetailsCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,
@@ -138,7 +150,10 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, "reply", _cleanupErr)
 			}

@@ -504,6 +504,9 @@ func (p *NotificationManagerProxy) AsBinder() binder.IBinder {
 
 var _ INotificationManager = (*NotificationManagerProxy)(nil)
 
+// CancelAllNotifications calls cancelAllNotifications on the remote Binder endpoint.
+//
+// Example: call CancelAllNotifications on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CancelAllNotifications(
 	ctx context.Context,
 	pkg string,
@@ -525,7 +528,10 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, "request", _cleanupErr)
 		}
@@ -554,7 +560,10 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, "reply", _cleanupErr)
 			}
@@ -574,6 +583,9 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	return nil
 }
 
+// ClearData calls clearData on the remote Binder endpoint.
+//
+// Example: call ClearData on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ClearData(
 	ctx context.Context,
 	pkg string,
@@ -596,7 +608,10 @@ func (p *NotificationManagerProxy) ClearData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerClearData, "request", _cleanupErr)
 		}
@@ -628,7 +643,10 @@ func (p *NotificationManagerProxy) ClearData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerClearData, "reply", _cleanupErr)
 			}
@@ -648,6 +666,9 @@ func (p *NotificationManagerProxy) ClearData(
 	return nil
 }
 
+// EnqueueTextToast calls enqueueTextToast on the remote Binder endpoint.
+//
+// Example: call EnqueueTextToast on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) EnqueueTextToast(
 	ctx context.Context,
 	pkg string,
@@ -673,7 +694,10 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueTextToast, "request", _cleanupErr)
 		}
@@ -726,7 +750,10 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueTextToast, "reply", _cleanupErr)
 			}
@@ -754,6 +781,9 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	return nil
 }
 
+// EnqueueToast calls enqueueToast on the remote Binder endpoint.
+//
+// Example: call EnqueueToast on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) EnqueueToast(
 	ctx context.Context,
 	pkg string,
@@ -778,7 +808,10 @@ func (p *NotificationManagerProxy) EnqueueToast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueToast, "request", _cleanupErr)
 		}
@@ -828,7 +861,10 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueToast, "reply", _cleanupErr)
 			}
@@ -856,6 +892,9 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	return nil
 }
 
+// CancelToast calls cancelToast on the remote Binder endpoint.
+//
+// Example: call CancelToast on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CancelToast(
 	ctx context.Context,
 	pkg string,
@@ -876,7 +915,10 @@ func (p *NotificationManagerProxy) CancelToast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelToast, "request", _cleanupErr)
 		}
@@ -910,7 +952,10 @@ func (p *NotificationManagerProxy) CancelToast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelToast, "reply", _cleanupErr)
 			}
@@ -938,6 +983,9 @@ func (p *NotificationManagerProxy) CancelToast(
 	return nil
 }
 
+// FinishToken calls finishToken on the remote Binder endpoint.
+//
+// Example: call FinishToken on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) FinishToken(
 	ctx context.Context,
 	pkg string,
@@ -958,7 +1006,10 @@ func (p *NotificationManagerProxy) FinishToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerFinishToken, "request", _cleanupErr)
 		}
@@ -992,7 +1043,10 @@ func (p *NotificationManagerProxy) FinishToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerFinishToken, "reply", _cleanupErr)
 			}
@@ -1020,6 +1074,9 @@ func (p *NotificationManagerProxy) FinishToken(
 	return nil
 }
 
+// EnqueueNotificationWithTag calls enqueueNotificationWithTag on the remote Binder endpoint.
+//
+// Example: call EnqueueNotificationWithTag on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	ctx context.Context,
 	pkg string,
@@ -1044,7 +1101,10 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueNotificationWithTag, "request", _cleanupErr)
 		}
@@ -1092,7 +1152,10 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueNotificationWithTag, "reply", _cleanupErr)
 			}
@@ -1120,6 +1183,9 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	return nil
 }
 
+// CancelNotificationWithTag calls cancelNotificationWithTag on the remote Binder endpoint.
+//
+// Example: call CancelNotificationWithTag on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	ctx context.Context,
 	pkg string,
@@ -1144,7 +1210,10 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, "request", _cleanupErr)
 		}
@@ -1182,7 +1251,10 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, "reply", _cleanupErr)
 			}
@@ -1202,6 +1274,9 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	return nil
 }
 
+// IsInCall calls isInCall on the remote Binder endpoint.
+//
+// Example: call IsInCall on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsInCall(
 	ctx context.Context,
 	pkg string,
@@ -1223,7 +1298,10 @@ func (p *NotificationManagerProxy) IsInCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, "request", _cleanupErr)
 		}
@@ -1252,7 +1330,10 @@ func (p *NotificationManagerProxy) IsInCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, "reply", _cleanupErr)
 			}
@@ -1277,6 +1358,9 @@ func (p *NotificationManagerProxy) IsInCall(
 	return _result, nil
 }
 
+// SetShowBadge calls setShowBadge on the remote Binder endpoint.
+//
+// Example: call SetShowBadge on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetShowBadge(
 	ctx context.Context,
 	pkg string,
@@ -1299,7 +1383,10 @@ func (p *NotificationManagerProxy) SetShowBadge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, "request", _cleanupErr)
 		}
@@ -1331,7 +1418,10 @@ func (p *NotificationManagerProxy) SetShowBadge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, "reply", _cleanupErr)
 			}
@@ -1351,6 +1441,9 @@ func (p *NotificationManagerProxy) SetShowBadge(
 	return nil
 }
 
+// CanShowBadge calls canShowBadge on the remote Binder endpoint.
+//
+// Example: call CanShowBadge on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CanShowBadge(
 	ctx context.Context,
 	pkg string,
@@ -1372,7 +1465,10 @@ func (p *NotificationManagerProxy) CanShowBadge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, "request", _cleanupErr)
 		}
@@ -1401,7 +1497,10 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, "reply", _cleanupErr)
 			}
@@ -1426,6 +1525,9 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	return _result, nil
 }
 
+// HasSentValidMsg calls hasSentValidMsg on the remote Binder endpoint.
+//
+// Example: call HasSentValidMsg on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) HasSentValidMsg(
 	ctx context.Context,
 	pkg string,
@@ -1447,7 +1549,10 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, "request", _cleanupErr)
 		}
@@ -1476,7 +1581,10 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, "reply", _cleanupErr)
 			}
@@ -1501,6 +1609,9 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	return _result, nil
 }
 
+// IsInInvalidMsgState calls isInInvalidMsgState on the remote Binder endpoint.
+//
+// Example: call IsInInvalidMsgState on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	ctx context.Context,
 	pkg string,
@@ -1522,7 +1633,10 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, "request", _cleanupErr)
 		}
@@ -1551,7 +1665,10 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, "reply", _cleanupErr)
 			}
@@ -1576,6 +1693,9 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	return _result, nil
 }
 
+// HasUserDemotedInvalidMsgApp calls hasUserDemotedInvalidMsgApp on the remote Binder endpoint.
+//
+// Example: call HasUserDemotedInvalidMsgApp on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	ctx context.Context,
 	pkg string,
@@ -1597,7 +1717,10 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, "request", _cleanupErr)
 		}
@@ -1626,7 +1749,10 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, "reply", _cleanupErr)
 			}
@@ -1651,6 +1777,9 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	return _result, nil
 }
 
+// SetInvalidMsgAppDemoted calls setInvalidMsgAppDemoted on the remote Binder endpoint.
+//
+// Example: call SetInvalidMsgAppDemoted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	ctx context.Context,
 	pkg string,
@@ -1673,7 +1802,10 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, "request", _cleanupErr)
 		}
@@ -1705,7 +1837,10 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, "reply", _cleanupErr)
 			}
@@ -1725,6 +1860,9 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	return nil
 }
 
+// HasSentValidBubble calls hasSentValidBubble on the remote Binder endpoint.
+//
+// Example: call HasSentValidBubble on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) HasSentValidBubble(
 	ctx context.Context,
 	pkg string,
@@ -1746,7 +1884,10 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, "request", _cleanupErr)
 		}
@@ -1775,7 +1916,10 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, "reply", _cleanupErr)
 			}
@@ -1800,6 +1944,9 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	return _result, nil
 }
 
+// SetNotificationsEnabledForPackage calls setNotificationsEnabledForPackage on the remote Binder endpoint.
+//
+// Example: call SetNotificationsEnabledForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	ctx context.Context,
 	pkg string,
@@ -1822,7 +1969,10 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, "request", _cleanupErr)
 		}
@@ -1854,7 +2004,10 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, "reply", _cleanupErr)
 			}
@@ -1874,6 +2027,9 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	return nil
 }
 
+// SetNotificationsEnabledWithImportanceLockForPackage calls setNotificationsEnabledWithImportanceLockForPackage on the remote Binder endpoint.
+//
+// Example: call SetNotificationsEnabledWithImportanceLockForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForPackage(
 	ctx context.Context,
 	pkg string,
@@ -1896,7 +2052,10 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, "request", _cleanupErr)
 		}
@@ -1928,7 +2087,10 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, "reply", _cleanupErr)
 			}
@@ -1948,6 +2110,9 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 	return nil
 }
 
+// AreNotificationsEnabledForPackage calls areNotificationsEnabledForPackage on the remote Binder endpoint.
+//
+// Example: call AreNotificationsEnabledForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	ctx context.Context,
 	pkg string,
@@ -1969,7 +2134,10 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, "request", _cleanupErr)
 		}
@@ -1998,7 +2166,10 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, "reply", _cleanupErr)
 			}
@@ -2023,6 +2194,9 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	return _result, nil
 }
 
+// AreNotificationsEnabled calls areNotificationsEnabled on the remote Binder endpoint.
+//
+// Example: call AreNotificationsEnabled on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	ctx context.Context,
 	pkg string,
@@ -2043,7 +2217,10 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, "request", _cleanupErr)
 		}
@@ -2069,7 +2246,10 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, "reply", _cleanupErr)
 			}
@@ -2094,6 +2274,9 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	return _result, nil
 }
 
+// GetPackageImportance calls getPackageImportance on the remote Binder endpoint.
+//
+// Example: call GetPackageImportance on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetPackageImportance(
 	ctx context.Context,
 	pkg string,
@@ -2114,7 +2297,10 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, "request", _cleanupErr)
 		}
@@ -2140,7 +2326,10 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, "reply", _cleanupErr)
 			}
@@ -2165,6 +2354,9 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	return _result, nil
 }
 
+// IsImportanceLocked calls isImportanceLocked on the remote Binder endpoint.
+//
+// Example: call IsImportanceLocked on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsImportanceLocked(
 	ctx context.Context,
 	pkg string,
@@ -2186,7 +2378,10 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, "request", _cleanupErr)
 		}
@@ -2215,7 +2410,10 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, "reply", _cleanupErr)
 			}
@@ -2240,6 +2438,9 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	return _result, nil
 }
 
+// GetAllowedAssistantAdjustments calls getAllowedAssistantAdjustments on the remote Binder endpoint.
+//
+// Example: call GetAllowedAssistantAdjustments on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	ctx context.Context,
 	pkg string,
@@ -2260,7 +2461,10 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, "request", _cleanupErr)
 		}
@@ -2286,7 +2490,10 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, "reply", _cleanupErr)
 			}
@@ -2324,6 +2531,9 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	return _result, nil
 }
 
+// ShouldHideSilentStatusIcons calls shouldHideSilentStatusIcons on the remote Binder endpoint.
+//
+// Example: call ShouldHideSilentStatusIcons on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	ctx context.Context,
 	callingPkg string,
@@ -2344,7 +2554,10 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, "request", _cleanupErr)
 		}
@@ -2370,7 +2583,10 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, "reply", _cleanupErr)
 			}
@@ -2395,6 +2611,9 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	return _result, nil
 }
 
+// SetHideSilentStatusIcons calls setHideSilentStatusIcons on the remote Binder endpoint.
+//
+// Example: call SetHideSilentStatusIcons on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	ctx context.Context,
 	hide bool,
@@ -2415,7 +2634,10 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, "request", _cleanupErr)
 		}
@@ -2441,7 +2663,10 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, "reply", _cleanupErr)
 			}
@@ -2461,6 +2686,9 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	return nil
 }
 
+// SetBubblesAllowed calls setBubblesAllowed on the remote Binder endpoint.
+//
+// Example: call SetBubblesAllowed on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetBubblesAllowed(
 	ctx context.Context,
 	pkg string,
@@ -2483,7 +2711,10 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, "request", _cleanupErr)
 		}
@@ -2515,7 +2746,10 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, "reply", _cleanupErr)
 			}
@@ -2535,6 +2769,9 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 	return nil
 }
 
+// AreBubblesAllowed calls areBubblesAllowed on the remote Binder endpoint.
+//
+// Example: call AreBubblesAllowed on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AreBubblesAllowed(
 	ctx context.Context,
 	pkg string,
@@ -2555,7 +2792,10 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, "request", _cleanupErr)
 		}
@@ -2581,7 +2821,10 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, "reply", _cleanupErr)
 			}
@@ -2606,6 +2849,9 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	return _result, nil
 }
 
+// AreBubblesEnabled calls areBubblesEnabled on the remote Binder endpoint.
+//
+// Example: call AreBubblesEnabled on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AreBubblesEnabled(
 	ctx context.Context,
 	user os.UserHandle,
@@ -2626,7 +2872,10 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, "request", _cleanupErr)
 		}
@@ -2658,7 +2907,10 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, "reply", _cleanupErr)
 			}
@@ -2683,6 +2935,9 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	return _result, nil
 }
 
+// GetBubblePreferenceForPackage calls getBubblePreferenceForPackage on the remote Binder endpoint.
+//
+// Example: call GetBubblePreferenceForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	ctx context.Context,
 	pkg string,
@@ -2704,7 +2959,10 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, "request", _cleanupErr)
 		}
@@ -2733,7 +2991,10 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, "reply", _cleanupErr)
 			}
@@ -2758,6 +3019,9 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	return _result, nil
 }
 
+// CreateNotificationChannelGroups calls createNotificationChannelGroups on the remote Binder endpoint.
+//
+// Example: call CreateNotificationChannelGroups on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	ctx context.Context,
 	pkg string,
@@ -2779,7 +3043,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, "request", _cleanupErr)
 		}
@@ -2814,7 +3081,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, "reply", _cleanupErr)
 			}
@@ -2834,6 +3104,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	return nil
 }
 
+// CreateNotificationChannels calls createNotificationChannels on the remote Binder endpoint.
+//
+// Example: call CreateNotificationChannels on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CreateNotificationChannels(
 	ctx context.Context,
 	pkg string,
@@ -2855,7 +3128,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, "request", _cleanupErr)
 		}
@@ -2890,7 +3166,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, "reply", _cleanupErr)
 			}
@@ -2910,6 +3189,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	return nil
 }
 
+// CreateNotificationChannelsForPackage calls createNotificationChannelsForPackage on the remote Binder endpoint.
+//
+// Example: call CreateNotificationChannelsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -2932,7 +3214,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, "request", _cleanupErr)
 		}
@@ -2970,7 +3255,10 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, "reply", _cleanupErr)
 			}
@@ -2990,6 +3278,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	return nil
 }
 
+// GetConversations calls getConversations on the remote Binder endpoint.
+//
+// Example: call GetConversations on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetConversations(
 	ctx context.Context,
 	onlyImportant bool,
@@ -3010,7 +3301,10 @@ func (p *NotificationManagerProxy) GetConversations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, "request", _cleanupErr)
 		}
@@ -3036,7 +3330,10 @@ func (p *NotificationManagerProxy) GetConversations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, "reply", _cleanupErr)
 			}
@@ -3066,6 +3363,9 @@ func (p *NotificationManagerProxy) GetConversations(
 	return _result, nil
 }
 
+// GetConversationsForPackage calls getConversationsForPackage on the remote Binder endpoint.
+//
+// Example: call GetConversationsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetConversationsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3087,7 +3387,10 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, "request", _cleanupErr)
 		}
@@ -3116,7 +3419,10 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, "reply", _cleanupErr)
 			}
@@ -3146,6 +3452,9 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 	return _result, nil
 }
 
+// GetNotificationChannelGroupsForPackage calls getNotificationChannelGroupsForPackage on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelGroupsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3168,7 +3477,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, "request", _cleanupErr)
 		}
@@ -3200,7 +3512,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, "reply", _cleanupErr)
 			}
@@ -3230,6 +3545,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	return _result, nil
 }
 
+// GetNotificationChannelGroupForPackage calls getNotificationChannelGroupForPackage on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelGroupForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	ctx context.Context,
 	groupId string,
@@ -3252,7 +3570,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
@@ -3284,7 +3605,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, "reply", _cleanupErr)
 			}
@@ -3314,6 +3638,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	return _result, nil
 }
 
+// GetPopulatedNotificationChannelGroupForPackage calls getPopulatedNotificationChannelGroupForPackage on the remote Binder endpoint.
+//
+// Example: call GetPopulatedNotificationChannelGroupForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3337,7 +3664,10 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
@@ -3372,7 +3702,10 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, "reply", _cleanupErr)
 			}
@@ -3402,6 +3735,9 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 	return _result, nil
 }
 
+// GetRecentBlockedNotificationChannelGroupsForPackage calls getRecentBlockedNotificationChannelGroupsForPackage on the remote Binder endpoint.
+//
+// Example: call GetRecentBlockedNotificationChannelGroupsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3423,7 +3759,10 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, "request", _cleanupErr)
 		}
@@ -3452,7 +3791,10 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, "reply", _cleanupErr)
 			}
@@ -3482,6 +3824,9 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 	return _result, nil
 }
 
+// UpdateNotificationChannelGroupForPackage calls updateNotificationChannelGroupForPackage on the remote Binder endpoint.
+//
+// Example: call UpdateNotificationChannelGroupForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3504,7 +3849,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
@@ -3542,7 +3890,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, "reply", _cleanupErr)
 			}
@@ -3562,6 +3913,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	return nil
 }
 
+// UpdateNotificationChannelForPackage calls updateNotificationChannelForPackage on the remote Binder endpoint.
+//
+// Example: call UpdateNotificationChannelForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3583,7 +3937,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelForPackage, "request", _cleanupErr)
 		}
@@ -3622,7 +3979,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelForPackage, "reply", _cleanupErr)
 			}
@@ -3650,6 +4010,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	return nil
 }
 
+// UnlockNotificationChannel calls unlockNotificationChannel on the remote Binder endpoint.
+//
+// Example: call UnlockNotificationChannel on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	ctx context.Context,
 	pkg string,
@@ -3672,7 +4035,10 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, "request", _cleanupErr)
 		}
@@ -3704,7 +4070,10 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, "reply", _cleanupErr)
 			}
@@ -3724,6 +4093,9 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	return nil
 }
 
+// UnlockAllNotificationChannels calls unlockAllNotificationChannels on the remote Binder endpoint.
+//
+// Example: call UnlockAllNotificationChannels on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	ctx context.Context,
 ) (_err error) {
@@ -3743,7 +4115,10 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockAllNotificationChannels, "request", _cleanupErr)
 		}
@@ -3766,7 +4141,10 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockAllNotificationChannels, "reply", _cleanupErr)
 			}
@@ -3786,6 +4164,9 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	return nil
 }
 
+// GetNotificationChannel calls getNotificationChannel on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannel on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannel(
 	ctx context.Context,
 	callingPkg string,
@@ -3808,7 +4189,10 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, "request", _cleanupErr)
 		}
@@ -3844,7 +4228,10 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, "reply", _cleanupErr)
 			}
@@ -3882,6 +4269,9 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	return _result, nil
 }
 
+// GetConversationNotificationChannel calls getConversationNotificationChannel on the remote Binder endpoint.
+//
+// Example: call GetConversationNotificationChannel on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	ctx context.Context,
 	callingPkg string,
@@ -3906,7 +4296,10 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, "request", _cleanupErr)
 		}
@@ -3948,7 +4341,10 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, "reply", _cleanupErr)
 			}
@@ -3986,6 +4382,9 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	return _result, nil
 }
 
+// CreateConversationNotificationChannelForPackage calls createConversationNotificationChannelForPackage on the remote Binder endpoint.
+//
+// Example: call CreateConversationNotificationChannelForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4008,7 +4407,10 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateConversationNotificationChannelForPackage, "request", _cleanupErr)
 		}
@@ -4050,7 +4452,10 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateConversationNotificationChannelForPackage, "reply", _cleanupErr)
 			}
@@ -4078,6 +4483,9 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 	return nil
 }
 
+// GetNotificationChannelForPackage calls getNotificationChannelForPackage on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4101,7 +4509,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, "request", _cleanupErr)
 		}
@@ -4140,7 +4551,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, "reply", _cleanupErr)
 			}
@@ -4178,6 +4592,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	return _result, nil
 }
 
+// DeleteNotificationChannel calls deleteNotificationChannel on the remote Binder endpoint.
+//
+// Example: call DeleteNotificationChannel on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	ctx context.Context,
 	pkg string,
@@ -4199,7 +4616,10 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, "request", _cleanupErr)
 		}
@@ -4228,7 +4648,10 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, "reply", _cleanupErr)
 			}
@@ -4248,6 +4671,9 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	return nil
 }
 
+// GetNotificationChannels calls getNotificationChannels on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannels on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannels(
 	ctx context.Context,
 	callingPkg string,
@@ -4270,7 +4696,10 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, "request", _cleanupErr)
 		}
@@ -4302,7 +4731,10 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, "reply", _cleanupErr)
 			}
@@ -4332,6 +4764,9 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	return _result, nil
 }
 
+// GetNotificationChannelsForPackage calls getNotificationChannelsForPackage on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4354,7 +4789,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, "request", _cleanupErr)
 		}
@@ -4386,7 +4824,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, "reply", _cleanupErr)
 			}
@@ -4416,6 +4857,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	return _result, nil
 }
 
+// GetNumNotificationChannelsForPackage calls getNumNotificationChannelsForPackage on the remote Binder endpoint.
+//
+// Example: call GetNumNotificationChannelsForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4438,7 +4882,10 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, "request", _cleanupErr)
 		}
@@ -4470,7 +4917,10 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, "reply", _cleanupErr)
 			}
@@ -4495,6 +4945,9 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	return _result, nil
 }
 
+// GetDeletedChannelCount calls getDeletedChannelCount on the remote Binder endpoint.
+//
+// Example: call GetDeletedChannelCount on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	ctx context.Context,
 	pkg string,
@@ -4516,7 +4969,10 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, "request", _cleanupErr)
 		}
@@ -4545,7 +5001,10 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, "reply", _cleanupErr)
 			}
@@ -4570,6 +5029,9 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	return _result, nil
 }
 
+// GetBlockedChannelCount calls getBlockedChannelCount on the remote Binder endpoint.
+//
+// Example: call GetBlockedChannelCount on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	ctx context.Context,
 	pkg string,
@@ -4591,7 +5053,10 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, "request", _cleanupErr)
 		}
@@ -4620,7 +5085,10 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, "reply", _cleanupErr)
 			}
@@ -4645,6 +5113,9 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	return _result, nil
 }
 
+// DeleteNotificationChannelGroup calls deleteNotificationChannelGroup on the remote Binder endpoint.
+//
+// Example: call DeleteNotificationChannelGroup on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	ctx context.Context,
 	pkg string,
@@ -4666,7 +5137,10 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, "request", _cleanupErr)
 		}
@@ -4695,7 +5169,10 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, "reply", _cleanupErr)
 			}
@@ -4715,6 +5192,9 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	return nil
 }
 
+// GetNotificationChannelGroup calls getNotificationChannelGroup on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelGroup on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	ctx context.Context,
 	pkg string,
@@ -4736,7 +5216,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, "request", _cleanupErr)
 		}
@@ -4765,7 +5248,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, "reply", _cleanupErr)
 			}
@@ -4795,6 +5281,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	return _result, nil
 }
 
+// GetNotificationChannelGroups calls getNotificationChannelGroups on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelGroups on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	ctx context.Context,
 	pkg string,
@@ -4815,7 +5304,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, "request", _cleanupErr)
 		}
@@ -4841,7 +5333,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, "reply", _cleanupErr)
 			}
@@ -4871,6 +5366,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	return _result, nil
 }
 
+// OnlyHasDefaultChannel calls onlyHasDefaultChannel on the remote Binder endpoint.
+//
+// Example: call OnlyHasDefaultChannel on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	ctx context.Context,
 	pkg string,
@@ -4892,7 +5390,10 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, "request", _cleanupErr)
 		}
@@ -4921,7 +5422,10 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, "reply", _cleanupErr)
 			}
@@ -4946,6 +5450,9 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	return _result, nil
 }
 
+// AreChannelsBypassingDnd calls areChannelsBypassingDnd on the remote Binder endpoint.
+//
+// Example: call AreChannelsBypassingDnd on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4965,7 +5472,10 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreChannelsBypassingDnd, "request", _cleanupErr)
 		}
@@ -4988,7 +5498,10 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreChannelsBypassingDnd, "reply", _cleanupErr)
 			}
@@ -5013,6 +5526,9 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	return _result, nil
 }
 
+// GetNotificationChannelsBypassingDnd calls getNotificationChannelsBypassingDnd on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelsBypassingDnd on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	ctx context.Context,
 	pkg string,
@@ -5034,7 +5550,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, "request", _cleanupErr)
 		}
@@ -5063,7 +5582,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, "reply", _cleanupErr)
 			}
@@ -5093,6 +5615,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	return _result, nil
 }
 
+// IsPackagePaused calls isPackagePaused on the remote Binder endpoint.
+//
+// Example: call IsPackagePaused on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsPackagePaused(
 	ctx context.Context,
 	pkg string,
@@ -5113,7 +5638,10 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, "request", _cleanupErr)
 		}
@@ -5139,7 +5667,10 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, "reply", _cleanupErr)
 			}
@@ -5164,6 +5695,9 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	return _result, nil
 }
 
+// DeleteNotificationHistoryItem calls deleteNotificationHistoryItem on the remote Binder endpoint.
+//
+// Example: call DeleteNotificationHistoryItem on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	ctx context.Context,
 	pkg string,
@@ -5186,7 +5720,10 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, "request", _cleanupErr)
 		}
@@ -5218,7 +5755,10 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, "reply", _cleanupErr)
 			}
@@ -5238,6 +5778,9 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	return nil
 }
 
+// IsPermissionFixed calls isPermissionFixed on the remote Binder endpoint.
+//
+// Example: call IsPermissionFixed on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsPermissionFixed(
 	ctx context.Context,
 	pkg string,
@@ -5259,7 +5802,10 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, "request", _cleanupErr)
 		}
@@ -5288,7 +5834,10 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, "reply", _cleanupErr)
 			}
@@ -5313,6 +5862,9 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	return _result, nil
 }
 
+// SilenceNotificationSound calls silenceNotificationSound on the remote Binder endpoint.
+//
+// Example: call SilenceNotificationSound on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SilenceNotificationSound(
 	ctx context.Context,
 ) (_err error) {
@@ -5332,7 +5884,10 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSilenceNotificationSound, "request", _cleanupErr)
 		}
@@ -5355,7 +5910,10 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSilenceNotificationSound, "reply", _cleanupErr)
 			}
@@ -5375,6 +5933,9 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	return nil
 }
 
+// GetActiveNotifications calls getActiveNotifications on the remote Binder endpoint.
+//
+// Example: call GetActiveNotifications on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -5394,7 +5955,10 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, "request", _cleanupErr)
 		}
@@ -5421,7 +5985,10 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, "reply", _cleanupErr)
 			}
@@ -5472,6 +6039,9 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	return _result, nil
 }
 
+// GetActiveNotificationsWithAttribution calls getActiveNotificationsWithAttribution on the remote Binder endpoint.
+//
+// Example: call GetActiveNotificationsWithAttribution on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	ctx context.Context,
 	callingPkg string,
@@ -5492,7 +6062,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, "request", _cleanupErr)
 		}
@@ -5522,7 +6095,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, "reply", _cleanupErr)
 			}
@@ -5573,6 +6149,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	return _result, nil
 }
 
+// GetHistoricalNotifications calls getHistoricalNotifications on the remote Binder endpoint.
+//
+// Example: call GetHistoricalNotifications on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -5594,7 +6173,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, "request", _cleanupErr)
 		}
@@ -5627,7 +6209,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, "reply", _cleanupErr)
 			}
@@ -5678,6 +6263,9 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	return _result, nil
 }
 
+// GetHistoricalNotificationsWithAttribution calls getHistoricalNotificationsWithAttribution on the remote Binder endpoint.
+//
+// Example: call GetHistoricalNotificationsWithAttribution on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	ctx context.Context,
 	callingPkg string,
@@ -5700,7 +6288,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, "request", _cleanupErr)
 		}
@@ -5736,7 +6327,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, "reply", _cleanupErr)
 			}
@@ -5787,6 +6381,9 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	return _result, nil
 }
 
+// GetNotificationHistory calls getNotificationHistory on the remote Binder endpoint.
+//
+// Example: call GetNotificationHistory on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationHistory(
 	ctx context.Context,
 	callingPkg string,
@@ -5808,7 +6405,10 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, "request", _cleanupErr)
 		}
@@ -5837,7 +6437,10 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, "reply", _cleanupErr)
 			}
@@ -5867,6 +6470,9 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 	return _result, nil
 }
 
+// RegisterListener calls registerListener on the remote Binder endpoint.
+//
+// Example: call RegisterListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener serviceNotification.INotificationListener,
@@ -5888,7 +6494,10 @@ func (p *NotificationManagerProxy) RegisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRegisterListener, "request", _cleanupErr)
 		}
@@ -5931,7 +6540,10 @@ func (p *NotificationManagerProxy) RegisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRegisterListener, "reply", _cleanupErr)
 			}
@@ -5959,6 +6571,9 @@ func (p *NotificationManagerProxy) RegisterListener(
 	return nil
 }
 
+// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+//
+// Example: call UnregisterListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener serviceNotification.INotificationListener,
@@ -5979,7 +6594,10 @@ func (p *NotificationManagerProxy) UnregisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterListener, "request", _cleanupErr)
 		}
@@ -6013,7 +6631,10 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterListener, "reply", _cleanupErr)
 			}
@@ -6041,6 +6662,9 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	return nil
 }
 
+// CancelNotificationFromListener calls cancelNotificationFromListener on the remote Binder endpoint.
+//
+// Example: call CancelNotificationFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6063,7 +6687,10 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationFromListener, "request", _cleanupErr)
 		}
@@ -6103,7 +6730,10 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationFromListener, "reply", _cleanupErr)
 			}
@@ -6131,6 +6761,9 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	return nil
 }
 
+// CancelNotificationsFromListener calls cancelNotificationsFromListener on the remote Binder endpoint.
+//
+// Example: call CancelNotificationsFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6151,7 +6784,10 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationsFromListener, "request", _cleanupErr)
 		}
@@ -6199,7 +6835,10 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationsFromListener, "reply", _cleanupErr)
 			}
@@ -6227,6 +6866,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	return nil
 }
 
+// SnoozeNotificationUntilContextFromListener calls snoozeNotificationUntilContextFromListener on the remote Binder endpoint.
+//
+// Example: call SnoozeNotificationUntilContextFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6248,7 +6890,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilContextFromListener, "request", _cleanupErr)
 		}
@@ -6285,7 +6930,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilContextFromListener, "reply", _cleanupErr)
 			}
@@ -6313,6 +6961,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	return nil
 }
 
+// SnoozeNotificationUntilFromListener calls snoozeNotificationUntilFromListener on the remote Binder endpoint.
+//
+// Example: call SnoozeNotificationUntilFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6334,7 +6985,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilFromListener, "request", _cleanupErr)
 		}
@@ -6371,7 +7025,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilFromListener, "reply", _cleanupErr)
 			}
@@ -6399,6 +7056,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	return nil
 }
 
+// RequestBindListener calls requestBindListener on the remote Binder endpoint.
+//
+// Example: call RequestBindListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestBindListener(
 	ctx context.Context,
 	component content.ComponentName,
@@ -6419,7 +7079,10 @@ func (p *NotificationManagerProxy) RequestBindListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, "request", _cleanupErr)
 		}
@@ -6451,7 +7114,10 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, "reply", _cleanupErr)
 			}
@@ -6471,6 +7137,9 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	return nil
 }
 
+// RequestUnbindListener calls requestUnbindListener on the remote Binder endpoint.
+//
+// Example: call RequestUnbindListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestUnbindListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6490,7 +7159,10 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListener, "request", _cleanupErr)
 		}
@@ -6521,7 +7193,10 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListener, "reply", _cleanupErr)
 			}
@@ -6549,6 +7224,9 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	return nil
 }
 
+// RequestUnbindListenerComponent calls requestUnbindListenerComponent on the remote Binder endpoint.
+//
+// Example: call RequestUnbindListenerComponent on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -6569,7 +7247,10 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, "request", _cleanupErr)
 		}
@@ -6601,7 +7282,10 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, "reply", _cleanupErr)
 			}
@@ -6621,6 +7305,9 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	return nil
 }
 
+// RequestBindProvider calls requestBindProvider on the remote Binder endpoint.
+//
+// Example: call RequestBindProvider on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestBindProvider(
 	ctx context.Context,
 	component content.ComponentName,
@@ -6641,7 +7328,10 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, "request", _cleanupErr)
 		}
@@ -6673,7 +7363,10 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, "reply", _cleanupErr)
 			}
@@ -6693,6 +7386,9 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	return nil
 }
 
+// RequestUnbindProvider calls requestUnbindProvider on the remote Binder endpoint.
+//
+// Example: call RequestUnbindProvider on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestUnbindProvider(
 	ctx context.Context,
 	token serviceNotification.IConditionProvider,
@@ -6712,7 +7408,10 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindProvider, "request", _cleanupErr)
 		}
@@ -6743,7 +7442,10 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindProvider, "reply", _cleanupErr)
 			}
@@ -6771,6 +7473,9 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	return nil
 }
 
+// SetNotificationsShownFromListener calls setNotificationsShownFromListener on the remote Binder endpoint.
+//
+// Example: call SetNotificationsShownFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6791,7 +7496,10 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsShownFromListener, "request", _cleanupErr)
 		}
@@ -6839,7 +7547,10 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsShownFromListener, "reply", _cleanupErr)
 			}
@@ -6867,6 +7578,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	return nil
 }
 
+// GetActiveNotificationsFromListener calls getActiveNotificationsFromListener on the remote Binder endpoint.
+//
+// Example: call GetActiveNotificationsFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6888,7 +7602,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, "request", _cleanupErr)
 		}
@@ -6939,7 +7656,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, "reply", _cleanupErr)
 			}
@@ -6977,6 +7697,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	return _result, nil
 }
 
+// GetSnoozedNotificationsFromListener calls getSnoozedNotificationsFromListener on the remote Binder endpoint.
+//
+// Example: call GetSnoozedNotificationsFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6997,7 +7720,10 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, "request", _cleanupErr)
 		}
@@ -7031,7 +7757,10 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, "reply", _cleanupErr)
 			}
@@ -7069,6 +7798,9 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	return _result, nil
 }
 
+// ClearRequestedListenerHints calls clearRequestedListenerHints on the remote Binder endpoint.
+//
+// Example: call ClearRequestedListenerHints on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7088,7 +7820,10 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerClearRequestedListenerHints, "request", _cleanupErr)
 		}
@@ -7119,7 +7854,10 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerClearRequestedListenerHints, "reply", _cleanupErr)
 			}
@@ -7147,6 +7885,9 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	return nil
 }
 
+// RequestHintsFromListener calls requestHintsFromListener on the remote Binder endpoint.
+//
+// Example: call RequestHintsFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestHintsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7167,7 +7908,10 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestHintsFromListener, "request", _cleanupErr)
 		}
@@ -7201,7 +7945,10 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestHintsFromListener, "reply", _cleanupErr)
 			}
@@ -7229,6 +7976,9 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	return nil
 }
 
+// GetHintsFromListener calls getHintsFromListener on the remote Binder endpoint.
+//
+// Example: call GetHintsFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetHintsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7248,7 +7998,10 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListener, "request", _cleanupErr)
 		}
@@ -7279,7 +8032,10 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListener, "reply", _cleanupErr)
 			}
@@ -7312,6 +8068,9 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	return _result, nil
 }
 
+// GetHintsFromListenerNoToken calls getHintsFromListenerNoToken on the remote Binder endpoint.
+//
+// Example: call GetHintsFromListenerNoToken on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7331,7 +8090,10 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListenerNoToken, "request", _cleanupErr)
 		}
@@ -7354,7 +8116,10 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListenerNoToken, "reply", _cleanupErr)
 			}
@@ -7379,6 +8144,9 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	return _result, nil
 }
 
+// RequestInterruptionFilterFromListener calls requestInterruptionFilterFromListener on the remote Binder endpoint.
+//
+// Example: call RequestInterruptionFilterFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7399,7 +8167,10 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestInterruptionFilterFromListener, "request", _cleanupErr)
 		}
@@ -7433,7 +8204,10 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestInterruptionFilterFromListener, "reply", _cleanupErr)
 			}
@@ -7461,6 +8235,9 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	return nil
 }
 
+// GetInterruptionFilterFromListener calls getInterruptionFilterFromListener on the remote Binder endpoint.
+//
+// Example: call GetInterruptionFilterFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7480,7 +8257,10 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetInterruptionFilterFromListener, "request", _cleanupErr)
 		}
@@ -7511,7 +8291,10 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetInterruptionFilterFromListener, "reply", _cleanupErr)
 			}
@@ -7544,6 +8327,9 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	return _result, nil
 }
 
+// SetOnNotificationPostedTrimFromListener calls setOnNotificationPostedTrimFromListener on the remote Binder endpoint.
+//
+// Example: call SetOnNotificationPostedTrimFromListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7564,7 +8350,10 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetOnNotificationPostedTrimFromListener, "request", _cleanupErr)
 		}
@@ -7598,7 +8387,10 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetOnNotificationPostedTrimFromListener, "reply", _cleanupErr)
 			}
@@ -7626,6 +8418,9 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	return nil
 }
 
+// SetInterruptionFilter calls setInterruptionFilter on the remote Binder endpoint.
+//
+// Example: call SetInterruptionFilter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetInterruptionFilter(
 	ctx context.Context,
 	pkg string,
@@ -7648,7 +8443,10 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, "request", _cleanupErr)
 		}
@@ -7680,7 +8478,10 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, "reply", _cleanupErr)
 			}
@@ -7700,6 +8501,9 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 	return nil
 }
 
+// UpdateNotificationChannelGroupFromPrivilegedListener calls updateNotificationChannelGroupFromPrivilegedListener on the remote Binder endpoint.
+//
+// Example: call UpdateNotificationChannelGroupFromPrivilegedListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7722,7 +8526,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, "request", _cleanupErr)
 		}
@@ -7774,7 +8581,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, "reply", _cleanupErr)
 			}
@@ -7802,6 +8612,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	return nil
 }
 
+// UpdateNotificationChannelFromPrivilegedListener calls updateNotificationChannelFromPrivilegedListener on the remote Binder endpoint.
+//
+// Example: call UpdateNotificationChannelFromPrivilegedListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7824,7 +8637,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, "request", _cleanupErr)
 		}
@@ -7876,7 +8692,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, "reply", _cleanupErr)
 			}
@@ -7904,6 +8723,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	return nil
 }
 
+// GetNotificationChannelsFromPrivilegedListener calls getNotificationChannelsFromPrivilegedListener on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelsFromPrivilegedListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7925,7 +8747,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, "request", _cleanupErr)
 		}
@@ -7968,7 +8793,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, "reply", _cleanupErr)
 			}
@@ -8006,6 +8834,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	return _result, nil
 }
 
+// GetNotificationChannelGroupsFromPrivilegedListener calls getNotificationChannelGroupsFromPrivilegedListener on the remote Binder endpoint.
+//
+// Example: call GetNotificationChannelGroupsFromPrivilegedListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8027,7 +8858,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, "request", _cleanupErr)
 		}
@@ -8070,7 +8904,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, "reply", _cleanupErr)
 			}
@@ -8108,6 +8945,9 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	return _result, nil
 }
 
+// ApplyEnqueuedAdjustmentFromAssistant calls applyEnqueuedAdjustmentFromAssistant on the remote Binder endpoint.
+//
+// Example: call ApplyEnqueuedAdjustmentFromAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8128,7 +8968,10 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, "request", _cleanupErr)
 		}
@@ -8168,7 +9011,10 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, "reply", _cleanupErr)
 			}
@@ -8196,6 +9042,9 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	return nil
 }
 
+// ApplyAdjustmentFromAssistant calls applyAdjustmentFromAssistant on the remote Binder endpoint.
+//
+// Example: call ApplyAdjustmentFromAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8216,7 +9065,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentFromAssistant, "request", _cleanupErr)
 		}
@@ -8256,7 +9108,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentFromAssistant, "reply", _cleanupErr)
 			}
@@ -8284,6 +9139,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	return nil
 }
 
+// ApplyAdjustmentsFromAssistant calls applyAdjustmentsFromAssistant on the remote Binder endpoint.
+//
+// Example: call ApplyAdjustmentsFromAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8304,7 +9162,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentsFromAssistant, "request", _cleanupErr)
 		}
@@ -8358,7 +9219,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentsFromAssistant, "reply", _cleanupErr)
 			}
@@ -8386,6 +9250,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	return nil
 }
 
+// UnsnoozeNotificationFromAssistant calls unsnoozeNotificationFromAssistant on the remote Binder endpoint.
+//
+// Example: call UnsnoozeNotificationFromAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8406,7 +9273,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromAssistant, "request", _cleanupErr)
 		}
@@ -8440,7 +9310,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromAssistant, "reply", _cleanupErr)
 			}
@@ -8468,6 +9341,9 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	return nil
 }
 
+// UnsnoozeNotificationFromSystemListener calls unsnoozeNotificationFromSystemListener on the remote Binder endpoint.
+//
+// Example: call UnsnoozeNotificationFromSystemListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8488,7 +9364,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromSystemListener, "request", _cleanupErr)
 		}
@@ -8522,7 +9401,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromSystemListener, "reply", _cleanupErr)
 			}
@@ -8550,6 +9432,9 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	return nil
 }
 
+// GetEffectsSuppressor calls getEffectsSuppressor on the remote Binder endpoint.
+//
+// Example: call GetEffectsSuppressor on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -8569,7 +9454,10 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, "request", _cleanupErr)
 		}
@@ -8592,7 +9480,10 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, "reply", _cleanupErr)
 			}
@@ -8622,6 +9513,9 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	return _result, nil
 }
 
+// MatchesCallFilter calls matchesCallFilter on the remote Binder endpoint.
+//
+// Example: call MatchesCallFilter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) MatchesCallFilter(
 	ctx context.Context,
 	extras os.Bundle,
@@ -8641,7 +9535,10 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerMatchesCallFilter, "request", _cleanupErr)
 		}
@@ -8674,7 +9571,10 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerMatchesCallFilter, "reply", _cleanupErr)
 			}
@@ -8707,6 +9607,9 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	return _result, nil
 }
 
+// CleanUpCallersAfter calls cleanUpCallersAfter on the remote Binder endpoint.
+//
+// Example: call CleanUpCallersAfter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	ctx context.Context,
 	timeThreshold int64,
@@ -8727,7 +9630,10 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, "request", _cleanupErr)
 		}
@@ -8753,7 +9659,10 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, "reply", _cleanupErr)
 			}
@@ -8773,6 +9682,9 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	return nil
 }
 
+// IsSystemConditionProviderEnabled calls isSystemConditionProviderEnabled on the remote Binder endpoint.
+//
+// Example: call IsSystemConditionProviderEnabled on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	ctx context.Context,
 	path string,
@@ -8793,7 +9705,10 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, "request", _cleanupErr)
 		}
@@ -8819,7 +9734,10 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, "reply", _cleanupErr)
 			}
@@ -8844,6 +9762,9 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	return _result, nil
 }
 
+// IsNotificationListenerAccessGranted calls isNotificationListenerAccessGranted on the remote Binder endpoint.
+//
+// Example: call IsNotificationListenerAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -8864,7 +9785,10 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, "request", _cleanupErr)
 		}
@@ -8896,7 +9820,10 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, "reply", _cleanupErr)
 			}
@@ -8921,6 +9848,9 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	return _result, nil
 }
 
+// IsNotificationListenerAccessGrantedForUser calls isNotificationListenerAccessGrantedForUser on the remote Binder endpoint.
+//
+// Example: call IsNotificationListenerAccessGrantedForUser on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -8942,7 +9872,10 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, "request", _cleanupErr)
 		}
@@ -8977,7 +9910,10 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, "reply", _cleanupErr)
 			}
@@ -9002,6 +9938,9 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	return _result, nil
 }
 
+// IsNotificationAssistantAccessGranted calls isNotificationAssistantAccessGranted on the remote Binder endpoint.
+//
+// Example: call IsNotificationAssistantAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -9022,7 +9961,10 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, "request", _cleanupErr)
 		}
@@ -9054,7 +9996,10 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, "reply", _cleanupErr)
 			}
@@ -9079,6 +10024,9 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	return _result, nil
 }
 
+// SetNotificationListenerAccessGranted calls setNotificationListenerAccessGranted on the remote Binder endpoint.
+//
+// Example: call SetNotificationListenerAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -9101,7 +10049,10 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, "request", _cleanupErr)
 		}
@@ -9139,7 +10090,10 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, "reply", _cleanupErr)
 			}
@@ -9159,6 +10113,9 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	return nil
 }
 
+// SetNotificationAssistantAccessGranted calls setNotificationAssistantAccessGranted on the remote Binder endpoint.
+//
+// Example: call SetNotificationAssistantAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -9180,7 +10137,10 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, "request", _cleanupErr)
 		}
@@ -9215,7 +10175,10 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, "reply", _cleanupErr)
 			}
@@ -9235,6 +10198,9 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	return nil
 }
 
+// SetNotificationListenerAccessGrantedForUser calls setNotificationListenerAccessGrantedForUser on the remote Binder endpoint.
+//
+// Example: call SetNotificationListenerAccessGrantedForUser on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -9258,7 +10224,10 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, "request", _cleanupErr)
 		}
@@ -9299,7 +10268,10 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, "reply", _cleanupErr)
 			}
@@ -9319,6 +10291,9 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	return nil
 }
 
+// SetNotificationAssistantAccessGrantedForUser calls setNotificationAssistantAccessGrantedForUser on the remote Binder endpoint.
+//
+// Example: call SetNotificationAssistantAccessGrantedForUser on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -9341,7 +10316,10 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, "request", _cleanupErr)
 		}
@@ -9379,7 +10357,10 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, "reply", _cleanupErr)
 			}
@@ -9399,6 +10380,9 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	return nil
 }
 
+// GetEnabledNotificationListenerPackages calls getEnabledNotificationListenerPackages on the remote Binder endpoint.
+//
+// Example: call GetEnabledNotificationListenerPackages on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -9418,7 +10402,10 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, "request", _cleanupErr)
 		}
@@ -9441,7 +10428,10 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, "reply", _cleanupErr)
 			}
@@ -9479,6 +10469,9 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	return _result, nil
 }
 
+// GetEnabledNotificationListeners calls getEnabledNotificationListeners on the remote Binder endpoint.
+//
+// Example: call GetEnabledNotificationListeners on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -9499,7 +10492,10 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, "request", _cleanupErr)
 		}
@@ -9525,7 +10521,10 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, "reply", _cleanupErr)
 			}
@@ -9568,6 +10567,9 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	return _result, nil
 }
 
+// GetAllowedNotificationAssistantForUser calls getAllowedNotificationAssistantForUser on the remote Binder endpoint.
+//
+// Example: call GetAllowedNotificationAssistantForUser on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -9588,7 +10590,10 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, "request", _cleanupErr)
 		}
@@ -9614,7 +10619,10 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, "reply", _cleanupErr)
 			}
@@ -9644,6 +10652,9 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	return _result, nil
 }
 
+// GetAllowedNotificationAssistant calls getAllowedNotificationAssistant on the remote Binder endpoint.
+//
+// Example: call GetAllowedNotificationAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -9663,7 +10674,10 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, "request", _cleanupErr)
 		}
@@ -9686,7 +10700,10 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, "reply", _cleanupErr)
 			}
@@ -9716,6 +10733,9 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	return _result, nil
 }
 
+// GetDefaultNotificationAssistant calls getDefaultNotificationAssistant on the remote Binder endpoint.
+//
+// Example: call GetDefaultNotificationAssistant on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -9735,7 +10755,10 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, "request", _cleanupErr)
 		}
@@ -9758,7 +10781,10 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, "reply", _cleanupErr)
 			}
@@ -9788,6 +10814,9 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	return _result, nil
 }
 
+// SetNASMigrationDoneAndResetDefault calls setNASMigrationDoneAndResetDefault on the remote Binder endpoint.
+//
+// Example: call SetNASMigrationDoneAndResetDefault on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	ctx context.Context,
 	loadFromConfig bool,
@@ -9809,7 +10838,10 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, "request", _cleanupErr)
 		}
@@ -9838,7 +10870,10 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, "reply", _cleanupErr)
 			}
@@ -9858,6 +10893,9 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	return nil
 }
 
+// HasEnabledNotificationListener calls hasEnabledNotificationListener on the remote Binder endpoint.
+//
+// Example: call HasEnabledNotificationListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	ctx context.Context,
 	packageName string,
@@ -9879,7 +10917,10 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, "request", _cleanupErr)
 		}
@@ -9908,7 +10949,10 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, "reply", _cleanupErr)
 			}
@@ -9933,6 +10977,9 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	return _result, nil
 }
 
+// GetZenMode calls getZenMode on the remote Binder endpoint.
+//
+// Example: call GetZenMode on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetZenMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -9952,7 +10999,10 @@ func (p *NotificationManagerProxy) GetZenMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenMode, "request", _cleanupErr)
 		}
@@ -9975,7 +11025,10 @@ func (p *NotificationManagerProxy) GetZenMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenMode, "reply", _cleanupErr)
 			}
@@ -10000,6 +11053,9 @@ func (p *NotificationManagerProxy) GetZenMode(
 	return _result, nil
 }
 
+// GetZenModeConfig calls getZenModeConfig on the remote Binder endpoint.
+//
+// Example: call GetZenModeConfig on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetZenModeConfig(
 	ctx context.Context,
 ) (_result serviceNotification.ZenModeConfig, _err error) {
@@ -10019,7 +11075,10 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, "request", _cleanupErr)
 		}
@@ -10042,7 +11101,10 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, "reply", _cleanupErr)
 			}
@@ -10072,6 +11134,9 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 	return _result, nil
 }
 
+// GetConsolidatedNotificationPolicy calls getConsolidatedNotificationPolicy on the remote Binder endpoint.
+//
+// Example: call GetConsolidatedNotificationPolicy on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	ctx context.Context,
 ) (_result NotificationManagerPolicy, _err error) {
@@ -10091,7 +11156,10 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, "request", _cleanupErr)
 		}
@@ -10114,7 +11182,10 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, "reply", _cleanupErr)
 			}
@@ -10144,6 +11215,9 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	return _result, nil
 }
 
+// SetZenMode calls setZenMode on the remote Binder endpoint.
+//
+// Example: call SetZenMode on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetZenMode(
 	ctx context.Context,
 	mode int32,
@@ -10166,7 +11240,10 @@ func (p *NotificationManagerProxy) SetZenMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetZenMode, "request", _cleanupErr)
 		}
@@ -10208,7 +11285,10 @@ func (p *NotificationManagerProxy) SetZenMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetZenMode, "reply", _cleanupErr)
 			}
@@ -10217,6 +11297,9 @@ func (p *NotificationManagerProxy) SetZenMode(
 	return _err
 }
 
+// NotifyConditions calls notifyConditions on the remote Binder endpoint.
+//
+// Example: call NotifyConditions on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) NotifyConditions(
 	ctx context.Context,
 	pkg string,
@@ -10238,7 +11321,10 @@ func (p *NotificationManagerProxy) NotifyConditions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerNotifyConditions, "request", _cleanupErr)
 		}
@@ -10295,7 +11381,10 @@ func (p *NotificationManagerProxy) NotifyConditions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerNotifyConditions, "reply", _cleanupErr)
 			}
@@ -10304,6 +11393,9 @@ func (p *NotificationManagerProxy) NotifyConditions(
 	return _err
 }
 
+// IsNotificationPolicyAccessGranted calls isNotificationPolicyAccessGranted on the remote Binder endpoint.
+//
+// Example: call IsNotificationPolicyAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	ctx context.Context,
 	pkg string,
@@ -10324,7 +11416,10 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, "request", _cleanupErr)
 		}
@@ -10350,7 +11445,10 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, "reply", _cleanupErr)
 			}
@@ -10375,6 +11473,9 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	return _result, nil
 }
 
+// GetNotificationPolicy calls getNotificationPolicy on the remote Binder endpoint.
+//
+// Example: call GetNotificationPolicy on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationPolicy(
 	ctx context.Context,
 	pkg string,
@@ -10395,7 +11496,10 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, "request", _cleanupErr)
 		}
@@ -10421,7 +11525,10 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, "reply", _cleanupErr)
 			}
@@ -10451,6 +11558,9 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 	return _result, nil
 }
 
+// SetNotificationPolicy calls setNotificationPolicy on the remote Binder endpoint.
+//
+// Example: call SetNotificationPolicy on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationPolicy(
 	ctx context.Context,
 	pkg string,
@@ -10473,7 +11583,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, "request", _cleanupErr)
 		}
@@ -10511,7 +11624,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, "reply", _cleanupErr)
 			}
@@ -10531,6 +11647,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	return nil
 }
 
+// IsNotificationPolicyAccessGrantedForPackage calls isNotificationPolicyAccessGrantedForPackage on the remote Binder endpoint.
+//
+// Example: call IsNotificationPolicyAccessGrantedForPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	ctx context.Context,
 	pkg string,
@@ -10551,7 +11670,10 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, "request", _cleanupErr)
 		}
@@ -10577,7 +11699,10 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, "reply", _cleanupErr)
 			}
@@ -10602,6 +11727,9 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	return _result, nil
 }
 
+// SetNotificationPolicyAccessGranted calls setNotificationPolicyAccessGranted on the remote Binder endpoint.
+//
+// Example: call SetNotificationPolicyAccessGranted on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	ctx context.Context,
 	pkg string,
@@ -10623,7 +11751,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, "request", _cleanupErr)
 		}
@@ -10652,7 +11783,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, "reply", _cleanupErr)
 			}
@@ -10672,6 +11806,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	return nil
 }
 
+// SetNotificationPolicyAccessGrantedForUser calls setNotificationPolicyAccessGrantedForUser on the remote Binder endpoint.
+//
+// Example: call SetNotificationPolicyAccessGrantedForUser on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	ctx context.Context,
 	pkg string,
@@ -10694,7 +11831,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, "request", _cleanupErr)
 		}
@@ -10726,7 +11866,10 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, "reply", _cleanupErr)
 			}
@@ -10746,6 +11889,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	return nil
 }
 
+// GetDefaultZenPolicy calls getDefaultZenPolicy on the remote Binder endpoint.
+//
+// Example: call GetDefaultZenPolicy on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	ctx context.Context,
 ) (_result serviceNotification.ZenPolicy, _err error) {
@@ -10765,7 +11911,10 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, "request", _cleanupErr)
 		}
@@ -10788,7 +11937,10 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, "reply", _cleanupErr)
 			}
@@ -10818,6 +11970,9 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	return _result, nil
 }
 
+// GetAutomaticZenRule calls getAutomaticZenRule on the remote Binder endpoint.
+//
+// Example: call GetAutomaticZenRule on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -10838,7 +11993,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, "request", _cleanupErr)
 		}
@@ -10864,7 +12022,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, "reply", _cleanupErr)
 			}
@@ -10894,6 +12055,9 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	return _result, nil
 }
 
+// GetAutomaticZenRules calls getAutomaticZenRules on the remote Binder endpoint.
+//
+// Example: call GetAutomaticZenRules on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	ctx context.Context,
 ) (_result map[string]AutomaticZenRule, _err error) {
@@ -10913,7 +12077,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, "request", _cleanupErr)
 		}
@@ -10936,7 +12103,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, "reply", _cleanupErr)
 			}
@@ -10980,6 +12150,9 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	return _result, nil
 }
 
+// GetZenRules calls getZenRules on the remote Binder endpoint.
+//
+// Example: call GetZenRules on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetZenRules(
 	ctx context.Context,
 ) (_result []serviceNotification.ZenModeConfigZenRule, _err error) {
@@ -10999,7 +12172,10 @@ func (p *NotificationManagerProxy) GetZenRules(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, "request", _cleanupErr)
 		}
@@ -11022,7 +12198,10 @@ func (p *NotificationManagerProxy) GetZenRules(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, "reply", _cleanupErr)
 			}
@@ -11065,6 +12244,9 @@ func (p *NotificationManagerProxy) GetZenRules(
 	return _result, nil
 }
 
+// AddAutomaticZenRule calls addAutomaticZenRule on the remote Binder endpoint.
+//
+// Example: call AddAutomaticZenRule on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	ctx context.Context,
 	automaticZenRule AutomaticZenRule,
@@ -11087,7 +12269,10 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, "request", _cleanupErr)
 		}
@@ -11125,7 +12310,10 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, "reply", _cleanupErr)
 			}
@@ -11150,6 +12338,9 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	return _result, nil
 }
 
+// UpdateAutomaticZenRule calls updateAutomaticZenRule on the remote Binder endpoint.
+//
+// Example: call UpdateAutomaticZenRule on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -11172,7 +12363,10 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, "request", _cleanupErr)
 		}
@@ -11210,7 +12404,10 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, "reply", _cleanupErr)
 			}
@@ -11235,6 +12432,9 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	return _result, nil
 }
 
+// RemoveAutomaticZenRule calls removeAutomaticZenRule on the remote Binder endpoint.
+//
+// Example: call RemoveAutomaticZenRule on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -11256,7 +12456,10 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, "request", _cleanupErr)
 		}
@@ -11285,7 +12488,10 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, "reply", _cleanupErr)
 			}
@@ -11310,6 +12516,9 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	return _result, nil
 }
 
+// RemoveAutomaticZenRules calls removeAutomaticZenRules on the remote Binder endpoint.
+//
+// Example: call RemoveAutomaticZenRules on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	ctx context.Context,
 	packageName string,
@@ -11331,7 +12540,10 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, "request", _cleanupErr)
 		}
@@ -11360,7 +12572,10 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, "reply", _cleanupErr)
 			}
@@ -11385,6 +12600,9 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	return _result, nil
 }
 
+// GetRuleInstanceCount calls getRuleInstanceCount on the remote Binder endpoint.
+//
+// Example: call GetRuleInstanceCount on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	ctx context.Context,
 	owner content.ComponentName,
@@ -11405,7 +12623,10 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, "request", _cleanupErr)
 		}
@@ -11437,7 +12658,10 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, "reply", _cleanupErr)
 			}
@@ -11462,6 +12686,9 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	return _result, nil
 }
 
+// GetAutomaticZenRuleState calls getAutomaticZenRuleState on the remote Binder endpoint.
+//
+// Example: call GetAutomaticZenRuleState on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	ctx context.Context,
 	id string,
@@ -11482,7 +12709,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, "request", _cleanupErr)
 		}
@@ -11508,7 +12738,10 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, "reply", _cleanupErr)
 			}
@@ -11533,6 +12766,9 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	return _result, nil
 }
 
+// SetAutomaticZenRuleState calls setAutomaticZenRuleState on the remote Binder endpoint.
+//
+// Example: call SetAutomaticZenRuleState on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	ctx context.Context,
 	id string,
@@ -11554,7 +12790,10 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, "request", _cleanupErr)
 		}
@@ -11589,7 +12828,10 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, "reply", _cleanupErr)
 			}
@@ -11609,6 +12851,9 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	return nil
 }
 
+// GetBackupPayload calls getBackupPayload on the remote Binder endpoint.
+//
+// Example: call GetBackupPayload on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -11629,7 +12874,10 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, "request", _cleanupErr)
 		}
@@ -11655,7 +12903,10 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, "reply", _cleanupErr)
 			}
@@ -11680,6 +12931,9 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	return _result, nil
 }
 
+// ApplyRestore calls applyRestore on the remote Binder endpoint.
+//
+// Example: call ApplyRestore on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -11701,7 +12955,10 @@ func (p *NotificationManagerProxy) ApplyRestore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, "request", _cleanupErr)
 		}
@@ -11730,7 +12987,10 @@ func (p *NotificationManagerProxy) ApplyRestore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, "reply", _cleanupErr)
 			}
@@ -11750,6 +13010,9 @@ func (p *NotificationManagerProxy) ApplyRestore(
 	return nil
 }
 
+// GetAppActiveNotifications calls getAppActiveNotifications on the remote Binder endpoint.
+//
+// Example: call GetAppActiveNotifications on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -11771,7 +13034,10 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, "request", _cleanupErr)
 		}
@@ -11800,7 +13066,10 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, "reply", _cleanupErr)
 			}
@@ -11830,6 +13099,9 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	return _result, nil
 }
 
+// SetNotificationDelegate calls setNotificationDelegate on the remote Binder endpoint.
+//
+// Example: call SetNotificationDelegate on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetNotificationDelegate(
 	ctx context.Context,
 	callingPkg string,
@@ -11851,7 +13123,10 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, "request", _cleanupErr)
 		}
@@ -11880,7 +13155,10 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, "reply", _cleanupErr)
 			}
@@ -11900,6 +13178,9 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 	return nil
 }
 
+// GetNotificationDelegate calls getNotificationDelegate on the remote Binder endpoint.
+//
+// Example: call GetNotificationDelegate on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetNotificationDelegate(
 	ctx context.Context,
 	callingPkg string,
@@ -11920,7 +13201,10 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, "request", _cleanupErr)
 		}
@@ -11946,7 +13230,10 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, "reply", _cleanupErr)
 			}
@@ -11971,6 +13258,9 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	return _result, nil
 }
 
+// CanNotifyAsPackage calls canNotifyAsPackage on the remote Binder endpoint.
+//
+// Example: call CanNotifyAsPackage on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	ctx context.Context,
 	callingPkg string,
@@ -11993,7 +13283,10 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, "request", _cleanupErr)
 		}
@@ -12025,7 +13318,10 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, "reply", _cleanupErr)
 			}
@@ -12050,6 +13346,9 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	return _result, nil
 }
 
+// CanUseFullScreenIntent calls canUseFullScreenIntent on the remote Binder endpoint.
+//
+// Example: call CanUseFullScreenIntent on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -12069,7 +13368,10 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanUseFullScreenIntent, "request", _cleanupErr)
 		}
@@ -12102,7 +13404,10 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanUseFullScreenIntent, "reply", _cleanupErr)
 			}
@@ -12135,6 +13440,9 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	return _result, nil
 }
 
+// SetPrivateNotificationsAllowed calls setPrivateNotificationsAllowed on the remote Binder endpoint.
+//
+// Example: call SetPrivateNotificationsAllowed on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	ctx context.Context,
 	allow bool,
@@ -12155,7 +13463,10 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, "request", _cleanupErr)
 		}
@@ -12181,7 +13492,10 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, "reply", _cleanupErr)
 			}
@@ -12201,6 +13515,9 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	return nil
 }
 
+// GetPrivateNotificationsAllowed calls getPrivateNotificationsAllowed on the remote Binder endpoint.
+//
+// Example: call GetPrivateNotificationsAllowed on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12220,7 +13537,10 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPrivateNotificationsAllowed, "request", _cleanupErr)
 		}
@@ -12243,7 +13563,10 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPrivateNotificationsAllowed, "reply", _cleanupErr)
 			}
@@ -12268,6 +13591,9 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	return _result, nil
 }
 
+// PullStats calls pullStats on the remote Binder endpoint.
+//
+// Example: call PullStats on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) PullStats(
 	ctx context.Context,
 	startNs int64,
@@ -12290,7 +13616,10 @@ func (p *NotificationManagerProxy) PullStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, "request", _cleanupErr)
 		}
@@ -12323,7 +13652,10 @@ func (p *NotificationManagerProxy) PullStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, "reply", _cleanupErr)
 			}
@@ -12392,6 +13724,9 @@ func (p *NotificationManagerProxy) PullStats(
 	return _result, _outStats, nil
 }
 
+// GetListenerFilter calls getListenerFilter on the remote Binder endpoint.
+//
+// Example: call GetListenerFilter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) GetListenerFilter(
 	ctx context.Context,
 	cn content.ComponentName,
@@ -12413,7 +13748,10 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, "request", _cleanupErr)
 		}
@@ -12448,7 +13786,10 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, "reply", _cleanupErr)
 			}
@@ -12478,6 +13819,9 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	return _result, nil
 }
 
+// SetListenerFilter calls setListenerFilter on the remote Binder endpoint.
+//
+// Example: call SetListenerFilter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetListenerFilter(
 	ctx context.Context,
 	cn content.ComponentName,
@@ -12500,7 +13844,10 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, "request", _cleanupErr)
 		}
@@ -12544,7 +13891,10 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, "reply", _cleanupErr)
 			}
@@ -12564,6 +13914,9 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	return nil
 }
 
+// MigrateNotificationFilter calls migrateNotificationFilter on the remote Binder endpoint.
+//
+// Example: call MigrateNotificationFilter on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -12585,7 +13938,10 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerMigrateNotificationFilter, "request", _cleanupErr)
 		}
@@ -12636,7 +13992,10 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerMigrateNotificationFilter, "reply", _cleanupErr)
 			}
@@ -12664,6 +14023,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	return nil
 }
 
+// SetToastRateLimitingEnabled calls setToastRateLimitingEnabled on the remote Binder endpoint.
+//
+// Example: call SetToastRateLimitingEnabled on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	ctx context.Context,
 	enable bool,
@@ -12684,7 +14046,10 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, "request", _cleanupErr)
 		}
@@ -12710,7 +14075,10 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, "reply", _cleanupErr)
 			}
@@ -12730,6 +14098,9 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	return nil
 }
 
+// RegisterCallNotificationEventListener calls registerCallNotificationEventListener on the remote Binder endpoint.
+//
+// Example: call RegisterCallNotificationEventListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	ctx context.Context,
 	packageName string,
@@ -12751,7 +14122,10 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRegisterCallNotificationEventListener, "request", _cleanupErr)
 		}
@@ -12794,7 +14168,10 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRegisterCallNotificationEventListener, "reply", _cleanupErr)
 			}
@@ -12822,6 +14199,9 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	return nil
 }
 
+// UnregisterCallNotificationEventListener calls unregisterCallNotificationEventListener on the remote Binder endpoint.
+//
+// Example: call UnregisterCallNotificationEventListener on the INotificationManager service using the caller's context.
 func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	ctx context.Context,
 	packageName string,
@@ -12843,7 +14223,10 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterCallNotificationEventListener, "request", _cleanupErr)
 		}
@@ -12886,7 +14269,10 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterCallNotificationEventListener, "reply", _cleanupErr)
 			}

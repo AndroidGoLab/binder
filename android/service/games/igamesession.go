@@ -46,6 +46,9 @@ func (p *GameSessionProxy) AsBinder() binder.IBinder {
 
 var _ IGameSession = (*GameSessionProxy)(nil)
 
+// OnDestroyed calls onDestroyed on the remote Binder endpoint.
+//
+// Example: call OnDestroyed on the IGameSession service using the caller's context.
 func (p *GameSessionProxy) OnDestroyed(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *GameSessionProxy) OnDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnDestroyed, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *GameSessionProxy) OnDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnDestroyed, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *GameSessionProxy) OnDestroyed(
 	return _err
 }
 
+// OnTransientSystemBarVisibilityFromRevealGestureChanged calls onTransientSystemBarVisibilityFromRevealGestureChanged on the remote Binder endpoint.
+//
+// Example: call OnTransientSystemBarVisibilityFromRevealGestureChanged on the IGameSession service using the caller's context.
 func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChanged(
 	ctx context.Context,
 	visibleDueToGesture bool,
@@ -117,7 +129,10 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, "request", _cleanupErr)
 		}
@@ -143,7 +158,10 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, "reply", _cleanupErr)
 			}
@@ -152,6 +170,9 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 	return _err
 }
 
+// OnTaskFocusChanged calls onTaskFocusChanged on the remote Binder endpoint.
+//
+// Example: call OnTaskFocusChanged on the IGameSession service using the caller's context.
 func (p *GameSessionProxy) OnTaskFocusChanged(
 	ctx context.Context,
 	focused bool,
@@ -172,7 +193,10 @@ func (p *GameSessionProxy) OnTaskFocusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTaskFocusChanged, "request", _cleanupErr)
 		}
@@ -198,7 +222,10 @@ func (p *GameSessionProxy) OnTaskFocusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTaskFocusChanged, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *NetworkWatchlistManagerProxy) AsBinder() binder.IBinder {
 
 var _ INetworkWatchlistManager = (*NetworkWatchlistManagerProxy)(nil)
 
+// StartWatchlistLogging calls startWatchlistLogging on the remote Binder endpoint.
+//
+// Example: call StartWatchlistLogging on the INetworkWatchlistManager service using the caller's context.
 func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -71,7 +74,10 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	return _result, nil
 }
 
+// StopWatchlistLogging calls stopWatchlistLogging on the remote Binder endpoint.
+//
+// Example: call StopWatchlistLogging on the INetworkWatchlistManager service using the caller's context.
 func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -138,7 +150,10 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	return _result, nil
 }
 
+// ReloadWatchlist calls reloadWatchlist on the remote Binder endpoint.
+//
+// Example: call ReloadWatchlist on the INetworkWatchlistManager service using the caller's context.
 func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	ctx context.Context,
 ) (_err error) {
@@ -205,7 +226,10 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, "reply", _cleanupErr)
 			}
@@ -248,6 +275,9 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	return nil
 }
 
+// ReportWatchlistIfNecessary calls reportWatchlistIfNecessary on the remote Binder endpoint.
+//
+// Example: call ReportWatchlistIfNecessary on the INetworkWatchlistManager service using the caller's context.
 func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	ctx context.Context,
 ) (_err error) {
@@ -267,7 +297,10 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, "request", _cleanupErr)
 		}
@@ -290,7 +323,10 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, "reply", _cleanupErr)
 			}
@@ -310,6 +346,9 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	return nil
 }
 
+// GetWatchlistConfigHash calls getWatchlistConfigHash on the remote Binder endpoint.
+//
+// Example: call GetWatchlistConfigHash on the INetworkWatchlistManager service using the caller's context.
 func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -329,7 +368,10 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, "request", _cleanupErr)
 		}
@@ -352,7 +394,10 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, "reply", _cleanupErr)
 			}

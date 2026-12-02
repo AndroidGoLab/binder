@@ -40,6 +40,9 @@ func (p *NtnSignalStrengthCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INtnSignalStrengthCallback = (*NtnSignalStrengthCallbackProxy)(nil)
 
+// OnNtnSignalStrengthChanged calls onNtnSignalStrengthChanged on the remote Binder endpoint.
+//
+// Example: call OnNtnSignalStrengthChanged on the INtnSignalStrengthCallback service using the caller's context.
 func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 	ctx context.Context,
 	ntnSignalStrength NtnSignalStrength,
@@ -60,7 +63,10 @@ func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINtnSignalStrengthCallback+"."+MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINtnSignalStrengthCallback+"."+MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, "reply", _cleanupErr)
 			}

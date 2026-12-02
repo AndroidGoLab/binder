@@ -47,6 +47,9 @@ func (p *GrammaticalInflectionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IGrammaticalInflectionManager = (*GrammaticalInflectionManagerProxy)(nil)
 
+// SetRequestedApplicationGrammaticalGender calls setRequestedApplicationGrammaticalGender on the remote Binder endpoint.
+//
+// Example: call SetRequestedApplicationGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
 func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGender(
 	ctx context.Context,
 	appPackageName string,
@@ -69,7 +72,10 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	return nil
 }
 
+// SetSystemWideGrammaticalGender calls setSystemWideGrammaticalGender on the remote Binder endpoint.
+//
+// Example: call SetSystemWideGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
 func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	ctx context.Context,
 	gender int32,
@@ -142,7 +154,10 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	return nil
 }
 
+// GetSystemGrammaticalGender calls getSystemGrammaticalGender on the remote Binder endpoint.
+//
+// Example: call GetSystemGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
 func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -211,7 +232,10 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, "request", _cleanupErr)
 		}
@@ -247,7 +271,10 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, "reply", _cleanupErr)
 			}

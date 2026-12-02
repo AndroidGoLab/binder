@@ -79,6 +79,9 @@ func (p *ProtectedProxy) AsBinder() binder.IBinder {
 
 var _ IProtected = (*ProtectedProxy)(nil)
 
+// ProtectedByInternet calls ProtectedByInternet on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternet on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternet(
 	ctx context.Context,
 ) (_err error) {
@@ -98,7 +101,10 @@ func (p *ProtectedProxy) ProtectedByInternet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *ProtectedProxy) ProtectedByInternet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *ProtectedProxy) ProtectedByInternet(
 	return nil
 }
 
+// ProtectedByVibrate calls ProtectedByVibrate on the remote Binder endpoint.
+//
+// Example: call ProtectedByVibrate on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -160,7 +172,10 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, "reply", _cleanupErr)
 			}
@@ -203,6 +221,9 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 	return nil
 }
 
+// ProtectedByInternetAndVibrateImplicitly calls ProtectedByInternetAndVibrateImplicitly on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetAndVibrateImplicitly on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -222,7 +243,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	return nil
 }
 
+// ProtectedByInternetAndAccessNetworkStateImplicitly calls ProtectedByInternetAndAccessNetworkStateImplicitly on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetAndAccessNetworkStateImplicitly on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -284,7 +314,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, "request", _cleanupErr)
 		}
@@ -307,7 +340,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, "reply", _cleanupErr)
 			}
@@ -327,6 +363,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	return nil
 }
 
+// ProtectedByInternetAndReadSyncSettingsImplicitly calls ProtectedByInternetAndReadSyncSettingsImplicitly on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetAndReadSyncSettingsImplicitly on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -346,7 +385,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, "request", _cleanupErr)
 		}
@@ -369,7 +411,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, "reply", _cleanupErr)
 			}
@@ -389,6 +434,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	return nil
 }
 
+// ProtectedByTurnScreenOn calls ProtectedByTurnScreenOn on the remote Binder endpoint.
+//
+// Example: call ProtectedByTurnScreenOn on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	ctx context.Context,
 ) (_err error) {
@@ -408,7 +456,10 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, "request", _cleanupErr)
 		}
@@ -431,7 +482,10 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, "reply", _cleanupErr)
 			}
@@ -451,6 +505,9 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	return nil
 }
 
+// ProtectedByReadContacts calls ProtectedByReadContacts on the remote Binder endpoint.
+//
+// Example: call ProtectedByReadContacts on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByReadContacts(
 	ctx context.Context,
 ) (_err error) {
@@ -470,7 +527,10 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, "request", _cleanupErr)
 		}
@@ -493,7 +553,10 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, "reply", _cleanupErr)
 			}
@@ -513,6 +576,9 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 	return nil
 }
 
+// ProtectedByReadCalendar calls ProtectedByReadCalendar on the remote Binder endpoint.
+//
+// Example: call ProtectedByReadCalendar on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByReadCalendar(
 	ctx context.Context,
 ) (_err error) {
@@ -532,7 +598,10 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, "request", _cleanupErr)
 		}
@@ -555,7 +624,10 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, "reply", _cleanupErr)
 			}
@@ -575,6 +647,9 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 	return nil
 }
 
+// ProtectedByInternetAndVibrate calls ProtectedByInternetAndVibrate on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetAndVibrate on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -594,7 +669,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, "request", _cleanupErr)
 		}
@@ -617,7 +695,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, "reply", _cleanupErr)
 			}
@@ -637,6 +718,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	return nil
 }
 
+// ProtectedByInternetAndReadSyncSettings calls ProtectedByInternetAndReadSyncSettings on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetAndReadSyncSettings on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {
@@ -656,7 +740,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, "request", _cleanupErr)
 		}
@@ -679,7 +766,10 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, "reply", _cleanupErr)
 			}
@@ -699,6 +789,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	return nil
 }
 
+// ProtectedByAccessWifiStateOrVibrate calls ProtectedByAccessWifiStateOrVibrate on the remote Binder endpoint.
+//
+// Example: call ProtectedByAccessWifiStateOrVibrate on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -718,7 +811,10 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, "request", _cleanupErr)
 		}
@@ -741,7 +837,10 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, "reply", _cleanupErr)
 			}
@@ -761,6 +860,9 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	return nil
 }
 
+// ProtectedByInternetOrVibrate calls ProtectedByInternetOrVibrate on the remote Binder endpoint.
+//
+// Example: call ProtectedByInternetOrVibrate on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -780,7 +882,10 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, "request", _cleanupErr)
 		}
@@ -803,7 +908,10 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, "reply", _cleanupErr)
 			}
@@ -823,6 +931,9 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	return nil
 }
 
+// NotProtected calls NotProtected on the remote Binder endpoint.
+//
+// Example: call NotProtected on the IProtected service using the caller's context.
 func (p *ProtectedProxy) NotProtected(
 	ctx context.Context,
 ) (_err error) {
@@ -842,7 +953,10 @@ func (p *ProtectedProxy) NotProtected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedNotProtected, "request", _cleanupErr)
 		}
@@ -865,7 +979,10 @@ func (p *ProtectedProxy) NotProtected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedNotProtected, "reply", _cleanupErr)
 			}
@@ -885,6 +1002,9 @@ func (p *ProtectedProxy) NotProtected(
 	return nil
 }
 
+// ManuallyProtected calls ManuallyProtected on the remote Binder endpoint.
+//
+// Example: call ManuallyProtected on the IProtected service using the caller's context.
 func (p *ProtectedProxy) ManuallyProtected(
 	ctx context.Context,
 ) (_err error) {
@@ -904,7 +1024,10 @@ func (p *ProtectedProxy) ManuallyProtected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedManuallyProtected, "request", _cleanupErr)
 		}
@@ -927,7 +1050,10 @@ func (p *ProtectedProxy) ManuallyProtected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedManuallyProtected, "reply", _cleanupErr)
 			}

@@ -47,6 +47,9 @@ func (p *CameraOfflineSessionProxy) AsBinder() binder.IBinder {
 
 var _ ICameraOfflineSession = (*CameraOfflineSessionProxy)(nil)
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the ICameraOfflineSession service using the caller's context.
 func (p *CameraOfflineSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -66,7 +69,10 @@ func (p *CameraOfflineSessionProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *CameraOfflineSessionProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *CameraOfflineSessionProxy) Close(
 	return nil
 }
 
+// GetCaptureResultMetadataQueue calls getCaptureResultMetadataQueue on the remote Binder endpoint.
+//
+// Example: call GetCaptureResultMetadataQueue on the ICameraOfflineSession service using the caller's context.
 func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -128,7 +140,10 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, "request", _cleanupErr)
 		}
@@ -151,7 +166,10 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ICameraOfflineSession service using the caller's context.
 func (p *CameraOfflineSessionProxy) SetCallback(
 	ctx context.Context,
 	cb ICameraDeviceCallback,
@@ -200,7 +221,10 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, "request", _cleanupErr)
 		}
@@ -231,7 +255,10 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, "reply", _cleanupErr)
 			}

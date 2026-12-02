@@ -64,6 +64,9 @@ func (p *ConfirmationUIProxy) AsBinder() binder.IBinder {
 
 var _ IConfirmationUI = (*ConfirmationUIProxy)(nil)
 
+// Abort calls abort on the remote Binder endpoint.
+//
+// Example: call Abort on the IConfirmationUI service using the caller's context.
 func (p *ConfirmationUIProxy) Abort(
 	ctx context.Context,
 ) (_err error) {
@@ -83,7 +86,10 @@ func (p *ConfirmationUIProxy) Abort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIAbort, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *ConfirmationUIProxy) Abort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIAbort, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *ConfirmationUIProxy) Abort(
 	return nil
 }
 
+// DeliverSecureInputEvent calls deliverSecureInputEvent on the remote Binder endpoint.
+//
+// Example: call DeliverSecureInputEvent on the IConfirmationUI service using the caller's context.
 func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	ctx context.Context,
 	secureInputToken keymint.HardwareAuthToken,
@@ -146,7 +158,10 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIDeliverSecureInputEvent, "request", _cleanupErr)
 		}
@@ -178,7 +193,10 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIDeliverSecureInputEvent, "reply", _cleanupErr)
 			}
@@ -198,6 +216,9 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	return nil
 }
 
+// PromptUserConfirmation calls promptUserConfirmation on the remote Binder endpoint.
+//
+// Example: call PromptUserConfirmation on the IConfirmationUI service using the caller's context.
 func (p *ConfirmationUIProxy) PromptUserConfirmation(
 	ctx context.Context,
 	resultCB IConfirmationResultCallback,
@@ -221,7 +242,10 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIPromptUserConfirmation, "request", _cleanupErr)
 		}
@@ -290,7 +314,10 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationUI+"."+MethodIConfirmationUIPromptUserConfirmation, "reply", _cleanupErr)
 			}

@@ -89,6 +89,9 @@ func (p *JobSchedulerProxy) AsBinder() binder.IBinder {
 
 var _ IJobScheduler = (*JobSchedulerProxy)(nil)
 
+// Schedule calls schedule on the remote Binder endpoint.
+//
+// Example: call Schedule on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) Schedule(
 	ctx context.Context,
 	namespace string,
@@ -109,7 +112,10 @@ func (p *JobSchedulerProxy) Schedule(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, "request", _cleanupErr)
 		}
@@ -145,7 +151,10 @@ func (p *JobSchedulerProxy) Schedule(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, "reply", _cleanupErr)
 			}
@@ -178,6 +187,9 @@ func (p *JobSchedulerProxy) Schedule(
 	return _result, nil
 }
 
+// Enqueue calls enqueue on the remote Binder endpoint.
+//
+// Example: call Enqueue on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) Enqueue(
 	ctx context.Context,
 	namespace string,
@@ -199,7 +211,10 @@ func (p *JobSchedulerProxy) Enqueue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, "request", _cleanupErr)
 		}
@@ -244,7 +259,10 @@ func (p *JobSchedulerProxy) Enqueue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, "reply", _cleanupErr)
 			}
@@ -277,6 +295,9 @@ func (p *JobSchedulerProxy) Enqueue(
 	return _result, nil
 }
 
+// ScheduleAsPackage calls scheduleAsPackage on the remote Binder endpoint.
+//
+// Example: call ScheduleAsPackage on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) ScheduleAsPackage(
 	ctx context.Context,
 	namespace string,
@@ -300,7 +321,10 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, "request", _cleanupErr)
 		}
@@ -345,7 +369,10 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, "reply", _cleanupErr)
 			}
@@ -378,6 +405,9 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	return _result, nil
 }
 
+// Cancel calls cancel on the remote Binder endpoint.
+//
+// Example: call Cancel on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) Cancel(
 	ctx context.Context,
 	namespace string,
@@ -399,7 +429,10 @@ func (p *JobSchedulerProxy) Cancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, "request", _cleanupErr)
 		}
@@ -428,7 +461,10 @@ func (p *JobSchedulerProxy) Cancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, "reply", _cleanupErr)
 			}
@@ -448,6 +484,9 @@ func (p *JobSchedulerProxy) Cancel(
 	return nil
 }
 
+// CancelAll calls cancelAll on the remote Binder endpoint.
+//
+// Example: call CancelAll on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) CancelAll(
 	ctx context.Context,
 ) (_err error) {
@@ -467,7 +506,10 @@ func (p *JobSchedulerProxy) CancelAll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, "request", _cleanupErr)
 		}
@@ -490,7 +532,10 @@ func (p *JobSchedulerProxy) CancelAll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, "reply", _cleanupErr)
 			}
@@ -510,6 +555,9 @@ func (p *JobSchedulerProxy) CancelAll(
 	return nil
 }
 
+// CancelAllInNamespace calls cancelAllInNamespace on the remote Binder endpoint.
+//
+// Example: call CancelAllInNamespace on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) CancelAllInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -530,7 +578,10 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, "request", _cleanupErr)
 		}
@@ -556,7 +607,10 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, "reply", _cleanupErr)
 			}
@@ -576,6 +630,9 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	return nil
 }
 
+// GetAllPendingJobs calls getAllPendingJobs on the remote Binder endpoint.
+//
+// Example: call GetAllPendingJobs on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetAllPendingJobs(
 	ctx context.Context,
 ) (_result map[string]pm.ParceledListSlice, _err error) {
@@ -594,7 +651,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, "request", _cleanupErr)
 		}
@@ -618,7 +678,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, "reply", _cleanupErr)
 			}
@@ -670,6 +733,9 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	return _result, nil
 }
 
+// GetAllPendingJobsInNamespace calls getAllPendingJobsInNamespace on the remote Binder endpoint.
+//
+// Example: call GetAllPendingJobsInNamespace on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -689,7 +755,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, "request", _cleanupErr)
 		}
@@ -716,7 +785,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, "reply", _cleanupErr)
 			}
@@ -754,6 +826,9 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	return _result, nil
 }
 
+// GetPendingJob calls getPendingJob on the remote Binder endpoint.
+//
+// Example: call GetPendingJob on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetPendingJob(
 	ctx context.Context,
 	namespace string,
@@ -774,7 +849,10 @@ func (p *JobSchedulerProxy) GetPendingJob(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, "request", _cleanupErr)
 		}
@@ -804,7 +882,10 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, "reply", _cleanupErr)
 			}
@@ -842,6 +923,9 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	return _result, nil
 }
 
+// GetPendingJobReason calls getPendingJobReason on the remote Binder endpoint.
+//
+// Example: call GetPendingJobReason on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetPendingJobReason(
 	ctx context.Context,
 	namespace string,
@@ -863,7 +947,10 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, "request", _cleanupErr)
 		}
@@ -892,7 +979,10 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, "reply", _cleanupErr)
 			}
@@ -917,6 +1007,9 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	return _result, nil
 }
 
+// CanRunUserInitiatedJobs calls canRunUserInitiatedJobs on the remote Binder endpoint.
+//
+// Example: call CanRunUserInitiatedJobs on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	ctx context.Context,
 	packageName string,
@@ -937,7 +1030,10 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, "request", _cleanupErr)
 		}
@@ -963,7 +1059,10 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, "reply", _cleanupErr)
 			}
@@ -988,6 +1087,9 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	return _result, nil
 }
 
+// HasRunUserInitiatedJobsPermission calls hasRunUserInitiatedJobsPermission on the remote Binder endpoint.
+//
+// Example: call HasRunUserInitiatedJobsPermission on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	ctx context.Context,
 	packageName string,
@@ -1009,7 +1111,10 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, "request", _cleanupErr)
 		}
@@ -1038,7 +1143,10 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, "reply", _cleanupErr)
 			}
@@ -1063,6 +1171,9 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	return _result, nil
 }
 
+// GetStartedJobs calls getStartedJobs on the remote Binder endpoint.
+//
+// Example: call GetStartedJobs on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetStartedJobs(
 	ctx context.Context,
 ) (_result []JobInfo, _err error) {
@@ -1081,7 +1192,10 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, "request", _cleanupErr)
 		}
@@ -1105,7 +1219,10 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, "reply", _cleanupErr)
 			}
@@ -1156,6 +1273,9 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	return _result, nil
 }
 
+// GetAllJobSnapshots calls getAllJobSnapshots on the remote Binder endpoint.
+//
+// Example: call GetAllJobSnapshots on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1175,7 +1295,10 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, "request", _cleanupErr)
 		}
@@ -1198,7 +1321,10 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, "reply", _cleanupErr)
 			}
@@ -1228,6 +1354,9 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	return _result, nil
 }
 
+// RegisterUserVisibleJobObserver calls registerUserVisibleJobObserver on the remote Binder endpoint.
+//
+// Example: call RegisterUserVisibleJobObserver on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1247,7 +1376,10 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, "request", _cleanupErr)
 		}
@@ -1278,7 +1410,10 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, "reply", _cleanupErr)
 			}
@@ -1306,6 +1441,9 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	return nil
 }
 
+// UnregisterUserVisibleJobObserver calls unregisterUserVisibleJobObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterUserVisibleJobObserver on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1325,7 +1463,10 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, "request", _cleanupErr)
 		}
@@ -1356,7 +1497,10 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, "reply", _cleanupErr)
 			}
@@ -1384,6 +1528,9 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	return nil
 }
 
+// NotePendingUserRequestedAppStop calls notePendingUserRequestedAppStop on the remote Binder endpoint.
+//
+// Example: call NotePendingUserRequestedAppStop on the IJobScheduler service using the caller's context.
 func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	ctx context.Context,
 	packageName string,
@@ -1406,7 +1553,10 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, "request", _cleanupErr)
 		}
@@ -1438,7 +1588,10 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, "reply", _cleanupErr)
 			}

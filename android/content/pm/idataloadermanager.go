@@ -46,6 +46,9 @@ func (p *DataLoaderManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDataLoaderManager = (*DataLoaderManagerProxy)(nil)
 
+// BindToDataLoader calls bindToDataLoader on the remote Binder endpoint.
+//
+// Example: call BindToDataLoader on the IDataLoaderManager service using the caller's context.
 func (p *DataLoaderManagerProxy) BindToDataLoader(
 	ctx context.Context,
 	id int32,
@@ -68,7 +71,10 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerBindToDataLoader, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerBindToDataLoader, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 	return _result, nil
 }
 
+// GetDataLoader calls getDataLoader on the remote Binder endpoint.
+//
+// Example: call GetDataLoader on the IDataLoaderManager service using the caller's context.
 func (p *DataLoaderManagerProxy) GetDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,
@@ -166,7 +178,10 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerGetDataLoader, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerGetDataLoader, "reply", _cleanupErr)
 			}
@@ -229,6 +247,9 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 	return _result, nil
 }
 
+// UnbindFromDataLoader calls unbindFromDataLoader on the remote Binder endpoint.
+//
+// Example: call UnbindFromDataLoader on the IDataLoaderManager service using the caller's context.
 func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,
@@ -249,7 +270,10 @@ func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerUnbindFromDataLoader, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerUnbindFromDataLoader, "reply", _cleanupErr)
 			}

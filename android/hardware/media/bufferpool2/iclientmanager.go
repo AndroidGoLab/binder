@@ -43,6 +43,9 @@ func (p *ClientManagerProxy) AsBinder() binder.IBinder {
 
 var _ IClientManager = (*ClientManagerProxy)(nil)
 
+// RegisterSender calls registerSender on the remote Binder endpoint.
+//
+// Example: call RegisterSender on the IClientManager service using the caller's context.
 func (p *ClientManagerProxy) RegisterSender(
 	ctx context.Context,
 	bufferPool IAccessor,
@@ -62,7 +65,10 @@ func (p *ClientManagerProxy) RegisterSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *ClientManagerProxy) RegisterSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *ClientManagerProxy) RegisterSender(
 	return _result, nil
 }
 
+// RegisterPassiveSender calls registerPassiveSender on the remote Binder endpoint.
+//
+// Example: call RegisterPassiveSender on the IClientManager service using the caller's context.
 func (p *ClientManagerProxy) RegisterPassiveSender(
 	ctx context.Context,
 	bufferPool IAccessor,
@@ -150,7 +162,10 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, "reply", _cleanupErr)
 			}

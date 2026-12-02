@@ -110,6 +110,9 @@ func (p *ImsRcsControllerProxy) AsBinder() binder.IBinder {
 
 var _ IImsRcsController = (*ImsRcsControllerProxy)(nil)
 
+// RegisterImsRegistrationCallback calls registerImsRegistrationCallback on the remote Binder endpoint.
+//
+// Example: call RegisterImsRegistrationCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
@@ -130,7 +133,10 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, "request", _cleanupErr)
 		}
@@ -164,7 +170,10 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, "reply", _cleanupErr)
 			}
@@ -192,6 +201,9 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	return nil
 }
 
+// UnregisterImsRegistrationCallback calls unregisterImsRegistrationCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterImsRegistrationCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
@@ -212,7 +224,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, "request", _cleanupErr)
 		}
@@ -246,7 +261,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, "reply", _cleanupErr)
 			}
@@ -274,6 +292,9 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	return nil
 }
 
+// GetImsRcsRegistrationState calls getImsRcsRegistrationState on the remote Binder endpoint.
+//
+// Example: call GetImsRcsRegistrationState on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	ctx context.Context,
 	subId int32,
@@ -294,7 +315,10 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, "request", _cleanupErr)
 		}
@@ -328,7 +352,10 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, "reply", _cleanupErr)
 			}
@@ -356,6 +383,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	return nil
 }
 
+// GetImsRcsRegistrationTransportType calls getImsRcsRegistrationTransportType on the remote Binder endpoint.
+//
+// Example: call GetImsRcsRegistrationTransportType on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	ctx context.Context,
 	subId int32,
@@ -376,7 +406,10 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, "request", _cleanupErr)
 		}
@@ -410,7 +443,10 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, "reply", _cleanupErr)
 			}
@@ -438,6 +474,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	return nil
 }
 
+// RegisterRcsAvailabilityCallback calls registerRcsAvailabilityCallback on the remote Binder endpoint.
+//
+// Example: call RegisterRcsAvailabilityCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
@@ -458,7 +497,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, "request", _cleanupErr)
 		}
@@ -492,7 +534,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, "reply", _cleanupErr)
 			}
@@ -520,6 +565,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	return nil
 }
 
+// UnregisterRcsAvailabilityCallback calls unregisterRcsAvailabilityCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterRcsAvailabilityCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
@@ -540,7 +588,10 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, "request", _cleanupErr)
 		}
@@ -574,7 +625,10 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, "reply", _cleanupErr)
 			}
@@ -602,6 +656,9 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	return nil
 }
 
+// IsCapable calls isCapable on the remote Binder endpoint.
+//
+// Example: call IsCapable on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) IsCapable(
 	ctx context.Context,
 	subId int32,
@@ -624,7 +681,10 @@ func (p *ImsRcsControllerProxy) IsCapable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, "request", _cleanupErr)
 		}
@@ -656,7 +716,10 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, "reply", _cleanupErr)
 			}
@@ -681,6 +744,9 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	return _result, nil
 }
 
+// IsAvailable calls isAvailable on the remote Binder endpoint.
+//
+// Example: call IsAvailable on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) IsAvailable(
 	ctx context.Context,
 	subId int32,
@@ -703,7 +769,10 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, "request", _cleanupErr)
 		}
@@ -735,7 +804,10 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, "reply", _cleanupErr)
 			}
@@ -760,6 +832,9 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	return _result, nil
 }
 
+// RequestCapabilities calls requestCapabilities on the remote Binder endpoint.
+//
+// Example: call RequestCapabilities on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RequestCapabilities(
 	ctx context.Context,
 	subId int32,
@@ -782,7 +857,10 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, "request", _cleanupErr)
 		}
@@ -845,7 +923,10 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, "reply", _cleanupErr)
 			}
@@ -873,6 +954,9 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	return nil
 }
 
+// RequestAvailability calls requestAvailability on the remote Binder endpoint.
+//
+// Example: call RequestAvailability on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RequestAvailability(
 	ctx context.Context,
 	subId int32,
@@ -895,7 +979,10 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, "request", _cleanupErr)
 		}
@@ -944,7 +1031,10 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, "reply", _cleanupErr)
 			}
@@ -972,6 +1062,9 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	return nil
 }
 
+// GetUcePublishState calls getUcePublishState on the remote Binder endpoint.
+//
+// Example: call GetUcePublishState on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) GetUcePublishState(
 	ctx context.Context,
 	subId int32,
@@ -992,7 +1085,10 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, "request", _cleanupErr)
 		}
@@ -1018,7 +1114,10 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, "reply", _cleanupErr)
 			}
@@ -1043,6 +1142,9 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 	return _result, nil
 }
 
+// IsUceSettingEnabled calls isUceSettingEnabled on the remote Binder endpoint.
+//
+// Example: call IsUceSettingEnabled on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
@@ -1064,7 +1166,10 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, "request", _cleanupErr)
 		}
@@ -1096,7 +1201,10 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, "reply", _cleanupErr)
 			}
@@ -1121,6 +1229,9 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	return _result, nil
 }
 
+// SetUceSettingEnabled calls setUceSettingEnabled on the remote Binder endpoint.
+//
+// Example: call SetUceSettingEnabled on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
@@ -1142,7 +1253,10 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, "request", _cleanupErr)
 		}
@@ -1171,7 +1285,10 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, "reply", _cleanupErr)
 			}
@@ -1191,6 +1308,9 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	return nil
 }
 
+// RegisterUcePublishStateCallback calls registerUcePublishStateCallback on the remote Binder endpoint.
+//
+// Example: call RegisterUcePublishStateCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1211,7 +1331,10 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, "request", _cleanupErr)
 		}
@@ -1245,7 +1368,10 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, "reply", _cleanupErr)
 			}
@@ -1273,6 +1399,9 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	return nil
 }
 
+// UnregisterUcePublishStateCallback calls unregisterUcePublishStateCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterUcePublishStateCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1293,7 +1422,10 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, "request", _cleanupErr)
 		}
@@ -1327,7 +1459,10 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, "reply", _cleanupErr)
 			}
@@ -1355,6 +1490,9 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	return nil
 }
 
+// IsSipDelegateSupported calls isSipDelegateSupported on the remote Binder endpoint.
+//
+// Example: call IsSipDelegateSupported on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	ctx context.Context,
 	subId int32,
@@ -1375,7 +1513,10 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, "request", _cleanupErr)
 		}
@@ -1401,7 +1542,10 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, "reply", _cleanupErr)
 			}
@@ -1426,6 +1570,9 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	return _result, nil
 }
 
+// CreateSipDelegate calls createSipDelegate on the remote Binder endpoint.
+//
+// Example: call CreateSipDelegate on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	ctx context.Context,
 	subId int32,
@@ -1449,7 +1596,10 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, "request", _cleanupErr)
 		}
@@ -1502,7 +1652,10 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, "reply", _cleanupErr)
 			}
@@ -1530,6 +1683,9 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	return nil
 }
 
+// DestroySipDelegate calls destroySipDelegate on the remote Binder endpoint.
+//
+// Example: call DestroySipDelegate on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	ctx context.Context,
 	subId int32,
@@ -1551,7 +1707,10 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, "request", _cleanupErr)
 		}
@@ -1588,7 +1747,10 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, "reply", _cleanupErr)
 			}
@@ -1616,6 +1778,9 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	return nil
 }
 
+// TriggerNetworkRegistration calls triggerNetworkRegistration on the remote Binder endpoint.
+//
+// Example: call TriggerNetworkRegistration on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	ctx context.Context,
 	subId int32,
@@ -1638,7 +1803,10 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, "request", _cleanupErr)
 		}
@@ -1678,7 +1846,10 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, "reply", _cleanupErr)
 			}
@@ -1706,6 +1877,9 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	return nil
 }
 
+// RegisterSipDialogStateCallback calls registerSipDialogStateCallback on the remote Binder endpoint.
+//
+// Example: call RegisterSipDialogStateCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1726,7 +1900,10 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, "request", _cleanupErr)
 		}
@@ -1760,7 +1937,10 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, "reply", _cleanupErr)
 			}
@@ -1788,6 +1968,9 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	return nil
 }
 
+// UnregisterSipDialogStateCallback calls unregisterSipDialogStateCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterSipDialogStateCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1808,7 +1991,10 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, "request", _cleanupErr)
 		}
@@ -1842,7 +2028,10 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, "reply", _cleanupErr)
 			}
@@ -1870,6 +2059,9 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	return nil
 }
 
+// RegisterRcsFeatureCallback calls registerRcsFeatureCallback on the remote Binder endpoint.
+//
+// Example: call RegisterRcsFeatureCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	ctx context.Context,
 	slotId int32,
@@ -1890,7 +2082,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, "request", _cleanupErr)
 		}
@@ -1924,7 +2119,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, "reply", _cleanupErr)
 			}
@@ -1952,6 +2150,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	return nil
 }
 
+// UnregisterImsFeatureCallback calls unregisterImsFeatureCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterImsFeatureCallback on the IImsRcsController service using the caller's context.
 func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	ctx context.Context,
 	callback internal.IImsServiceFeatureCallback,
@@ -1971,7 +2172,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, "request", _cleanupErr)
 		}
@@ -2002,7 +2206,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, "reply", _cleanupErr)
 			}

@@ -55,6 +55,9 @@ func (p *ConfigurableProxy) AsBinder() binder.IBinder {
 
 var _ IConfigurable = (*ConfigurableProxy)(nil)
 
+// Config calls config on the remote Binder endpoint.
+//
+// Example: call Config on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) Config(
 	ctx context.Context,
 	inParams Params,
@@ -76,7 +79,10 @@ func (p *ConfigurableProxy) Config(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableConfig, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ConfigurableProxy) Config(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableConfig, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *ConfigurableProxy) Config(
 	return _result, nil
 }
 
+// GetId calls getId on the remote Binder endpoint.
+//
+// Example: call GetId on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -160,7 +172,10 @@ func (p *ConfigurableProxy) GetId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetId, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *ConfigurableProxy) GetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetId, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *ConfigurableProxy) GetId(
 	return _result, nil
 }
 
+// GetName calls getName on the remote Binder endpoint.
+//
+// Example: call GetName on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -227,7 +248,10 @@ func (p *ConfigurableProxy) GetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetName, "request", _cleanupErr)
 		}
@@ -250,7 +274,10 @@ func (p *ConfigurableProxy) GetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetName, "reply", _cleanupErr)
 			}
@@ -275,6 +302,9 @@ func (p *ConfigurableProxy) GetName(
 	return _result, nil
 }
 
+// Query calls query on the remote Binder endpoint.
+//
+// Example: call Query on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) Query(
 	ctx context.Context,
 	indices []int32,
@@ -296,7 +326,10 @@ func (p *ConfigurableProxy) Query(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuery, "request", _cleanupErr)
 		}
@@ -335,7 +368,10 @@ func (p *ConfigurableProxy) Query(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuery, "reply", _cleanupErr)
 			}
@@ -365,6 +401,9 @@ func (p *ConfigurableProxy) Query(
 	return _result, nil
 }
 
+// QuerySupportedParams calls querySupportedParams on the remote Binder endpoint.
+//
+// Example: call QuerySupportedParams on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) QuerySupportedParams(
 	ctx context.Context,
 	start int32,
@@ -386,7 +425,10 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, "request", _cleanupErr)
 		}
@@ -415,7 +457,10 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, "reply", _cleanupErr)
 			}
@@ -458,6 +503,9 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	return _result, nil
 }
 
+// QuerySupportedValues calls querySupportedValues on the remote Binder endpoint.
+//
+// Example: call QuerySupportedValues on the IConfigurable service using the caller's context.
 func (p *ConfigurableProxy) QuerySupportedValues(
 	ctx context.Context,
 	inFields []FieldSupportedValuesQuery,
@@ -479,7 +527,10 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, "request", _cleanupErr)
 		}
@@ -524,7 +575,10 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, "reply", _cleanupErr)
 			}

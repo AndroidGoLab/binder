@@ -72,6 +72,9 @@ func (p *QSServiceProxy) AsBinder() binder.IBinder {
 
 var _ IQSService = (*QSServiceProxy)(nil)
 
+// GetTile calls getTile on the remote Binder endpoint.
+//
+// Example: call GetTile on the IQSService service using the caller's context.
 func (p *QSServiceProxy) GetTile(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -91,7 +94,10 @@ func (p *QSServiceProxy) GetTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceGetTile, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *QSServiceProxy) GetTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceGetTile, "reply", _cleanupErr)
 			}
@@ -160,6 +169,9 @@ func (p *QSServiceProxy) GetTile(
 	return _result, nil
 }
 
+// UpdateQsTile calls updateQsTile on the remote Binder endpoint.
+//
+// Example: call UpdateQsTile on the IQSService service using the caller's context.
 func (p *QSServiceProxy) UpdateQsTile(
 	ctx context.Context,
 	tile Tile,
@@ -180,7 +192,10 @@ func (p *QSServiceProxy) UpdateQsTile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, "request", _cleanupErr)
 		}
@@ -220,7 +235,10 @@ func (p *QSServiceProxy) UpdateQsTile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, "reply", _cleanupErr)
 			}
@@ -248,6 +266,9 @@ func (p *QSServiceProxy) UpdateQsTile(
 	return nil
 }
 
+// UpdateStatusIcon calls updateStatusIcon on the remote Binder endpoint.
+//
+// Example: call UpdateStatusIcon on the IQSService service using the caller's context.
 func (p *QSServiceProxy) UpdateStatusIcon(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -269,7 +290,10 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, "request", _cleanupErr)
 		}
@@ -312,7 +336,10 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, "reply", _cleanupErr)
 			}
@@ -340,6 +367,9 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	return nil
 }
 
+// OnShowDialog calls onShowDialog on the remote Binder endpoint.
+//
+// Example: call OnShowDialog on the IQSService service using the caller's context.
 func (p *QSServiceProxy) OnShowDialog(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -359,7 +389,10 @@ func (p *QSServiceProxy) OnShowDialog(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, "request", _cleanupErr)
 		}
@@ -390,7 +423,10 @@ func (p *QSServiceProxy) OnShowDialog(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, "reply", _cleanupErr)
 			}
@@ -418,6 +454,9 @@ func (p *QSServiceProxy) OnShowDialog(
 	return nil
 }
 
+// OnStartActivity calls onStartActivity on the remote Binder endpoint.
+//
+// Example: call OnStartActivity on the IQSService service using the caller's context.
 func (p *QSServiceProxy) OnStartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -437,7 +476,10 @@ func (p *QSServiceProxy) OnStartActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, "request", _cleanupErr)
 		}
@@ -468,7 +510,10 @@ func (p *QSServiceProxy) OnStartActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, "reply", _cleanupErr)
 			}
@@ -496,6 +541,9 @@ func (p *QSServiceProxy) OnStartActivity(
 	return nil
 }
 
+// StartActivity calls startActivity on the remote Binder endpoint.
+//
+// Example: call StartActivity on the IQSService service using the caller's context.
 func (p *QSServiceProxy) StartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -516,7 +564,10 @@ func (p *QSServiceProxy) StartActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartActivity, "request", _cleanupErr)
 		}
@@ -556,7 +607,10 @@ func (p *QSServiceProxy) StartActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartActivity, "reply", _cleanupErr)
 			}
@@ -584,6 +638,9 @@ func (p *QSServiceProxy) StartActivity(
 	return nil
 }
 
+// IsLocked calls isLocked on the remote Binder endpoint.
+//
+// Example: call IsLocked on the IQSService service using the caller's context.
 func (p *QSServiceProxy) IsLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -603,7 +660,10 @@ func (p *QSServiceProxy) IsLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsLocked, "request", _cleanupErr)
 		}
@@ -626,7 +686,10 @@ func (p *QSServiceProxy) IsLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsLocked, "reply", _cleanupErr)
 			}
@@ -651,6 +714,9 @@ func (p *QSServiceProxy) IsLocked(
 	return _result, nil
 }
 
+// IsSecure calls isSecure on the remote Binder endpoint.
+//
+// Example: call IsSecure on the IQSService service using the caller's context.
 func (p *QSServiceProxy) IsSecure(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -670,7 +736,10 @@ func (p *QSServiceProxy) IsSecure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsSecure, "request", _cleanupErr)
 		}
@@ -693,7 +762,10 @@ func (p *QSServiceProxy) IsSecure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsSecure, "reply", _cleanupErr)
 			}
@@ -718,6 +790,9 @@ func (p *QSServiceProxy) IsSecure(
 	return _result, nil
 }
 
+// StartUnlockAndRun calls startUnlockAndRun on the remote Binder endpoint.
+//
+// Example: call StartUnlockAndRun on the IQSService service using the caller's context.
 func (p *QSServiceProxy) StartUnlockAndRun(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -737,7 +812,10 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, "request", _cleanupErr)
 		}
@@ -768,7 +846,10 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, "reply", _cleanupErr)
 			}
@@ -796,6 +877,9 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	return nil
 }
 
+// OnDialogHidden calls onDialogHidden on the remote Binder endpoint.
+//
+// Example: call OnDialogHidden on the IQSService service using the caller's context.
 func (p *QSServiceProxy) OnDialogHidden(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -815,7 +899,10 @@ func (p *QSServiceProxy) OnDialogHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, "request", _cleanupErr)
 		}
@@ -846,7 +933,10 @@ func (p *QSServiceProxy) OnDialogHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, "reply", _cleanupErr)
 			}
@@ -874,6 +964,9 @@ func (p *QSServiceProxy) OnDialogHidden(
 	return nil
 }
 
+// OnStartSuccessful calls onStartSuccessful on the remote Binder endpoint.
+//
+// Example: call OnStartSuccessful on the IQSService service using the caller's context.
 func (p *QSServiceProxy) OnStartSuccessful(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -893,7 +986,10 @@ func (p *QSServiceProxy) OnStartSuccessful(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, "request", _cleanupErr)
 		}
@@ -924,7 +1020,10 @@ func (p *QSServiceProxy) OnStartSuccessful(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, "reply", _cleanupErr)
 			}

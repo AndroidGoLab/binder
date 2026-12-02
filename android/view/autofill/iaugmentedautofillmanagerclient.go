@@ -57,6 +57,9 @@ func (p *AugmentedAutofillManagerClientProxy) AsBinder() binder.IBinder {
 
 var _ IAugmentedAutofillManagerClient = (*AugmentedAutofillManagerClientProxy)(nil)
 
+// GetViewCoordinates calls getViewCoordinates on the remote Binder endpoint.
+//
+// Example: call GetViewCoordinates on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	ctx context.Context,
 	id AutofillId,
@@ -77,7 +80,10 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	return _result, nil
 }
 
+// GetViewNodeParcelable calls getViewNodeParcelable on the remote Binder endpoint.
+//
+// Example: call GetViewNodeParcelable on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	ctx context.Context,
 	id AutofillId,
@@ -159,7 +171,10 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, "reply", _cleanupErr)
 			}
@@ -221,6 +239,9 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	return _result, nil
 }
 
+// Autofill calls autofill on the remote Binder endpoint.
+//
+// Example: call Autofill on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	ctx context.Context,
 	sessionId int32,
@@ -244,7 +265,10 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, "request", _cleanupErr)
 		}
@@ -319,7 +343,10 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, "reply", _cleanupErr)
 			}
@@ -339,6 +366,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	return nil
 }
 
+// RequestShowFillUi calls requestShowFillUi on the remote Binder endpoint.
+//
+// Example: call RequestShowFillUi on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -363,7 +393,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, "request", _cleanupErr)
 		}
@@ -421,7 +454,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, "reply", _cleanupErr)
 			}
@@ -449,6 +485,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	return nil
 }
 
+// RequestHideFillUi calls requestHideFillUi on the remote Binder endpoint.
+//
+// Example: call RequestHideFillUi on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -470,7 +509,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, "request", _cleanupErr)
 		}
@@ -505,7 +547,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, "reply", _cleanupErr)
 			}
@@ -525,6 +570,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	return nil
 }
 
+// RequestAutofill calls requestAutofill on the remote Binder endpoint.
+//
+// Example: call RequestAutofill on the IAugmentedAutofillManagerClient service using the caller's context.
 func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	ctx context.Context,
 	sessionId int32,
@@ -546,7 +594,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, "request", _cleanupErr)
 		}
@@ -581,7 +632,10 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, "reply", _cleanupErr)
 			}

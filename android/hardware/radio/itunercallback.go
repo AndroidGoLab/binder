@@ -76,6 +76,9 @@ func (p *TunerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerCallback = (*TunerCallbackProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnError(
 	ctx context.Context,
 	status int32,
@@ -96,7 +99,10 @@ func (p *TunerCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnError, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *TunerCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnError, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *TunerCallbackProxy) OnError(
 	return _err
 }
 
+// OnTuneFailed calls onTuneFailed on the remote Binder endpoint.
+//
+// Example: call OnTuneFailed on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnTuneFailed(
 	ctx context.Context,
 	result int32,
@@ -152,7 +164,10 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, "reply", _cleanupErr)
 			}
@@ -196,6 +214,9 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	return _err
 }
 
+// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call OnConfigurationChanged on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	config RadioManagerBandConfig,
@@ -216,7 +237,10 @@ func (p *TunerCallbackProxy) OnConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *TunerCallbackProxy) OnConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigurationChanged, "reply", _cleanupErr)
 			}
@@ -257,6 +284,9 @@ func (p *TunerCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
+// OnCurrentProgramInfoChanged calls onCurrentProgramInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnCurrentProgramInfoChanged on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	ctx context.Context,
 	info RadioManagerProgramInfo,
@@ -277,7 +307,10 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, "request", _cleanupErr)
 		}
@@ -309,7 +342,10 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, "reply", _cleanupErr)
 			}
@@ -318,6 +354,9 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	return _err
 }
 
+// OnTrafficAnnouncement calls onTrafficAnnouncement on the remote Binder endpoint.
+//
+// Example: call OnTrafficAnnouncement on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnTrafficAnnouncement(
 	ctx context.Context,
 	active bool,
@@ -338,7 +377,10 @@ func (p *TunerCallbackProxy) OnTrafficAnnouncement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTrafficAnnouncement, "request", _cleanupErr)
 		}
@@ -364,7 +406,10 @@ func (p *TunerCallbackProxy) OnTrafficAnnouncement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTrafficAnnouncement, "reply", _cleanupErr)
 			}
@@ -373,6 +418,9 @@ func (p *TunerCallbackProxy) OnTrafficAnnouncement(
 	return _err
 }
 
+// OnEmergencyAnnouncement calls onEmergencyAnnouncement on the remote Binder endpoint.
+//
+// Example: call OnEmergencyAnnouncement on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnEmergencyAnnouncement(
 	ctx context.Context,
 	active bool,
@@ -393,7 +441,10 @@ func (p *TunerCallbackProxy) OnEmergencyAnnouncement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnEmergencyAnnouncement, "request", _cleanupErr)
 		}
@@ -419,7 +470,10 @@ func (p *TunerCallbackProxy) OnEmergencyAnnouncement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnEmergencyAnnouncement, "reply", _cleanupErr)
 			}
@@ -428,6 +482,9 @@ func (p *TunerCallbackProxy) OnEmergencyAnnouncement(
 	return _err
 }
 
+// OnAntennaState calls onAntennaState on the remote Binder endpoint.
+//
+// Example: call OnAntennaState on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnAntennaState(
 	ctx context.Context,
 	connected bool,
@@ -448,7 +505,10 @@ func (p *TunerCallbackProxy) OnAntennaState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaState, "request", _cleanupErr)
 		}
@@ -474,7 +534,10 @@ func (p *TunerCallbackProxy) OnAntennaState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaState, "reply", _cleanupErr)
 			}
@@ -483,6 +546,9 @@ func (p *TunerCallbackProxy) OnAntennaState(
 	return _err
 }
 
+// OnBackgroundScanAvailabilityChange calls onBackgroundScanAvailabilityChange on the remote Binder endpoint.
+//
+// Example: call OnBackgroundScanAvailabilityChange on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnBackgroundScanAvailabilityChange(
 	ctx context.Context,
 	isAvailable bool,
@@ -503,7 +569,10 @@ func (p *TunerCallbackProxy) OnBackgroundScanAvailabilityChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnBackgroundScanAvailabilityChange, "request", _cleanupErr)
 		}
@@ -529,7 +598,10 @@ func (p *TunerCallbackProxy) OnBackgroundScanAvailabilityChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnBackgroundScanAvailabilityChange, "reply", _cleanupErr)
 			}
@@ -538,6 +610,9 @@ func (p *TunerCallbackProxy) OnBackgroundScanAvailabilityChange(
 	return _err
 }
 
+// OnBackgroundScanComplete calls onBackgroundScanComplete on the remote Binder endpoint.
+//
+// Example: call OnBackgroundScanComplete on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnBackgroundScanComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -557,7 +632,10 @@ func (p *TunerCallbackProxy) OnBackgroundScanComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnBackgroundScanComplete, "request", _cleanupErr)
 		}
@@ -580,7 +658,10 @@ func (p *TunerCallbackProxy) OnBackgroundScanComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnBackgroundScanComplete, "reply", _cleanupErr)
 			}
@@ -589,6 +670,9 @@ func (p *TunerCallbackProxy) OnBackgroundScanComplete(
 	return _err
 }
 
+// OnProgramListChanged calls onProgramListChanged on the remote Binder endpoint.
+//
+// Example: call OnProgramListChanged on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnProgramListChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -608,7 +692,10 @@ func (p *TunerCallbackProxy) OnProgramListChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListChanged, "request", _cleanupErr)
 		}
@@ -631,7 +718,10 @@ func (p *TunerCallbackProxy) OnProgramListChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListChanged, "reply", _cleanupErr)
 			}
@@ -640,6 +730,9 @@ func (p *TunerCallbackProxy) OnProgramListChanged(
 	return _err
 }
 
+// OnProgramListUpdated calls onProgramListUpdated on the remote Binder endpoint.
+//
+// Example: call OnProgramListUpdated on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnProgramListUpdated(
 	ctx context.Context,
 	chunk ProgramListChunk,
@@ -660,7 +753,10 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, "request", _cleanupErr)
 		}
@@ -692,7 +788,10 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, "reply", _cleanupErr)
 			}
@@ -701,6 +800,9 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 	return _err
 }
 
+// OnConfigFlagUpdated calls onConfigFlagUpdated on the remote Binder endpoint.
+//
+// Example: call OnConfigFlagUpdated on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	ctx context.Context,
 	flag int32,
@@ -722,7 +824,10 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, "request", _cleanupErr)
 		}
@@ -751,7 +856,10 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, "reply", _cleanupErr)
 			}
@@ -760,6 +868,9 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	return _err
 }
 
+// OnParametersUpdated calls onParametersUpdated on the remote Binder endpoint.
+//
+// Example: call OnParametersUpdated on the ITunerCallback service using the caller's context.
 func (p *TunerCallbackProxy) OnParametersUpdated(
 	ctx context.Context,
 	parameters map[string]string,
@@ -780,7 +891,10 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, "request", _cleanupErr)
 		}
@@ -822,7 +936,10 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, "reply", _cleanupErr)
 			}

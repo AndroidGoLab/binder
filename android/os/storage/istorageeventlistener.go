@@ -58,6 +58,9 @@ func (p *StorageEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageEventListener = (*StorageEventListenerProxy)(nil)
 
+// OnUsbMassStorageConnectionChanged calls onUsbMassStorageConnectionChanged on the remote Binder endpoint.
+//
+// Example: call OnUsbMassStorageConnectionChanged on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	ctx context.Context,
 	connected bool,
@@ -78,7 +81,10 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	return _err
 }
 
+// OnStorageStateChanged calls onStorageStateChanged on the remote Binder endpoint.
+//
+// Example: call OnStorageStateChanged on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	ctx context.Context,
 	path string,
@@ -135,7 +147,10 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, "reply", _cleanupErr)
 			}
@@ -176,6 +194,9 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	return _err
 }
 
+// OnVolumeStateChanged calls onVolumeStateChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumeStateChanged on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	ctx context.Context,
 	vol VolumeInfo,
@@ -198,7 +219,10 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, "reply", _cleanupErr)
 			}
@@ -245,6 +272,9 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	return _err
 }
 
+// OnVolumeRecordChanged calls onVolumeRecordChanged on the remote Binder endpoint.
+//
+// Example: call OnVolumeRecordChanged on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	ctx context.Context,
 	rec VolumeRecord,
@@ -265,7 +295,10 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, "request", _cleanupErr)
 		}
@@ -297,7 +330,10 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, "reply", _cleanupErr)
 			}
@@ -306,6 +342,9 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	return _err
 }
 
+// OnVolumeForgotten calls onVolumeForgotten on the remote Binder endpoint.
+//
+// Example: call OnVolumeForgotten on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	ctx context.Context,
 	fsUuid string,
@@ -326,7 +365,10 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, "request", _cleanupErr)
 		}
@@ -352,7 +394,10 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, "reply", _cleanupErr)
 			}
@@ -361,6 +406,9 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	return _err
 }
 
+// OnDiskScanned calls onDiskScanned on the remote Binder endpoint.
+//
+// Example: call OnDiskScanned on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	disk DiskInfo,
@@ -382,7 +430,10 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, "request", _cleanupErr)
 		}
@@ -417,7 +468,10 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, "reply", _cleanupErr)
 			}
@@ -426,6 +480,9 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	return _err
 }
 
+// OnDiskDestroyed calls onDiskDestroyed on the remote Binder endpoint.
+//
+// Example: call OnDiskDestroyed on the IStorageEventListener service using the caller's context.
 func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	disk DiskInfo,
@@ -446,7 +503,10 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, "request", _cleanupErr)
 		}
@@ -478,7 +538,10 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, "reply", _cleanupErr)
 			}

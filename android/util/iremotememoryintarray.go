@@ -64,6 +64,9 @@ func (p *RemoteMemoryIntArrayProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteMemoryIntArray = (*RemoteMemoryIntArrayProxy)(nil)
 
+// PeekInstance calls peekInstance on the remote Binder endpoint.
+//
+// Example: call PeekInstance on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	ctx context.Context,
 ) (_result MemoryIntArray, _err error) {
@@ -83,7 +86,10 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	return _result, nil
 }
 
+// Create calls create on the remote Binder endpoint.
+//
+// Example: call Create on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) Create(
 	ctx context.Context,
 	size int32,
@@ -156,7 +168,10 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	return nil
 }
 
+// IsWritable calls isWritable on the remote Binder endpoint.
+//
+// Example: call IsWritable on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -221,7 +242,10 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	return _result, nil
 }
 
+// Get calls get on the remote Binder endpoint.
+//
+// Example: call Get on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) Get(
 	ctx context.Context,
 	index int32,
@@ -289,7 +319,10 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, "request", _cleanupErr)
 		}
@@ -315,7 +348,10 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, "reply", _cleanupErr)
 			}
@@ -340,6 +376,9 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	return _result, nil
 }
 
+// Set calls set on the remote Binder endpoint.
+//
+// Example: call Set on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) Set(
 	ctx context.Context,
 	index int32,
@@ -361,7 +400,10 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, "request", _cleanupErr)
 		}
@@ -390,7 +432,10 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, "reply", _cleanupErr)
 			}
@@ -410,6 +455,9 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 	return nil
 }
 
+// Size calls size on the remote Binder endpoint.
+//
+// Example: call Size on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) Size(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -429,7 +477,10 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, "request", _cleanupErr)
 		}
@@ -452,7 +503,10 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, "reply", _cleanupErr)
 			}
@@ -477,6 +531,9 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -496,7 +553,10 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, "request", _cleanupErr)
 		}
@@ -519,7 +579,10 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, "reply", _cleanupErr)
 			}
@@ -539,6 +602,9 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 	return nil
 }
 
+// IsClosed calls isClosed on the remote Binder endpoint.
+//
+// Example: call IsClosed on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -558,7 +624,10 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, "request", _cleanupErr)
 		}
@@ -581,7 +650,10 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, "reply", _cleanupErr)
 			}
@@ -606,6 +678,9 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	return _result, nil
 }
 
+// AccessLastElementInRemoteProcess calls accessLastElementInRemoteProcess on the remote Binder endpoint.
+//
+// Example: call AccessLastElementInRemoteProcess on the IRemoteMemoryIntArray service using the caller's context.
 func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	ctx context.Context,
 	array MemoryIntArray,
@@ -626,7 +701,10 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, "request", _cleanupErr)
 		}
@@ -658,7 +736,10 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *WindowIdProxy) AsBinder() binder.IBinder {
 
 var _ IWindowId = (*WindowIdProxy)(nil)
 
+// RegisterFocusObserver calls registerFocusObserver on the remote Binder endpoint.
+//
+// Example: call RegisterFocusObserver on the IWindowId service using the caller's context.
 func (p *WindowIdProxy) RegisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -65,7 +68,10 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdRegisterFocusObserver, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdRegisterFocusObserver, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 	return nil
 }
 
+// UnregisterFocusObserver calls unregisterFocusObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterFocusObserver on the IWindowId service using the caller's context.
 func (p *WindowIdProxy) UnregisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -143,7 +155,10 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdUnregisterFocusObserver, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdUnregisterFocusObserver, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 	return nil
 }
 
+// IsFocused calls isFocused on the remote Binder endpoint.
+//
+// Example: call IsFocused on the IWindowId service using the caller's context.
 func (p *WindowIdProxy) IsFocused(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -221,7 +242,10 @@ func (p *WindowIdProxy) IsFocused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdIsFocused, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *WindowIdProxy) IsFocused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdIsFocused, "reply", _cleanupErr)
 			}

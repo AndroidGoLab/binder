@@ -40,6 +40,9 @@ func (p *NfcControllerAlwaysOnListenerProxy) AsBinder() binder.IBinder {
 
 var _ INfcControllerAlwaysOnListener = (*NfcControllerAlwaysOnListenerProxy)(nil)
 
+// OnControllerAlwaysOnChanged calls onControllerAlwaysOnChanged on the remote Binder endpoint.
+//
+// Example: call OnControllerAlwaysOnChanged on the INfcControllerAlwaysOnListener service using the caller's context.
 func (p *NfcControllerAlwaysOnListenerProxy) OnControllerAlwaysOnChanged(
 	ctx context.Context,
 	isEnabled bool,
@@ -60,7 +63,10 @@ func (p *NfcControllerAlwaysOnListenerProxy) OnControllerAlwaysOnChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcControllerAlwaysOnListener+"."+MethodINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *NfcControllerAlwaysOnListenerProxy) OnControllerAlwaysOnChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcControllerAlwaysOnListener+"."+MethodINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged, "reply", _cleanupErr)
 			}

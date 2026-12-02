@@ -50,6 +50,9 @@ func (p *QosCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IQosCallback = (*QosCallbackProxy)(nil)
 
+// OnQosEpsBearerSessionAvailable calls onQosEpsBearerSessionAvailable on the remote Binder endpoint.
+//
+// Example: call OnQosEpsBearerSessionAvailable on the IQosCallback service using the caller's context.
 func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	ctx context.Context,
 	session QosSession,
@@ -71,7 +74,10 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, "request", _cleanupErr)
 		}
@@ -112,7 +118,10 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	return _err
 }
 
+// OnNrQosSessionAvailable calls onNrQosSessionAvailable on the remote Binder endpoint.
+//
+// Example: call OnNrQosSessionAvailable on the IQosCallback service using the caller's context.
 func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	ctx context.Context,
 	session QosSession,
@@ -142,7 +154,10 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, "reply", _cleanupErr)
 			}
@@ -192,6 +210,9 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	return _err
 }
 
+// OnQosSessionLost calls onQosSessionLost on the remote Binder endpoint.
+//
+// Example: call OnQosSessionLost on the IQosCallback service using the caller's context.
 func (p *QosCallbackProxy) OnQosSessionLost(
 	ctx context.Context,
 	session QosSession,
@@ -212,7 +233,10 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, "reply", _cleanupErr)
 			}
@@ -253,6 +280,9 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IQosCallback service using the caller's context.
 func (p *QosCallbackProxy) OnError(
 	ctx context.Context,
 	type_ int32,
@@ -273,7 +303,10 @@ func (p *QosCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnError, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *QosCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnError, "reply", _cleanupErr)
 			}

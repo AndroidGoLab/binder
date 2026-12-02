@@ -46,6 +46,9 @@ func (p *NoteTaskBubblesServiceProxy) AsBinder() binder.IBinder {
 
 var _ INoteTaskBubblesService = (*NoteTaskBubblesServiceProxy)(nil)
 
+// AreBubblesAvailable calls areBubblesAvailable on the remote Binder endpoint.
+//
+// Example: call AreBubblesAvailable on the INoteTaskBubblesService service using the caller's context.
 func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -65,7 +68,10 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceAreBubblesAvailable, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceAreBubblesAvailable, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	return _result, nil
 }
 
+// ShowOrHideAppBubble calls showOrHideAppBubble on the remote Binder endpoint.
+//
+// Example: call ShowOrHideAppBubble on the INoteTaskBubblesService service using the caller's context.
 func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 	ctx context.Context,
 	intent content.Intent,
@@ -134,7 +146,10 @@ func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceShowOrHideAppBubble, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceShowOrHideAppBubble, "reply", _cleanupErr)
 			}

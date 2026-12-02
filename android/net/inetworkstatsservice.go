@@ -90,6 +90,9 @@ func (p *NetworkStatsServiceProxy) AsBinder() binder.IBinder {
 
 var _ INetworkStatsService = (*NetworkStatsServiceProxy)(nil)
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) OpenSession(
 	ctx context.Context,
 ) (_result INetworkStatsSession, _err error) {
@@ -108,7 +111,10 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceOpenSession, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceOpenSession, "reply", _cleanupErr)
 			}
@@ -168,6 +177,9 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	return _result, nil
 }
 
+// OpenSessionForUsageStats calls openSessionForUsageStats on the remote Binder endpoint.
+//
+// Example: call OpenSessionForUsageStats on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	ctx context.Context,
 	flags int32,
@@ -188,7 +200,10 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceOpenSessionForUsageStats, "request", _cleanupErr)
 		}
@@ -218,7 +233,10 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceOpenSessionForUsageStats, "reply", _cleanupErr)
 			}
@@ -254,6 +272,9 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	return _result, nil
 }
 
+// GetDataLayerSnapshotForUid calls getDataLayerSnapshotForUid on the remote Binder endpoint.
+//
+// Example: call GetDataLayerSnapshotForUid on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	ctx context.Context,
 	uid int32,
@@ -274,7 +295,10 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetDataLayerSnapshotForUid, "request", _cleanupErr)
 		}
@@ -300,7 +324,10 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetDataLayerSnapshotForUid, "reply", _cleanupErr)
 			}
@@ -330,6 +357,9 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	return _result, nil
 }
 
+// GetUidStatsForTransport calls getUidStatsForTransport on the remote Binder endpoint.
+//
+// Example: call GetUidStatsForTransport on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	ctx context.Context,
 	transport int32,
@@ -350,7 +380,10 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetUidStatsForTransport, "request", _cleanupErr)
 		}
@@ -376,7 +409,10 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetUidStatsForTransport, "reply", _cleanupErr)
 			}
@@ -406,6 +442,9 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	return _result, nil
 }
 
+// GetMobileIfaces calls getMobileIfaces on the remote Binder endpoint.
+//
+// Example: call GetMobileIfaces on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -425,7 +464,10 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetMobileIfaces, "request", _cleanupErr)
 		}
@@ -448,7 +490,10 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetMobileIfaces, "reply", _cleanupErr)
 			}
@@ -486,6 +531,9 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	return _result, nil
 }
 
+// IncrementOperationCount calls incrementOperationCount on the remote Binder endpoint.
+//
+// Example: call IncrementOperationCount on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	ctx context.Context,
 	uid int32,
@@ -508,7 +556,10 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceIncrementOperationCount, "request", _cleanupErr)
 		}
@@ -540,7 +591,10 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceIncrementOperationCount, "reply", _cleanupErr)
 			}
@@ -560,6 +614,9 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	return nil
 }
 
+// NotifyNetworkStatus calls notifyNetworkStatus on the remote Binder endpoint.
+//
+// Example: call NotifyNetworkStatus on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	ctx context.Context,
 	defaultNetworks []Network,
@@ -589,7 +646,10 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceNotifyNetworkStatus, "request", _cleanupErr)
 		}
@@ -660,7 +720,10 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceNotifyNetworkStatus, "reply", _cleanupErr)
 			}
@@ -680,6 +743,9 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	return nil
 }
 
+// ForceUpdate calls forceUpdate on the remote Binder endpoint.
+//
+// Example: call ForceUpdate on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) ForceUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -699,7 +765,10 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceForceUpdate, "request", _cleanupErr)
 		}
@@ -722,7 +791,10 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceForceUpdate, "reply", _cleanupErr)
 			}
@@ -742,6 +814,9 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 	return nil
 }
 
+// RegisterUsageCallback calls registerUsageCallback on the remote Binder endpoint.
+//
+// Example: call RegisterUsageCallback on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -766,7 +841,10 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceRegisterUsageCallback, "request", _cleanupErr)
 		}
@@ -803,7 +881,10 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceRegisterUsageCallback, "reply", _cleanupErr)
 			}
@@ -841,6 +922,9 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	return _result, nil
 }
 
+// UnregisterUsageRequest calls unregisterUsageRequest on the remote Binder endpoint.
+//
+// Example: call UnregisterUsageRequest on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -864,7 +948,10 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceUnregisterUsageRequest, "request", _cleanupErr)
 		}
@@ -890,7 +977,10 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceUnregisterUsageRequest, "reply", _cleanupErr)
 			}
@@ -910,6 +1000,9 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	return nil
 }
 
+// GetUidStats calls getUidStats on the remote Binder endpoint.
+//
+// Example: call GetUidStats on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetUidStats(
 	ctx context.Context,
 	uid int32,
@@ -931,7 +1024,10 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetUidStats, "request", _cleanupErr)
 		}
@@ -960,7 +1056,10 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetUidStats, "reply", _cleanupErr)
 			}
@@ -985,6 +1084,9 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 	return _result, nil
 }
 
+// GetIfaceStats calls getIfaceStats on the remote Binder endpoint.
+//
+// Example: call GetIfaceStats on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	ctx context.Context,
 	iface string,
@@ -1006,7 +1108,10 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetIfaceStats, "request", _cleanupErr)
 		}
@@ -1035,7 +1140,10 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetIfaceStats, "reply", _cleanupErr)
 			}
@@ -1060,6 +1168,9 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	return _result, nil
 }
 
+// GetTotalStats calls getTotalStats on the remote Binder endpoint.
+//
+// Example: call GetTotalStats on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) GetTotalStats(
 	ctx context.Context,
 	type_ int32,
@@ -1080,7 +1191,10 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetTotalStats, "request", _cleanupErr)
 		}
@@ -1106,7 +1220,10 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceGetTotalStats, "reply", _cleanupErr)
 			}
@@ -1131,6 +1248,9 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 	return _result, nil
 }
 
+// RegisterNetworkStatsProvider calls registerNetworkStatsProvider on the remote Binder endpoint.
+//
+// Example: call RegisterNetworkStatsProvider on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	ctx context.Context,
 	tag string,
@@ -1151,7 +1271,10 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceRegisterNetworkStatsProvider, "request", _cleanupErr)
 		}
@@ -1185,7 +1308,10 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceRegisterNetworkStatsProvider, "reply", _cleanupErr)
 			}
@@ -1221,6 +1347,9 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	return _result, nil
 }
 
+// NoteUidForeground calls noteUidForeground on the remote Binder endpoint.
+//
+// Example: call NoteUidForeground on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	ctx context.Context,
 	uid int32,
@@ -1242,7 +1371,10 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceNoteUidForeground, "request", _cleanupErr)
 		}
@@ -1271,7 +1403,10 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceNoteUidForeground, "reply", _cleanupErr)
 			}
@@ -1291,6 +1426,9 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	return nil
 }
 
+// AdvisePersistThreshold calls advisePersistThreshold on the remote Binder endpoint.
+//
+// Example: call AdvisePersistThreshold on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	ctx context.Context,
 	thresholdBytes int64,
@@ -1311,7 +1449,10 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceAdvisePersistThreshold, "request", _cleanupErr)
 		}
@@ -1337,7 +1478,10 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceAdvisePersistThreshold, "reply", _cleanupErr)
 			}
@@ -1357,6 +1501,9 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	return nil
 }
 
+// SetStatsProviderWarningAndLimitAsync calls setStatsProviderWarningAndLimitAsync on the remote Binder endpoint.
+//
+// Example: call SetStatsProviderWarningAndLimitAsync on the INetworkStatsService service using the caller's context.
 func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 	ctx context.Context,
 	iface string,
@@ -1379,7 +1526,10 @@ func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceSetStatsProviderWarningAndLimitAsync, "request", _cleanupErr)
 		}
@@ -1411,7 +1561,10 @@ func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsService+"."+MethodINetworkStatsServiceSetStatsProviderWarningAndLimitAsync, "reply", _cleanupErr)
 			}

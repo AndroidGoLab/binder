@@ -46,6 +46,9 @@ func (p *GroupCallCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGroupCallCallback = (*GroupCallCallbackProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IGroupCallCallback service using the caller's context.
 func (p *GroupCallCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -67,7 +70,10 @@ func (p *GroupCallCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *GroupCallCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *GroupCallCallbackProxy) OnError(
 	return _err
 }
 
+// OnGroupCallStateChanged calls onGroupCallStateChanged on the remote Binder endpoint.
+//
+// Example: call OnGroupCallStateChanged on the IGroupCallCallback service using the caller's context.
 func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -126,7 +138,10 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, "reply", _cleanupErr)
 			}
@@ -164,6 +182,9 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	return _err
 }
 
+// OnBroadcastSignalStrengthUpdated calls onBroadcastSignalStrengthUpdated on the remote Binder endpoint.
+//
+// Example: call OnBroadcastSignalStrengthUpdated on the IGroupCallCallback service using the caller's context.
 func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	ctx context.Context,
 	signalStrength int32,
@@ -184,7 +205,10 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, "request", _cleanupErr)
 		}
@@ -210,7 +234,10 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, "reply", _cleanupErr)
 			}

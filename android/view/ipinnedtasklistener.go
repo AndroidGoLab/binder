@@ -47,6 +47,9 @@ func (p *PinnedTaskListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPinnedTaskListener = (*PinnedTaskListenerProxy)(nil)
 
+// OnMovementBoundsChanged calls onMovementBoundsChanged on the remote Binder endpoint.
+//
+// Example: call OnMovementBoundsChanged on the IPinnedTaskListener service using the caller's context.
 func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 	ctx context.Context,
 	fromImeAdjustment bool,
@@ -67,7 +70,10 @@ func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnMovementBoundsChanged, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnMovementBoundsChanged, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 	return _err
 }
 
+// OnImeVisibilityChanged calls onImeVisibilityChanged on the remote Binder endpoint.
+//
+// Example: call OnImeVisibilityChanged on the IPinnedTaskListener service using the caller's context.
 func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 	ctx context.Context,
 	imeVisible bool,
@@ -123,7 +135,10 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnImeVisibilityChanged, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnImeVisibilityChanged, "reply", _cleanupErr)
 			}
@@ -161,6 +179,9 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 	return _err
 }
 
+// OnActivityHidden calls onActivityHidden on the remote Binder endpoint.
+//
+// Example: call OnActivityHidden on the IPinnedTaskListener service using the caller's context.
 func (p *PinnedTaskListenerProxy) OnActivityHidden(
 	ctx context.Context,
 	componentName types.ComponentName,
@@ -181,7 +202,10 @@ func (p *PinnedTaskListenerProxy) OnActivityHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnActivityHidden, "request", _cleanupErr)
 		}
@@ -213,7 +237,10 @@ func (p *PinnedTaskListenerProxy) OnActivityHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinnedTaskListener+"."+MethodIPinnedTaskListenerOnActivityHidden, "reply", _cleanupErr)
 			}

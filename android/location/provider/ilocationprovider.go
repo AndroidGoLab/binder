@@ -50,6 +50,9 @@ func (p *LocationProviderProxy) AsBinder() binder.IBinder {
 
 var _ ILocationProvider = (*LocationProviderProxy)(nil)
 
+// SetLocationProviderManager calls setLocationProviderManager on the remote Binder endpoint.
+//
+// Example: call SetLocationProviderManager on the ILocationProvider service using the caller's context.
 func (p *LocationProviderProxy) SetLocationProviderManager(
 	ctx context.Context,
 	manager ILocationProviderManager,
@@ -69,7 +72,10 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetLocationProviderManager, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetLocationProviderManager, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 	return _err
 }
 
+// SetRequest calls setRequest on the remote Binder endpoint.
+//
+// Example: call SetRequest on the ILocationProvider service using the caller's context.
 func (p *LocationProviderProxy) SetRequest(
 	ctx context.Context,
 	request ProviderRequest,
@@ -129,7 +141,10 @@ func (p *LocationProviderProxy) SetRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetRequest, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *LocationProviderProxy) SetRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetRequest, "reply", _cleanupErr)
 			}
@@ -170,6 +188,9 @@ func (p *LocationProviderProxy) SetRequest(
 	return _err
 }
 
+// Flush calls flush on the remote Binder endpoint.
+//
+// Example: call Flush on the ILocationProvider service using the caller's context.
 func (p *LocationProviderProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -189,7 +210,10 @@ func (p *LocationProviderProxy) Flush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderFlush, "request", _cleanupErr)
 		}
@@ -212,7 +236,10 @@ func (p *LocationProviderProxy) Flush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderFlush, "reply", _cleanupErr)
 			}
@@ -221,6 +248,9 @@ func (p *LocationProviderProxy) Flush(
 	return _err
 }
 
+// SendExtraCommand calls sendExtraCommand on the remote Binder endpoint.
+//
+// Example: call SendExtraCommand on the ILocationProvider service using the caller's context.
 func (p *LocationProviderProxy) SendExtraCommand(
 	ctx context.Context,
 	command string,
@@ -241,7 +271,10 @@ func (p *LocationProviderProxy) SendExtraCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSendExtraCommand, "request", _cleanupErr)
 		}
@@ -277,7 +310,10 @@ func (p *LocationProviderProxy) SendExtraCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSendExtraCommand, "reply", _cleanupErr)
 			}

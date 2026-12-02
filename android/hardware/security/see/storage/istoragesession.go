@@ -55,6 +55,9 @@ func (p *StorageSessionProxy) AsBinder() binder.IBinder {
 
 var _ IStorageSession = (*StorageSessionProxy)(nil)
 
+// CommitChanges calls commitChanges on the remote Binder endpoint.
+//
+// Example: call CommitChanges on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *StorageSessionProxy) CommitChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *StorageSessionProxy) CommitChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *StorageSessionProxy) CommitChanges(
 	return nil
 }
 
+// AbandonChanges calls abandonChanges on the remote Binder endpoint.
+//
+// Example: call AbandonChanges on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) AbandonChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -136,7 +148,10 @@ func (p *StorageSessionProxy) AbandonChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *StorageSessionProxy) AbandonChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, "reply", _cleanupErr)
 			}
@@ -179,6 +197,9 @@ func (p *StorageSessionProxy) AbandonChanges(
 	return nil
 }
 
+// OpenFile calls openFile on the remote Binder endpoint.
+//
+// Example: call OpenFile on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) OpenFile(
 	ctx context.Context,
 	filePath string,
@@ -199,7 +220,10 @@ func (p *StorageSessionProxy) OpenFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *StorageSessionProxy) OpenFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, "reply", _cleanupErr)
 			}
@@ -271,6 +298,9 @@ func (p *StorageSessionProxy) OpenFile(
 	return _result, nil
 }
 
+// DeleteFile calls deleteFile on the remote Binder endpoint.
+//
+// Example: call DeleteFile on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) DeleteFile(
 	ctx context.Context,
 	filePath string,
@@ -292,7 +322,10 @@ func (p *StorageSessionProxy) DeleteFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, "request", _cleanupErr)
 		}
@@ -327,7 +360,10 @@ func (p *StorageSessionProxy) DeleteFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, "reply", _cleanupErr)
 			}
@@ -347,6 +383,9 @@ func (p *StorageSessionProxy) DeleteFile(
 	return nil
 }
 
+// RenameFile calls renameFile on the remote Binder endpoint.
+//
+// Example: call RenameFile on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) RenameFile(
 	ctx context.Context,
 	currentPath string,
@@ -369,7 +408,10 @@ func (p *StorageSessionProxy) RenameFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, "request", _cleanupErr)
 		}
@@ -407,7 +449,10 @@ func (p *StorageSessionProxy) RenameFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, "reply", _cleanupErr)
 			}
@@ -427,6 +472,9 @@ func (p *StorageSessionProxy) RenameFile(
 	return nil
 }
 
+// OpenDir calls openDir on the remote Binder endpoint.
+//
+// Example: call OpenDir on the IStorageSession service using the caller's context.
 func (p *StorageSessionProxy) OpenDir(
 	ctx context.Context,
 	path string,
@@ -447,7 +495,10 @@ func (p *StorageSessionProxy) OpenDir(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, "request", _cleanupErr)
 		}
@@ -477,7 +528,10 @@ func (p *StorageSessionProxy) OpenDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, "reply", _cleanupErr)
 			}

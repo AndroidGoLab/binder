@@ -53,6 +53,9 @@ func (p *PdfEditorProxy) AsBinder() binder.IBinder {
 
 var _ IPdfEditor = (*PdfEditorProxy)(nil)
 
+// OpenDocument calls openDocument on the remote Binder endpoint.
+//
+// Example: call OpenDocument on the IPdfEditor service using the caller's context.
 func (p *PdfEditorProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
@@ -73,7 +76,10 @@ func (p *PdfEditorProxy) OpenDocument(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *PdfEditorProxy) OpenDocument(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *PdfEditorProxy) OpenDocument(
 	return _result, nil
 }
 
+// RemovePages calls removePages on the remote Binder endpoint.
+//
+// Example: call RemovePages on the IPdfEditor service using the caller's context.
 func (p *PdfEditorProxy) RemovePages(
 	ctx context.Context,
 	pages []print.PageRange,
@@ -144,7 +156,10 @@ func (p *PdfEditorProxy) RemovePages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *PdfEditorProxy) RemovePages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *PdfEditorProxy) RemovePages(
 	return nil
 }
 
+// ApplyPrintAttributes calls applyPrintAttributes on the remote Binder endpoint.
+//
+// Example: call ApplyPrintAttributes on the IPdfEditor service using the caller's context.
 func (p *PdfEditorProxy) ApplyPrintAttributes(
 	ctx context.Context,
 	attributes print.PrintAttributes,
@@ -230,7 +251,10 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes, "request", _cleanupErr)
 		}
@@ -262,7 +286,10 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes, "reply", _cleanupErr)
 			}
@@ -282,6 +309,9 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 	return nil
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IPdfEditor service using the caller's context.
 func (p *PdfEditorProxy) Write(
 	ctx context.Context,
 	destination int32,
@@ -302,7 +332,10 @@ func (p *PdfEditorProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorWrite, "request", _cleanupErr)
 		}
@@ -328,7 +361,10 @@ func (p *PdfEditorProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorWrite, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *PdfEditorProxy) Write(
 	return nil
 }
 
+// CloseDocument calls closeDocument on the remote Binder endpoint.
+//
+// Example: call CloseDocument on the IPdfEditor service using the caller's context.
 func (p *PdfEditorProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {
@@ -367,7 +406,10 @@ func (p *PdfEditorProxy) CloseDocument(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorCloseDocument, "request", _cleanupErr)
 		}
@@ -390,7 +432,10 @@ func (p *PdfEditorProxy) CloseDocument(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorCloseDocument, "reply", _cleanupErr)
 			}

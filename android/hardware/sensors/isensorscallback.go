@@ -43,6 +43,9 @@ func (p *SensorsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISensorsCallback = (*SensorsCallbackProxy)(nil)
 
+// OnDynamicSensorsConnected calls onDynamicSensorsConnected on the remote Binder endpoint.
+//
+// Example: call OnDynamicSensorsConnected on the ISensorsCallback service using the caller's context.
 func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	ctx context.Context,
 	sensorInfos []SensorInfo,
@@ -63,7 +66,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	return nil
 }
 
+// OnDynamicSensorsDisconnected calls onDynamicSensorsDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDynamicSensorsDisconnected on the ISensorsCallback service using the caller's context.
 func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 	ctx context.Context,
 	sensorHandles []int32,
@@ -145,7 +157,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, "reply", _cleanupErr)
 			}

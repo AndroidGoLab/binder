@@ -55,6 +55,9 @@ func (p *UdfpsOverlayControllerProxy) AsBinder() binder.IBinder {
 
 var _ IUdfpsOverlayController = (*UdfpsOverlayControllerProxy)(nil)
 
+// ShowUdfpsOverlay calls showUdfpsOverlay on the remote Binder endpoint.
+//
+// Example: call ShowUdfpsOverlay on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	ctx context.Context,
 	requestId int64,
@@ -77,7 +80,10 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	return _err
 }
 
+// HideUdfpsOverlay calls hideUdfpsOverlay on the remote Binder endpoint.
+//
+// Example: call HideUdfpsOverlay on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	ctx context.Context,
 	sensorId int32,
@@ -146,7 +158,10 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	return _err
 }
 
+// OnAcquired calls onAcquired on the remote Binder endpoint.
+//
+// Example: call OnAcquired on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	ctx context.Context,
 	sensorId int32,
@@ -202,7 +223,10 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, "request", _cleanupErr)
 		}
@@ -231,7 +255,10 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, "reply", _cleanupErr)
 			}
@@ -240,6 +267,9 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	return _err
 }
 
+// OnEnrollmentProgress calls onEnrollmentProgress on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentProgress on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	ctx context.Context,
 	sensorId int32,
@@ -261,7 +291,10 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, "request", _cleanupErr)
 		}
@@ -290,7 +323,10 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, "reply", _cleanupErr)
 			}
@@ -299,6 +335,9 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	return _err
 }
 
+// OnEnrollmentHelp calls onEnrollmentHelp on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentHelp on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	ctx context.Context,
 	sensorId int32,
@@ -319,7 +358,10 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, "request", _cleanupErr)
 		}
@@ -345,7 +387,10 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, "reply", _cleanupErr)
 			}
@@ -354,6 +399,9 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	return _err
 }
 
+// SetDebugMessage calls setDebugMessage on the remote Binder endpoint.
+//
+// Example: call SetDebugMessage on the IUdfpsOverlayController service using the caller's context.
 func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	ctx context.Context,
 	sensorId int32,
@@ -375,7 +423,10 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, "request", _cleanupErr)
 		}
@@ -404,7 +455,10 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, "reply", _cleanupErr)
 			}

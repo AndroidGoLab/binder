@@ -86,6 +86,9 @@ func (p *SessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISessionCallback = (*SessionCallbackProxy)(nil)
 
+// OnChallengeGenerated calls onChallengeGenerated on the remote Binder endpoint.
+//
+// Example: call OnChallengeGenerated on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnChallengeGenerated(
 	ctx context.Context,
 	challenge int64,
@@ -106,7 +109,10 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 	return nil
 }
 
+// OnChallengeRevoked calls onChallengeRevoked on the remote Binder endpoint.
+//
+// Example: call OnChallengeRevoked on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnChallengeRevoked(
 	ctx context.Context,
 	challenge int64,
@@ -172,7 +184,10 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, "request", _cleanupErr)
 		}
@@ -198,7 +213,10 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, "reply", _cleanupErr)
 			}
@@ -218,6 +236,9 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 	return nil
 }
 
+// OnAcquired calls onAcquired on the remote Binder endpoint.
+//
+// Example: call OnAcquired on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnAcquired(
 	ctx context.Context,
 	info AcquiredInfo,
@@ -239,7 +260,10 @@ func (p *SessionCallbackProxy) OnAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAcquired, "request", _cleanupErr)
 		}
@@ -268,7 +292,10 @@ func (p *SessionCallbackProxy) OnAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAcquired, "reply", _cleanupErr)
 			}
@@ -288,6 +315,9 @@ func (p *SessionCallbackProxy) OnAcquired(
 	return nil
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnError(
 	ctx context.Context,
 	error_ Error,
@@ -309,7 +339,10 @@ func (p *SessionCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnError, "request", _cleanupErr)
 		}
@@ -338,7 +371,10 @@ func (p *SessionCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnError, "reply", _cleanupErr)
 			}
@@ -358,6 +394,9 @@ func (p *SessionCallbackProxy) OnError(
 	return nil
 }
 
+// OnEnrollmentProgress calls onEnrollmentProgress on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentProgress on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnEnrollmentProgress(
 	ctx context.Context,
 	enrollmentId int32,
@@ -379,7 +418,10 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, "request", _cleanupErr)
 		}
@@ -408,7 +450,10 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, "reply", _cleanupErr)
 			}
@@ -428,6 +473,9 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 	return nil
 }
 
+// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationSucceeded on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	enrollmentId int32,
@@ -449,7 +497,10 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, "reply", _cleanupErr)
 			}
@@ -504,6 +558,9 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	return nil
 }
 
+// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationFailed on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -523,7 +580,10 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFailed, "request", _cleanupErr)
 		}
@@ -546,7 +606,10 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFailed, "reply", _cleanupErr)
 			}
@@ -566,6 +629,9 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	return nil
 }
 
+// OnLockoutTimed calls onLockoutTimed on the remote Binder endpoint.
+//
+// Example: call OnLockoutTimed on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnLockoutTimed(
 	ctx context.Context,
 	durationMillis int64,
@@ -586,7 +652,10 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, "request", _cleanupErr)
 		}
@@ -612,7 +681,10 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, "reply", _cleanupErr)
 			}
@@ -632,6 +704,9 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 	return nil
 }
 
+// OnLockoutPermanent calls onLockoutPermanent on the remote Binder endpoint.
+//
+// Example: call OnLockoutPermanent on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnLockoutPermanent(
 	ctx context.Context,
 ) (_err error) {
@@ -651,7 +726,10 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutPermanent, "request", _cleanupErr)
 		}
@@ -674,7 +752,10 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutPermanent, "reply", _cleanupErr)
 			}
@@ -694,6 +775,9 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 	return nil
 }
 
+// OnLockoutCleared calls onLockoutCleared on the remote Binder endpoint.
+//
+// Example: call OnLockoutCleared on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnLockoutCleared(
 	ctx context.Context,
 ) (_err error) {
@@ -713,7 +797,10 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutCleared, "request", _cleanupErr)
 		}
@@ -736,7 +823,10 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutCleared, "reply", _cleanupErr)
 			}
@@ -756,6 +846,9 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 	return nil
 }
 
+// OnInteractionDetected calls onInteractionDetected on the remote Binder endpoint.
+//
+// Example: call OnInteractionDetected on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnInteractionDetected(
 	ctx context.Context,
 ) (_err error) {
@@ -775,7 +868,10 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnInteractionDetected, "request", _cleanupErr)
 		}
@@ -798,7 +894,10 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnInteractionDetected, "reply", _cleanupErr)
 			}
@@ -818,6 +917,9 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 	return nil
 }
 
+// OnEnrollmentsEnumerated calls onEnrollmentsEnumerated on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentsEnumerated on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	ctx context.Context,
 	enrollmentIds []int32,
@@ -838,7 +940,10 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, "request", _cleanupErr)
 		}
@@ -874,7 +979,10 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, "reply", _cleanupErr)
 			}
@@ -894,6 +1002,9 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	return nil
 }
 
+// OnEnrollmentsRemoved calls onEnrollmentsRemoved on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentsRemoved on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	ctx context.Context,
 	enrollmentIds []int32,
@@ -914,7 +1025,10 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, "request", _cleanupErr)
 		}
@@ -950,7 +1064,10 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, "reply", _cleanupErr)
 			}
@@ -970,6 +1087,9 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	return nil
 }
 
+// OnAuthenticatorIdRetrieved calls onAuthenticatorIdRetrieved on the remote Binder endpoint.
+//
+// Example: call OnAuthenticatorIdRetrieved on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	ctx context.Context,
 	authenticatorId int64,
@@ -990,7 +1110,10 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, "request", _cleanupErr)
 		}
@@ -1016,7 +1139,10 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, "reply", _cleanupErr)
 			}
@@ -1036,6 +1162,9 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	return nil
 }
 
+// OnAuthenticatorIdInvalidated calls onAuthenticatorIdInvalidated on the remote Binder endpoint.
+//
+// Example: call OnAuthenticatorIdInvalidated on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	ctx context.Context,
 	newAuthenticatorId int64,
@@ -1056,7 +1185,10 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, "request", _cleanupErr)
 		}
@@ -1082,7 +1214,10 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, "reply", _cleanupErr)
 			}
@@ -1102,6 +1237,9 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	return nil
 }
 
+// OnSessionClosed calls onSessionClosed on the remote Binder endpoint.
+//
+// Example: call OnSessionClosed on the ISessionCallback service using the caller's context.
 func (p *SessionCallbackProxy) OnSessionClosed(
 	ctx context.Context,
 ) (_err error) {
@@ -1121,7 +1259,10 @@ func (p *SessionCallbackProxy) OnSessionClosed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnSessionClosed, "request", _cleanupErr)
 		}
@@ -1144,7 +1285,10 @@ func (p *SessionCallbackProxy) OnSessionClosed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnSessionClosed, "reply", _cleanupErr)
 			}

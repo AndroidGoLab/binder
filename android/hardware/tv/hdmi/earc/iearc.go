@@ -52,6 +52,9 @@ func (p *EArcProxy) AsBinder() binder.IBinder {
 
 var _ IEArc = (*EArcProxy)(nil)
 
+// SetEArcEnabled calls setEArcEnabled on the remote Binder endpoint.
+//
+// Example: call SetEArcEnabled on the IEArc service using the caller's context.
 func (p *EArcProxy) SetEArcEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -72,7 +75,10 @@ func (p *EArcProxy) SetEArcEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *EArcProxy) SetEArcEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *EArcProxy) SetEArcEnabled(
 	return nil
 }
 
+// IsEArcEnabled calls isEArcEnabled on the remote Binder endpoint.
+//
+// Example: call IsEArcEnabled on the IEArc service using the caller's context.
 func (p *EArcProxy) IsEArcEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -137,7 +149,10 @@ func (p *EArcProxy) IsEArcEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *EArcProxy) IsEArcEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *EArcProxy) IsEArcEnabled(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IEArc service using the caller's context.
 func (p *EArcProxy) SetCallback(
 	ctx context.Context,
 	callback IEArcCallback,
@@ -204,7 +225,10 @@ func (p *EArcProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetCallback, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *EArcProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetCallback, "reply", _cleanupErr)
 			}
@@ -263,6 +290,9 @@ func (p *EArcProxy) SetCallback(
 	return nil
 }
 
+// GetState calls getState on the remote Binder endpoint.
+//
+// Example: call GetState on the IEArc service using the caller's context.
 func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
@@ -283,7 +313,10 @@ func (p *EArcProxy) GetState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetState, "request", _cleanupErr)
 		}
@@ -309,7 +342,10 @@ func (p *EArcProxy) GetState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetState, "reply", _cleanupErr)
 			}
@@ -335,6 +371,9 @@ func (p *EArcProxy) GetState(
 	return _result, nil
 }
 
+// GetLastReportedAudioCapabilities calls getLastReportedAudioCapabilities on the remote Binder endpoint.
+//
+// Example: call GetLastReportedAudioCapabilities on the IEArc service using the caller's context.
 func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,
@@ -355,7 +394,10 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, "request", _cleanupErr)
 		}
@@ -381,7 +423,10 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, "reply", _cleanupErr)
 			}

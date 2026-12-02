@@ -55,6 +55,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) AsBinder() binder.IBi
 
 var _ IDetectorSessionVisualQueryDetectionCallback = (*DetectorSessionVisualQueryDetectionCallbackProxy)(nil)
 
+// OnAttentionGained calls onAttentionGained on the remote Binder endpoint.
+//
+// Example: call OnAttentionGained on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult VisualQueryAttentionResult,
@@ -75,7 +78,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	return _err
 }
 
+// OnAttentionLost calls onAttentionLost on the remote Binder endpoint.
+//
+// Example: call OnAttentionLost on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,
@@ -136,7 +148,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, "reply", _cleanupErr)
 			}
@@ -171,6 +189,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	return _err
 }
 
+// OnQueryDetected calls onQueryDetected on the remote Binder endpoint.
+//
+// Example: call OnQueryDetected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
@@ -191,7 +212,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, "reply", _cleanupErr)
 			}
@@ -226,6 +253,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	return _err
 }
 
+// OnResultDetected calls onResultDetected on the remote Binder endpoint.
+//
+// Example: call OnResultDetected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
@@ -246,7 +276,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, "request", _cleanupErr)
 		}
@@ -278,7 +311,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, "reply", _cleanupErr)
 			}
@@ -287,6 +323,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	return _err
 }
 
+// OnQueryFinished calls onQueryFinished on the remote Binder endpoint.
+//
+// Example: call OnQueryFinished on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -306,7 +345,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, "request", _cleanupErr)
 		}
@@ -329,7 +371,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, "reply", _cleanupErr)
 			}
@@ -338,6 +383,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	return _err
 }
 
+// OnQueryRejected calls onQueryRejected on the remote Binder endpoint.
+//
+// Example: call OnQueryRejected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
 ) (_err error) {
@@ -357,7 +405,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, "request", _cleanupErr)
 		}
@@ -380,7 +431,10 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, "reply", _cleanupErr)
 			}

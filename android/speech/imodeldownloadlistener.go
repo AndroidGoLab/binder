@@ -49,6 +49,9 @@ func (p *ModelDownloadListenerProxy) AsBinder() binder.IBinder {
 
 var _ IModelDownloadListener = (*ModelDownloadListenerProxy)(nil)
 
+// OnProgress calls onProgress on the remote Binder endpoint.
+//
+// Example: call OnProgress on the IModelDownloadListener service using the caller's context.
 func (p *ModelDownloadListenerProxy) OnProgress(
 	ctx context.Context,
 	completedPercent int32,
@@ -69,7 +72,10 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, "reply", _cleanupErr)
 			}
@@ -104,6 +113,9 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 	return _err
 }
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IModelDownloadListener service using the caller's context.
 func (p *ModelDownloadListenerProxy) OnSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -123,7 +135,10 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, "request", _cleanupErr)
 		}
@@ -146,7 +161,10 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, "reply", _cleanupErr)
 			}
@@ -155,6 +173,9 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 	return _err
 }
 
+// OnScheduled calls onScheduled on the remote Binder endpoint.
+//
+// Example: call OnScheduled on the IModelDownloadListener service using the caller's context.
 func (p *ModelDownloadListenerProxy) OnScheduled(
 	ctx context.Context,
 ) (_err error) {
@@ -174,7 +195,10 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, "request", _cleanupErr)
 		}
@@ -197,7 +221,10 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, "reply", _cleanupErr)
 			}
@@ -206,6 +233,9 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IModelDownloadListener service using the caller's context.
 func (p *ModelDownloadListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -226,7 +256,10 @@ func (p *ModelDownloadListenerProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, "request", _cleanupErr)
 		}
@@ -252,7 +285,10 @@ func (p *ModelDownloadListenerProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *MidiDeviceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IMidiDeviceListener = (*MidiDeviceListenerProxy)(nil)
 
+// OnDeviceAdded calls onDeviceAdded on the remote Binder endpoint.
+//
+// Example: call OnDeviceAdded on the IMidiDeviceListener service using the caller's context.
 func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	ctx context.Context,
 	device MidiDeviceInfo,
@@ -66,7 +69,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	return _err
 }
 
+// OnDeviceRemoved calls onDeviceRemoved on the remote Binder endpoint.
+//
+// Example: call OnDeviceRemoved on the IMidiDeviceListener service using the caller's context.
 func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	ctx context.Context,
 	device MidiDeviceInfo,
@@ -127,7 +139,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, "reply", _cleanupErr)
 			}
@@ -168,6 +186,9 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	return _err
 }
 
+// OnDeviceStatusChanged calls onDeviceStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnDeviceStatusChanged on the IMidiDeviceListener service using the caller's context.
 func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 	ctx context.Context,
 	status MidiDeviceStatus,
@@ -188,7 +209,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, "request", _cleanupErr)
 		}
@@ -220,7 +244,10 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, "reply", _cleanupErr)
 			}

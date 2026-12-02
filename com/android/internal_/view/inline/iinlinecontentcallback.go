@@ -47,6 +47,9 @@ func (p *InlineContentCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineContentCallback = (*InlineContentCallbackProxy)(nil)
 
+// OnContent calls onContent on the remote Binder endpoint.
+//
+// Example: call OnContent on the IInlineContentCallback service using the caller's context.
 func (p *InlineContentCallbackProxy) OnContent(
 	ctx context.Context,
 	content view.SurfaceControlViewHostSurfacePackage,
@@ -69,7 +72,10 @@ func (p *InlineContentCallbackProxy) OnContent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnContent, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *InlineContentCallbackProxy) OnContent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnContent, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *InlineContentCallbackProxy) OnContent(
 	return _err
 }
 
+// OnClick calls onClick on the remote Binder endpoint.
+//
+// Example: call OnClick on the IInlineContentCallback service using the caller's context.
 func (p *InlineContentCallbackProxy) OnClick(
 	ctx context.Context,
 ) (_err error) {
@@ -135,7 +147,10 @@ func (p *InlineContentCallbackProxy) OnClick(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnClick, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *InlineContentCallbackProxy) OnClick(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnClick, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *InlineContentCallbackProxy) OnClick(
 	return _err
 }
 
+// OnLongClick calls onLongClick on the remote Binder endpoint.
+//
+// Example: call OnLongClick on the IInlineContentCallback service using the caller's context.
 func (p *InlineContentCallbackProxy) OnLongClick(
 	ctx context.Context,
 ) (_err error) {
@@ -186,7 +207,10 @@ func (p *InlineContentCallbackProxy) OnLongClick(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnLongClick, "request", _cleanupErr)
 		}
@@ -209,7 +233,10 @@ func (p *InlineContentCallbackProxy) OnLongClick(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnLongClick, "reply", _cleanupErr)
 			}

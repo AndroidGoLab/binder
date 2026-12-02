@@ -51,6 +51,9 @@ func (p *CellBroadcastServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICellBroadcastService = (*CellBroadcastServiceProxy)(nil)
 
+// HandleGsmCellBroadcastSms calls handleGsmCellBroadcastSms on the remote Binder endpoint.
+//
+// Example: call HandleGsmCellBroadcastSms on the ICellBroadcastService service using the caller's context.
 func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	ctx context.Context,
 	slotId int32,
@@ -72,7 +75,10 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	return _err
 }
 
+// HandleCdmaCellBroadcastSms calls handleCdmaCellBroadcastSms on the remote Binder endpoint.
+//
+// Example: call HandleCdmaCellBroadcastSms on the ICellBroadcastService service using the caller's context.
 func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	ctx context.Context,
 	slotId int32,
@@ -132,7 +144,10 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, "reply", _cleanupErr)
 			}
@@ -173,6 +191,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	return _err
 }
 
+// HandleCdmaScpMessage calls handleCdmaScpMessage on the remote Binder endpoint.
+//
+// Example: call HandleCdmaScpMessage on the ICellBroadcastService service using the caller's context.
 func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	ctx context.Context,
 	slotId int32,
@@ -195,7 +216,10 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	return _err
 }
 
+// GetCellBroadcastAreaInfo calls getCellBroadcastAreaInfo on the remote Binder endpoint.
+//
+// Example: call GetCellBroadcastAreaInfo on the ICellBroadcastService service using the caller's context.
 func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	ctx context.Context,
 	slotIndex int32,
@@ -285,7 +315,10 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, "request", _cleanupErr)
 		}
@@ -312,7 +345,10 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, "reply", _cleanupErr)
 			}

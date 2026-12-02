@@ -47,6 +47,9 @@ func (p *PdfRendererProxy) AsBinder() binder.IBinder {
 
 var _ IPdfRenderer = (*PdfRendererProxy)(nil)
 
+// OpenDocument calls openDocument on the remote Binder endpoint.
+//
+// Example: call OpenDocument on the IPdfRenderer service using the caller's context.
 func (p *PdfRendererProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
@@ -67,7 +70,10 @@ func (p *PdfRendererProxy) OpenDocument(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *PdfRendererProxy) OpenDocument(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *PdfRendererProxy) OpenDocument(
 	return _result, nil
 }
 
+// RenderPage calls renderPage on the remote Binder endpoint.
+//
+// Example: call RenderPage on the IPdfRenderer service using the caller's context.
 func (p *PdfRendererProxy) RenderPage(
 	ctx context.Context,
 	pageIndex int32,
@@ -142,7 +154,10 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *PdfRendererProxy) RenderPage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *PdfRendererProxy) RenderPage(
 	return _err
 }
 
+// CloseDocument calls closeDocument on the remote Binder endpoint.
+//
+// Example: call CloseDocument on the IPdfRenderer service using the caller's context.
 func (p *PdfRendererProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {
@@ -214,7 +235,10 @@ func (p *PdfRendererProxy) CloseDocument(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *PdfRendererProxy) CloseDocument(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, "reply", _cleanupErr)
 			}

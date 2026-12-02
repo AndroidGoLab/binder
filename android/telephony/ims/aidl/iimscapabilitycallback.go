@@ -46,6 +46,9 @@ func (p *ImsCapabilityCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsCapabilityCallback = (*ImsCapabilityCallbackProxy)(nil)
 
+// OnQueryCapabilityConfiguration calls onQueryCapabilityConfiguration on the remote Binder endpoint.
+//
+// Example: call OnQueryCapabilityConfiguration on the IImsCapabilityCallback service using the caller's context.
 func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	ctx context.Context,
 	capability int32,
@@ -68,7 +71,10 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	return _err
 }
 
+// OnChangeCapabilityConfigurationError calls onChangeCapabilityConfigurationError on the remote Binder endpoint.
+//
+// Example: call OnChangeCapabilityConfigurationError on the IImsCapabilityCallback service using the caller's context.
 func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	ctx context.Context,
 	capability int32,
@@ -131,7 +143,10 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, "reply", _cleanupErr)
 			}
@@ -172,6 +190,9 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	return _err
 }
 
+// OnCapabilitiesStatusChanged calls onCapabilitiesStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnCapabilitiesStatusChanged on the IImsCapabilityCallback service using the caller's context.
 func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 	ctx context.Context,
 	config int32,
@@ -192,7 +213,10 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, "request", _cleanupErr)
 		}
@@ -218,7 +242,10 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, "reply", _cleanupErr)
 			}

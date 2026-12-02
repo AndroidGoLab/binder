@@ -55,6 +55,9 @@ func (p *PowerStatsProxy) AsBinder() binder.IBinder {
 
 var _ IPowerStats = (*PowerStatsProxy)(nil)
 
+// GetPowerEntityInfo calls getPowerEntityInfo on the remote Binder endpoint.
+//
+// Example: call GetPowerEntityInfo on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) GetPowerEntityInfo(
 	ctx context.Context,
 ) (_result []PowerEntity, _err error) {
@@ -74,7 +77,10 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, "reply", _cleanupErr)
 			}
@@ -140,6 +149,9 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 	return _result, nil
 }
 
+// GetStateResidency calls getStateResidency on the remote Binder endpoint.
+//
+// Example: call GetStateResidency on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) GetStateResidency(
 	ctx context.Context,
 	powerEntityIds []int32,
@@ -160,7 +172,10 @@ func (p *PowerStatsProxy) GetStateResidency(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, "request", _cleanupErr)
 		}
@@ -196,7 +211,10 @@ func (p *PowerStatsProxy) GetStateResidency(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, "reply", _cleanupErr)
 			}
@@ -239,6 +257,9 @@ func (p *PowerStatsProxy) GetStateResidency(
 	return _result, nil
 }
 
+// GetEnergyConsumerInfo calls getEnergyConsumerInfo on the remote Binder endpoint.
+//
+// Example: call GetEnergyConsumerInfo on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	ctx context.Context,
 ) (_result []EnergyConsumer, _err error) {
@@ -258,7 +279,10 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, "request", _cleanupErr)
 		}
@@ -281,7 +305,10 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, "reply", _cleanupErr)
 			}
@@ -324,6 +351,9 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	return _result, nil
 }
 
+// GetEnergyConsumed calls getEnergyConsumed on the remote Binder endpoint.
+//
+// Example: call GetEnergyConsumed on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) GetEnergyConsumed(
 	ctx context.Context,
 	energyConsumerIds []int32,
@@ -344,7 +374,10 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, "request", _cleanupErr)
 		}
@@ -380,7 +413,10 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, "reply", _cleanupErr)
 			}
@@ -423,6 +459,9 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	return _result, nil
 }
 
+// GetEnergyMeterInfo calls getEnergyMeterInfo on the remote Binder endpoint.
+//
+// Example: call GetEnergyMeterInfo on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	ctx context.Context,
 ) (_result []Channel, _err error) {
@@ -442,7 +481,10 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, "request", _cleanupErr)
 		}
@@ -465,7 +507,10 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, "reply", _cleanupErr)
 			}
@@ -508,6 +553,9 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	return _result, nil
 }
 
+// ReadEnergyMeter calls readEnergyMeter on the remote Binder endpoint.
+//
+// Example: call ReadEnergyMeter on the IPowerStats service using the caller's context.
 func (p *PowerStatsProxy) ReadEnergyMeter(
 	ctx context.Context,
 	channelIds []int32,
@@ -528,7 +576,10 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, "request", _cleanupErr)
 		}
@@ -564,7 +615,10 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, "reply", _cleanupErr)
 			}

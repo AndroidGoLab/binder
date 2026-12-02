@@ -51,6 +51,9 @@ func (p *SendMgmtFrameEventProxy) AsBinder() binder.IBinder {
 
 var _ ISendMgmtFrameEvent = (*SendMgmtFrameEventProxy)(nil)
 
+// OnAck calls OnAck on the remote Binder endpoint.
+//
+// Example: call OnAck on the ISendMgmtFrameEvent service using the caller's context.
 func (p *SendMgmtFrameEventProxy) OnAck(
 	ctx context.Context,
 	elapsedTimeMs int32,
@@ -71,7 +74,10 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnAck, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnAck, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 	return _err
 }
 
+// OnFailure calls OnFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the ISendMgmtFrameEvent service using the caller's context.
 func (p *SendMgmtFrameEventProxy) OnFailure(
 	ctx context.Context,
 	reason int32,
@@ -126,7 +138,10 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnFailure, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnFailure, "reply", _cleanupErr)
 			}

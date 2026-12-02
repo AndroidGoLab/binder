@@ -55,6 +55,9 @@ func (p *BiometricSysuiReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricSysuiReceiver = (*BiometricSysuiReceiverProxy)(nil)
 
+// OnDialogDismissed calls onDialogDismissed on the remote Binder endpoint.
+//
+// Example: call OnDialogDismissed on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	ctx context.Context,
 	reason int32,
@@ -76,7 +79,10 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDialogDismissed, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDialogDismissed, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	return _err
 }
 
+// OnTryAgainPressed calls onTryAgainPressed on the remote Binder endpoint.
+//
+// Example: call OnTryAgainPressed on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -133,7 +145,10 @@ func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnTryAgainPressed, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnTryAgainPressed, "reply", _cleanupErr)
 			}
@@ -165,6 +183,9 @@ func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	return _err
 }
 
+// OnDeviceCredentialPressed calls onDeviceCredentialPressed on the remote Binder endpoint.
+//
+// Example: call OnDeviceCredentialPressed on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -184,7 +205,10 @@ func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDeviceCredentialPressed, "request", _cleanupErr)
 		}
@@ -207,7 +231,10 @@ func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDeviceCredentialPressed, "reply", _cleanupErr)
 			}
@@ -216,6 +243,9 @@ func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	return _err
 }
 
+// OnSystemEvent calls onSystemEvent on the remote Binder endpoint.
+//
+// Example: call OnSystemEvent on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 	ctx context.Context,
 	event int32,
@@ -236,7 +266,10 @@ func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnSystemEvent, "request", _cleanupErr)
 		}
@@ -262,7 +295,10 @@ func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnSystemEvent, "reply", _cleanupErr)
 			}
@@ -271,6 +307,9 @@ func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 	return _err
 }
 
+// OnDialogAnimatedIn calls onDialogAnimatedIn on the remote Binder endpoint.
+//
+// Example: call OnDialogAnimatedIn on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 	ctx context.Context,
 	startFingerprintNow bool,
@@ -291,7 +330,10 @@ func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDialogAnimatedIn, "request", _cleanupErr)
 		}
@@ -317,7 +359,10 @@ func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnDialogAnimatedIn, "reply", _cleanupErr)
 			}
@@ -326,6 +371,9 @@ func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 	return _err
 }
 
+// OnStartFingerprintNow calls onStartFingerprintNow on the remote Binder endpoint.
+//
+// Example: call OnStartFingerprintNow on the IBiometricSysuiReceiver service using the caller's context.
 func (p *BiometricSysuiReceiverProxy) OnStartFingerprintNow(
 	ctx context.Context,
 ) (_err error) {
@@ -345,7 +393,10 @@ func (p *BiometricSysuiReceiverProxy) OnStartFingerprintNow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnStartFingerprintNow, "request", _cleanupErr)
 		}
@@ -368,7 +419,10 @@ func (p *BiometricSysuiReceiverProxy) OnStartFingerprintNow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricSysuiReceiver+"."+MethodIBiometricSysuiReceiverOnStartFingerprintNow, "reply", _cleanupErr)
 			}

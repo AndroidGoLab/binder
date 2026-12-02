@@ -46,6 +46,9 @@ func (p *CountryDetectorProxy) AsBinder() binder.IBinder {
 
 var _ ICountryDetector = (*CountryDetectorProxy)(nil)
 
+// DetectCountry calls detectCountry on the remote Binder endpoint.
+//
+// Example: call DetectCountry on the ICountryDetector service using the caller's context.
 func (p *CountryDetectorProxy) DetectCountry(
 	ctx context.Context,
 ) (_result Country, _err error) {
@@ -65,7 +68,10 @@ func (p *CountryDetectorProxy) DetectCountry(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorDetectCountry, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *CountryDetectorProxy) DetectCountry(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorDetectCountry, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *CountryDetectorProxy) DetectCountry(
 	return _result, nil
 }
 
+// AddCountryListener calls addCountryListener on the remote Binder endpoint.
+//
+// Example: call AddCountryListener on the ICountryDetector service using the caller's context.
 func (p *CountryDetectorProxy) AddCountryListener(
 	ctx context.Context,
 	listener ICountryListener,
@@ -137,7 +149,10 @@ func (p *CountryDetectorProxy) AddCountryListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorAddCountryListener, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *CountryDetectorProxy) AddCountryListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorAddCountryListener, "reply", _cleanupErr)
 			}
@@ -196,6 +214,9 @@ func (p *CountryDetectorProxy) AddCountryListener(
 	return nil
 }
 
+// RemoveCountryListener calls removeCountryListener on the remote Binder endpoint.
+//
+// Example: call RemoveCountryListener on the ICountryDetector service using the caller's context.
 func (p *CountryDetectorProxy) RemoveCountryListener(
 	ctx context.Context,
 	listener ICountryListener,
@@ -215,7 +236,10 @@ func (p *CountryDetectorProxy) RemoveCountryListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorRemoveCountryListener, "request", _cleanupErr)
 		}
@@ -246,7 +270,10 @@ func (p *CountryDetectorProxy) RemoveCountryListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICountryDetector+"."+MethodICountryDetectorRemoveCountryListener, "reply", _cleanupErr)
 			}

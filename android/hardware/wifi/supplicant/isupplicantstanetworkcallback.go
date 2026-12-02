@@ -55,6 +55,9 @@ func (p *SupplicantStaNetworkCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantStaNetworkCallback = (*SupplicantStaNetworkCallbackProxy)(nil)
 
+// OnNetworkEapIdentityRequest calls onNetworkEapIdentityRequest on the remote Binder endpoint.
+//
+// Example: call OnNetworkEapIdentityRequest on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	return _err
 }
 
+// OnNetworkEapSimGsmAuthRequest calls onNetworkEapSimGsmAuthRequest on the remote Binder endpoint.
+//
+// Example: call OnNetworkEapSimGsmAuthRequest on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimGsmAuthParams,
@@ -126,7 +138,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	return _err
 }
 
+// OnNetworkEapSimUmtsAuthRequest calls onNetworkEapSimUmtsAuthRequest on the remote Binder endpoint.
+//
+// Example: call OnNetworkEapSimUmtsAuthRequest on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimUmtsAuthParams,
@@ -187,7 +208,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, "request", _cleanupErr)
 		}
@@ -219,7 +243,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, "reply", _cleanupErr)
 			}
@@ -228,6 +255,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	return _err
 }
 
+// OnTransitionDisable calls onTransitionDisable on the remote Binder endpoint.
+//
+// Example: call OnTransitionDisable on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	ctx context.Context,
 	ind TransitionDisableIndication,
@@ -248,7 +278,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnTransitionDisable, "request", _cleanupErr)
 		}
@@ -274,7 +307,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnTransitionDisable, "reply", _cleanupErr)
 			}
@@ -283,6 +319,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	return _err
 }
 
+// OnServerCertificateAvailable calls onServerCertificateAvailable on the remote Binder endpoint.
+//
+// Example: call OnServerCertificateAvailable on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	ctx context.Context,
 	depth int32,
@@ -306,7 +345,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, "request", _cleanupErr)
 		}
@@ -365,7 +407,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, "reply", _cleanupErr)
 			}
@@ -374,6 +419,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	return _err
 }
 
+// OnPermanentIdReqDenied calls onPermanentIdReqDenied on the remote Binder endpoint.
+//
+// Example: call OnPermanentIdReqDenied on the ISupplicantStaNetworkCallback service using the caller's context.
 func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 	ctx context.Context,
 ) (_err error) {
@@ -393,7 +441,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, "request", _cleanupErr)
 		}
@@ -416,7 +467,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, "reply", _cleanupErr)
 			}

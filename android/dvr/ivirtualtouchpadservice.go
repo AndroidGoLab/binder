@@ -56,6 +56,9 @@ func (p *VirtualTouchpadServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualTouchpadService = (*VirtualTouchpadServiceProxy)(nil)
 
+// Attach calls attach on the remote Binder endpoint.
+//
+// Example: call Attach on the IVirtualTouchpadService service using the caller's context.
 func (p *VirtualTouchpadServiceProxy) Attach(
 	ctx context.Context,
 ) (_err error) {
@@ -75,7 +78,10 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	return nil
 }
 
+// Detach calls detach on the remote Binder endpoint.
+//
+// Example: call Detach on the IVirtualTouchpadService service using the caller's context.
 func (p *VirtualTouchpadServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -137,7 +149,10 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	return nil
 }
 
+// Touch calls touch on the remote Binder endpoint.
+//
+// Example: call Touch on the IVirtualTouchpadService service using the caller's context.
 func (p *VirtualTouchpadServiceProxy) Touch(
 	ctx context.Context,
 	touchpad int32,
@@ -203,7 +224,10 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, "reply", _cleanupErr)
 			}
@@ -258,6 +285,9 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	return nil
 }
 
+// ButtonState calls buttonState on the remote Binder endpoint.
+//
+// Example: call ButtonState on the IVirtualTouchpadService service using the caller's context.
 func (p *VirtualTouchpadServiceProxy) ButtonState(
 	ctx context.Context,
 	touchpad int32,
@@ -279,7 +309,10 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, "reply", _cleanupErr)
 			}
@@ -328,6 +364,9 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	return nil
 }
 
+// Scroll calls scroll on the remote Binder endpoint.
+//
+// Example: call Scroll on the IVirtualTouchpadService service using the caller's context.
 func (p *VirtualTouchpadServiceProxy) Scroll(
 	ctx context.Context,
 	touchpad int32,
@@ -350,7 +389,10 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, "request", _cleanupErr)
 		}
@@ -382,7 +424,10 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, "reply", _cleanupErr)
 			}

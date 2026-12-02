@@ -55,6 +55,9 @@ func (p *MediaHTTPConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IMediaHTTPConnection = (*MediaHTTPConnectionProxy)(nil)
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) Connect(
 	ctx context.Context,
 	uri string,
@@ -75,7 +78,10 @@ func (p *MediaHTTPConnectionProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	return _result, nil
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -158,7 +170,10 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 	return nil
 }
 
+// ReadAt calls readAt on the remote Binder endpoint.
+//
+// Example: call ReadAt on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) ReadAt(
 	ctx context.Context,
 	offset int64,
@@ -222,7 +243,10 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	return _result, nil
 }
 
+// GetSize calls getSize on the remote Binder endpoint.
+//
+// Example: call GetSize on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -295,7 +325,10 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, "request", _cleanupErr)
 		}
@@ -318,7 +351,10 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 	return _result, nil
 }
 
+// GetMIMEType calls getMIMEType on the remote Binder endpoint.
+//
+// Example: call GetMIMEType on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -362,7 +401,10 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, "request", _cleanupErr)
 		}
@@ -385,7 +427,10 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, "reply", _cleanupErr)
 			}
@@ -410,6 +455,9 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	return _result, nil
 }
 
+// GetUri calls getUri on the remote Binder endpoint.
+//
+// Example: call GetUri on the IMediaHTTPConnection service using the caller's context.
 func (p *MediaHTTPConnectionProxy) GetUri(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -429,7 +477,10 @@ func (p *MediaHTTPConnectionProxy) GetUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, "request", _cleanupErr)
 		}
@@ -452,7 +503,10 @@ func (p *MediaHTTPConnectionProxy) GetUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, "reply", _cleanupErr)
 			}

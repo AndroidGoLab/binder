@@ -47,6 +47,9 @@ func (p *SipDelegateMessageCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISipDelegateMessageCallback = (*SipDelegateMessageCallbackProxy)(nil)
 
+// OnMessageReceived calls onMessageReceived on the remote Binder endpoint.
+//
+// Example: call OnMessageReceived on the ISipDelegateMessageCallback service using the caller's context.
 func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	ctx context.Context,
 	message ims.SipMessage,
@@ -67,7 +70,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageReceived, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageReceived, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	return _err
 }
 
+// OnMessageSent calls onMessageSent on the remote Binder endpoint.
+//
+// Example: call OnMessageSent on the ISipDelegateMessageCallback service using the caller's context.
 func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	ctx context.Context,
 	viaTransactionId string,
@@ -128,7 +140,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSent, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSent, "reply", _cleanupErr)
 			}
@@ -163,6 +181,9 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	return _err
 }
 
+// OnMessageSendFailure calls onMessageSendFailure on the remote Binder endpoint.
+//
+// Example: call OnMessageSendFailure on the ISipDelegateMessageCallback service using the caller's context.
 func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 	ctx context.Context,
 	viaTransactionId string,
@@ -184,7 +205,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSendFailure, "request", _cleanupErr)
 		}
@@ -213,7 +237,10 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSendFailure, "reply", _cleanupErr)
 			}

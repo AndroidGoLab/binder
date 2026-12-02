@@ -44,6 +44,9 @@ func (p *ResumeOnRebootServiceProxy) AsBinder() binder.IBinder {
 
 var _ IResumeOnRebootService = (*ResumeOnRebootServiceProxy)(nil)
 
+// WrapSecret calls wrapSecret on the remote Binder endpoint.
+//
+// Example: call WrapSecret on the IResumeOnRebootService service using the caller's context.
 func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	ctx context.Context,
 	unwrappedBlob []byte,
@@ -65,7 +68,10 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	return _err
 }
 
+// Unwrap calls unwrap on the remote Binder endpoint.
+//
+// Example: call Unwrap on the IResumeOnRebootService service using the caller's context.
 func (p *ResumeOnRebootServiceProxy) Unwrap(
 	ctx context.Context,
 	wrappedBlob []byte,
@@ -133,7 +145,10 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, "reply", _cleanupErr)
 			}

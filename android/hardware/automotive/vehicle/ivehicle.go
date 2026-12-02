@@ -63,6 +63,9 @@ func (p *VehicleProxy) AsBinder() binder.IBinder {
 
 var _ IVehicle = (*VehicleProxy)(nil)
 
+// GetAllPropConfigs calls getAllPropConfigs on the remote Binder endpoint.
+//
+// Example: call GetAllPropConfigs on the IVehicle service using the caller's context.
 func (p *VehicleProxy) GetAllPropConfigs(
 	ctx context.Context,
 ) (_result VehiclePropConfigs, _err error) {
@@ -82,7 +85,10 @@ func (p *VehicleProxy) GetAllPropConfigs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *VehicleProxy) GetAllPropConfigs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *VehicleProxy) GetAllPropConfigs(
 	return _result, nil
 }
 
+// GetPropConfigs calls getPropConfigs on the remote Binder endpoint.
+//
+// Example: call GetPropConfigs on the IVehicle service using the caller's context.
 func (p *VehicleProxy) GetPropConfigs(
 	ctx context.Context,
 	props []int32,
@@ -155,7 +167,10 @@ func (p *VehicleProxy) GetPropConfigs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *VehicleProxy) GetPropConfigs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, "reply", _cleanupErr)
 			}
@@ -221,6 +239,9 @@ func (p *VehicleProxy) GetPropConfigs(
 	return _result, nil
 }
 
+// GetValues calls getValues on the remote Binder endpoint.
+//
+// Example: call GetValues on the IVehicle service using the caller's context.
 func (p *VehicleProxy) GetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -241,7 +262,10 @@ func (p *VehicleProxy) GetValues(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetValues, "request", _cleanupErr)
 		}
@@ -281,7 +305,10 @@ func (p *VehicleProxy) GetValues(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetValues, "reply", _cleanupErr)
 			}
@@ -309,6 +336,9 @@ func (p *VehicleProxy) GetValues(
 	return nil
 }
 
+// SetValues calls setValues on the remote Binder endpoint.
+//
+// Example: call SetValues on the IVehicle service using the caller's context.
 func (p *VehicleProxy) SetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -329,7 +359,10 @@ func (p *VehicleProxy) SetValues(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSetValues, "request", _cleanupErr)
 		}
@@ -369,7 +402,10 @@ func (p *VehicleProxy) SetValues(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSetValues, "reply", _cleanupErr)
 			}
@@ -397,6 +433,9 @@ func (p *VehicleProxy) SetValues(
 	return nil
 }
 
+// Subscribe calls subscribe on the remote Binder endpoint.
+//
+// Example: call Subscribe on the IVehicle service using the caller's context.
 func (p *VehicleProxy) Subscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -418,7 +457,10 @@ func (p *VehicleProxy) Subscribe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSubscribe, "request", _cleanupErr)
 		}
@@ -471,7 +513,10 @@ func (p *VehicleProxy) Subscribe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSubscribe, "reply", _cleanupErr)
 			}
@@ -499,6 +544,9 @@ func (p *VehicleProxy) Subscribe(
 	return nil
 }
 
+// Unsubscribe calls unsubscribe on the remote Binder endpoint.
+//
+// Example: call Unsubscribe on the IVehicle service using the caller's context.
 func (p *VehicleProxy) Unsubscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -519,7 +567,10 @@ func (p *VehicleProxy) Unsubscribe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, "request", _cleanupErr)
 		}
@@ -563,7 +614,10 @@ func (p *VehicleProxy) Unsubscribe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, "reply", _cleanupErr)
 			}
@@ -591,6 +645,9 @@ func (p *VehicleProxy) Unsubscribe(
 	return nil
 }
 
+// ReturnSharedMemory calls returnSharedMemory on the remote Binder endpoint.
+//
+// Example: call ReturnSharedMemory on the IVehicle service using the caller's context.
 func (p *VehicleProxy) ReturnSharedMemory(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -611,7 +668,10 @@ func (p *VehicleProxy) ReturnSharedMemory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, "request", _cleanupErr)
 		}
@@ -645,7 +705,10 @@ func (p *VehicleProxy) ReturnSharedMemory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, "reply", _cleanupErr)
 			}

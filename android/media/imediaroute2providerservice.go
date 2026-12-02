@@ -65,6 +65,9 @@ func (p *MediaRoute2ProviderServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaRoute2ProviderService = (*MediaRoute2ProviderServiceProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	ctx context.Context,
 	callback IMediaRoute2ProviderServiceCallback,
@@ -84,7 +87,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetCallback, "request", _cleanupErr)
 		}
@@ -115,7 +121,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetCallback, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	return _err
 }
 
+// UpdateDiscoveryPreference calls updateDiscoveryPreference on the remote Binder endpoint.
+//
+// Example: call UpdateDiscoveryPreference on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 	ctx context.Context,
 	discoveryPreference RouteDiscoveryPreference,
@@ -144,7 +156,10 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceUpdateDiscoveryPreference, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceUpdateDiscoveryPreference, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 	return _err
 }
 
+// SetRouteVolume calls setRouteVolume on the remote Binder endpoint.
+//
+// Example: call SetRouteVolume on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) SetRouteVolume(
 	ctx context.Context,
 	requestId int64,
@@ -207,7 +228,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetRouteVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetRouteVolume, "request", _cleanupErr)
 		}
@@ -239,7 +263,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetRouteVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetRouteVolume, "reply", _cleanupErr)
 			}
@@ -248,6 +275,9 @@ func (p *MediaRoute2ProviderServiceProxy) SetRouteVolume(
 	return _err
 }
 
+// RequestCreateSession calls requestCreateSession on the remote Binder endpoint.
+//
+// Example: call RequestCreateSession on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 	ctx context.Context,
 	requestId int64,
@@ -270,7 +300,10 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceRequestCreateSession, "request", _cleanupErr)
 		}
@@ -320,7 +353,10 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceRequestCreateSession, "reply", _cleanupErr)
 			}
@@ -329,6 +365,9 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 	return _err
 }
 
+// SelectRoute calls selectRoute on the remote Binder endpoint.
+//
+// Example: call SelectRoute on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) SelectRoute(
 	ctx context.Context,
 	requestId int64,
@@ -351,7 +390,10 @@ func (p *MediaRoute2ProviderServiceProxy) SelectRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSelectRoute, "request", _cleanupErr)
 		}
@@ -383,7 +425,10 @@ func (p *MediaRoute2ProviderServiceProxy) SelectRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSelectRoute, "reply", _cleanupErr)
 			}
@@ -392,6 +437,9 @@ func (p *MediaRoute2ProviderServiceProxy) SelectRoute(
 	return _err
 }
 
+// DeselectRoute calls deselectRoute on the remote Binder endpoint.
+//
+// Example: call DeselectRoute on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) DeselectRoute(
 	ctx context.Context,
 	requestId int64,
@@ -414,7 +462,10 @@ func (p *MediaRoute2ProviderServiceProxy) DeselectRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceDeselectRoute, "request", _cleanupErr)
 		}
@@ -446,7 +497,10 @@ func (p *MediaRoute2ProviderServiceProxy) DeselectRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceDeselectRoute, "reply", _cleanupErr)
 			}
@@ -455,6 +509,9 @@ func (p *MediaRoute2ProviderServiceProxy) DeselectRoute(
 	return _err
 }
 
+// TransferToRoute calls transferToRoute on the remote Binder endpoint.
+//
+// Example: call TransferToRoute on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) TransferToRoute(
 	ctx context.Context,
 	requestId int64,
@@ -477,7 +534,10 @@ func (p *MediaRoute2ProviderServiceProxy) TransferToRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceTransferToRoute, "request", _cleanupErr)
 		}
@@ -509,7 +569,10 @@ func (p *MediaRoute2ProviderServiceProxy) TransferToRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceTransferToRoute, "reply", _cleanupErr)
 			}
@@ -518,6 +581,9 @@ func (p *MediaRoute2ProviderServiceProxy) TransferToRoute(
 	return _err
 }
 
+// SetSessionVolume calls setSessionVolume on the remote Binder endpoint.
+//
+// Example: call SetSessionVolume on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) SetSessionVolume(
 	ctx context.Context,
 	requestId int64,
@@ -540,7 +606,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetSessionVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetSessionVolume, "request", _cleanupErr)
 		}
@@ -572,7 +641,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetSessionVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetSessionVolume, "reply", _cleanupErr)
 			}
@@ -581,6 +653,9 @@ func (p *MediaRoute2ProviderServiceProxy) SetSessionVolume(
 	return _err
 }
 
+// ReleaseSession calls releaseSession on the remote Binder endpoint.
+//
+// Example: call ReleaseSession on the IMediaRoute2ProviderService service using the caller's context.
 func (p *MediaRoute2ProviderServiceProxy) ReleaseSession(
 	ctx context.Context,
 	requestId int64,
@@ -602,7 +677,10 @@ func (p *MediaRoute2ProviderServiceProxy) ReleaseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceReleaseSession, "request", _cleanupErr)
 		}
@@ -631,7 +709,10 @@ func (p *MediaRoute2ProviderServiceProxy) ReleaseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceReleaseSession, "reply", _cleanupErr)
 			}

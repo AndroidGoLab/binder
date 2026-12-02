@@ -43,6 +43,9 @@ func (p *GnssMeasurementsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssMeasurementsListener = (*GnssMeasurementsListenerProxy)(nil)
 
+// OnGnssMeasurementsReceived calls onGnssMeasurementsReceived on the remote Binder endpoint.
+//
+// Example: call OnGnssMeasurementsReceived on the IGnssMeasurementsListener service using the caller's context.
 func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 	ctx context.Context,
 	event GnssMeasurementsEvent,
@@ -63,7 +66,10 @@ func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementsListener+"."+MethodIGnssMeasurementsListenerOnGnssMeasurementsReceived, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementsListener+"."+MethodIGnssMeasurementsListenerOnGnssMeasurementsReceived, "reply", _cleanupErr)
 			}
@@ -104,6 +113,9 @@ func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 	return _err
 }
 
+// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnStatusChanged on the IGnssMeasurementsListener service using the caller's context.
 func (p *GnssMeasurementsListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -124,7 +136,10 @@ func (p *GnssMeasurementsListenerProxy) OnStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementsListener+"."+MethodIGnssMeasurementsListenerOnStatusChanged, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *GnssMeasurementsListenerProxy) OnStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementsListener+"."+MethodIGnssMeasurementsListenerOnStatusChanged, "reply", _cleanupErr)
 			}

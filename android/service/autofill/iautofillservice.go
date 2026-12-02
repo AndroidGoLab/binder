@@ -57,6 +57,9 @@ func (p *AutoFillServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAutoFillService = (*AutoFillServiceProxy)(nil)
 
+// OnConnectedStateChanged calls onConnectedStateChanged on the remote Binder endpoint.
+//
+// Example: call OnConnectedStateChanged on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected bool,
@@ -77,7 +80,10 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	return _err
 }
 
+// OnFillRequest calls onFillRequest on the remote Binder endpoint.
+//
+// Example: call OnFillRequest on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnFillRequest(
 	ctx context.Context,
 	request FillRequest,
@@ -132,7 +144,10 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	return _err
 }
 
+// OnFillCredentialRequest calls onFillCredentialRequest on the remote Binder endpoint.
+//
+// Example: call OnFillCredentialRequest on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	ctx context.Context,
 	request FillRequest,
@@ -202,7 +223,10 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, "request", _cleanupErr)
 		}
@@ -249,7 +273,10 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, "reply", _cleanupErr)
 			}
@@ -258,6 +285,9 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	return _err
 }
 
+// OnSaveRequest calls onSaveRequest on the remote Binder endpoint.
+//
+// Example: call OnSaveRequest on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnSaveRequest(
 	ctx context.Context,
 	request SaveRequest,
@@ -278,7 +308,10 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, "request", _cleanupErr)
 		}
@@ -318,7 +351,10 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, "reply", _cleanupErr)
 			}
@@ -327,6 +363,9 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	return _err
 }
 
+// OnSavedPasswordCountRequest calls onSavedPasswordCountRequest on the remote Binder endpoint.
+//
+// Example: call OnSavedPasswordCountRequest on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -346,7 +385,10 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, "request", _cleanupErr)
 		}
@@ -377,7 +419,10 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, "reply", _cleanupErr)
 			}
@@ -386,6 +431,9 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	return _err
 }
 
+// OnConvertCredentialRequest calls onConvertCredentialRequest on the remote Binder endpoint.
+//
+// Example: call OnConvertCredentialRequest on the IAutoFillService service using the caller's context.
 func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	ctx context.Context,
 	convertCredentialRequest ConvertCredentialRequest,
@@ -406,7 +454,10 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, "request", _cleanupErr)
 		}
@@ -446,7 +497,10 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, "reply", _cleanupErr)
 			}

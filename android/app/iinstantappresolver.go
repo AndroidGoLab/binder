@@ -45,6 +45,9 @@ func (p *InstantAppResolverProxy) AsBinder() binder.IBinder {
 
 var _ IInstantAppResolver = (*InstantAppResolverProxy)(nil)
 
+// GetInstantAppResolveInfoList calls getInstantAppResolveInfoList on the remote Binder endpoint.
+//
+// Example: call GetInstantAppResolveInfoList on the IInstantAppResolver service using the caller's context.
 func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	ctx context.Context,
 	request types.InstantAppRequestInfo,
@@ -66,7 +69,10 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	return _err
 }
 
+// GetInstantAppIntentFilterList calls getInstantAppIntentFilterList on the remote Binder endpoint.
+//
+// Example: call GetInstantAppIntentFilterList on the IInstantAppResolver service using the caller's context.
 func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 	ctx context.Context,
 	request types.InstantAppRequestInfo,
@@ -138,7 +150,10 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, "request", _cleanupErr)
 		}
@@ -178,7 +193,10 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, "reply", _cleanupErr)
 			}

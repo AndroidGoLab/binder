@@ -133,6 +133,9 @@ func (p *PermissionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionManager = (*PermissionManagerProxy)(nil)
 
+// GetAllPermissionGroups calls getAllPermissionGroups on the remote Binder endpoint.
+//
+// Example: call GetAllPermissionGroups on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	ctx context.Context,
 	flags int32,
@@ -153,7 +156,10 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, "request", _cleanupErr)
 		}
@@ -179,7 +185,10 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, "reply", _cleanupErr)
 			}
@@ -209,6 +218,9 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	return _result, nil
 }
 
+// GetPermissionGroupInfo calls getPermissionGroupInfo on the remote Binder endpoint.
+//
+// Example: call GetPermissionGroupInfo on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	ctx context.Context,
 	groupName string,
@@ -229,7 +241,10 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, "request", _cleanupErr)
 		}
@@ -259,7 +274,10 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, "reply", _cleanupErr)
 			}
@@ -297,6 +315,9 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	return _result, nil
 }
 
+// GetPermissionInfo calls getPermissionInfo on the remote Binder endpoint.
+//
+// Example: call GetPermissionInfo on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetPermissionInfo(
 	ctx context.Context,
 	permissionName string,
@@ -318,7 +339,10 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, "request", _cleanupErr)
 		}
@@ -351,7 +375,10 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, "reply", _cleanupErr)
 			}
@@ -389,6 +416,9 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	return _result, nil
 }
 
+// QueryPermissionsByGroup calls queryPermissionsByGroup on the remote Binder endpoint.
+//
+// Example: call QueryPermissionsByGroup on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	ctx context.Context,
 	groupName string,
@@ -410,7 +440,10 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, "request", _cleanupErr)
 		}
@@ -439,7 +472,10 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, "reply", _cleanupErr)
 			}
@@ -469,6 +505,9 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	return _result, nil
 }
 
+// AddPermission calls addPermission on the remote Binder endpoint.
+//
+// Example: call AddPermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) AddPermission(
 	ctx context.Context,
 	permissionInfo pm.PermissionInfo,
@@ -489,7 +528,10 @@ func (p *PermissionManagerProxy) AddPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, "request", _cleanupErr)
 		}
@@ -525,7 +567,10 @@ func (p *PermissionManagerProxy) AddPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, "reply", _cleanupErr)
 			}
@@ -558,6 +603,9 @@ func (p *PermissionManagerProxy) AddPermission(
 	return _result, nil
 }
 
+// RemovePermission calls removePermission on the remote Binder endpoint.
+//
+// Example: call RemovePermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RemovePermission(
 	ctx context.Context,
 	permissionName string,
@@ -578,7 +626,10 @@ func (p *PermissionManagerProxy) RemovePermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, "request", _cleanupErr)
 		}
@@ -604,7 +655,10 @@ func (p *PermissionManagerProxy) RemovePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, "reply", _cleanupErr)
 			}
@@ -624,6 +678,9 @@ func (p *PermissionManagerProxy) RemovePermission(
 	return nil
 }
 
+// GetPermissionFlags calls getPermissionFlags on the remote Binder endpoint.
+//
+// Example: call GetPermissionFlags on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetPermissionFlags(
 	ctx context.Context,
 	packageName string,
@@ -647,7 +704,10 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, "request", _cleanupErr)
 		}
@@ -682,7 +742,10 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, "reply", _cleanupErr)
 			}
@@ -707,6 +770,9 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	return _result, nil
 }
 
+// UpdatePermissionFlags calls updatePermissionFlags on the remote Binder endpoint.
+//
+// Example: call UpdatePermissionFlags on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	ctx context.Context,
 	packageName string,
@@ -733,7 +799,10 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, "request", _cleanupErr)
 		}
@@ -777,7 +846,10 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, "reply", _cleanupErr)
 			}
@@ -797,6 +869,9 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	return nil
 }
 
+// UpdatePermissionFlagsForAllApps calls updatePermissionFlagsForAllApps on the remote Binder endpoint.
+//
+// Example: call UpdatePermissionFlagsForAllApps on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	ctx context.Context,
 	flagMask int32,
@@ -819,7 +894,10 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, "request", _cleanupErr)
 		}
@@ -851,7 +929,10 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, "reply", _cleanupErr)
 			}
@@ -871,6 +952,9 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	return nil
 }
 
+// AddOnPermissionsChangeListener calls addOnPermissionsChangeListener on the remote Binder endpoint.
+//
+// Example: call AddOnPermissionsChangeListener on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
@@ -890,7 +974,10 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, "request", _cleanupErr)
 		}
@@ -921,7 +1008,10 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, "reply", _cleanupErr)
 			}
@@ -949,6 +1039,9 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	return nil
 }
 
+// RemoveOnPermissionsChangeListener calls removeOnPermissionsChangeListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnPermissionsChangeListener on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
@@ -968,7 +1061,10 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, "request", _cleanupErr)
 		}
@@ -999,7 +1095,10 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, "reply", _cleanupErr)
 			}
@@ -1027,6 +1126,9 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	return nil
 }
 
+// GetAllowlistedRestrictedPermissions calls getAllowlistedRestrictedPermissions on the remote Binder endpoint.
+//
+// Example: call GetAllowlistedRestrictedPermissions on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	ctx context.Context,
 	packageName string,
@@ -1049,7 +1151,10 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, "request", _cleanupErr)
 		}
@@ -1081,7 +1186,10 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, "reply", _cleanupErr)
 			}
@@ -1119,6 +1227,9 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	return _result, nil
 }
 
+// AddAllowlistedRestrictedPermission calls addAllowlistedRestrictedPermission on the remote Binder endpoint.
+//
+// Example: call AddAllowlistedRestrictedPermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	ctx context.Context,
 	packageName string,
@@ -1142,7 +1253,10 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, "request", _cleanupErr)
 		}
@@ -1177,7 +1291,10 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, "reply", _cleanupErr)
 			}
@@ -1202,6 +1319,9 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	return _result, nil
 }
 
+// RemoveAllowlistedRestrictedPermission calls removeAllowlistedRestrictedPermission on the remote Binder endpoint.
+//
+// Example: call RemoveAllowlistedRestrictedPermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	ctx context.Context,
 	packageName string,
@@ -1225,7 +1345,10 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, "request", _cleanupErr)
 		}
@@ -1260,7 +1383,10 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, "reply", _cleanupErr)
 			}
@@ -1285,6 +1411,9 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	return _result, nil
 }
 
+// GrantRuntimePermission calls grantRuntimePermission on the remote Binder endpoint.
+//
+// Example: call GrantRuntimePermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1308,7 +1437,10 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, "request", _cleanupErr)
 		}
@@ -1343,7 +1475,10 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, "reply", _cleanupErr)
 			}
@@ -1363,6 +1498,9 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	return nil
 }
 
+// RevokeRuntimePermission calls revokeRuntimePermission on the remote Binder endpoint.
+//
+// Example: call RevokeRuntimePermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1387,7 +1525,10 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, "request", _cleanupErr)
 		}
@@ -1425,7 +1566,10 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, "reply", _cleanupErr)
 			}
@@ -1445,6 +1589,9 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	return nil
 }
 
+// RevokePostNotificationPermissionWithoutKillForTest calls revokePostNotificationPermissionWithoutKillForTest on the remote Binder endpoint.
+//
+// Example: call RevokePostNotificationPermissionWithoutKillForTest on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForTest(
 	ctx context.Context,
 	packageName string,
@@ -1466,7 +1613,10 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, "request", _cleanupErr)
 		}
@@ -1495,7 +1645,10 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, "reply", _cleanupErr)
 			}
@@ -1515,6 +1668,9 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	return nil
 }
 
+// ShouldShowRequestPermissionRationale calls shouldShowRequestPermissionRationale on the remote Binder endpoint.
+//
+// Example: call ShouldShowRequestPermissionRationale on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	ctx context.Context,
 	packageName string,
@@ -1538,7 +1694,10 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, "request", _cleanupErr)
 		}
@@ -1573,7 +1732,10 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, "reply", _cleanupErr)
 			}
@@ -1598,6 +1760,9 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	return _result, nil
 }
 
+// IsPermissionRevokedByPolicy calls isPermissionRevokedByPolicy on the remote Binder endpoint.
+//
+// Example: call IsPermissionRevokedByPolicy on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	ctx context.Context,
 	packageName string,
@@ -1621,7 +1786,10 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, "request", _cleanupErr)
 		}
@@ -1656,7 +1824,10 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, "reply", _cleanupErr)
 			}
@@ -1681,6 +1852,9 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	return _result, nil
 }
 
+// GetSplitPermissions calls getSplitPermissions on the remote Binder endpoint.
+//
+// Example: call GetSplitPermissions on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetSplitPermissions(
 	ctx context.Context,
 ) (_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
@@ -1700,7 +1874,10 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, "request", _cleanupErr)
 		}
@@ -1723,7 +1900,10 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, "reply", _cleanupErr)
 			}
@@ -1766,6 +1946,9 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 	return _result, nil
 }
 
+// StartOneTimePermissionSession calls startOneTimePermissionSession on the remote Binder endpoint.
+//
+// Example: call StartOneTimePermissionSession on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
@@ -1790,7 +1973,10 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, "request", _cleanupErr)
 		}
@@ -1828,7 +2014,10 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, "reply", _cleanupErr)
 			}
@@ -1848,6 +2037,9 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	return nil
 }
 
+// StopOneTimePermissionSession calls stopOneTimePermissionSession on the remote Binder endpoint.
+//
+// Example: call StopOneTimePermissionSession on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
@@ -1869,7 +2061,10 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, "request", _cleanupErr)
 		}
@@ -1898,7 +2093,10 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, "reply", _cleanupErr)
 			}
@@ -1918,6 +2116,9 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	return nil
 }
 
+// GetAutoRevokeExemptionRequestedPackages calls getAutoRevokeExemptionRequestedPackages on the remote Binder endpoint.
+//
+// Example: call GetAutoRevokeExemptionRequestedPackages on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1938,7 +2139,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, "request", _cleanupErr)
 		}
@@ -1964,7 +2168,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, "reply", _cleanupErr)
 			}
@@ -2002,6 +2209,9 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	return _result, nil
 }
 
+// GetAutoRevokeExemptionGrantedPackages calls getAutoRevokeExemptionGrantedPackages on the remote Binder endpoint.
+//
+// Example: call GetAutoRevokeExemptionGrantedPackages on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2022,7 +2232,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, "request", _cleanupErr)
 		}
@@ -2048,7 +2261,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, "reply", _cleanupErr)
 			}
@@ -2086,6 +2302,9 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	return _result, nil
 }
 
+// SetAutoRevokeExempted calls setAutoRevokeExempted on the remote Binder endpoint.
+//
+// Example: call SetAutoRevokeExempted on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
@@ -2108,7 +2327,10 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, "request", _cleanupErr)
 		}
@@ -2140,7 +2362,10 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, "reply", _cleanupErr)
 			}
@@ -2165,6 +2390,9 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	return _result, nil
 }
 
+// IsAutoRevokeExempted calls isAutoRevokeExempted on the remote Binder endpoint.
+//
+// Example: call IsAutoRevokeExempted on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
@@ -2186,7 +2414,10 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, "request", _cleanupErr)
 		}
@@ -2215,7 +2446,10 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, "reply", _cleanupErr)
 			}
@@ -2240,6 +2474,9 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	return _result, nil
 }
 
+// RegisterAttributionSource calls registerAttributionSource on the remote Binder endpoint.
+//
+// Example: call RegisterAttributionSource on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) RegisterAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
@@ -2259,7 +2496,10 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, "request", _cleanupErr)
 		}
@@ -2292,7 +2532,10 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, "reply", _cleanupErr)
 			}
@@ -2326,6 +2569,9 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	return _result, nil
 }
 
+// IsRegisteredAttributionSource calls isRegisteredAttributionSource on the remote Binder endpoint.
+//
+// Example: call IsRegisteredAttributionSource on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
@@ -2345,7 +2591,10 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, "request", _cleanupErr)
 		}
@@ -2378,7 +2627,10 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, "reply", _cleanupErr)
 			}
@@ -2411,6 +2663,9 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	return _result, nil
 }
 
+// CheckPermission calls checkPermission on the remote Binder endpoint.
+//
+// Example: call CheckPermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) CheckPermission(
 	ctx context.Context,
 	packageName string,
@@ -2434,7 +2689,10 @@ func (p *PermissionManagerProxy) CheckPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, "request", _cleanupErr)
 		}
@@ -2469,7 +2727,10 @@ func (p *PermissionManagerProxy) CheckPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, "reply", _cleanupErr)
 			}
@@ -2494,6 +2755,9 @@ func (p *PermissionManagerProxy) CheckPermission(
 	return _result, nil
 }
 
+// CheckUidPermission calls checkUidPermission on the remote Binder endpoint.
+//
+// Example: call CheckUidPermission on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) CheckUidPermission(
 	ctx context.Context,
 	uid int32,
@@ -2516,7 +2780,10 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, "request", _cleanupErr)
 		}
@@ -2548,7 +2815,10 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, "reply", _cleanupErr)
 			}
@@ -2573,6 +2843,9 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	return _result, nil
 }
 
+// GetAllPermissionStates calls getAllPermissionStates on the remote Binder endpoint.
+//
+// Example: call GetAllPermissionStates on the IPermissionManager service using the caller's context.
 func (p *PermissionManagerProxy) GetAllPermissionStates(
 	ctx context.Context,
 	packageName string,
@@ -2595,7 +2868,10 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, "request", _cleanupErr)
 		}
@@ -2627,7 +2903,10 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, "reply", _cleanupErr)
 			}

@@ -47,6 +47,9 @@ func (p *BackgroundInstallControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBackgroundInstallControlService = (*BackgroundInstallControlServiceProxy)(nil)
 
+// GetBackgroundInstalledPackages calls getBackgroundInstalledPackages on the remote Binder endpoint.
+//
+// Example: call GetBackgroundInstalledPackages on the IBackgroundInstallControlService service using the caller's context.
 func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	ctx context.Context,
 	flags int64,
@@ -68,7 +71,10 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	return _result, nil
 }
 
+// RegisterBackgroundInstallCallback calls registerBackgroundInstallCallback on the remote Binder endpoint.
+//
+// Example: call RegisterBackgroundInstallCallback on the IBackgroundInstallControlService service using the caller's context.
 func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -146,7 +158,10 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceRegisterBackgroundInstallCallback, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceRegisterBackgroundInstallCallback, "reply", _cleanupErr)
 			}
@@ -205,6 +223,9 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 	return nil
 }
 
+// UnregisterBackgroundInstallCallback calls unregisterBackgroundInstallCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterBackgroundInstallCallback on the IBackgroundInstallControlService service using the caller's context.
 func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -224,7 +245,10 @@ func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallba
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback, "request", _cleanupErr)
 		}
@@ -255,7 +279,10 @@ func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallba
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback, "reply", _cleanupErr)
 			}

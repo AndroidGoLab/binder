@@ -54,6 +54,9 @@ func (p *AmbientContextManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAmbientContextManager = (*AmbientContextManagerProxy)(nil)
 
+// RegisterObserver calls registerObserver on the remote Binder endpoint.
+//
+// Example: call RegisterObserver on the IAmbientContextManager service using the caller's context.
 func (p *AmbientContextManagerProxy) RegisterObserver(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -75,7 +78,10 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, "reply", _cleanupErr)
 			}
@@ -154,6 +163,9 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	return nil
 }
 
+// RegisterObserverWithCallback calls registerObserverWithCallback on the remote Binder endpoint.
+//
+// Example: call RegisterObserverWithCallback on the IAmbientContextManager service using the caller's context.
 func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -175,7 +187,10 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, "request", _cleanupErr)
 		}
@@ -218,7 +233,10 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, "reply", _cleanupErr)
 			}
@@ -246,6 +264,9 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	return nil
 }
 
+// UnregisterObserver calls unregisterObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterObserver on the IAmbientContextManager service using the caller's context.
 func (p *AmbientContextManagerProxy) UnregisterObserver(
 	ctx context.Context,
 ) (_err error) {
@@ -266,7 +287,10 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, "request", _cleanupErr)
 		}
@@ -292,7 +316,10 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, "reply", _cleanupErr)
 			}
@@ -312,6 +339,9 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	return nil
 }
 
+// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+//
+// Example: call QueryServiceStatus on the IAmbientContextManager service using the caller's context.
 func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -333,7 +363,10 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, "reply", _cleanupErr)
 			}
@@ -414,6 +450,9 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	return nil
 }
 
+// StartConsentActivity calls startConsentActivity on the remote Binder endpoint.
+//
+// Example: call StartConsentActivity on the IAmbientContextManager service using the caller's context.
 func (p *AmbientContextManagerProxy) StartConsentActivity(
 	ctx context.Context,
 	eventTypes []int32,
@@ -435,7 +474,10 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, "request", _cleanupErr)
 		}
@@ -478,7 +520,10 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, "reply", _cleanupErr)
 			}

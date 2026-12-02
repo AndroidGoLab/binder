@@ -43,6 +43,9 @@ func (p *TetheringOffloadCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITetheringOffloadCallback = (*TetheringOffloadCallbackProxy)(nil)
 
+// OnEvent calls onEvent on the remote Binder endpoint.
+//
+// Example: call OnEvent on the ITetheringOffloadCallback service using the caller's context.
 func (p *TetheringOffloadCallbackProxy) OnEvent(
 	ctx context.Context,
 	event OffloadCallbackEvent,
@@ -63,7 +66,10 @@ func (p *TetheringOffloadCallbackProxy) OnEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheringOffloadCallback+"."+MethodITetheringOffloadCallbackOnEvent, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *TetheringOffloadCallbackProxy) OnEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheringOffloadCallback+"."+MethodITetheringOffloadCallbackOnEvent, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *TetheringOffloadCallbackProxy) OnEvent(
 	return _err
 }
 
+// UpdateTimeout calls updateTimeout on the remote Binder endpoint.
+//
+// Example: call UpdateTimeout on the ITetheringOffloadCallback service using the caller's context.
 func (p *TetheringOffloadCallbackProxy) UpdateTimeout(
 	ctx context.Context,
 	params NatTimeoutUpdate,
@@ -118,7 +130,10 @@ func (p *TetheringOffloadCallbackProxy) UpdateTimeout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheringOffloadCallback+"."+MethodITetheringOffloadCallbackUpdateTimeout, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *TetheringOffloadCallbackProxy) UpdateTimeout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheringOffloadCallback+"."+MethodITetheringOffloadCallbackUpdateTimeout, "reply", _cleanupErr)
 			}

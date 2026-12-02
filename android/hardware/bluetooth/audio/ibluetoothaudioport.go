@@ -59,6 +59,9 @@ func (p *BluetoothAudioPortProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAudioPort = (*BluetoothAudioPortProxy)(nil)
 
+// GetPresentationPosition calls getPresentationPosition on the remote Binder endpoint.
+//
+// Example: call GetPresentationPosition on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	ctx context.Context,
 ) (_result PresentationPosition, _err error) {
@@ -78,7 +81,10 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortGetPresentationPosition, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortGetPresentationPosition, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	return _result, nil
 }
 
+// StartStream calls startStream on the remote Binder endpoint.
+//
+// Example: call StartStream on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) StartStream(
 	ctx context.Context,
 	isLowLatency bool,
@@ -151,7 +163,10 @@ func (p *BluetoothAudioPortProxy) StartStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStartStream, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *BluetoothAudioPortProxy) StartStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStartStream, "reply", _cleanupErr)
 			}
@@ -197,6 +215,9 @@ func (p *BluetoothAudioPortProxy) StartStream(
 	return nil
 }
 
+// StopStream calls stopStream on the remote Binder endpoint.
+//
+// Example: call StopStream on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {
@@ -216,7 +237,10 @@ func (p *BluetoothAudioPortProxy) StopStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStopStream, "request", _cleanupErr)
 		}
@@ -239,7 +263,10 @@ func (p *BluetoothAudioPortProxy) StopStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStopStream, "reply", _cleanupErr)
 			}
@@ -259,6 +286,9 @@ func (p *BluetoothAudioPortProxy) StopStream(
 	return nil
 }
 
+// SuspendStream calls suspendStream on the remote Binder endpoint.
+//
+// Example: call SuspendStream on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) SuspendStream(
 	ctx context.Context,
 ) (_err error) {
@@ -278,7 +308,10 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSuspendStream, "request", _cleanupErr)
 		}
@@ -301,7 +334,10 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSuspendStream, "reply", _cleanupErr)
 			}
@@ -321,6 +357,9 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 	return nil
 }
 
+// UpdateSourceMetadata calls updateSourceMetadata on the remote Binder endpoint.
+//
+// Example: call UpdateSourceMetadata on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -341,7 +380,10 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSourceMetadata, "request", _cleanupErr)
 		}
@@ -373,7 +415,10 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSourceMetadata, "reply", _cleanupErr)
 			}
@@ -393,6 +438,9 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	return nil
 }
 
+// UpdateSinkMetadata calls updateSinkMetadata on the remote Binder endpoint.
+//
+// Example: call UpdateSinkMetadata on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	ctx context.Context,
 	sinkMetadata common.SinkMetadata,
@@ -413,7 +461,10 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSinkMetadata, "request", _cleanupErr)
 		}
@@ -445,7 +496,10 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSinkMetadata, "reply", _cleanupErr)
 			}
@@ -465,6 +519,9 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	return nil
 }
 
+// SetLatencyMode calls setLatencyMode on the remote Binder endpoint.
+//
+// Example: call SetLatencyMode on the IBluetoothAudioPort service using the caller's context.
 func (p *BluetoothAudioPortProxy) SetLatencyMode(
 	ctx context.Context,
 	latencyMode LatencyMode,
@@ -485,7 +542,10 @@ func (p *BluetoothAudioPortProxy) SetLatencyMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSetLatencyMode, "request", _cleanupErr)
 		}
@@ -511,7 +571,10 @@ func (p *BluetoothAudioPortProxy) SetLatencyMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSetLatencyMode, "reply", _cleanupErr)
 			}

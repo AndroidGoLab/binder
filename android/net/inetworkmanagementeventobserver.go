@@ -70,6 +70,9 @@ func (p *NetworkManagementEventObserverProxy) AsBinder() binder.IBinder {
 
 var _ INetworkManagementEventObserver = (*NetworkManagementEventObserverProxy)(nil)
 
+// InterfaceStatusChanged calls interfaceStatusChanged on the remote Binder endpoint.
+//
+// Example: call InterfaceStatusChanged on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	ctx context.Context,
 	iface string,
@@ -91,7 +94,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	return _err
 }
 
+// InterfaceLinkStateChanged calls interfaceLinkStateChanged on the remote Binder endpoint.
+//
+// Example: call InterfaceLinkStateChanged on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	ctx context.Context,
 	iface string,
@@ -150,7 +162,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	return _err
 }
 
+// InterfaceAdded calls interfaceAdded on the remote Binder endpoint.
+//
+// Example: call InterfaceAdded on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	ctx context.Context,
 	iface string,
@@ -208,7 +229,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, "reply", _cleanupErr)
 			}
@@ -243,6 +270,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	return _err
 }
 
+// InterfaceRemoved calls interfaceRemoved on the remote Binder endpoint.
+//
+// Example: call InterfaceRemoved on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	ctx context.Context,
 	iface string,
@@ -263,7 +293,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, "request", _cleanupErr)
 		}
@@ -289,7 +322,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, "reply", _cleanupErr)
 			}
@@ -298,6 +334,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	return _err
 }
 
+// AddressUpdated calls addressUpdated on the remote Binder endpoint.
+//
+// Example: call AddressUpdated on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	ctx context.Context,
 	iface string,
@@ -322,7 +361,10 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, "request", _cleanupErr)
 		}
@@ -351,7 +393,10 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, "reply", _cleanupErr)
 			}
@@ -360,6 +405,9 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	return _err
 }
 
+// AddressRemoved calls addressRemoved on the remote Binder endpoint.
+//
+// Example: call AddressRemoved on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	ctx context.Context,
 	iface string,
@@ -384,7 +432,10 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, "request", _cleanupErr)
 		}
@@ -413,7 +464,10 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, "reply", _cleanupErr)
 			}
@@ -422,6 +476,9 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	return _err
 }
 
+// LimitReached calls limitReached on the remote Binder endpoint.
+//
+// Example: call LimitReached on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) LimitReached(
 	ctx context.Context,
 	limitName string,
@@ -443,7 +500,10 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, "request", _cleanupErr)
 		}
@@ -472,7 +532,10 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, "reply", _cleanupErr)
 			}
@@ -481,6 +544,9 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	return _err
 }
 
+// InterfaceClassDataActivityChanged calls interfaceClassDataActivityChanged on the remote Binder endpoint.
+//
+// Example: call InterfaceClassDataActivityChanged on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	ctx context.Context,
 	label int32,
@@ -504,7 +570,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, "request", _cleanupErr)
 		}
@@ -539,7 +608,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, "reply", _cleanupErr)
 			}
@@ -548,6 +620,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	return _err
 }
 
+// InterfaceDnsServerInfo calls interfaceDnsServerInfo on the remote Binder endpoint.
+//
+// Example: call InterfaceDnsServerInfo on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	ctx context.Context,
 	iface string,
@@ -570,7 +645,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, "request", _cleanupErr)
 		}
@@ -616,7 +694,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, "reply", _cleanupErr)
 			}
@@ -625,6 +706,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	return _err
 }
 
+// RouteUpdated calls routeUpdated on the remote Binder endpoint.
+//
+// Example: call RouteUpdated on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	ctx context.Context,
 	route *RouteInfo,
@@ -648,7 +732,10 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, "request", _cleanupErr)
 		}
@@ -674,7 +761,10 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, "reply", _cleanupErr)
 			}
@@ -683,6 +773,9 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	return _err
 }
 
+// RouteRemoved calls routeRemoved on the remote Binder endpoint.
+//
+// Example: call RouteRemoved on the INetworkManagementEventObserver service using the caller's context.
 func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	ctx context.Context,
 	route *RouteInfo,
@@ -706,7 +799,10 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, "request", _cleanupErr)
 		}
@@ -732,7 +828,10 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, "reply", _cleanupErr)
 			}

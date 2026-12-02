@@ -74,6 +74,9 @@ func (p *AdvancedExtenderImplProxy) AsBinder() binder.IBinder {
 
 var _ IAdvancedExtenderImpl = (*AdvancedExtenderImplProxy)(nil)
 
+// IsExtensionAvailable calls isExtensionAvailable on the remote Binder endpoint.
+//
+// Example: call IsExtensionAvailable on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
@@ -95,7 +98,10 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, "request", _cleanupErr)
 		}
@@ -146,7 +152,10 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, "reply", _cleanupErr)
 			}
@@ -171,6 +180,9 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	return _result, nil
 }
 
+// Init calls init on the remote Binder endpoint.
+//
+// Example: call Init on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
@@ -192,7 +204,10 @@ func (p *AdvancedExtenderImplProxy) Init(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, "request", _cleanupErr)
 		}
@@ -243,7 +258,10 @@ func (p *AdvancedExtenderImplProxy) Init(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, "reply", _cleanupErr)
 			}
@@ -263,6 +281,9 @@ func (p *AdvancedExtenderImplProxy) Init(
 	return nil
 }
 
+// GetEstimatedCaptureLatencyRange calls getEstimatedCaptureLatencyRange on the remote Binder endpoint.
+//
+// Example: call GetEstimatedCaptureLatencyRange on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	cameraId string,
@@ -285,7 +306,10 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, "request", _cleanupErr)
 		}
@@ -323,7 +347,10 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, "reply", _cleanupErr)
 			}
@@ -353,6 +380,9 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	return _result, nil
 }
 
+// GetSupportedPreviewOutputResolutions calls getSupportedPreviewOutputResolutions on the remote Binder endpoint.
+//
+// Example: call GetSupportedPreviewOutputResolutions on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	ctx context.Context,
 	cameraId string,
@@ -373,7 +403,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, "request", _cleanupErr)
 		}
@@ -399,7 +432,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, "reply", _cleanupErr)
 			}
@@ -442,6 +478,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	return _result, nil
 }
 
+// GetSupportedCaptureOutputResolutions calls getSupportedCaptureOutputResolutions on the remote Binder endpoint.
+//
+// Example: call GetSupportedCaptureOutputResolutions on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	ctx context.Context,
 	cameraId string,
@@ -462,7 +501,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, "request", _cleanupErr)
 		}
@@ -488,7 +530,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, "reply", _cleanupErr)
 			}
@@ -531,6 +576,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	return _result, nil
 }
 
+// GetSupportedPostviewResolutions calls getSupportedPostviewResolutions on the remote Binder endpoint.
+//
+// Example: call GetSupportedPostviewResolutions on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
@@ -551,7 +599,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, "request", _cleanupErr)
 		}
@@ -583,7 +634,10 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, "reply", _cleanupErr)
 			}
@@ -626,6 +680,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	return _result, nil
 }
 
+// GetSessionProcessor calls getSessionProcessor on the remote Binder endpoint.
+//
+// Example: call GetSessionProcessor on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	ctx context.Context,
 ) (_result ISessionProcessorImpl, _err error) {
@@ -644,7 +701,10 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, "request", _cleanupErr)
 		}
@@ -668,7 +728,10 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, "reply", _cleanupErr)
 			}
@@ -704,6 +767,9 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	return _result, nil
 }
 
+// GetAvailableCaptureRequestKeys calls getAvailableCaptureRequestKeys on the remote Binder endpoint.
+//
+// Example: call GetAvailableCaptureRequestKeys on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 	cameraId string,
@@ -724,7 +790,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, "request", _cleanupErr)
 		}
@@ -750,7 +819,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, "reply", _cleanupErr)
 			}
@@ -780,6 +852,9 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	return _result, nil
 }
 
+// GetAvailableCaptureResultKeys calls getAvailableCaptureResultKeys on the remote Binder endpoint.
+//
+// Example: call GetAvailableCaptureResultKeys on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 	cameraId string,
@@ -800,7 +875,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, "request", _cleanupErr)
 		}
@@ -826,7 +904,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, "reply", _cleanupErr)
 			}
@@ -856,6 +937,9 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	return _result, nil
 }
 
+// IsCaptureProcessProgressAvailable calls isCaptureProcessProgressAvailable on the remote Binder endpoint.
+//
+// Example: call IsCaptureProcessProgressAvailable on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -875,7 +959,10 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, "request", _cleanupErr)
 		}
@@ -898,7 +985,10 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, "reply", _cleanupErr)
 			}
@@ -923,6 +1013,9 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	return _result, nil
 }
 
+// IsPostviewAvailable calls isPostviewAvailable on the remote Binder endpoint.
+//
+// Example: call IsPostviewAvailable on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -942,7 +1035,10 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, "request", _cleanupErr)
 		}
@@ -965,7 +1061,10 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, "reply", _cleanupErr)
 			}
@@ -990,6 +1089,9 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	return _result, nil
 }
 
+// GetAvailableCharacteristicsKeyValues calls getAvailableCharacteristicsKeyValues on the remote Binder endpoint.
+//
+// Example: call GetAvailableCharacteristicsKeyValues on the IAdvancedExtenderImpl service using the caller's context.
 func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	ctx context.Context,
 	cameraId string,
@@ -1010,7 +1112,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, "request", _cleanupErr)
 		}
@@ -1036,7 +1141,10 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *BrailleDisplayConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IBrailleDisplayConnection = (*BrailleDisplayConnectionProxy)(nil)
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IBrailleDisplayConnection service using the caller's context.
 func (p *BrailleDisplayConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *BrailleDisplayConnectionProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *BrailleDisplayConnectionProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *BrailleDisplayConnectionProxy) Disconnect(
 	return _err
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IBrailleDisplayConnection service using the caller's context.
 func (p *BrailleDisplayConnectionProxy) Write(
 	ctx context.Context,
 	output []byte,
@@ -114,7 +126,10 @@ func (p *BrailleDisplayConnectionProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, "request", _cleanupErr)
 		}
@@ -140,7 +155,10 @@ func (p *BrailleDisplayConnectionProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, "reply", _cleanupErr)
 			}

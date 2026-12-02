@@ -57,6 +57,9 @@ func (p *TextServicesManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITextServicesManager = (*TextServicesManagerProxy)(nil)
 
+// GetCurrentSpellChecker calls getCurrentSpellChecker on the remote Binder endpoint.
+//
+// Example: call GetCurrentSpellChecker on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
@@ -77,7 +80,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	return _result, nil
 }
 
+// GetCurrentSpellCheckerSubtype calls getCurrentSpellCheckerSubtype on the remote Binder endpoint.
+//
+// Example: call GetCurrentSpellCheckerSubtype on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
@@ -166,7 +178,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, "request", _cleanupErr)
 		}
@@ -195,7 +210,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, "reply", _cleanupErr)
 			}
@@ -225,6 +243,9 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	return _result, nil
 }
 
+// GetSpellCheckerService calls getSpellCheckerService on the remote Binder endpoint.
+//
+// Example: call GetSpellCheckerService on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	ctx context.Context,
 	sciId string,
@@ -250,7 +271,10 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, "request", _cleanupErr)
 		}
@@ -309,7 +333,10 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, "reply", _cleanupErr)
 			}
@@ -318,6 +345,9 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	return _err
 }
 
+// FinishSpellCheckerService calls finishSpellCheckerService on the remote Binder endpoint.
+//
+// Example: call FinishSpellCheckerService on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	ctx context.Context,
 	listener ISpellCheckerSessionListener,
@@ -338,7 +368,10 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, "request", _cleanupErr)
 		}
@@ -372,7 +405,10 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, "reply", _cleanupErr)
 			}
@@ -381,6 +417,9 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	return _err
 }
 
+// IsSpellCheckerEnabled calls isSpellCheckerEnabled on the remote Binder endpoint.
+//
+// Example: call IsSpellCheckerEnabled on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -401,7 +440,10 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, "request", _cleanupErr)
 		}
@@ -427,7 +469,10 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, "reply", _cleanupErr)
 			}
@@ -452,6 +497,9 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	return _result, nil
 }
 
+// GetEnabledSpellCheckers calls getEnabledSpellCheckers on the remote Binder endpoint.
+//
+// Example: call GetEnabledSpellCheckers on the ITextServicesManager service using the caller's context.
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
 ) (_result []viewTextservice.SpellCheckerInfo, _err error) {
@@ -471,7 +519,10 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, "request", _cleanupErr)
 		}
@@ -498,7 +549,10 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, "reply", _cleanupErr)
 			}

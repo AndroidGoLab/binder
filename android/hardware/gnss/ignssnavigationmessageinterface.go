@@ -43,6 +43,9 @@ func (p *GnssNavigationMessageInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IGnssNavigationMessageInterface = (*GnssNavigationMessageInterfaceProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IGnssNavigationMessageInterface service using the caller's context.
 func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssNavigationMessageCallback,
@@ -62,7 +65,10 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IGnssNavigationMessageInterface service using the caller's context.
 func (p *GnssNavigationMessageInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +152,10 @@ func (p *GnssNavigationMessageInterfaceProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *GnssNavigationMessageInterfaceProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, "reply", _cleanupErr)
 			}

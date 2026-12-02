@@ -46,6 +46,9 @@ func (p *CarTelemetryProxy) AsBinder() binder.IBinder {
 
 var _ ICarTelemetry = (*CarTelemetryProxy)(nil)
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the ICarTelemetry service using the caller's context.
 func (p *CarTelemetryProxy) Write(
 	ctx context.Context,
 	dataList []CarData,
@@ -66,7 +69,10 @@ func (p *CarTelemetryProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *CarTelemetryProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *CarTelemetryProxy) Write(
 	return nil
 }
 
+// AddCallback calls addCallback on the remote Binder endpoint.
+//
+// Example: call AddCallback on the ICarTelemetry service using the caller's context.
 func (p *CarTelemetryProxy) AddCallback(
 	ctx context.Context,
 	config CallbackConfig,
@@ -148,7 +160,10 @@ func (p *CarTelemetryProxy) AddCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *CarTelemetryProxy) AddCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, "reply", _cleanupErr)
 			}
@@ -216,6 +234,9 @@ func (p *CarTelemetryProxy) AddCallback(
 	return nil
 }
 
+// RemoveCallback calls removeCallback on the remote Binder endpoint.
+//
+// Example: call RemoveCallback on the ICarTelemetry service using the caller's context.
 func (p *CarTelemetryProxy) RemoveCallback(
 	ctx context.Context,
 	callback ICarTelemetryCallback,
@@ -235,7 +256,10 @@ func (p *CarTelemetryProxy) RemoveCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *CarTelemetryProxy) RemoveCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, "reply", _cleanupErr)
 			}

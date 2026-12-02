@@ -217,6 +217,9 @@ func (p *AppOpsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsService = (*AppOpsServiceProxy)(nil)
 
+// CheckOperation calls checkOperation on the remote Binder endpoint.
+//
+// Example: call CheckOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckOperation(
 	ctx context.Context,
 	code int32,
@@ -239,7 +242,10 @@ func (p *AppOpsServiceProxy) CheckOperation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, "request", _cleanupErr)
 		}
@@ -271,7 +277,10 @@ func (p *AppOpsServiceProxy) CheckOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, "reply", _cleanupErr)
 			}
@@ -296,6 +305,9 @@ func (p *AppOpsServiceProxy) CheckOperation(
 	return _result, nil
 }
 
+// NoteOperation calls noteOperation on the remote Binder endpoint.
+//
+// Example: call NoteOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) NoteOperation(
 	ctx context.Context,
 	code int32,
@@ -322,7 +334,10 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, "request", _cleanupErr)
 		}
@@ -366,7 +381,10 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, "reply", _cleanupErr)
 			}
@@ -396,6 +414,9 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	return _result, nil
 }
 
+// StartOperation calls startOperation on the remote Binder endpoint.
+//
+// Example: call StartOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -425,7 +446,10 @@ func (p *AppOpsServiceProxy) StartOperation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, "request", _cleanupErr)
 		}
@@ -486,7 +510,10 @@ func (p *AppOpsServiceProxy) StartOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, "reply", _cleanupErr)
 			}
@@ -524,6 +551,9 @@ func (p *AppOpsServiceProxy) StartOperation(
 	return _result, nil
 }
 
+// FinishOperation calls finishOperation on the remote Binder endpoint.
+//
+// Example: call FinishOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) FinishOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -547,7 +577,10 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperation, "request", _cleanupErr)
 		}
@@ -590,7 +623,10 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperation, "reply", _cleanupErr)
 			}
@@ -618,6 +654,9 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	return nil
 }
 
+// StartWatchingMode calls startWatchingMode on the remote Binder endpoint.
+//
+// Example: call StartWatchingMode on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingMode(
 	ctx context.Context,
 	op int32,
@@ -639,7 +678,10 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingMode, "request", _cleanupErr)
 		}
@@ -676,7 +718,10 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingMode, "reply", _cleanupErr)
 			}
@@ -704,6 +749,9 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 	return nil
 }
 
+// StopWatchingMode calls stopWatchingMode on the remote Binder endpoint.
+//
+// Example: call StopWatchingMode on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StopWatchingMode(
 	ctx context.Context,
 	callback IAppOpsCallback,
@@ -723,7 +771,10 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingMode, "request", _cleanupErr)
 		}
@@ -754,7 +805,10 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingMode, "reply", _cleanupErr)
 			}
@@ -782,6 +836,9 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	return nil
 }
 
+// PermissionToOpCode calls permissionToOpCode on the remote Binder endpoint.
+//
+// Example: call PermissionToOpCode on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) PermissionToOpCode(
 	ctx context.Context,
 	permission string,
@@ -802,7 +859,10 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, "request", _cleanupErr)
 		}
@@ -828,7 +888,10 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, "reply", _cleanupErr)
 			}
@@ -853,6 +916,9 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	return _result, nil
 }
 
+// CheckAudioOperation calls checkAudioOperation on the remote Binder endpoint.
+//
+// Example: call CheckAudioOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckAudioOperation(
 	ctx context.Context,
 	code int32,
@@ -876,7 +942,10 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, "request", _cleanupErr)
 		}
@@ -911,7 +980,10 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, "reply", _cleanupErr)
 			}
@@ -936,6 +1008,9 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 	return _result, nil
 }
 
+// ShouldCollectNotes calls shouldCollectNotes on the remote Binder endpoint.
+//
+// Example: call ShouldCollectNotes on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	ctx context.Context,
 	opCode int32,
@@ -956,7 +1031,10 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, "request", _cleanupErr)
 		}
@@ -982,7 +1060,10 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, "reply", _cleanupErr)
 			}
@@ -1007,6 +1088,9 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	return _result, nil
 }
 
+// SetCameraAudioRestriction calls setCameraAudioRestriction on the remote Binder endpoint.
+//
+// Example: call SetCameraAudioRestriction on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	ctx context.Context,
 	mode int32,
@@ -1027,7 +1111,10 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, "request", _cleanupErr)
 		}
@@ -1053,7 +1140,10 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, "reply", _cleanupErr)
 			}
@@ -1073,6 +1163,9 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	return nil
 }
 
+// StartWatchingModeWithFlags calls startWatchingModeWithFlags on the remote Binder endpoint.
+//
+// Example: call StartWatchingModeWithFlags on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	ctx context.Context,
 	op int32,
@@ -1095,7 +1188,10 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingModeWithFlags, "request", _cleanupErr)
 		}
@@ -1135,7 +1231,10 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingModeWithFlags, "reply", _cleanupErr)
 			}
@@ -1163,6 +1262,9 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	return nil
 }
 
+// NoteProxyOperation calls noteProxyOperation on the remote Binder endpoint.
+//
+// Example: call NoteProxyOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) NoteProxyOperation(
 	ctx context.Context,
 	code int32,
@@ -1187,7 +1289,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, "request", _cleanupErr)
 		}
@@ -1235,7 +1340,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, "reply", _cleanupErr)
 			}
@@ -1273,6 +1381,9 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	return _result, nil
 }
 
+// StartProxyOperation calls startProxyOperation on the remote Binder endpoint.
+//
+// Example: call StartProxyOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartProxyOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -1302,7 +1413,10 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, "request", _cleanupErr)
 		}
@@ -1369,7 +1483,10 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, "reply", _cleanupErr)
 			}
@@ -1407,6 +1524,9 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	return _result, nil
 }
 
+// FinishProxyOperation calls finishProxyOperation on the remote Binder endpoint.
+//
+// Example: call FinishProxyOperation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) FinishProxyOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -1429,7 +1549,10 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperation, "request", _cleanupErr)
 		}
@@ -1475,7 +1598,10 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperation, "reply", _cleanupErr)
 			}
@@ -1503,6 +1629,9 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 	return nil
 }
 
+// CheckPackage calls checkPackage on the remote Binder endpoint.
+//
+// Example: call CheckPackage on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckPackage(
 	ctx context.Context,
 	uid int32,
@@ -1524,7 +1653,10 @@ func (p *AppOpsServiceProxy) CheckPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, "request", _cleanupErr)
 		}
@@ -1553,7 +1685,10 @@ func (p *AppOpsServiceProxy) CheckPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, "reply", _cleanupErr)
 			}
@@ -1578,6 +1713,9 @@ func (p *AppOpsServiceProxy) CheckPackage(
 	return _result, nil
 }
 
+// CollectRuntimeAppOpAccessMessage calls collectRuntimeAppOpAccessMessage on the remote Binder endpoint.
+//
+// Example: call CollectRuntimeAppOpAccessMessage on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	ctx context.Context,
 ) (_result types.RuntimeAppOpAccessMessage, _err error) {
@@ -1597,7 +1735,10 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, "request", _cleanupErr)
 		}
@@ -1620,7 +1761,10 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, "reply", _cleanupErr)
 			}
@@ -1650,6 +1794,9 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	return _result, nil
 }
 
+// ReportRuntimeAppOpAccessMessageAndGetConfig calls reportRuntimeAppOpAccessMessageAndGetConfig on the remote Binder endpoint.
+//
+// Example: call ReportRuntimeAppOpAccessMessageAndGetConfig on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	ctx context.Context,
 	packageName string,
@@ -1672,7 +1819,10 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, "request", _cleanupErr)
 		}
@@ -1710,7 +1860,10 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, "reply", _cleanupErr)
 			}
@@ -1740,6 +1893,9 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	return _result, nil
 }
 
+// GetPackagesForOps calls getPackagesForOps on the remote Binder endpoint.
+//
+// Example: call GetPackagesForOps on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetPackagesForOps(
 	ctx context.Context,
 	ops []int32,
@@ -1759,7 +1915,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, "request", _cleanupErr)
 		}
@@ -1800,7 +1959,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, "reply", _cleanupErr)
 			}
@@ -1851,6 +2013,9 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	return _result, nil
 }
 
+// GetOpsForPackage calls getOpsForPackage on the remote Binder endpoint.
+//
+// Example: call GetOpsForPackage on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetOpsForPackage(
 	ctx context.Context,
 	uid int32,
@@ -1872,7 +2037,10 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, "request", _cleanupErr)
 		}
@@ -1919,7 +2087,10 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, "reply", _cleanupErr)
 			}
@@ -1970,6 +2141,9 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	return _result, nil
 }
 
+// GetHistoricalOps calls getHistoricalOps on the remote Binder endpoint.
+//
+// Example: call GetHistoricalOps on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetHistoricalOps(
 	ctx context.Context,
 	uid int32,
@@ -1998,7 +2172,10 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOps, "request", _cleanupErr)
 		}
@@ -2072,7 +2249,10 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOps, "reply", _cleanupErr)
 			}
@@ -2100,6 +2280,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	return nil
 }
 
+// GetHistoricalOpsFromDiskRaw calls getHistoricalOpsFromDiskRaw on the remote Binder endpoint.
+//
+// Example: call GetHistoricalOpsFromDiskRaw on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	ctx context.Context,
 	uid int32,
@@ -2128,7 +2311,10 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, "request", _cleanupErr)
 		}
@@ -2202,7 +2388,10 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, "reply", _cleanupErr)
 			}
@@ -2230,6 +2419,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	return nil
 }
 
+// OffsetHistory calls offsetHistory on the remote Binder endpoint.
+//
+// Example: call OffsetHistory on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) OffsetHistory(
 	ctx context.Context,
 	duration int64,
@@ -2250,7 +2442,10 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, "request", _cleanupErr)
 		}
@@ -2276,7 +2471,10 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, "reply", _cleanupErr)
 			}
@@ -2296,6 +2494,9 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	return nil
 }
 
+// SetHistoryParameters calls setHistoryParameters on the remote Binder endpoint.
+//
+// Example: call SetHistoryParameters on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetHistoryParameters(
 	ctx context.Context,
 	mode int32,
@@ -2318,7 +2519,10 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, "request", _cleanupErr)
 		}
@@ -2350,7 +2554,10 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, "reply", _cleanupErr)
 			}
@@ -2370,6 +2577,9 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 	return nil
 }
 
+// AddHistoricalOps calls addHistoricalOps on the remote Binder endpoint.
+//
+// Example: call AddHistoricalOps on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) AddHistoricalOps(
 	ctx context.Context,
 	ops types.AppOpsManagerHistoricalOps,
@@ -2390,7 +2600,10 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, "request", _cleanupErr)
 		}
@@ -2422,7 +2635,10 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, "reply", _cleanupErr)
 			}
@@ -2442,6 +2658,9 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	return nil
 }
 
+// ResetHistoryParameters calls resetHistoryParameters on the remote Binder endpoint.
+//
+// Example: call ResetHistoryParameters on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	ctx context.Context,
 ) (_err error) {
@@ -2461,7 +2680,10 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetHistoryParameters, "request", _cleanupErr)
 		}
@@ -2484,7 +2706,10 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetHistoryParameters, "reply", _cleanupErr)
 			}
@@ -2504,6 +2729,9 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	return nil
 }
 
+// ResetPackageOpsNoHistory calls resetPackageOpsNoHistory on the remote Binder endpoint.
+//
+// Example: call ResetPackageOpsNoHistory on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	ctx context.Context,
 	packageName string,
@@ -2524,7 +2752,10 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, "request", _cleanupErr)
 		}
@@ -2550,7 +2781,10 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, "reply", _cleanupErr)
 			}
@@ -2570,6 +2804,9 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	return nil
 }
 
+// ClearHistory calls clearHistory on the remote Binder endpoint.
+//
+// Example: call ClearHistory on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ClearHistory(
 	ctx context.Context,
 ) (_err error) {
@@ -2589,7 +2826,10 @@ func (p *AppOpsServiceProxy) ClearHistory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceClearHistory, "request", _cleanupErr)
 		}
@@ -2612,7 +2852,10 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceClearHistory, "reply", _cleanupErr)
 			}
@@ -2632,6 +2875,9 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	return nil
 }
 
+// RebootHistory calls rebootHistory on the remote Binder endpoint.
+//
+// Example: call RebootHistory on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) RebootHistory(
 	ctx context.Context,
 	offlineDurationMillis int64,
@@ -2652,7 +2898,10 @@ func (p *AppOpsServiceProxy) RebootHistory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, "request", _cleanupErr)
 		}
@@ -2678,7 +2927,10 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, "reply", _cleanupErr)
 			}
@@ -2698,6 +2950,9 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	return nil
 }
 
+// GetUidOps calls getUidOps on the remote Binder endpoint.
+//
+// Example: call GetUidOps on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetUidOps(
 	ctx context.Context,
 	uid int32,
@@ -2718,7 +2973,10 @@ func (p *AppOpsServiceProxy) GetUidOps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, "request", _cleanupErr)
 		}
@@ -2762,7 +3020,10 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, "reply", _cleanupErr)
 			}
@@ -2813,6 +3074,9 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	return _result, nil
 }
 
+// SetUidMode calls setUidMode on the remote Binder endpoint.
+//
+// Example: call SetUidMode on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetUidMode(
 	ctx context.Context,
 	code int32,
@@ -2835,7 +3099,10 @@ func (p *AppOpsServiceProxy) SetUidMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, "request", _cleanupErr)
 		}
@@ -2867,7 +3134,10 @@ func (p *AppOpsServiceProxy) SetUidMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, "reply", _cleanupErr)
 			}
@@ -2887,6 +3157,9 @@ func (p *AppOpsServiceProxy) SetUidMode(
 	return nil
 }
 
+// SetMode calls setMode on the remote Binder endpoint.
+//
+// Example: call SetMode on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetMode(
 	ctx context.Context,
 	code int32,
@@ -2910,7 +3183,10 @@ func (p *AppOpsServiceProxy) SetMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, "request", _cleanupErr)
 		}
@@ -2945,7 +3221,10 @@ func (p *AppOpsServiceProxy) SetMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, "reply", _cleanupErr)
 			}
@@ -2965,6 +3244,9 @@ func (p *AppOpsServiceProxy) SetMode(
 	return nil
 }
 
+// ResetAllModes calls resetAllModes on the remote Binder endpoint.
+//
+// Example: call ResetAllModes on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ResetAllModes(
 	ctx context.Context,
 	reqUserId int32,
@@ -2986,7 +3268,10 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, "request", _cleanupErr)
 		}
@@ -3015,7 +3300,10 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, "reply", _cleanupErr)
 			}
@@ -3035,6 +3323,9 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 	return nil
 }
 
+// SetAudioRestriction calls setAudioRestriction on the remote Binder endpoint.
+//
+// Example: call SetAudioRestriction on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetAudioRestriction(
 	ctx context.Context,
 	code int32,
@@ -3059,7 +3350,10 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, "request", _cleanupErr)
 		}
@@ -3111,7 +3405,10 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, "reply", _cleanupErr)
 			}
@@ -3131,6 +3428,9 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 	return nil
 }
 
+// SetUserRestrictions calls setUserRestrictions on the remote Binder endpoint.
+//
+// Example: call SetUserRestrictions on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetUserRestrictions(
 	ctx context.Context,
 	restrictions os.Bundle,
@@ -3152,7 +3452,10 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestrictions, "request", _cleanupErr)
 		}
@@ -3195,7 +3498,10 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestrictions, "reply", _cleanupErr)
 			}
@@ -3223,6 +3529,9 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	return nil
 }
 
+// SetUserRestriction calls setUserRestriction on the remote Binder endpoint.
+//
+// Example: call SetUserRestriction on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) SetUserRestriction(
 	ctx context.Context,
 	code int32,
@@ -3246,7 +3555,10 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestriction, "request", _cleanupErr)
 		}
@@ -3295,7 +3607,10 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestriction, "reply", _cleanupErr)
 			}
@@ -3323,6 +3638,9 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	return nil
 }
 
+// RemoveUser calls removeUser on the remote Binder endpoint.
+//
+// Example: call RemoveUser on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) RemoveUser(
 	ctx context.Context,
 ) (_err error) {
@@ -3343,7 +3661,10 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, "request", _cleanupErr)
 		}
@@ -3369,7 +3690,10 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, "reply", _cleanupErr)
 			}
@@ -3389,6 +3713,9 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	return nil
 }
 
+// StartWatchingActive calls startWatchingActive on the remote Binder endpoint.
+//
+// Example: call StartWatchingActive on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingActive(
 	ctx context.Context,
 	ops []int32,
@@ -3409,7 +3736,10 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingActive, "request", _cleanupErr)
 		}
@@ -3457,7 +3787,10 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingActive, "reply", _cleanupErr)
 			}
@@ -3485,6 +3818,9 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 	return nil
 }
 
+// StopWatchingActive calls stopWatchingActive on the remote Binder endpoint.
+//
+// Example: call StopWatchingActive on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StopWatchingActive(
 	ctx context.Context,
 	callback IAppOpsActiveCallback,
@@ -3504,7 +3840,10 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingActive, "request", _cleanupErr)
 		}
@@ -3535,7 +3874,10 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingActive, "reply", _cleanupErr)
 			}
@@ -3563,6 +3905,9 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	return nil
 }
 
+// IsOperationActive calls isOperationActive on the remote Binder endpoint.
+//
+// Example: call IsOperationActive on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) IsOperationActive(
 	ctx context.Context,
 	code int32,
@@ -3585,7 +3930,10 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, "request", _cleanupErr)
 		}
@@ -3617,7 +3965,10 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, "reply", _cleanupErr)
 			}
@@ -3642,6 +3993,9 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 	return _result, nil
 }
 
+// IsProxying calls isProxying on the remote Binder endpoint.
+//
+// Example: call IsProxying on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) IsProxying(
 	ctx context.Context,
 	op int32,
@@ -3666,7 +4020,10 @@ func (p *AppOpsServiceProxy) IsProxying(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, "request", _cleanupErr)
 		}
@@ -3704,7 +4061,10 @@ func (p *AppOpsServiceProxy) IsProxying(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, "reply", _cleanupErr)
 			}
@@ -3729,6 +4089,9 @@ func (p *AppOpsServiceProxy) IsProxying(
 	return _result, nil
 }
 
+// StartWatchingStarted calls startWatchingStarted on the remote Binder endpoint.
+//
+// Example: call StartWatchingStarted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingStarted(
 	ctx context.Context,
 	ops []int32,
@@ -3749,7 +4112,10 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingStarted, "request", _cleanupErr)
 		}
@@ -3797,7 +4163,10 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingStarted, "reply", _cleanupErr)
 			}
@@ -3825,6 +4194,9 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 	return nil
 }
 
+// StopWatchingStarted calls stopWatchingStarted on the remote Binder endpoint.
+//
+// Example: call StopWatchingStarted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StopWatchingStarted(
 	ctx context.Context,
 	callback IAppOpsStartedCallback,
@@ -3844,7 +4216,10 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingStarted, "request", _cleanupErr)
 		}
@@ -3875,7 +4250,10 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingStarted, "reply", _cleanupErr)
 			}
@@ -3903,6 +4281,9 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	return nil
 }
 
+// StartWatchingNoted calls startWatchingNoted on the remote Binder endpoint.
+//
+// Example: call StartWatchingNoted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingNoted(
 	ctx context.Context,
 	ops []int32,
@@ -3923,7 +4304,10 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingNoted, "request", _cleanupErr)
 		}
@@ -3971,7 +4355,10 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingNoted, "reply", _cleanupErr)
 			}
@@ -3999,6 +4386,9 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 	return nil
 }
 
+// StopWatchingNoted calls stopWatchingNoted on the remote Binder endpoint.
+//
+// Example: call StopWatchingNoted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StopWatchingNoted(
 	ctx context.Context,
 	callback IAppOpsNotedCallback,
@@ -4018,7 +4408,10 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingNoted, "request", _cleanupErr)
 		}
@@ -4049,7 +4442,10 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingNoted, "reply", _cleanupErr)
 			}
@@ -4077,6 +4473,9 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	return nil
 }
 
+// StartWatchingAsyncNoted calls startWatchingAsyncNoted on the remote Binder endpoint.
+//
+// Example: call StartWatchingAsyncNoted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	ctx context.Context,
 	packageName string,
@@ -4097,7 +4496,10 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingAsyncNoted, "request", _cleanupErr)
 		}
@@ -4131,7 +4533,10 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingAsyncNoted, "reply", _cleanupErr)
 			}
@@ -4159,6 +4564,9 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	return nil
 }
 
+// StopWatchingAsyncNoted calls stopWatchingAsyncNoted on the remote Binder endpoint.
+//
+// Example: call StopWatchingAsyncNoted on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	ctx context.Context,
 	packageName string,
@@ -4179,7 +4587,10 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingAsyncNoted, "request", _cleanupErr)
 		}
@@ -4213,7 +4624,10 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingAsyncNoted, "reply", _cleanupErr)
 			}
@@ -4241,6 +4655,9 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	return nil
 }
 
+// ExtractAsyncOps calls extractAsyncOps on the remote Binder endpoint.
+//
+// Example: call ExtractAsyncOps on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	ctx context.Context,
 	packageName string,
@@ -4261,7 +4678,10 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, "request", _cleanupErr)
 		}
@@ -4287,7 +4707,10 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, "reply", _cleanupErr)
 			}
@@ -4330,6 +4753,9 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	return _result, nil
 }
 
+// CheckOperationRaw calls checkOperationRaw on the remote Binder endpoint.
+//
+// Example: call CheckOperationRaw on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckOperationRaw(
 	ctx context.Context,
 	code int32,
@@ -4353,7 +4779,10 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, "request", _cleanupErr)
 		}
@@ -4388,7 +4817,10 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, "reply", _cleanupErr)
 			}
@@ -4413,6 +4845,9 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	return _result, nil
 }
 
+// ReloadNonHistoricalState calls reloadNonHistoricalState on the remote Binder endpoint.
+//
+// Example: call ReloadNonHistoricalState on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	ctx context.Context,
 ) (_err error) {
@@ -4432,7 +4867,10 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReloadNonHistoricalState, "request", _cleanupErr)
 		}
@@ -4455,7 +4893,10 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReloadNonHistoricalState, "reply", _cleanupErr)
 			}
@@ -4475,6 +4916,9 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	return nil
 }
 
+// CollectNoteOpCallsForValidation calls collectNoteOpCallsForValidation on the remote Binder endpoint.
+//
+// Example: call CollectNoteOpCallsForValidation on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	ctx context.Context,
 	stackTrace string,
@@ -4498,7 +4942,10 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, "request", _cleanupErr)
 		}
@@ -4533,7 +4980,10 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, "reply", _cleanupErr)
 			}
@@ -4553,6 +5003,9 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	return nil
 }
 
+// NoteProxyOperationWithState calls noteProxyOperationWithState on the remote Binder endpoint.
+//
+// Example: call NoteProxyOperationWithState on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	ctx context.Context,
 	code int32,
@@ -4577,7 +5030,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, "request", _cleanupErr)
 		}
@@ -4625,7 +5081,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, "reply", _cleanupErr)
 			}
@@ -4663,6 +5122,9 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	return _result, nil
 }
 
+// StartProxyOperationWithState calls startProxyOperationWithState on the remote Binder endpoint.
+//
+// Example: call StartProxyOperationWithState on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -4692,7 +5154,10 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, "request", _cleanupErr)
 		}
@@ -4759,7 +5224,10 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, "reply", _cleanupErr)
 			}
@@ -4797,6 +5265,9 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	return _result, nil
 }
 
+// FinishProxyOperationWithState calls finishProxyOperationWithState on the remote Binder endpoint.
+//
+// Example: call FinishProxyOperationWithState on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -4819,7 +5290,10 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperationWithState, "request", _cleanupErr)
 		}
@@ -4865,7 +5339,10 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperationWithState, "reply", _cleanupErr)
 			}
@@ -4893,6 +5370,9 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	return nil
 }
 
+// CheckOperationRawForDevice calls checkOperationRawForDevice on the remote Binder endpoint.
+//
+// Example: call CheckOperationRawForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	ctx context.Context,
 	code int32,
@@ -4917,7 +5397,10 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, "request", _cleanupErr)
 		}
@@ -4955,7 +5438,10 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, "reply", _cleanupErr)
 			}
@@ -4980,6 +5466,9 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	return _result, nil
 }
 
+// CheckOperationForDevice calls checkOperationForDevice on the remote Binder endpoint.
+//
+// Example: call CheckOperationForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	ctx context.Context,
 	code int32,
@@ -5003,7 +5492,10 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, "request", _cleanupErr)
 		}
@@ -5038,7 +5530,10 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, "reply", _cleanupErr)
 			}
@@ -5063,6 +5558,9 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	return _result, nil
 }
 
+// NoteOperationForDevice calls noteOperationForDevice on the remote Binder endpoint.
+//
+// Example: call NoteOperationForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	ctx context.Context,
 	code int32,
@@ -5090,7 +5588,10 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, "request", _cleanupErr)
 		}
@@ -5137,7 +5638,10 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, "reply", _cleanupErr)
 			}
@@ -5167,6 +5671,9 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	return _result, nil
 }
 
+// StartOperationForDevice calls startOperationForDevice on the remote Binder endpoint.
+//
+// Example: call StartOperationForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) StartOperationForDevice(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5197,7 +5704,10 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, "request", _cleanupErr)
 		}
@@ -5261,7 +5771,10 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, "reply", _cleanupErr)
 			}
@@ -5299,6 +5812,9 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	return _result, nil
 }
 
+// FinishOperationForDevice calls finishOperationForDevice on the remote Binder endpoint.
+//
+// Example: call FinishOperationForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5323,7 +5839,10 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperationForDevice, "request", _cleanupErr)
 		}
@@ -5369,7 +5888,10 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperationForDevice, "reply", _cleanupErr)
 			}
@@ -5397,6 +5919,9 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	return nil
 }
 
+// GetPackagesForOpsForDevice calls getPackagesForOpsForDevice on the remote Binder endpoint.
+//
+// Example: call GetPackagesForOpsForDevice on the IAppOpsService service using the caller's context.
 func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	ctx context.Context,
 	ops []int32,
@@ -5417,7 +5942,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, "request", _cleanupErr)
 		}
@@ -5461,7 +5989,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, "reply", _cleanupErr)
 			}

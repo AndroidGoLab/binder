@@ -46,6 +46,9 @@ func (p *GraphicBufferAllocatorProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicBufferAllocator = (*GraphicBufferAllocatorProxy)(nil)
 
+// Allocate calls allocate on the remote Binder endpoint.
+//
+// Example: call Allocate on the IGraphicBufferAllocator service using the caller's context.
 func (p *GraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IGraphicBufferAllocatorDescription,
@@ -66,7 +69,10 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	return _result, nil
 }
 
+// Deallocate calls deallocate on the remote Binder endpoint.
+//
+// Example: call Deallocate on the IGraphicBufferAllocator service using the caller's context.
 func (p *GraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int64,
@@ -148,7 +160,10 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, "reply", _cleanupErr)
 			}
@@ -199,6 +217,9 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	return _result, nil
 }
 
+// GetWaitableFd calls getWaitableFd on the remote Binder endpoint.
+//
+// Example: call GetWaitableFd on the IGraphicBufferAllocator service using the caller's context.
 func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -218,7 +239,10 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, "request", _cleanupErr)
 		}
@@ -241,7 +265,10 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, "reply", _cleanupErr)
 			}

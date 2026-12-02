@@ -46,6 +46,9 @@ func (p *InputFilterProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilter = (*InputFilterProxy)(nil)
 
+// Install calls install on the remote Binder endpoint.
+//
+// Example: call Install on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) Install(
 	ctx context.Context,
 	host IInputFilterHost,
@@ -65,7 +68,10 @@ func (p *InputFilterProxy) Install(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterInstall, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *InputFilterProxy) Install(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterInstall, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *InputFilterProxy) Install(
 	return _err
 }
 
+// Uninstall calls uninstall on the remote Binder endpoint.
+//
+// Example: call Uninstall on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) Uninstall(
 	ctx context.Context,
 ) (_err error) {
@@ -124,7 +136,10 @@ func (p *InputFilterProxy) Uninstall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterUninstall, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *InputFilterProxy) Uninstall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterUninstall, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *InputFilterProxy) Uninstall(
 	return _err
 }
 
+// FilterInputEvent calls filterInputEvent on the remote Binder endpoint.
+//
+// Example: call FilterInputEvent on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) FilterInputEvent(
 	ctx context.Context,
 	event InputEvent,
@@ -177,7 +198,10 @@ func (p *InputFilterProxy) FilterInputEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, "request", _cleanupErr)
 		}
@@ -212,7 +236,10 @@ func (p *InputFilterProxy) FilterInputEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, "reply", _cleanupErr)
 			}

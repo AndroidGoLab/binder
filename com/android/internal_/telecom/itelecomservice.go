@@ -264,6 +264,9 @@ func (p *TelecomServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITelecomService = (*TelecomServiceProxy)(nil)
 
+// ShowInCallScreen calls showInCallScreen on the remote Binder endpoint.
+//
+// Example: call ShowInCallScreen on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) ShowInCallScreen(
 	ctx context.Context,
 	showDialpad bool,
@@ -285,7 +288,10 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, "request", _cleanupErr)
 		}
@@ -317,7 +323,10 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, "reply", _cleanupErr)
 			}
@@ -337,6 +346,9 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	return nil
 }
 
+// GetDefaultOutgoingPhoneAccount calls getDefaultOutgoingPhoneAccount on the remote Binder endpoint.
+//
+// Example: call GetDefaultOutgoingPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	ctx context.Context,
 	uriScheme string,
@@ -358,7 +370,10 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, "request", _cleanupErr)
 		}
@@ -390,7 +405,10 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, "reply", _cleanupErr)
 			}
@@ -420,6 +438,9 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	return _result, nil
 }
 
+// GetUserSelectedOutgoingPhoneAccount calls getUserSelectedOutgoingPhoneAccount on the remote Binder endpoint.
+//
+// Example: call GetUserSelectedOutgoingPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -440,7 +461,10 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
 		}
@@ -466,7 +490,10 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, "reply", _cleanupErr)
 			}
@@ -496,6 +523,9 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	return _result, nil
 }
 
+// SetUserSelectedOutgoingPhoneAccount calls setUserSelectedOutgoingPhoneAccount on the remote Binder endpoint.
+//
+// Example: call SetUserSelectedOutgoingPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -516,7 +546,10 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
 		}
@@ -548,7 +581,10 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, "reply", _cleanupErr)
 			}
@@ -568,6 +604,9 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	return nil
 }
 
+// GetCallCapablePhoneAccounts calls getCallCapablePhoneAccounts on the remote Binder endpoint.
+//
+// Example: call GetCallCapablePhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	ctx context.Context,
 	includeDisabledAccounts bool,
@@ -590,7 +629,10 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, "request", _cleanupErr)
 		}
@@ -625,7 +667,10 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, "reply", _cleanupErr)
 			}
@@ -655,6 +700,9 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	return _result, nil
 }
 
+// GetSelfManagedPhoneAccounts calls getSelfManagedPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call GetSelfManagedPhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -675,7 +723,10 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, "request", _cleanupErr)
 		}
@@ -704,7 +755,10 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, "reply", _cleanupErr)
 			}
@@ -734,6 +788,9 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	return _result, nil
 }
 
+// GetOwnSelfManagedPhoneAccounts calls getOwnSelfManagedPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call GetOwnSelfManagedPhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -754,7 +811,10 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, "request", _cleanupErr)
 		}
@@ -783,7 +843,10 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, "reply", _cleanupErr)
 			}
@@ -813,6 +876,9 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	return _result, nil
 }
 
+// GetPhoneAccountsSupportingScheme calls getPhoneAccountsSupportingScheme on the remote Binder endpoint.
+//
+// Example: call GetPhoneAccountsSupportingScheme on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	ctx context.Context,
 	uriScheme string,
@@ -834,7 +900,10 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, "request", _cleanupErr)
 		}
@@ -863,7 +932,10 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, "reply", _cleanupErr)
 			}
@@ -893,6 +965,9 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	return _result, nil
 }
 
+// GetPhoneAccountsForPackage calls getPhoneAccountsForPackage on the remote Binder endpoint.
+//
+// Example: call GetPhoneAccountsForPackage on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	ctx context.Context,
 	packageName string,
@@ -913,7 +988,10 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, "request", _cleanupErr)
 		}
@@ -939,7 +1017,10 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, "reply", _cleanupErr)
 			}
@@ -969,6 +1050,9 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	return _result, nil
 }
 
+// GetPhoneAccount calls getPhoneAccount on the remote Binder endpoint.
+//
+// Example: call GetPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -990,7 +1074,10 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, "request", _cleanupErr)
 		}
@@ -1025,7 +1112,10 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, "reply", _cleanupErr)
 			}
@@ -1055,6 +1145,9 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	return _result, nil
 }
 
+// GetRegisteredPhoneAccounts calls getRegisteredPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call GetRegisteredPhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1075,7 +1168,10 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, "request", _cleanupErr)
 		}
@@ -1104,7 +1200,10 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, "reply", _cleanupErr)
 			}
@@ -1134,6 +1233,9 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	return _result, nil
 }
 
+// GetAllPhoneAccountsCount calls getAllPhoneAccountsCount on the remote Binder endpoint.
+//
+// Example: call GetAllPhoneAccountsCount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1153,7 +1255,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, "request", _cleanupErr)
 		}
@@ -1176,7 +1281,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, "reply", _cleanupErr)
 			}
@@ -1201,6 +1309,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	return _result, nil
 }
 
+// GetAllPhoneAccounts calls getAllPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call GetAllPhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1220,7 +1331,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, "request", _cleanupErr)
 		}
@@ -1243,7 +1357,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, "reply", _cleanupErr)
 			}
@@ -1273,6 +1390,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	return _result, nil
 }
 
+// GetAllPhoneAccountHandles calls getAllPhoneAccountHandles on the remote Binder endpoint.
+//
+// Example: call GetAllPhoneAccountHandles on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1292,7 +1412,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, "request", _cleanupErr)
 		}
@@ -1315,7 +1438,10 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, "reply", _cleanupErr)
 			}
@@ -1345,6 +1471,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	return _result, nil
 }
 
+// GetSimCallManager calls getSimCallManager on the remote Binder endpoint.
+//
+// Example: call GetSimCallManager on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetSimCallManager(
 	ctx context.Context,
 	subId int32,
@@ -1366,7 +1495,10 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, "request", _cleanupErr)
 		}
@@ -1395,7 +1527,10 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, "reply", _cleanupErr)
 			}
@@ -1425,6 +1560,9 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	return _result, nil
 }
 
+// GetSimCallManagerForUser calls getSimCallManagerForUser on the remote Binder endpoint.
+//
+// Example: call GetSimCallManagerForUser on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -1445,7 +1583,10 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, "request", _cleanupErr)
 		}
@@ -1474,7 +1615,10 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, "reply", _cleanupErr)
 			}
@@ -1504,6 +1648,9 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	return _result, nil
 }
 
+// RegisterPhoneAccount calls registerPhoneAccount on the remote Binder endpoint.
+//
+// Example: call RegisterPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	ctx context.Context,
 	metadata androidTelecom.PhoneAccount,
@@ -1525,7 +1672,10 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, "request", _cleanupErr)
 		}
@@ -1560,7 +1710,10 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, "reply", _cleanupErr)
 			}
@@ -1580,6 +1733,9 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	return nil
 }
 
+// UnregisterPhoneAccount calls unregisterPhoneAccount on the remote Binder endpoint.
+//
+// Example: call UnregisterPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -1601,7 +1757,10 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, "request", _cleanupErr)
 		}
@@ -1636,7 +1795,10 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, "reply", _cleanupErr)
 			}
@@ -1656,6 +1818,9 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	return nil
 }
 
+// ClearAccounts calls clearAccounts on the remote Binder endpoint.
+//
+// Example: call ClearAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) ClearAccounts(
 	ctx context.Context,
 	packageName string,
@@ -1676,7 +1841,10 @@ func (p *TelecomServiceProxy) ClearAccounts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, "request", _cleanupErr)
 		}
@@ -1702,7 +1870,10 @@ func (p *TelecomServiceProxy) ClearAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, "reply", _cleanupErr)
 			}
@@ -1722,6 +1893,9 @@ func (p *TelecomServiceProxy) ClearAccounts(
 	return nil
 }
 
+// IsVoiceMailNumber calls isVoiceMailNumber on the remote Binder endpoint.
+//
+// Example: call IsVoiceMailNumber on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -1744,7 +1918,10 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, "request", _cleanupErr)
 		}
@@ -1785,7 +1962,10 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, "reply", _cleanupErr)
 			}
@@ -1810,6 +1990,9 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	return _result, nil
 }
 
+// GetVoiceMailNumber calls getVoiceMailNumber on the remote Binder endpoint.
+//
+// Example: call GetVoiceMailNumber on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -1831,7 +2014,10 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, "request", _cleanupErr)
 		}
@@ -1869,7 +2055,10 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, "reply", _cleanupErr)
 			}
@@ -1894,6 +2083,9 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	return _result, nil
 }
 
+// GetLine1Number calls getLine1Number on the remote Binder endpoint.
+//
+// Example: call GetLine1Number on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetLine1Number(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -1915,7 +2107,10 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, "request", _cleanupErr)
 		}
@@ -1953,7 +2148,10 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, "reply", _cleanupErr)
 			}
@@ -1978,6 +2176,9 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	return _result, nil
 }
 
+// GetDefaultPhoneApp calls getDefaultPhoneApp on the remote Binder endpoint.
+//
+// Example: call GetDefaultPhoneApp on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -1997,7 +2198,10 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, "request", _cleanupErr)
 		}
@@ -2020,7 +2224,10 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, "reply", _cleanupErr)
 			}
@@ -2050,6 +2257,9 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	return _result, nil
 }
 
+// GetDefaultDialerPackage calls getDefaultDialerPackage on the remote Binder endpoint.
+//
+// Example: call GetDefaultDialerPackage on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2070,7 +2280,10 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, "request", _cleanupErr)
 		}
@@ -2096,7 +2309,10 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, "reply", _cleanupErr)
 			}
@@ -2121,6 +2337,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	return _result, nil
 }
 
+// GetDefaultDialerPackageForUser calls getDefaultDialerPackageForUser on the remote Binder endpoint.
+//
+// Example: call GetDefaultDialerPackageForUser on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2141,7 +2360,10 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, "request", _cleanupErr)
 		}
@@ -2167,7 +2389,10 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, "reply", _cleanupErr)
 			}
@@ -2192,6 +2417,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	return _result, nil
 }
 
+// GetSystemDialerPackage calls getSystemDialerPackage on the remote Binder endpoint.
+//
+// Example: call GetSystemDialerPackage on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2212,7 +2440,10 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, "request", _cleanupErr)
 		}
@@ -2238,7 +2469,10 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, "reply", _cleanupErr)
 			}
@@ -2263,6 +2497,9 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	return _result, nil
 }
 
+// DumpCallAnalytics calls dumpCallAnalytics on the remote Binder endpoint.
+//
+// Example: call DumpCallAnalytics on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) DumpCallAnalytics(
 	ctx context.Context,
 ) (_result androidTelecom.TelecomAnalytics, _err error) {
@@ -2282,7 +2519,10 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, "request", _cleanupErr)
 		}
@@ -2305,7 +2545,10 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, "reply", _cleanupErr)
 			}
@@ -2335,6 +2578,9 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	return _result, nil
 }
 
+// SilenceRinger calls silenceRinger on the remote Binder endpoint.
+//
+// Example: call SilenceRinger on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SilenceRinger(
 	ctx context.Context,
 ) (_err error) {
@@ -2355,7 +2601,10 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, "request", _cleanupErr)
 		}
@@ -2381,7 +2630,10 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, "reply", _cleanupErr)
 			}
@@ -2401,6 +2653,9 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	return nil
 }
 
+// IsInCall calls isInCall on the remote Binder endpoint.
+//
+// Example: call IsInCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsInCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2421,7 +2676,10 @@ func (p *TelecomServiceProxy) IsInCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, "request", _cleanupErr)
 		}
@@ -2450,7 +2708,10 @@ func (p *TelecomServiceProxy) IsInCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, "reply", _cleanupErr)
 			}
@@ -2475,6 +2736,9 @@ func (p *TelecomServiceProxy) IsInCall(
 	return _result, nil
 }
 
+// HasManageOngoingCallsPermission calls hasManageOngoingCallsPermission on the remote Binder endpoint.
+//
+// Example: call HasManageOngoingCallsPermission on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2495,7 +2759,10 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, "request", _cleanupErr)
 		}
@@ -2521,7 +2788,10 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, "reply", _cleanupErr)
 			}
@@ -2546,6 +2816,9 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	return _result, nil
 }
 
+// IsInManagedCall calls isInManagedCall on the remote Binder endpoint.
+//
+// Example: call IsInManagedCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsInManagedCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2566,7 +2839,10 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, "request", _cleanupErr)
 		}
@@ -2595,7 +2871,10 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, "reply", _cleanupErr)
 			}
@@ -2620,6 +2899,9 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	return _result, nil
 }
 
+// IsRinging calls isRinging on the remote Binder endpoint.
+//
+// Example: call IsRinging on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsRinging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2640,7 +2922,10 @@ func (p *TelecomServiceProxy) IsRinging(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, "request", _cleanupErr)
 		}
@@ -2666,7 +2951,10 @@ func (p *TelecomServiceProxy) IsRinging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, "reply", _cleanupErr)
 			}
@@ -2691,6 +2979,9 @@ func (p *TelecomServiceProxy) IsRinging(
 	return _result, nil
 }
 
+// GetCallState calls getCallState on the remote Binder endpoint.
+//
+// Example: call GetCallState on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetCallState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2710,7 +3001,10 @@ func (p *TelecomServiceProxy) GetCallState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, "request", _cleanupErr)
 		}
@@ -2733,7 +3027,10 @@ func (p *TelecomServiceProxy) GetCallState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, "reply", _cleanupErr)
 			}
@@ -2758,6 +3055,9 @@ func (p *TelecomServiceProxy) GetCallState(
 	return _result, nil
 }
 
+// GetCallStateUsingPackage calls getCallStateUsingPackage on the remote Binder endpoint.
+//
+// Example: call GetCallStateUsingPackage on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2778,7 +3078,10 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, "request", _cleanupErr)
 		}
@@ -2807,7 +3110,10 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, "reply", _cleanupErr)
 			}
@@ -2832,6 +3138,9 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	return _result, nil
 }
 
+// EndCall calls endCall on the remote Binder endpoint.
+//
+// Example: call EndCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) EndCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2852,7 +3161,10 @@ func (p *TelecomServiceProxy) EndCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEndCall, "request", _cleanupErr)
 		}
@@ -2878,7 +3190,10 @@ func (p *TelecomServiceProxy) EndCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEndCall, "reply", _cleanupErr)
 			}
@@ -2903,6 +3218,9 @@ func (p *TelecomServiceProxy) EndCall(
 	return _result, nil
 }
 
+// AcceptRingingCall calls acceptRingingCall on the remote Binder endpoint.
+//
+// Example: call AcceptRingingCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AcceptRingingCall(
 	ctx context.Context,
 ) (_err error) {
@@ -2923,7 +3241,10 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, "request", _cleanupErr)
 		}
@@ -2949,7 +3270,10 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, "reply", _cleanupErr)
 			}
@@ -2969,6 +3293,9 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	return nil
 }
 
+// AcceptRingingCallWithVideoState calls acceptRingingCallWithVideoState on the remote Binder endpoint.
+//
+// Example: call AcceptRingingCallWithVideoState on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	ctx context.Context,
 	videoState int32,
@@ -2990,7 +3317,10 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, "request", _cleanupErr)
 		}
@@ -3019,7 +3349,10 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, "reply", _cleanupErr)
 			}
@@ -3039,6 +3372,9 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	return nil
 }
 
+// CancelMissedCallsNotification calls cancelMissedCallsNotification on the remote Binder endpoint.
+//
+// Example: call CancelMissedCallsNotification on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	ctx context.Context,
 ) (_err error) {
@@ -3059,7 +3395,10 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, "request", _cleanupErr)
 		}
@@ -3085,7 +3424,10 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, "reply", _cleanupErr)
 			}
@@ -3105,6 +3447,9 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	return nil
 }
 
+// HandlePinMmi calls handlePinMmi on the remote Binder endpoint.
+//
+// Example: call HandlePinMmi on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) HandlePinMmi(
 	ctx context.Context,
 	dialString string,
@@ -3126,7 +3471,10 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, "request", _cleanupErr)
 		}
@@ -3155,7 +3503,10 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, "reply", _cleanupErr)
 			}
@@ -3180,6 +3531,9 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	return _result, nil
 }
 
+// HandlePinMmiForPhoneAccount calls handlePinMmiForPhoneAccount on the remote Binder endpoint.
+//
+// Example: call HandlePinMmiForPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3202,7 +3556,10 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, "request", _cleanupErr)
 		}
@@ -3240,7 +3597,10 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, "reply", _cleanupErr)
 			}
@@ -3265,6 +3625,9 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	return _result, nil
 }
 
+// GetAdnUriForPhoneAccount calls getAdnUriForPhoneAccount on the remote Binder endpoint.
+//
+// Example: call GetAdnUriForPhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3285,7 +3648,10 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, "request", _cleanupErr)
 		}
@@ -3321,7 +3687,10 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, "reply", _cleanupErr)
 			}
@@ -3359,6 +3728,9 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	return _result, nil
 }
 
+// IsTtySupported calls isTtySupported on the remote Binder endpoint.
+//
+// Example: call IsTtySupported on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsTtySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3379,7 +3751,10 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, "request", _cleanupErr)
 		}
@@ -3408,7 +3783,10 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, "reply", _cleanupErr)
 			}
@@ -3433,6 +3811,9 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	return _result, nil
 }
 
+// GetCurrentTtyMode calls getCurrentTtyMode on the remote Binder endpoint.
+//
+// Example: call GetCurrentTtyMode on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3453,7 +3834,10 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, "request", _cleanupErr)
 		}
@@ -3482,7 +3866,10 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, "reply", _cleanupErr)
 			}
@@ -3507,6 +3894,9 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	return _result, nil
 }
 
+// AddNewIncomingCall calls addNewIncomingCall on the remote Binder endpoint.
+//
+// Example: call AddNewIncomingCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AddNewIncomingCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -3528,7 +3918,10 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, "request", _cleanupErr)
 		}
@@ -3573,7 +3966,10 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, "reply", _cleanupErr)
 			}
@@ -3601,6 +3997,9 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	return nil
 }
 
+// AddNewIncomingConference calls addNewIncomingConference on the remote Binder endpoint.
+//
+// Example: call AddNewIncomingConference on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AddNewIncomingConference(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -3622,7 +4021,10 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, "request", _cleanupErr)
 		}
@@ -3667,7 +4069,10 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, "reply", _cleanupErr)
 			}
@@ -3695,6 +4100,9 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	return nil
 }
 
+// AddNewUnknownCall calls addNewUnknownCall on the remote Binder endpoint.
+//
+// Example: call AddNewUnknownCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AddNewUnknownCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -3715,7 +4123,10 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, "request", _cleanupErr)
 		}
@@ -3757,7 +4168,10 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, "reply", _cleanupErr)
 			}
@@ -3785,6 +4199,9 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	return nil
 }
 
+// StartConference calls startConference on the remote Binder endpoint.
+//
+// Example: call StartConference on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) StartConference(
 	ctx context.Context,
 	participants []net.Uri,
@@ -3806,7 +4223,10 @@ func (p *TelecomServiceProxy) StartConference(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStartConference, "request", _cleanupErr)
 		}
@@ -3865,7 +4285,10 @@ func (p *TelecomServiceProxy) StartConference(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStartConference, "reply", _cleanupErr)
 			}
@@ -3893,6 +4316,9 @@ func (p *TelecomServiceProxy) StartConference(
 	return nil
 }
 
+// PlaceCall calls placeCall on the remote Binder endpoint.
+//
+// Example: call PlaceCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) PlaceCall(
 	ctx context.Context,
 	handle net.Uri,
@@ -3914,7 +4340,10 @@ func (p *TelecomServiceProxy) PlaceCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, "request", _cleanupErr)
 		}
@@ -3962,7 +4391,10 @@ func (p *TelecomServiceProxy) PlaceCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, "reply", _cleanupErr)
 			}
@@ -3990,6 +4422,9 @@ func (p *TelecomServiceProxy) PlaceCall(
 	return nil
 }
 
+// EnablePhoneAccount calls enablePhoneAccount on the remote Binder endpoint.
+//
+// Example: call EnablePhoneAccount on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) EnablePhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -4011,7 +4446,10 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, "request", _cleanupErr)
 		}
@@ -4046,7 +4484,10 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, "reply", _cleanupErr)
 			}
@@ -4071,6 +4512,9 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	return _result, nil
 }
 
+// SetDefaultDialer calls setDefaultDialer on the remote Binder endpoint.
+//
+// Example: call SetDefaultDialer on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -4091,7 +4535,10 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, "request", _cleanupErr)
 		}
@@ -4117,7 +4564,10 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, "reply", _cleanupErr)
 			}
@@ -4142,6 +4592,9 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	return _result, nil
 }
 
+// StopBlockSuppression calls stopBlockSuppression on the remote Binder endpoint.
+//
+// Example: call StopBlockSuppression on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) StopBlockSuppression(
 	ctx context.Context,
 ) (_err error) {
@@ -4161,7 +4614,10 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, "request", _cleanupErr)
 		}
@@ -4184,7 +4640,10 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, "reply", _cleanupErr)
 			}
@@ -4204,6 +4663,9 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	return nil
 }
 
+// CreateManageBlockedNumbersIntent calls createManageBlockedNumbersIntent on the remote Binder endpoint.
+//
+// Example: call CreateManageBlockedNumbersIntent on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	ctx context.Context,
 ) (_result content.Intent, _err error) {
@@ -4223,7 +4685,10 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, "request", _cleanupErr)
 		}
@@ -4250,7 +4715,10 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, "reply", _cleanupErr)
 			}
@@ -4288,6 +4756,9 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	return _result, nil
 }
 
+// CreateLaunchEmergencyDialerIntent calls createLaunchEmergencyDialerIntent on the remote Binder endpoint.
+//
+// Example: call CreateLaunchEmergencyDialerIntent on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	ctx context.Context,
 	number string,
@@ -4307,7 +4778,10 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, "request", _cleanupErr)
 		}
@@ -4334,7 +4808,10 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, "reply", _cleanupErr)
 			}
@@ -4372,6 +4849,9 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	return _result, nil
 }
 
+// IsIncomingCallPermitted calls isIncomingCallPermitted on the remote Binder endpoint.
+//
+// Example: call IsIncomingCallPermitted on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -4393,7 +4873,10 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, "request", _cleanupErr)
 		}
@@ -4428,7 +4911,10 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, "reply", _cleanupErr)
 			}
@@ -4453,6 +4939,9 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	return _result, nil
 }
 
+// IsOutgoingCallPermitted calls isOutgoingCallPermitted on the remote Binder endpoint.
+//
+// Example: call IsOutgoingCallPermitted on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -4474,7 +4963,10 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, "request", _cleanupErr)
 		}
@@ -4509,7 +5001,10 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, "reply", _cleanupErr)
 			}
@@ -4534,6 +5029,9 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	return _result, nil
 }
 
+// WaitOnHandlers calls waitOnHandlers on the remote Binder endpoint.
+//
+// Example: call WaitOnHandlers on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) WaitOnHandlers(
 	ctx context.Context,
 ) (_err error) {
@@ -4553,7 +5051,10 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, "request", _cleanupErr)
 		}
@@ -4576,7 +5077,10 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, "reply", _cleanupErr)
 			}
@@ -4596,6 +5100,9 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	return nil
 }
 
+// AcceptHandover calls acceptHandover on the remote Binder endpoint.
+//
+// Example: call AcceptHandover on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AcceptHandover(
 	ctx context.Context,
 	srcAddr net.Uri,
@@ -4618,7 +5125,10 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, "request", _cleanupErr)
 		}
@@ -4666,7 +5176,10 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, "reply", _cleanupErr)
 			}
@@ -4694,6 +5207,9 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	return nil
 }
 
+// SetTestEmergencyPhoneAccountPackageNameFilter calls setTestEmergencyPhoneAccountPackageNameFilter on the remote Binder endpoint.
+//
+// Example: call SetTestEmergencyPhoneAccountPackageNameFilter on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	ctx context.Context,
 	packageName string,
@@ -4714,7 +5230,10 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, "request", _cleanupErr)
 		}
@@ -4740,7 +5259,10 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, "reply", _cleanupErr)
 			}
@@ -4760,6 +5282,9 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	return nil
 }
 
+// IsInEmergencyCall calls isInEmergencyCall on the remote Binder endpoint.
+//
+// Example: call IsInEmergencyCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsInEmergencyCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4779,7 +5304,10 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, "request", _cleanupErr)
 		}
@@ -4802,7 +5330,10 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, "reply", _cleanupErr)
 			}
@@ -4827,6 +5358,9 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	return _result, nil
 }
 
+// HandleCallIntent calls handleCallIntent on the remote Binder endpoint.
+//
+// Example: call HandleCallIntent on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) HandleCallIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -4847,7 +5381,10 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, "request", _cleanupErr)
 		}
@@ -4883,7 +5420,10 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, "reply", _cleanupErr)
 			}
@@ -4911,6 +5451,9 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	return nil
 }
 
+// CleanupStuckCalls calls cleanupStuckCalls on the remote Binder endpoint.
+//
+// Example: call CleanupStuckCalls on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) CleanupStuckCalls(
 	ctx context.Context,
 ) (_err error) {
@@ -4930,7 +5473,10 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, "request", _cleanupErr)
 		}
@@ -4953,7 +5499,10 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, "reply", _cleanupErr)
 			}
@@ -4973,6 +5522,9 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	return nil
 }
 
+// CleanupOrphanPhoneAccounts calls cleanupOrphanPhoneAccounts on the remote Binder endpoint.
+//
+// Example: call CleanupOrphanPhoneAccounts on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4992,7 +5544,10 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, "request", _cleanupErr)
 		}
@@ -5015,7 +5570,10 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, "reply", _cleanupErr)
 			}
@@ -5040,6 +5598,9 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	return _result, nil
 }
 
+// IsNonUiInCallServiceBound calls isNonUiInCallServiceBound on the remote Binder endpoint.
+//
+// Example: call IsNonUiInCallServiceBound on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	ctx context.Context,
 	packageName string,
@@ -5060,7 +5621,10 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, "request", _cleanupErr)
 		}
@@ -5086,7 +5650,10 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, "reply", _cleanupErr)
 			}
@@ -5111,6 +5678,9 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	return _result, nil
 }
 
+// ResetCarMode calls resetCarMode on the remote Binder endpoint.
+//
+// Example: call ResetCarMode on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) ResetCarMode(
 	ctx context.Context,
 ) (_err error) {
@@ -5130,7 +5700,10 @@ func (p *TelecomServiceProxy) ResetCarMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, "request", _cleanupErr)
 		}
@@ -5153,7 +5726,10 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, "reply", _cleanupErr)
 			}
@@ -5173,6 +5749,9 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	return nil
 }
 
+// SetTestDefaultCallRedirectionApp calls setTestDefaultCallRedirectionApp on the remote Binder endpoint.
+//
+// Example: call SetTestDefaultCallRedirectionApp on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	ctx context.Context,
 	packageName string,
@@ -5193,7 +5772,10 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, "request", _cleanupErr)
 		}
@@ -5219,7 +5801,10 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, "reply", _cleanupErr)
 			}
@@ -5239,6 +5824,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	return nil
 }
 
+// RequestLogMark calls requestLogMark on the remote Binder endpoint.
+//
+// Example: call RequestLogMark on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) RequestLogMark(
 	ctx context.Context,
 	message string,
@@ -5259,7 +5847,10 @@ func (p *TelecomServiceProxy) RequestLogMark(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, "request", _cleanupErr)
 		}
@@ -5285,7 +5876,10 @@ func (p *TelecomServiceProxy) RequestLogMark(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, "reply", _cleanupErr)
 			}
@@ -5305,6 +5899,9 @@ func (p *TelecomServiceProxy) RequestLogMark(
 	return nil
 }
 
+// SetTestPhoneAcctSuggestionComponent calls setTestPhoneAcctSuggestionComponent on the remote Binder endpoint.
+//
+// Example: call SetTestPhoneAcctSuggestionComponent on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	ctx context.Context,
 	flattenedComponentName string,
@@ -5325,7 +5922,10 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, "request", _cleanupErr)
 		}
@@ -5351,7 +5951,10 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, "reply", _cleanupErr)
 			}
@@ -5371,6 +5974,9 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	return nil
 }
 
+// SetTestDefaultCallScreeningApp calls setTestDefaultCallScreeningApp on the remote Binder endpoint.
+//
+// Example: call SetTestDefaultCallScreeningApp on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	ctx context.Context,
 	packageName string,
@@ -5391,7 +5997,10 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, "request", _cleanupErr)
 		}
@@ -5417,7 +6026,10 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, "reply", _cleanupErr)
 			}
@@ -5437,6 +6049,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	return nil
 }
 
+// AddOrRemoveTestCallCompanionApp calls addOrRemoveTestCallCompanionApp on the remote Binder endpoint.
+//
+// Example: call AddOrRemoveTestCallCompanionApp on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	ctx context.Context,
 	packageName string,
@@ -5458,7 +6073,10 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, "request", _cleanupErr)
 		}
@@ -5487,7 +6105,10 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, "reply", _cleanupErr)
 			}
@@ -5507,6 +6128,9 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	return nil
 }
 
+// SetSystemDialer calls setSystemDialer on the remote Binder endpoint.
+//
+// Example: call SetSystemDialer on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetSystemDialer(
 	ctx context.Context,
 	testComponentName content.ComponentName,
@@ -5527,7 +6151,10 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, "request", _cleanupErr)
 		}
@@ -5559,7 +6186,10 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, "reply", _cleanupErr)
 			}
@@ -5579,6 +6209,9 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	return nil
 }
 
+// SetTestDefaultDialer calls setTestDefaultDialer on the remote Binder endpoint.
+//
+// Example: call SetTestDefaultDialer on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -5599,7 +6232,10 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, "request", _cleanupErr)
 		}
@@ -5625,7 +6261,10 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, "reply", _cleanupErr)
 			}
@@ -5645,6 +6284,9 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	return nil
 }
 
+// SetTestCallDiagnosticService calls setTestCallDiagnosticService on the remote Binder endpoint.
+//
+// Example: call SetTestCallDiagnosticService on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	ctx context.Context,
 	packageName string,
@@ -5665,7 +6307,10 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, "request", _cleanupErr)
 		}
@@ -5691,7 +6336,10 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, "reply", _cleanupErr)
 			}
@@ -5711,6 +6359,9 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	return nil
 }
 
+// IsInSelfManagedCall calls isInSelfManagedCall on the remote Binder endpoint.
+//
+// Example: call IsInSelfManagedCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	ctx context.Context,
 	packageName string,
@@ -5734,7 +6385,10 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, "request", _cleanupErr)
 		}
@@ -5775,7 +6429,10 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, "reply", _cleanupErr)
 			}
@@ -5800,6 +6457,9 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	return _result, nil
 }
 
+// AddCall calls addCall on the remote Binder endpoint.
+//
+// Example: call AddCall on the ITelecomService service using the caller's context.
 func (p *TelecomServiceProxy) AddCall(
 	ctx context.Context,
 	callAttributes androidTelecom.CallAttributes,
@@ -5822,7 +6482,10 @@ func (p *TelecomServiceProxy) AddCall(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddCall, "request", _cleanupErr)
 		}
@@ -5868,7 +6531,10 @@ func (p *TelecomServiceProxy) AddCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddCall, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *CarrierPrivilegesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierPrivilegesCallback = (*CarrierPrivilegesCallbackProxy)(nil)
 
+// OnCarrierPrivilegesChanged calls onCarrierPrivilegesChanged on the remote Binder endpoint.
+//
+// Example: call OnCarrierPrivilegesChanged on the ICarrierPrivilegesCallback service using the caller's context.
 func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	ctx context.Context,
 	privilegedPackageNames []string,
@@ -64,7 +67,10 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	return _err
 }
 
+// OnCarrierServiceChanged calls onCarrierServiceChanged on the remote Binder endpoint.
+//
+// Example: call OnCarrierServiceChanged on the ICarrierPrivilegesCallback service using the caller's context.
 func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 	ctx context.Context,
 	carrierServicePackageName string,
@@ -151,7 +163,10 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, "reply", _cleanupErr)
 			}

@@ -67,6 +67,9 @@ func (p *NfcProxy) AsBinder() binder.IBinder {
 
 var _ INfc = (*NfcProxy)(nil)
 
+// Open calls open on the remote Binder endpoint.
+//
+// Example: call Open on the INfc service using the caller's context.
 func (p *NfcProxy) Open(
 	ctx context.Context,
 	clientCallback INfcClientCallback,
@@ -86,7 +89,10 @@ func (p *NfcProxy) Open(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcOpen, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *NfcProxy) Open(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcOpen, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *NfcProxy) Open(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the INfc service using the caller's context.
 func (p *NfcProxy) Close(
 	ctx context.Context,
 	type_ NfcCloseType,
@@ -165,7 +177,10 @@ func (p *NfcProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcClose, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *NfcProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcClose, "reply", _cleanupErr)
 			}
@@ -211,6 +229,9 @@ func (p *NfcProxy) Close(
 	return nil
 }
 
+// CoreInitialized calls coreInitialized on the remote Binder endpoint.
+//
+// Example: call CoreInitialized on the INfc service using the caller's context.
 func (p *NfcProxy) CoreInitialized(
 	ctx context.Context,
 ) (_err error) {
@@ -230,7 +251,10 @@ func (p *NfcProxy) CoreInitialized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcCoreInitialized, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *NfcProxy) CoreInitialized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcCoreInitialized, "reply", _cleanupErr)
 			}
@@ -273,6 +300,9 @@ func (p *NfcProxy) CoreInitialized(
 	return nil
 }
 
+// FactoryReset calls factoryReset on the remote Binder endpoint.
+//
+// Example: call FactoryReset on the INfc service using the caller's context.
 func (p *NfcProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
@@ -292,7 +322,10 @@ func (p *NfcProxy) FactoryReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcFactoryReset, "request", _cleanupErr)
 		}
@@ -315,7 +348,10 @@ func (p *NfcProxy) FactoryReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcFactoryReset, "reply", _cleanupErr)
 			}
@@ -335,6 +371,9 @@ func (p *NfcProxy) FactoryReset(
 	return nil
 }
 
+// GetConfig calls getConfig on the remote Binder endpoint.
+//
+// Example: call GetConfig on the INfc service using the caller's context.
 func (p *NfcProxy) GetConfig(
 	ctx context.Context,
 ) (_result NfcConfig, _err error) {
@@ -354,7 +393,10 @@ func (p *NfcProxy) GetConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcGetConfig, "request", _cleanupErr)
 		}
@@ -377,7 +419,10 @@ func (p *NfcProxy) GetConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcGetConfig, "reply", _cleanupErr)
 			}
@@ -407,6 +452,9 @@ func (p *NfcProxy) GetConfig(
 	return _result, nil
 }
 
+// PowerCycle calls powerCycle on the remote Binder endpoint.
+//
+// Example: call PowerCycle on the INfc service using the caller's context.
 func (p *NfcProxy) PowerCycle(
 	ctx context.Context,
 ) (_err error) {
@@ -426,7 +474,10 @@ func (p *NfcProxy) PowerCycle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPowerCycle, "request", _cleanupErr)
 		}
@@ -449,7 +500,10 @@ func (p *NfcProxy) PowerCycle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPowerCycle, "reply", _cleanupErr)
 			}
@@ -469,6 +523,9 @@ func (p *NfcProxy) PowerCycle(
 	return nil
 }
 
+// PreDiscover calls preDiscover on the remote Binder endpoint.
+//
+// Example: call PreDiscover on the INfc service using the caller's context.
 func (p *NfcProxy) PreDiscover(
 	ctx context.Context,
 ) (_err error) {
@@ -488,7 +545,10 @@ func (p *NfcProxy) PreDiscover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPreDiscover, "request", _cleanupErr)
 		}
@@ -511,7 +571,10 @@ func (p *NfcProxy) PreDiscover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPreDiscover, "reply", _cleanupErr)
 			}
@@ -531,6 +594,9 @@ func (p *NfcProxy) PreDiscover(
 	return nil
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the INfc service using the caller's context.
 func (p *NfcProxy) Write(
 	ctx context.Context,
 	data []byte,
@@ -551,7 +617,10 @@ func (p *NfcProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcWrite, "request", _cleanupErr)
 		}
@@ -585,7 +654,10 @@ func (p *NfcProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcWrite, "reply", _cleanupErr)
 			}
@@ -610,6 +682,9 @@ func (p *NfcProxy) Write(
 	return _result, nil
 }
 
+// SetEnableVerboseLogging calls setEnableVerboseLogging on the remote Binder endpoint.
+//
+// Example: call SetEnableVerboseLogging on the INfc service using the caller's context.
 func (p *NfcProxy) SetEnableVerboseLogging(
 	ctx context.Context,
 	enable bool,
@@ -630,7 +705,10 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, "request", _cleanupErr)
 		}
@@ -656,7 +734,10 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, "reply", _cleanupErr)
 			}
@@ -676,6 +757,9 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 	return nil
 }
 
+// IsVerboseLoggingEnabled calls isVerboseLoggingEnabled on the remote Binder endpoint.
+//
+// Example: call IsVerboseLoggingEnabled on the INfc service using the caller's context.
 func (p *NfcProxy) IsVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -695,7 +779,10 @@ func (p *NfcProxy) IsVerboseLoggingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, "request", _cleanupErr)
 		}
@@ -718,7 +805,10 @@ func (p *NfcProxy) IsVerboseLoggingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, "reply", _cleanupErr)
 			}

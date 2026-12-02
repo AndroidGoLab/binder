@@ -49,6 +49,9 @@ func (p *AllocatorProxy) AsBinder() binder.IBinder {
 
 var _ IAllocator = (*AllocatorProxy)(nil)
 
+// Allocate calls allocate on the remote Binder endpoint.
+//
+// Example: call Allocate on the IAllocator service using the caller's context.
 func (p *AllocatorProxy) Allocate(
 	ctx context.Context,
 	descriptor []byte,
@@ -70,7 +73,10 @@ func (p *AllocatorProxy) Allocate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorAllocate, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *AllocatorProxy) Allocate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorAllocate, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *AllocatorProxy) Allocate(
 	return _result, nil
 }
 
+// Allocate2 calls allocate2 on the remote Binder endpoint.
+//
+// Example: call Allocate2 on the IAllocator service using the caller's context.
 func (p *AllocatorProxy) Allocate2(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -158,7 +170,10 @@ func (p *AllocatorProxy) Allocate2(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorAllocate2, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *AllocatorProxy) Allocate2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorAllocate2, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *AllocatorProxy) Allocate2(
 	return _result, nil
 }
 
+// IsSupported calls isSupported on the remote Binder endpoint.
+//
+// Example: call IsSupported on the IAllocator service using the caller's context.
 func (p *AllocatorProxy) IsSupported(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -243,7 +264,10 @@ func (p *AllocatorProxy) IsSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorIsSupported, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *AllocatorProxy) IsSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorIsSupported, "reply", _cleanupErr)
 			}
@@ -300,6 +327,9 @@ func (p *AllocatorProxy) IsSupported(
 	return _result, nil
 }
 
+// GetIMapperLibrarySuffix calls getIMapperLibrarySuffix on the remote Binder endpoint.
+//
+// Example: call GetIMapperLibrarySuffix on the IAllocator service using the caller's context.
 func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -319,7 +349,10 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorGetIMapperLibrarySuffix, "request", _cleanupErr)
 		}
@@ -342,7 +375,10 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAllocator+"."+MethodIAllocatorGetIMapperLibrarySuffix, "reply", _cleanupErr)
 			}

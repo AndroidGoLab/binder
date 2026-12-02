@@ -43,6 +43,9 @@ func (p *WallpaperEffectsGenerationManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperEffectsGenerationManager = (*WallpaperEffectsGenerationManagerProxy)(nil)
 
+// GenerateCinematicEffect calls generateCinematicEffect on the remote Binder endpoint.
+//
+// Example: call GenerateCinematicEffect on the IWallpaperEffectsGenerationManager service using the caller's context.
 func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 	ctx context.Context,
 	request CinematicEffectRequest,
@@ -63,7 +66,10 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 	return _err
 }
 
+// ReturnCinematicEffectResponse calls returnCinematicEffectResponse on the remote Binder endpoint.
+//
+// Example: call ReturnCinematicEffectResponse on the IWallpaperEffectsGenerationManager service using the caller's context.
 func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 	ctx context.Context,
 	response CinematicEffectResponse,
@@ -132,7 +144,10 @@ func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, "reply", _cleanupErr)
 			}

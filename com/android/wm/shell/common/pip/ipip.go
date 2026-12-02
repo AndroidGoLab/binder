@@ -66,6 +66,9 @@ func (p *PipProxy) AsBinder() binder.IBinder {
 
 var _ IPip = (*PipProxy)(nil)
 
+// StartSwipePipToHome calls startSwipePipToHome on the remote Binder endpoint.
+//
+// Example: call StartSwipePipToHome on the IPip service using the caller's context.
 func (p *PipProxy) StartSwipePipToHome(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -90,7 +93,10 @@ func (p *PipProxy) StartSwipePipToHome(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStartSwipePipToHome, "request", _cleanupErr)
 		}
@@ -152,7 +158,10 @@ func (p *PipProxy) StartSwipePipToHome(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStartSwipePipToHome, "reply", _cleanupErr)
 			}
@@ -182,6 +191,9 @@ func (p *PipProxy) StartSwipePipToHome(
 	return _result, nil
 }
 
+// StopSwipePipToHome calls stopSwipePipToHome on the remote Binder endpoint.
+//
+// Example: call StopSwipePipToHome on the IPip service using the caller's context.
 func (p *PipProxy) StopSwipePipToHome(
 	ctx context.Context,
 	taskId int32,
@@ -207,7 +219,10 @@ func (p *PipProxy) StopSwipePipToHome(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStopSwipePipToHome, "request", _cleanupErr)
 		}
@@ -278,7 +293,10 @@ func (p *PipProxy) StopSwipePipToHome(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStopSwipePipToHome, "reply", _cleanupErr)
 			}
@@ -287,6 +305,9 @@ func (p *PipProxy) StopSwipePipToHome(
 	return _err
 }
 
+// AbortSwipePipToHome calls abortSwipePipToHome on the remote Binder endpoint.
+//
+// Example: call AbortSwipePipToHome on the IPip service using the caller's context.
 func (p *PipProxy) AbortSwipePipToHome(
 	ctx context.Context,
 	taskId int32,
@@ -308,7 +329,10 @@ func (p *PipProxy) AbortSwipePipToHome(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, "request", _cleanupErr)
 		}
@@ -343,7 +367,10 @@ func (p *PipProxy) AbortSwipePipToHome(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, "reply", _cleanupErr)
 			}
@@ -352,6 +379,9 @@ func (p *PipProxy) AbortSwipePipToHome(
 	return _err
 }
 
+// SetPipAnimationListener calls setPipAnimationListener on the remote Binder endpoint.
+//
+// Example: call SetPipAnimationListener on the IPip service using the caller's context.
 func (p *PipProxy) SetPipAnimationListener(
 	ctx context.Context,
 	listener IPipAnimationListener,
@@ -371,7 +401,10 @@ func (p *PipProxy) SetPipAnimationListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationListener, "request", _cleanupErr)
 		}
@@ -402,7 +435,10 @@ func (p *PipProxy) SetPipAnimationListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationListener, "reply", _cleanupErr)
 			}
@@ -411,6 +447,9 @@ func (p *PipProxy) SetPipAnimationListener(
 	return _err
 }
 
+// SetShelfHeight calls setShelfHeight on the remote Binder endpoint.
+//
+// Example: call SetShelfHeight on the IPip service using the caller's context.
 func (p *PipProxy) SetShelfHeight(
 	ctx context.Context,
 	visible bool,
@@ -432,7 +471,10 @@ func (p *PipProxy) SetShelfHeight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetShelfHeight, "request", _cleanupErr)
 		}
@@ -461,7 +503,10 @@ func (p *PipProxy) SetShelfHeight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetShelfHeight, "reply", _cleanupErr)
 			}
@@ -470,6 +515,9 @@ func (p *PipProxy) SetShelfHeight(
 	return _err
 }
 
+// SetPipAnimationTypeToAlpha calls setPipAnimationTypeToAlpha on the remote Binder endpoint.
+//
+// Example: call SetPipAnimationTypeToAlpha on the IPip service using the caller's context.
 func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	ctx context.Context,
 ) (_err error) {
@@ -489,7 +537,10 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, "request", _cleanupErr)
 		}
@@ -512,7 +563,10 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, "reply", _cleanupErr)
 			}
@@ -521,6 +575,9 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	return _err
 }
 
+// SetLauncherKeepClearAreaHeight calls setLauncherKeepClearAreaHeight on the remote Binder endpoint.
+//
+// Example: call SetLauncherKeepClearAreaHeight on the IPip service using the caller's context.
 func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	ctx context.Context,
 	visible bool,
@@ -542,7 +599,10 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, "request", _cleanupErr)
 		}
@@ -571,7 +631,10 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, "reply", _cleanupErr)
 			}
@@ -580,6 +643,9 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	return _err
 }
 
+// SetLauncherAppIconSize calls setLauncherAppIconSize on the remote Binder endpoint.
+//
+// Example: call SetLauncherAppIconSize on the IPip service using the caller's context.
 func (p *PipProxy) SetLauncherAppIconSize(
 	ctx context.Context,
 	iconSizePx int32,
@@ -600,7 +666,10 @@ func (p *PipProxy) SetLauncherAppIconSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, "request", _cleanupErr)
 		}
@@ -626,7 +695,10 @@ func (p *PipProxy) SetLauncherAppIconSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, "reply", _cleanupErr)
 			}

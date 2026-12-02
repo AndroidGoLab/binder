@@ -43,6 +43,9 @@ func (p *LightsProxy) AsBinder() binder.IBinder {
 
 var _ ILights = (*LightsProxy)(nil)
 
+// SetLightState calls setLightState on the remote Binder endpoint.
+//
+// Example: call SetLightState on the ILights service using the caller's context.
 func (p *LightsProxy) SetLightState(
 	ctx context.Context,
 	id int32,
@@ -64,7 +67,10 @@ func (p *LightsProxy) SetLightState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILights+"."+MethodILightsSetLightState, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *LightsProxy) SetLightState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILights+"."+MethodILightsSetLightState, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *LightsProxy) SetLightState(
 	return nil
 }
 
+// GetLights calls getLights on the remote Binder endpoint.
+//
+// Example: call GetLights on the ILights service using the caller's context.
 func (p *LightsProxy) GetLights(
 	ctx context.Context,
 ) (_result []HwLight, _err error) {
@@ -138,7 +150,10 @@ func (p *LightsProxy) GetLights(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILights+"."+MethodILightsGetLights, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *LightsProxy) GetLights(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILights+"."+MethodILightsGetLights, "reply", _cleanupErr)
 			}

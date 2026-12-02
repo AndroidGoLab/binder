@@ -51,6 +51,9 @@ func (p *CustomVibratorProxy) AsBinder() binder.IBinder {
 
 var _ ICustomVibrator = (*CustomVibratorProxy)(nil)
 
+// GetVendorCapabilities calls getVendorCapabilities on the remote Binder endpoint.
+//
+// Example: call GetVendorCapabilities on the ICustomVibrator service using the caller's context.
 func (p *CustomVibratorProxy) GetVendorCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -70,7 +73,10 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorGetVendorCapabilities, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorGetVendorCapabilities, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 	return _result, nil
 }
 
+// SetDirectionality calls setDirectionality on the remote Binder endpoint.
+//
+// Example: call SetDirectionality on the ICustomVibrator service using the caller's context.
 func (p *CustomVibratorProxy) SetDirectionality(
 	ctx context.Context,
 	directionality Directionality,
@@ -138,7 +150,10 @@ func (p *CustomVibratorProxy) SetDirectionality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorSetDirectionality, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *CustomVibratorProxy) SetDirectionality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorSetDirectionality, "reply", _cleanupErr)
 			}
@@ -184,6 +202,9 @@ func (p *CustomVibratorProxy) SetDirectionality(
 	return nil
 }
 
+// Perform calls perform on the remote Binder endpoint.
+//
+// Example: call Perform on the ICustomVibrator service using the caller's context.
 func (p *CustomVibratorProxy) Perform(
 	ctx context.Context,
 	effect VendorEffect,
@@ -204,7 +225,10 @@ func (p *CustomVibratorProxy) Perform(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorPerform, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *CustomVibratorProxy) Perform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorPerform, "reply", _cleanupErr)
 			}

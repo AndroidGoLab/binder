@@ -43,6 +43,9 @@ func (p *GnssPowerIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IGnssPowerIndication = (*GnssPowerIndicationProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IGnssPowerIndication service using the caller's context.
 func (p *GnssPowerIndicationProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPowerIndicationCallback,
@@ -62,7 +65,10 @@ func (p *GnssPowerIndicationProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndication+"."+MethodIGnssPowerIndicationSetCallback, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *GnssPowerIndicationProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndication+"."+MethodIGnssPowerIndicationSetCallback, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *GnssPowerIndicationProxy) SetCallback(
 	return nil
 }
 
+// RequestGnssPowerStats calls requestGnssPowerStats on the remote Binder endpoint.
+//
+// Example: call RequestGnssPowerStats on the IGnssPowerIndication service using the caller's context.
 func (p *GnssPowerIndicationProxy) RequestGnssPowerStats(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +152,10 @@ func (p *GnssPowerIndicationProxy) RequestGnssPowerStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndication+"."+MethodIGnssPowerIndicationRequestGnssPowerStats, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *GnssPowerIndicationProxy) RequestGnssPowerStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndication+"."+MethodIGnssPowerIndicationRequestGnssPowerStats, "reply", _cleanupErr)
 			}

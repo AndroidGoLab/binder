@@ -43,6 +43,9 @@ func (p *LogcatManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ ILogcatManagerService = (*LogcatManagerServiceProxy)(nil)
 
+// StartThread calls startThread on the remote Binder endpoint.
+//
+// Example: call StartThread on the ILogcatManagerService service using the caller's context.
 func (p *LogcatManagerServiceProxy) StartThread(
 	ctx context.Context,
 	uid int32,
@@ -66,7 +69,10 @@ func (p *LogcatManagerServiceProxy) StartThread(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogcatManagerService+"."+MethodILogcatManagerServiceStartThread, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *LogcatManagerServiceProxy) StartThread(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogcatManagerService+"."+MethodILogcatManagerServiceStartThread, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *LogcatManagerServiceProxy) StartThread(
 	return _err
 }
 
+// FinishThread calls finishThread on the remote Binder endpoint.
+//
+// Example: call FinishThread on the ILogcatManagerService service using the caller's context.
 func (p *LogcatManagerServiceProxy) FinishThread(
 	ctx context.Context,
 	uid int32,
@@ -133,7 +145,10 @@ func (p *LogcatManagerServiceProxy) FinishThread(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogcatManagerService+"."+MethodILogcatManagerServiceFinishThread, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *LogcatManagerServiceProxy) FinishThread(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogcatManagerService+"."+MethodILogcatManagerServiceFinishThread, "reply", _cleanupErr)
 			}

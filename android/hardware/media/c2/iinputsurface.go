@@ -47,6 +47,9 @@ func (p *InputSurfaceProxy) AsBinder() binder.IBinder {
 
 var _ IInputSurface = (*InputSurfaceProxy)(nil)
 
+// GetSurface calls getSurface on the remote Binder endpoint.
+//
+// Example: call GetSurface on the IInputSurface service using the caller's context.
 func (p *InputSurfaceProxy) GetSurface(
 	ctx context.Context,
 ) (_result view.Surface, _err error) {
@@ -66,7 +69,10 @@ func (p *InputSurfaceProxy) GetSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *InputSurfaceProxy) GetSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *InputSurfaceProxy) GetSurface(
 	return _result, nil
 }
 
+// GetConfigurable calls getConfigurable on the remote Binder endpoint.
+//
+// Example: call GetConfigurable on the IInputSurface service using the caller's context.
 func (p *InputSurfaceProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -137,7 +149,10 @@ func (p *InputSurfaceProxy) GetConfigurable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, "reply", _cleanupErr)
 			}
@@ -197,6 +215,9 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	return _result, nil
 }
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IInputSurface service using the caller's context.
 func (p *InputSurfaceProxy) Connect(
 	ctx context.Context,
 	sink IInputSink,
@@ -216,7 +237,10 @@ func (p *InputSurfaceProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, "request", _cleanupErr)
 		}
@@ -247,7 +271,10 @@ func (p *InputSurfaceProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, "reply", _cleanupErr)
 			}

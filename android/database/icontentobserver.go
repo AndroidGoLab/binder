@@ -44,6 +44,9 @@ func (p *ContentObserverProxy) AsBinder() binder.IBinder {
 
 var _ IContentObserver = (*ContentObserverProxy)(nil)
 
+// OnChange calls onChange on the remote Binder endpoint.
+//
+// Example: call OnChange on the IContentObserver service using the caller's context.
 func (p *ContentObserverProxy) OnChange(
 	ctx context.Context,
 	selfUpdate bool,
@@ -65,7 +68,10 @@ func (p *ContentObserverProxy) OnChange(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChange, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *ContentObserverProxy) OnChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChange, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *ContentObserverProxy) OnChange(
 	return _err
 }
 
+// OnChangeEtc calls onChangeEtc on the remote Binder endpoint.
+//
+// Example: call OnChangeEtc on the IContentObserver service using the caller's context.
 func (p *ContentObserverProxy) OnChangeEtc(
 	ctx context.Context,
 	selfUpdate bool,
@@ -135,7 +147,10 @@ func (p *ContentObserverProxy) OnChangeEtc(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *ContentObserverProxy) OnChangeEtc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, "reply", _cleanupErr)
 			}

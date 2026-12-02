@@ -74,6 +74,9 @@ func (p *RecognitionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionListener = (*RecognitionListenerProxy)(nil)
 
+// OnReadyForSpeech calls onReadyForSpeech on the remote Binder endpoint.
+//
+// Example: call OnReadyForSpeech on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	ctx context.Context,
 	params os.Bundle,
@@ -93,7 +96,10 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	return _err
 }
 
+// OnBeginningOfSpeech calls onBeginningOfSpeech on the remote Binder endpoint.
+//
+// Example: call OnBeginningOfSpeech on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	ctx context.Context,
 ) (_err error) {
@@ -154,7 +166,10 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	return _err
 }
 
+// OnRmsChanged calls onRmsChanged on the remote Binder endpoint.
+//
+// Example: call OnRmsChanged on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnRmsChanged(
 	ctx context.Context,
 	rmsdB float32,
@@ -206,7 +227,10 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, "request", _cleanupErr)
 		}
@@ -232,7 +256,10 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, "reply", _cleanupErr)
 			}
@@ -241,6 +268,9 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 	return _err
 }
 
+// OnBufferReceived calls onBufferReceived on the remote Binder endpoint.
+//
+// Example: call OnBufferReceived on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnBufferReceived(
 	ctx context.Context,
 	buffer []byte,
@@ -261,7 +291,10 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, "request", _cleanupErr)
 		}
@@ -287,7 +320,10 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, "reply", _cleanupErr)
 			}
@@ -296,6 +332,9 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 	return _err
 }
 
+// OnEndOfSpeech calls onEndOfSpeech on the remote Binder endpoint.
+//
+// Example: call OnEndOfSpeech on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	ctx context.Context,
 ) (_err error) {
@@ -315,7 +354,10 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, "request", _cleanupErr)
 		}
@@ -338,7 +380,10 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, "reply", _cleanupErr)
 			}
@@ -347,6 +392,9 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -367,7 +415,10 @@ func (p *RecognitionListenerProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, "request", _cleanupErr)
 		}
@@ -393,7 +444,10 @@ func (p *RecognitionListenerProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, "reply", _cleanupErr)
 			}
@@ -402,6 +456,9 @@ func (p *RecognitionListenerProxy) OnError(
 	return _err
 }
 
+// OnResults calls onResults on the remote Binder endpoint.
+//
+// Example: call OnResults on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -421,7 +478,10 @@ func (p *RecognitionListenerProxy) OnResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, "request", _cleanupErr)
 		}
@@ -454,7 +514,10 @@ func (p *RecognitionListenerProxy) OnResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, "reply", _cleanupErr)
 			}
@@ -463,6 +526,9 @@ func (p *RecognitionListenerProxy) OnResults(
 	return _err
 }
 
+// OnPartialResults calls onPartialResults on the remote Binder endpoint.
+//
+// Example: call OnPartialResults on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnPartialResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -482,7 +548,10 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, "request", _cleanupErr)
 		}
@@ -515,7 +584,10 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, "reply", _cleanupErr)
 			}
@@ -524,6 +596,9 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 	return _err
 }
 
+// OnSegmentResults calls onSegmentResults on the remote Binder endpoint.
+//
+// Example: call OnSegmentResults on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnSegmentResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -543,7 +618,10 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, "request", _cleanupErr)
 		}
@@ -576,7 +654,10 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, "reply", _cleanupErr)
 			}
@@ -585,6 +666,9 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 	return _err
 }
 
+// OnEndOfSegmentedSession calls onEndOfSegmentedSession on the remote Binder endpoint.
+//
+// Example: call OnEndOfSegmentedSession on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	ctx context.Context,
 ) (_err error) {
@@ -604,7 +688,10 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, "request", _cleanupErr)
 		}
@@ -627,7 +714,10 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, "reply", _cleanupErr)
 			}
@@ -636,6 +726,9 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	return _err
 }
 
+// OnLanguageDetection calls onLanguageDetection on the remote Binder endpoint.
+//
+// Example: call OnLanguageDetection on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnLanguageDetection(
 	ctx context.Context,
 	results os.Bundle,
@@ -655,7 +748,10 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, "request", _cleanupErr)
 		}
@@ -688,7 +784,10 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, "reply", _cleanupErr)
 			}
@@ -697,6 +796,9 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 	return _err
 }
 
+// OnEvent calls onEvent on the remote Binder endpoint.
+//
+// Example: call OnEvent on the IRecognitionListener service using the caller's context.
 func (p *RecognitionListenerProxy) OnEvent(
 	ctx context.Context,
 	eventType int32,
@@ -717,7 +819,10 @@ func (p *RecognitionListenerProxy) OnEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, "request", _cleanupErr)
 		}
@@ -753,7 +858,10 @@ func (p *RecognitionListenerProxy) OnEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, "reply", _cleanupErr)
 			}

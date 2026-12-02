@@ -58,6 +58,9 @@ func (p *DistanceMeasurementProxy) AsBinder() binder.IBinder {
 
 var _ IDistanceMeasurement = (*DistanceMeasurementProxy)(nil)
 
+// GetSupportedDistanceMeasurementMethods calls getSupportedDistanceMeasurementMethods on the remote Binder endpoint.
+//
+// Example: call GetSupportedDistanceMeasurementMethods on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -77,7 +80,10 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, "reply", _cleanupErr)
 			}
@@ -161,6 +170,9 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	return _result, nil
 }
 
+// StartDistanceMeasurement calls startDistanceMeasurement on the remote Binder endpoint.
+//
+// Example: call StartDistanceMeasurement on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -183,7 +195,10 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, "request", _cleanupErr)
 		}
@@ -241,7 +256,10 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, "reply", _cleanupErr)
 			}
@@ -269,6 +287,9 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	return nil
 }
 
+// StopDistanceMeasurement calls stopDistanceMeasurement on the remote Binder endpoint.
+//
+// Example: call StopDistanceMeasurement on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -291,7 +312,10 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, "request", _cleanupErr)
 		}
@@ -345,7 +369,10 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, "reply", _cleanupErr)
 			}
@@ -378,6 +405,9 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	return _result, nil
 }
 
+// GetChannelSoundingMaxSupportedSecurityLevel calls getChannelSoundingMaxSupportedSecurityLevel on the remote Binder endpoint.
+//
+// Example: call GetChannelSoundingMaxSupportedSecurityLevel on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	remoteDevice BluetoothDevice,
@@ -398,7 +428,10 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, "request", _cleanupErr)
 		}
@@ -440,7 +473,10 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, "reply", _cleanupErr)
 			}
@@ -473,6 +509,9 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	return _result, nil
 }
 
+// GetLocalChannelSoundingMaxSupportedSecurityLevel calls getLocalChannelSoundingMaxSupportedSecurityLevel on the remote Binder endpoint.
+//
+// Example: call GetLocalChannelSoundingMaxSupportedSecurityLevel on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -492,7 +531,10 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, "request", _cleanupErr)
 		}
@@ -525,7 +567,10 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, "reply", _cleanupErr)
 			}
@@ -558,6 +603,9 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	return _result, nil
 }
 
+// GetChannelSoundingSupportedSecurityLevels calls getChannelSoundingSupportedSecurityLevels on the remote Binder endpoint.
+//
+// Example: call GetChannelSoundingSupportedSecurityLevels on the IDistanceMeasurement service using the caller's context.
 func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -577,7 +625,10 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, "request", _cleanupErr)
 		}
@@ -610,7 +661,10 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, "reply", _cleanupErr)
 			}

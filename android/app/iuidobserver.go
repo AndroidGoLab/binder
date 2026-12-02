@@ -55,6 +55,9 @@ func (p *UidObserverProxy) AsBinder() binder.IBinder {
 
 var _ IUidObserver = (*UidObserverProxy)(nil)
 
+// OnUidGone calls onUidGone on the remote Binder endpoint.
+//
+// Example: call OnUidGone on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidGone(
 	ctx context.Context,
 	uid int32,
@@ -76,7 +79,10 @@ func (p *UidObserverProxy) OnUidGone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidGone, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *UidObserverProxy) OnUidGone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidGone, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *UidObserverProxy) OnUidGone(
 	return _err
 }
 
+// OnUidActive calls onUidActive on the remote Binder endpoint.
+//
+// Example: call OnUidActive on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidActive(
 	ctx context.Context,
 	uid int32,
@@ -134,7 +146,10 @@ func (p *UidObserverProxy) OnUidActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidActive, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *UidObserverProxy) OnUidActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidActive, "reply", _cleanupErr)
 			}
@@ -169,6 +187,9 @@ func (p *UidObserverProxy) OnUidActive(
 	return _err
 }
 
+// OnUidIdle calls onUidIdle on the remote Binder endpoint.
+//
+// Example: call OnUidIdle on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidIdle(
 	ctx context.Context,
 	uid int32,
@@ -190,7 +211,10 @@ func (p *UidObserverProxy) OnUidIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidIdle, "request", _cleanupErr)
 		}
@@ -219,7 +243,10 @@ func (p *UidObserverProxy) OnUidIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidIdle, "reply", _cleanupErr)
 			}
@@ -228,6 +255,9 @@ func (p *UidObserverProxy) OnUidIdle(
 	return _err
 }
 
+// OnUidStateChanged calls onUidStateChanged on the remote Binder endpoint.
+//
+// Example: call OnUidStateChanged on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidStateChanged(
 	ctx context.Context,
 	uid int32,
@@ -251,7 +281,10 @@ func (p *UidObserverProxy) OnUidStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidStateChanged, "request", _cleanupErr)
 		}
@@ -286,7 +319,10 @@ func (p *UidObserverProxy) OnUidStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidStateChanged, "reply", _cleanupErr)
 			}
@@ -295,6 +331,9 @@ func (p *UidObserverProxy) OnUidStateChanged(
 	return _err
 }
 
+// OnUidProcAdjChanged calls onUidProcAdjChanged on the remote Binder endpoint.
+//
+// Example: call OnUidProcAdjChanged on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidProcAdjChanged(
 	ctx context.Context,
 	uid int32,
@@ -316,7 +355,10 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidProcAdjChanged, "request", _cleanupErr)
 		}
@@ -345,7 +387,10 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidProcAdjChanged, "reply", _cleanupErr)
 			}
@@ -354,6 +399,9 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 	return _err
 }
 
+// OnUidCachedChanged calls onUidCachedChanged on the remote Binder endpoint.
+//
+// Example: call OnUidCachedChanged on the IUidObserver service using the caller's context.
 func (p *UidObserverProxy) OnUidCachedChanged(
 	ctx context.Context,
 	uid int32,
@@ -375,7 +423,10 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidCachedChanged, "request", _cleanupErr)
 		}
@@ -404,7 +455,10 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidObserver+"."+MethodIUidObserverOnUidCachedChanged, "reply", _cleanupErr)
 			}

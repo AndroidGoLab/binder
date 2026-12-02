@@ -43,6 +43,9 @@ func (p *MemtrackProxy) AsBinder() binder.IBinder {
 
 var _ IMemtrack = (*MemtrackProxy)(nil)
 
+// GetMemory calls getMemory on the remote Binder endpoint.
+//
+// Example: call GetMemory on the IMemtrack service using the caller's context.
 func (p *MemtrackProxy) GetMemory(
 	ctx context.Context,
 	pid int32,
@@ -64,7 +67,10 @@ func (p *MemtrackProxy) GetMemory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *MemtrackProxy) GetMemory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *MemtrackProxy) GetMemory(
 	return _result, nil
 }
 
+// GetGpuDeviceInfo calls getGpuDeviceInfo on the remote Binder endpoint.
+//
+// Example: call GetGpuDeviceInfo on the IMemtrack service using the caller's context.
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
 ) (_result []DeviceInfo, _err error) {
@@ -155,7 +167,10 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, "request", _cleanupErr)
 		}
@@ -178,7 +193,10 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, "reply", _cleanupErr)
 			}

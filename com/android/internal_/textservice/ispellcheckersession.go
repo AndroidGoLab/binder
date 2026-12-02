@@ -50,6 +50,9 @@ func (p *SpellCheckerSessionProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerSession = (*SpellCheckerSessionProxy)(nil)
 
+// OnGetSuggestionsMultiple calls onGetSuggestionsMultiple on the remote Binder endpoint.
+//
+// Example: call OnGetSuggestionsMultiple on the ISpellCheckerSession service using the caller's context.
 func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 	ctx context.Context,
 	textInfos []viewTextservice.TextInfo,
@@ -71,7 +74,10 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnGetSuggestionsMultiple, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnGetSuggestionsMultiple, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 	return _err
 }
 
+// OnGetSentenceSuggestionsMultiple calls onGetSentenceSuggestionsMultiple on the remote Binder endpoint.
+//
+// Example: call OnGetSentenceSuggestionsMultiple on the ISpellCheckerSession service using the caller's context.
 func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 	ctx context.Context,
 	textInfos []viewTextservice.TextInfo,
@@ -153,7 +165,10 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnGetSentenceSuggestionsMultiple, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnGetSentenceSuggestionsMultiple, "reply", _cleanupErr)
 			}
@@ -212,6 +230,9 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 	return _err
 }
 
+// OnCancel calls onCancel on the remote Binder endpoint.
+//
+// Example: call OnCancel on the ISpellCheckerSession service using the caller's context.
 func (p *SpellCheckerSessionProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -231,7 +252,10 @@ func (p *SpellCheckerSessionProxy) OnCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnCancel, "request", _cleanupErr)
 		}
@@ -254,7 +278,10 @@ func (p *SpellCheckerSessionProxy) OnCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnCancel, "reply", _cleanupErr)
 			}
@@ -263,6 +290,9 @@ func (p *SpellCheckerSessionProxy) OnCancel(
 	return _err
 }
 
+// OnClose calls onClose on the remote Binder endpoint.
+//
+// Example: call OnClose on the ISpellCheckerSession service using the caller's context.
 func (p *SpellCheckerSessionProxy) OnClose(
 	ctx context.Context,
 ) (_err error) {
@@ -282,7 +312,10 @@ func (p *SpellCheckerSessionProxy) OnClose(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnClose, "request", _cleanupErr)
 		}
@@ -305,7 +338,10 @@ func (p *SpellCheckerSessionProxy) OnClose(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSession+"."+MethodISpellCheckerSessionOnClose, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *VirtualCameraServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualCameraService = (*VirtualCameraServiceProxy)(nil)
 
+// RegisterCamera calls registerCamera on the remote Binder endpoint.
+//
+// Example: call RegisterCamera on the IVirtualCameraService service using the caller's context.
 func (p *VirtualCameraServiceProxy) RegisterCamera(
 	ctx context.Context,
 	token binder.IBinder,
@@ -66,7 +69,10 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 	return _result, nil
 }
 
+// UnregisterCamera calls unregisterCamera on the remote Binder endpoint.
+//
+// Example: call UnregisterCamera on the IVirtualCameraService service using the caller's context.
 func (p *VirtualCameraServiceProxy) UnregisterCamera(
 	ctx context.Context,
 	token binder.IBinder,
@@ -158,7 +170,10 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, "request", _cleanupErr)
 		}
@@ -189,7 +204,10 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 	return nil
 }
 
+// GetCameraId calls getCameraId on the remote Binder endpoint.
+//
+// Example: call GetCameraId on the IVirtualCameraService service using the caller's context.
 func (p *VirtualCameraServiceProxy) GetCameraId(
 	ctx context.Context,
 	token binder.IBinder,
@@ -236,7 +257,10 @@ func (p *VirtualCameraServiceProxy) GetCameraId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, "request", _cleanupErr)
 		}
@@ -267,7 +291,10 @@ func (p *VirtualCameraServiceProxy) GetCameraId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, "reply", _cleanupErr)
 			}

@@ -61,6 +61,9 @@ func (p *ContextHubClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContextHubClientCallback = (*ContextHubClientCallbackProxy)(nil)
 
+// OnMessageFromNanoApp calls onMessageFromNanoApp on the remote Binder endpoint.
+//
+// Example: call OnMessageFromNanoApp on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
@@ -81,7 +84,10 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnMessageFromNanoApp, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnMessageFromNanoApp, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	return _err
 }
 
+// OnHubReset calls onHubReset on the remote Binder endpoint.
+//
+// Example: call OnHubReset on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnHubReset(
 	ctx context.Context,
 ) (_err error) {
@@ -141,7 +153,10 @@ func (p *ContextHubClientCallbackProxy) OnHubReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnHubReset, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *ContextHubClientCallbackProxy) OnHubReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnHubReset, "reply", _cleanupErr)
 			}
@@ -173,6 +191,9 @@ func (p *ContextHubClientCallbackProxy) OnHubReset(
 	return _err
 }
 
+// OnNanoAppAborted calls onNanoAppAborted on the remote Binder endpoint.
+//
+// Example: call OnNanoAppAborted on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	ctx context.Context,
 	nanoAppId int64,
@@ -194,7 +215,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppAborted, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppAborted, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	return _err
 }
 
+// OnNanoAppLoaded calls onNanoAppLoaded on the remote Binder endpoint.
+//
+// Example: call OnNanoAppLoaded on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	ctx context.Context,
 	nanoAppId int64,
@@ -252,7 +282,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppLoaded, "request", _cleanupErr)
 		}
@@ -278,7 +311,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppLoaded, "reply", _cleanupErr)
 			}
@@ -287,6 +323,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	return _err
 }
 
+// OnNanoAppUnloaded calls onNanoAppUnloaded on the remote Binder endpoint.
+//
+// Example: call OnNanoAppUnloaded on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	ctx context.Context,
 	nanoAppId int64,
@@ -307,7 +346,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppUnloaded, "request", _cleanupErr)
 		}
@@ -333,7 +375,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppUnloaded, "reply", _cleanupErr)
 			}
@@ -342,6 +387,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	return _err
 }
 
+// OnNanoAppEnabled calls onNanoAppEnabled on the remote Binder endpoint.
+//
+// Example: call OnNanoAppEnabled on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	ctx context.Context,
 	nanoAppId int64,
@@ -362,7 +410,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppEnabled, "request", _cleanupErr)
 		}
@@ -388,7 +439,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppEnabled, "reply", _cleanupErr)
 			}
@@ -397,6 +451,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	return _err
 }
 
+// OnNanoAppDisabled calls onNanoAppDisabled on the remote Binder endpoint.
+//
+// Example: call OnNanoAppDisabled on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	ctx context.Context,
 	nanoAppId int64,
@@ -417,7 +474,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppDisabled, "request", _cleanupErr)
 		}
@@ -443,7 +503,10 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppDisabled, "reply", _cleanupErr)
 			}
@@ -452,6 +515,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	return _err
 }
 
+// OnClientAuthorizationChanged calls onClientAuthorizationChanged on the remote Binder endpoint.
+//
+// Example: call OnClientAuthorizationChanged on the IContextHubClientCallback service using the caller's context.
 func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 	ctx context.Context,
 	nanoAppId int64,
@@ -473,7 +539,10 @@ func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnClientAuthorizationChanged, "request", _cleanupErr)
 		}
@@ -502,7 +571,10 @@ func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnClientAuthorizationChanged, "reply", _cleanupErr)
 			}

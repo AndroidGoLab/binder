@@ -63,6 +63,9 @@ func (p *ContentCaptureServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureService = (*ContentCaptureServiceProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnConnected(
 	ctx context.Context,
 	callback binder.IBinder,
@@ -84,7 +87,10 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnConnected, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnConnected, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -149,7 +161,10 @@ func (p *ContentCaptureServiceProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDisconnected, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *ContentCaptureServiceProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDisconnected, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *ContentCaptureServiceProxy) OnDisconnected(
 	return _err
 }
 
+// OnSessionStarted calls onSessionStarted on the remote Binder endpoint.
+//
+// Example: call OnSessionStarted on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	ctx context.Context,
 	context_ viewContentcapture.ContentCaptureContext,
@@ -204,7 +225,10 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionStarted, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionStarted, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	return _err
 }
 
+// OnSessionFinished calls onSessionFinished on the remote Binder endpoint.
+//
+// Example: call OnSessionFinished on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnSessionFinished(
 	ctx context.Context,
 	sessionId int32,
@@ -282,7 +312,10 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, "reply", _cleanupErr)
 			}
@@ -317,6 +353,9 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 	return _err
 }
 
+// OnActivitySnapshot calls onActivitySnapshot on the remote Binder endpoint.
+//
+// Example: call OnActivitySnapshot on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	ctx context.Context,
 	sessionId int32,
@@ -337,7 +376,10 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivitySnapshot, "request", _cleanupErr)
 		}
@@ -373,7 +415,10 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivitySnapshot, "reply", _cleanupErr)
 			}
@@ -382,6 +427,9 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	return _err
 }
 
+// OnDataRemovalRequest calls onDataRemovalRequest on the remote Binder endpoint.
+//
+// Example: call OnDataRemovalRequest on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	ctx context.Context,
 	request viewContentcapture.DataRemovalRequest,
@@ -402,7 +450,10 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, "request", _cleanupErr)
 		}
@@ -434,7 +485,10 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, "reply", _cleanupErr)
 			}
@@ -443,6 +497,9 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	return _err
 }
 
+// OnDataShared calls onDataShared on the remote Binder endpoint.
+//
+// Example: call OnDataShared on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnDataShared(
 	ctx context.Context,
 	request viewContentcapture.DataShareRequest,
@@ -463,7 +520,10 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataShared, "request", _cleanupErr)
 		}
@@ -503,7 +563,10 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataShared, "reply", _cleanupErr)
 			}
@@ -512,6 +575,9 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 	return _err
 }
 
+// OnActivityEvent calls onActivityEvent on the remote Binder endpoint.
+//
+// Example: call OnActivityEvent on the IContentCaptureService service using the caller's context.
 func (p *ContentCaptureServiceProxy) OnActivityEvent(
 	ctx context.Context,
 	event ActivityEvent,
@@ -532,7 +598,10 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, "request", _cleanupErr)
 		}
@@ -564,7 +633,10 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, "reply", _cleanupErr)
 			}

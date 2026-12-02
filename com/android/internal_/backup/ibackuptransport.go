@@ -123,6 +123,9 @@ func (p *BackupTransportProxy) AsBinder() binder.IBinder {
 
 var _ IBackupTransport = (*BackupTransportProxy)(nil)
 
+// Name calls name on the remote Binder endpoint.
+//
+// Example: call Name on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) Name(
 	ctx context.Context,
 	result infra.AndroidFuture,
@@ -143,7 +146,10 @@ func (p *BackupTransportProxy) Name(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportName, "request", _cleanupErr)
 		}
@@ -175,7 +181,10 @@ func (p *BackupTransportProxy) Name(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportName, "reply", _cleanupErr)
 			}
@@ -184,6 +193,9 @@ func (p *BackupTransportProxy) Name(
 	return _err
 }
 
+// ConfigurationIntent calls configurationIntent on the remote Binder endpoint.
+//
+// Example: call ConfigurationIntent on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) ConfigurationIntent(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -203,7 +215,10 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportConfigurationIntent, "request", _cleanupErr)
 		}
@@ -236,7 +251,10 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportConfigurationIntent, "reply", _cleanupErr)
 			}
@@ -245,6 +263,9 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 	return _err
 }
 
+// CurrentDestinationString calls currentDestinationString on the remote Binder endpoint.
+//
+// Example: call CurrentDestinationString on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) CurrentDestinationString(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -265,7 +286,10 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, "request", _cleanupErr)
 		}
@@ -297,7 +321,10 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, "reply", _cleanupErr)
 			}
@@ -306,6 +333,9 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 	return _err
 }
 
+// DataManagementIntent calls dataManagementIntent on the remote Binder endpoint.
+//
+// Example: call DataManagementIntent on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) DataManagementIntent(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -325,7 +355,10 @@ func (p *BackupTransportProxy) DataManagementIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntent, "request", _cleanupErr)
 		}
@@ -358,7 +391,10 @@ func (p *BackupTransportProxy) DataManagementIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntent, "reply", _cleanupErr)
 			}
@@ -367,6 +403,9 @@ func (p *BackupTransportProxy) DataManagementIntent(
 	return _err
 }
 
+// DataManagementIntentLabel calls dataManagementIntentLabel on the remote Binder endpoint.
+//
+// Example: call DataManagementIntentLabel on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) DataManagementIntentLabel(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -386,7 +425,10 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntentLabel, "request", _cleanupErr)
 		}
@@ -419,7 +461,10 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntentLabel, "reply", _cleanupErr)
 			}
@@ -428,6 +473,9 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 	return _err
 }
 
+// TransportDirName calls transportDirName on the remote Binder endpoint.
+//
+// Example: call TransportDirName on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) TransportDirName(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -448,7 +496,10 @@ func (p *BackupTransportProxy) TransportDirName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, "request", _cleanupErr)
 		}
@@ -480,7 +531,10 @@ func (p *BackupTransportProxy) TransportDirName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, "reply", _cleanupErr)
 			}
@@ -489,6 +543,9 @@ func (p *BackupTransportProxy) TransportDirName(
 	return _err
 }
 
+// RequestBackupTime calls requestBackupTime on the remote Binder endpoint.
+//
+// Example: call RequestBackupTime on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) RequestBackupTime(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -509,7 +566,10 @@ func (p *BackupTransportProxy) RequestBackupTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, "request", _cleanupErr)
 		}
@@ -541,7 +601,10 @@ func (p *BackupTransportProxy) RequestBackupTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, "reply", _cleanupErr)
 			}
@@ -550,6 +613,9 @@ func (p *BackupTransportProxy) RequestBackupTime(
 	return _err
 }
 
+// InitializeDevice calls initializeDevice on the remote Binder endpoint.
+//
+// Example: call InitializeDevice on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) InitializeDevice(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -569,7 +635,10 @@ func (p *BackupTransportProxy) InitializeDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportInitializeDevice, "request", _cleanupErr)
 		}
@@ -600,7 +669,10 @@ func (p *BackupTransportProxy) InitializeDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportInitializeDevice, "reply", _cleanupErr)
 			}
@@ -609,6 +681,9 @@ func (p *BackupTransportProxy) InitializeDevice(
 	return _err
 }
 
+// PerformBackup calls performBackup on the remote Binder endpoint.
+//
+// Example: call PerformBackup on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) PerformBackup(
 	ctx context.Context,
 	packageInfo pm.PackageInfo,
@@ -631,7 +706,10 @@ func (p *BackupTransportProxy) PerformBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportPerformBackup, "request", _cleanupErr)
 		}
@@ -677,7 +755,10 @@ func (p *BackupTransportProxy) PerformBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportPerformBackup, "reply", _cleanupErr)
 			}
@@ -686,6 +767,9 @@ func (p *BackupTransportProxy) PerformBackup(
 	return _err
 }
 
+// ClearBackupData calls clearBackupData on the remote Binder endpoint.
+//
+// Example: call ClearBackupData on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) ClearBackupData(
 	ctx context.Context,
 	packageInfo pm.PackageInfo,
@@ -706,7 +790,10 @@ func (p *BackupTransportProxy) ClearBackupData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportClearBackupData, "request", _cleanupErr)
 		}
@@ -746,7 +833,10 @@ func (p *BackupTransportProxy) ClearBackupData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportClearBackupData, "reply", _cleanupErr)
 			}
@@ -755,6 +845,9 @@ func (p *BackupTransportProxy) ClearBackupData(
 	return _err
 }
 
+// FinishBackup calls finishBackup on the remote Binder endpoint.
+//
+// Example: call FinishBackup on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) FinishBackup(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -774,7 +867,10 @@ func (p *BackupTransportProxy) FinishBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportFinishBackup, "request", _cleanupErr)
 		}
@@ -805,7 +901,10 @@ func (p *BackupTransportProxy) FinishBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportFinishBackup, "reply", _cleanupErr)
 			}
@@ -814,6 +913,9 @@ func (p *BackupTransportProxy) FinishBackup(
 	return _err
 }
 
+// GetAvailableRestoreSets calls getAvailableRestoreSets on the remote Binder endpoint.
+//
+// Example: call GetAvailableRestoreSets on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -834,7 +936,10 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, "request", _cleanupErr)
 		}
@@ -866,7 +971,10 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, "reply", _cleanupErr)
 			}
@@ -875,6 +983,9 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	return _err
 }
 
+// GetCurrentRestoreSet calls getCurrentRestoreSet on the remote Binder endpoint.
+//
+// Example: call GetCurrentRestoreSet on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -895,7 +1006,10 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, "request", _cleanupErr)
 		}
@@ -927,7 +1041,10 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, "reply", _cleanupErr)
 			}
@@ -936,6 +1053,9 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	return _err
 }
 
+// StartRestore calls startRestore on the remote Binder endpoint.
+//
+// Example: call StartRestore on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) StartRestore(
 	ctx context.Context,
 	token int64,
@@ -957,7 +1077,10 @@ func (p *BackupTransportProxy) StartRestore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportStartRestore, "request", _cleanupErr)
 		}
@@ -1014,7 +1137,10 @@ func (p *BackupTransportProxy) StartRestore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportStartRestore, "reply", _cleanupErr)
 			}
@@ -1023,6 +1149,9 @@ func (p *BackupTransportProxy) StartRestore(
 	return _err
 }
 
+// NextRestorePackage calls nextRestorePackage on the remote Binder endpoint.
+//
+// Example: call NextRestorePackage on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) NextRestorePackage(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1043,7 +1172,10 @@ func (p *BackupTransportProxy) NextRestorePackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, "request", _cleanupErr)
 		}
@@ -1075,7 +1207,10 @@ func (p *BackupTransportProxy) NextRestorePackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, "reply", _cleanupErr)
 			}
@@ -1084,6 +1219,9 @@ func (p *BackupTransportProxy) NextRestorePackage(
 	return _err
 }
 
+// GetRestoreData calls getRestoreData on the remote Binder endpoint.
+//
+// Example: call GetRestoreData on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetRestoreData(
 	ctx context.Context,
 	outFd int32,
@@ -1104,7 +1242,10 @@ func (p *BackupTransportProxy) GetRestoreData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetRestoreData, "request", _cleanupErr)
 		}
@@ -1138,7 +1279,10 @@ func (p *BackupTransportProxy) GetRestoreData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetRestoreData, "reply", _cleanupErr)
 			}
@@ -1147,6 +1291,9 @@ func (p *BackupTransportProxy) GetRestoreData(
 	return _err
 }
 
+// FinishRestore calls finishRestore on the remote Binder endpoint.
+//
+// Example: call FinishRestore on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) FinishRestore(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -1166,7 +1313,10 @@ func (p *BackupTransportProxy) FinishRestore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportFinishRestore, "request", _cleanupErr)
 		}
@@ -1197,7 +1347,10 @@ func (p *BackupTransportProxy) FinishRestore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportFinishRestore, "reply", _cleanupErr)
 			}
@@ -1206,6 +1359,9 @@ func (p *BackupTransportProxy) FinishRestore(
 	return _err
 }
 
+// RequestFullBackupTime calls requestFullBackupTime on the remote Binder endpoint.
+//
+// Example: call RequestFullBackupTime on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) RequestFullBackupTime(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1226,7 +1382,10 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, "request", _cleanupErr)
 		}
@@ -1258,7 +1417,10 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, "reply", _cleanupErr)
 			}
@@ -1267,6 +1429,9 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 	return _err
 }
 
+// PerformFullBackup calls performFullBackup on the remote Binder endpoint.
+//
+// Example: call PerformFullBackup on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) PerformFullBackup(
 	ctx context.Context,
 	targetPackage pm.PackageInfo,
@@ -1289,7 +1454,10 @@ func (p *BackupTransportProxy) PerformFullBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportPerformFullBackup, "request", _cleanupErr)
 		}
@@ -1335,7 +1503,10 @@ func (p *BackupTransportProxy) PerformFullBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportPerformFullBackup, "reply", _cleanupErr)
 			}
@@ -1344,6 +1515,9 @@ func (p *BackupTransportProxy) PerformFullBackup(
 	return _err
 }
 
+// CheckFullBackupSize calls checkFullBackupSize on the remote Binder endpoint.
+//
+// Example: call CheckFullBackupSize on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) CheckFullBackupSize(
 	ctx context.Context,
 	size int64,
@@ -1364,7 +1538,10 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCheckFullBackupSize, "request", _cleanupErr)
 		}
@@ -1398,7 +1575,10 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCheckFullBackupSize, "reply", _cleanupErr)
 			}
@@ -1407,6 +1587,9 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 	return _err
 }
 
+// SendBackupData calls sendBackupData on the remote Binder endpoint.
+//
+// Example: call SendBackupData on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) SendBackupData(
 	ctx context.Context,
 	numBytes int32,
@@ -1427,7 +1610,10 @@ func (p *BackupTransportProxy) SendBackupData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportSendBackupData, "request", _cleanupErr)
 		}
@@ -1461,7 +1647,10 @@ func (p *BackupTransportProxy) SendBackupData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportSendBackupData, "reply", _cleanupErr)
 			}
@@ -1470,6 +1659,9 @@ func (p *BackupTransportProxy) SendBackupData(
 	return _err
 }
 
+// CancelFullBackup calls cancelFullBackup on the remote Binder endpoint.
+//
+// Example: call CancelFullBackup on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) CancelFullBackup(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -1489,7 +1681,10 @@ func (p *BackupTransportProxy) CancelFullBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCancelFullBackup, "request", _cleanupErr)
 		}
@@ -1520,7 +1715,10 @@ func (p *BackupTransportProxy) CancelFullBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCancelFullBackup, "reply", _cleanupErr)
 			}
@@ -1529,6 +1727,9 @@ func (p *BackupTransportProxy) CancelFullBackup(
 	return _err
 }
 
+// IsAppEligibleForBackup calls isAppEligibleForBackup on the remote Binder endpoint.
+//
+// Example: call IsAppEligibleForBackup on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	ctx context.Context,
 	targetPackage pm.PackageInfo,
@@ -1551,7 +1752,10 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, "request", _cleanupErr)
 		}
@@ -1595,7 +1799,10 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, "reply", _cleanupErr)
 			}
@@ -1604,6 +1811,9 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	return _err
 }
 
+// GetBackupQuota calls getBackupQuota on the remote Binder endpoint.
+//
+// Example: call GetBackupQuota on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetBackupQuota(
 	ctx context.Context,
 	packageName string,
@@ -1626,7 +1836,10 @@ func (p *BackupTransportProxy) GetBackupQuota(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, "request", _cleanupErr)
 		}
@@ -1664,7 +1877,10 @@ func (p *BackupTransportProxy) GetBackupQuota(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, "reply", _cleanupErr)
 			}
@@ -1673,6 +1889,9 @@ func (p *BackupTransportProxy) GetBackupQuota(
 	return _err
 }
 
+// GetNextFullRestoreDataChunk calls getNextFullRestoreDataChunk on the remote Binder endpoint.
+//
+// Example: call GetNextFullRestoreDataChunk on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	ctx context.Context,
 	socket int32,
@@ -1693,7 +1912,10 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetNextFullRestoreDataChunk, "request", _cleanupErr)
 		}
@@ -1727,7 +1949,10 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetNextFullRestoreDataChunk, "reply", _cleanupErr)
 			}
@@ -1736,6 +1961,9 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	return _err
 }
 
+// AbortFullRestore calls abortFullRestore on the remote Binder endpoint.
+//
+// Example: call AbortFullRestore on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) AbortFullRestore(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -1755,7 +1983,10 @@ func (p *BackupTransportProxy) AbortFullRestore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportAbortFullRestore, "request", _cleanupErr)
 		}
@@ -1786,7 +2017,10 @@ func (p *BackupTransportProxy) AbortFullRestore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportAbortFullRestore, "reply", _cleanupErr)
 			}
@@ -1795,6 +2029,9 @@ func (p *BackupTransportProxy) AbortFullRestore(
 	return _err
 }
 
+// GetTransportFlags calls getTransportFlags on the remote Binder endpoint.
+//
+// Example: call GetTransportFlags on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetTransportFlags(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1815,7 +2052,10 @@ func (p *BackupTransportProxy) GetTransportFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, "request", _cleanupErr)
 		}
@@ -1847,7 +2087,10 @@ func (p *BackupTransportProxy) GetTransportFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, "reply", _cleanupErr)
 			}
@@ -1856,6 +2099,9 @@ func (p *BackupTransportProxy) GetTransportFlags(
 	return _err
 }
 
+// GetBackupManagerMonitor calls getBackupManagerMonitor on the remote Binder endpoint.
+//
+// Example: call GetBackupManagerMonitor on the IBackupTransport service using the caller's context.
 func (p *BackupTransportProxy) GetBackupManagerMonitor(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1875,7 +2121,10 @@ func (p *BackupTransportProxy) GetBackupManagerMonitor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupManagerMonitor, "request", _cleanupErr)
 		}
@@ -1908,7 +2157,10 @@ func (p *BackupTransportProxy) GetBackupManagerMonitor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupManagerMonitor, "reply", _cleanupErr)
 			}

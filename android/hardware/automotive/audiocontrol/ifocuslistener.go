@@ -50,6 +50,9 @@ func (p *FocusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IFocusListener = (*FocusListenerProxy)(nil)
 
+// AbandonAudioFocus calls abandonAudioFocus on the remote Binder endpoint.
+//
+// Example: call AbandonAudioFocus on the IFocusListener service using the caller's context.
 func (p *FocusListenerProxy) AbandonAudioFocus(
 	ctx context.Context,
 	usage string,
@@ -71,7 +74,10 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	return _err
 }
 
+// RequestAudioFocus calls requestAudioFocus on the remote Binder endpoint.
+//
+// Example: call RequestAudioFocus on the IFocusListener service using the caller's context.
 func (p *FocusListenerProxy) RequestAudioFocus(
 	ctx context.Context,
 	usage string,
@@ -131,7 +143,10 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, "reply", _cleanupErr)
 			}
@@ -172,6 +190,9 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	return _err
 }
 
+// AbandonAudioFocusWithMetaData calls abandonAudioFocusWithMetaData on the remote Binder endpoint.
+//
+// Example: call AbandonAudioFocusWithMetaData on the IFocusListener service using the caller's context.
 func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,
@@ -193,7 +214,10 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, "reply", _cleanupErr)
 			}
@@ -237,6 +264,9 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	return _err
 }
 
+// RequestAudioFocusWithMetaData calls requestAudioFocusWithMetaData on the remote Binder endpoint.
+//
+// Example: call RequestAudioFocusWithMetaData on the IFocusListener service using the caller's context.
 func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,
@@ -259,7 +289,10 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, "request", _cleanupErr)
 		}
@@ -297,7 +330,10 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, "reply", _cleanupErr)
 			}

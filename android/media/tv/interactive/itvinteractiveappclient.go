@@ -138,6 +138,9 @@ func (p *TvInteractiveAppClientProxy) AsBinder() binder.IBinder {
 
 var _ ITvInteractiveAppClient = (*TvInteractiveAppClientProxy)(nil)
 
+// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+//
+// Example: call OnSessionCreated on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 	ctx context.Context,
 	iAppServiceId string,
@@ -160,7 +163,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionCreated, "request", _cleanupErr)
 		}
@@ -206,7 +212,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionCreated, "reply", _cleanupErr)
 			}
@@ -215,6 +224,9 @@ func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 	return _err
 }
 
+// OnSessionReleased calls onSessionReleased on the remote Binder endpoint.
+//
+// Example: call OnSessionReleased on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnSessionReleased(
 	ctx context.Context,
 	seq int32,
@@ -235,7 +247,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionReleased, "request", _cleanupErr)
 		}
@@ -261,7 +276,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionReleased, "reply", _cleanupErr)
 			}
@@ -270,6 +288,9 @@ func (p *TvInteractiveAppClientProxy) OnSessionReleased(
 	return _err
 }
 
+// OnLayoutSurface calls onLayoutSurface on the remote Binder endpoint.
+//
+// Example: call OnLayoutSurface on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 	ctx context.Context,
 	left int32,
@@ -294,7 +315,10 @@ func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnLayoutSurface, "request", _cleanupErr)
 		}
@@ -332,7 +356,10 @@ func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnLayoutSurface, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 	return _err
 }
 
+// OnBroadcastInfoRequest calls onBroadcastInfoRequest on the remote Binder endpoint.
+//
+// Example: call OnBroadcastInfoRequest on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 	ctx context.Context,
 	request tv.BroadcastInfoRequest,
@@ -362,7 +392,10 @@ func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBroadcastInfoRequest, "request", _cleanupErr)
 		}
@@ -397,7 +430,10 @@ func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBroadcastInfoRequest, "reply", _cleanupErr)
 			}
@@ -406,6 +442,9 @@ func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 	return _err
 }
 
+// OnRemoveBroadcastInfo calls onRemoveBroadcastInfo on the remote Binder endpoint.
+//
+// Example: call OnRemoveBroadcastInfo on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRemoveBroadcastInfo(
 	ctx context.Context,
 	id int32,
@@ -427,7 +466,10 @@ func (p *TvInteractiveAppClientProxy) OnRemoveBroadcastInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRemoveBroadcastInfo, "request", _cleanupErr)
 		}
@@ -456,7 +498,10 @@ func (p *TvInteractiveAppClientProxy) OnRemoveBroadcastInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRemoveBroadcastInfo, "reply", _cleanupErr)
 			}
@@ -465,6 +510,9 @@ func (p *TvInteractiveAppClientProxy) OnRemoveBroadcastInfo(
 	return _err
 }
 
+// OnSessionStateChanged calls onSessionStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSessionStateChanged on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnSessionStateChanged(
 	ctx context.Context,
 	state int32,
@@ -487,7 +535,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionStateChanged, "request", _cleanupErr)
 		}
@@ -519,7 +570,10 @@ func (p *TvInteractiveAppClientProxy) OnSessionStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionStateChanged, "reply", _cleanupErr)
 			}
@@ -528,6 +582,9 @@ func (p *TvInteractiveAppClientProxy) OnSessionStateChanged(
 	return _err
 }
 
+// OnBiInteractiveAppCreated calls onBiInteractiveAppCreated on the remote Binder endpoint.
+//
+// Example: call OnBiInteractiveAppCreated on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 	ctx context.Context,
 	biIAppUri net.Uri,
@@ -549,7 +606,10 @@ func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBiInteractiveAppCreated, "request", _cleanupErr)
 		}
@@ -588,7 +648,10 @@ func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBiInteractiveAppCreated, "reply", _cleanupErr)
 			}
@@ -597,6 +660,9 @@ func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 	return _err
 }
 
+// OnTeletextAppStateChanged calls onTeletextAppStateChanged on the remote Binder endpoint.
+//
+// Example: call OnTeletextAppStateChanged on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnTeletextAppStateChanged(
 	ctx context.Context,
 	state int32,
@@ -618,7 +684,10 @@ func (p *TvInteractiveAppClientProxy) OnTeletextAppStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTeletextAppStateChanged, "request", _cleanupErr)
 		}
@@ -647,7 +716,10 @@ func (p *TvInteractiveAppClientProxy) OnTeletextAppStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTeletextAppStateChanged, "reply", _cleanupErr)
 			}
@@ -656,6 +728,9 @@ func (p *TvInteractiveAppClientProxy) OnTeletextAppStateChanged(
 	return _err
 }
 
+// OnAdBufferReady calls onAdBufferReady on the remote Binder endpoint.
+//
+// Example: call OnAdBufferReady on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 	ctx context.Context,
 	buffer tv.AdBuffer,
@@ -677,7 +752,10 @@ func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdBufferReady, "request", _cleanupErr)
 		}
@@ -712,7 +790,10 @@ func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdBufferReady, "reply", _cleanupErr)
 			}
@@ -721,6 +802,9 @@ func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 	return _err
 }
 
+// OnCommandRequest calls onCommandRequest on the remote Binder endpoint.
+//
+// Example: call OnCommandRequest on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 	ctx context.Context,
 	cmdType string,
@@ -742,7 +826,10 @@ func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnCommandRequest, "request", _cleanupErr)
 		}
@@ -781,7 +868,10 @@ func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnCommandRequest, "reply", _cleanupErr)
 			}
@@ -790,6 +880,9 @@ func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 	return _err
 }
 
+// OnTimeShiftCommandRequest calls onTimeShiftCommandRequest on the remote Binder endpoint.
+//
+// Example: call OnTimeShiftCommandRequest on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 	ctx context.Context,
 	cmdType string,
@@ -811,7 +904,10 @@ func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTimeShiftCommandRequest, "request", _cleanupErr)
 		}
@@ -850,7 +946,10 @@ func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTimeShiftCommandRequest, "reply", _cleanupErr)
 			}
@@ -859,6 +958,9 @@ func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 	return _err
 }
 
+// OnSetVideoBounds calls onSetVideoBounds on the remote Binder endpoint.
+//
+// Example: call OnSetVideoBounds on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 	ctx context.Context,
 	rect graphics.Rect,
@@ -880,7 +982,10 @@ func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetVideoBounds, "request", _cleanupErr)
 		}
@@ -915,7 +1020,10 @@ func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetVideoBounds, "reply", _cleanupErr)
 			}
@@ -924,6 +1032,9 @@ func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 	return _err
 }
 
+// OnRequestCurrentVideoBounds calls onRequestCurrentVideoBounds on the remote Binder endpoint.
+//
+// Example: call OnRequestCurrentVideoBounds on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestCurrentVideoBounds(
 	ctx context.Context,
 	seq int32,
@@ -944,7 +1055,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentVideoBounds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentVideoBounds, "request", _cleanupErr)
 		}
@@ -970,7 +1084,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentVideoBounds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentVideoBounds, "reply", _cleanupErr)
 			}
@@ -979,6 +1096,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentVideoBounds(
 	return _err
 }
 
+// OnRequestCurrentChannelUri calls onRequestCurrentChannelUri on the remote Binder endpoint.
+//
+// Example: call OnRequestCurrentChannelUri on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelUri(
 	ctx context.Context,
 	seq int32,
@@ -999,7 +1119,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelUri, "request", _cleanupErr)
 		}
@@ -1025,7 +1148,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelUri, "reply", _cleanupErr)
 			}
@@ -1034,6 +1160,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelUri(
 	return _err
 }
 
+// OnRequestCurrentChannelLcn calls onRequestCurrentChannelLcn on the remote Binder endpoint.
+//
+// Example: call OnRequestCurrentChannelLcn on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelLcn(
 	ctx context.Context,
 	seq int32,
@@ -1054,7 +1183,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelLcn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelLcn, "request", _cleanupErr)
 		}
@@ -1080,7 +1212,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelLcn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelLcn, "reply", _cleanupErr)
 			}
@@ -1089,6 +1224,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelLcn(
 	return _err
 }
 
+// OnRequestStreamVolume calls onRequestStreamVolume on the remote Binder endpoint.
+//
+// Example: call OnRequestStreamVolume on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestStreamVolume(
 	ctx context.Context,
 	seq int32,
@@ -1109,7 +1247,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStreamVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStreamVolume, "request", _cleanupErr)
 		}
@@ -1135,7 +1276,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStreamVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStreamVolume, "reply", _cleanupErr)
 			}
@@ -1144,6 +1288,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestStreamVolume(
 	return _err
 }
 
+// OnRequestTrackInfoList calls onRequestTrackInfoList on the remote Binder endpoint.
+//
+// Example: call OnRequestTrackInfoList on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestTrackInfoList(
 	ctx context.Context,
 	seq int32,
@@ -1164,7 +1311,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTrackInfoList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTrackInfoList, "request", _cleanupErr)
 		}
@@ -1190,7 +1340,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTrackInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTrackInfoList, "reply", _cleanupErr)
 			}
@@ -1199,6 +1352,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestTrackInfoList(
 	return _err
 }
 
+// OnRequestSelectedTrackInfo calls onRequestSelectedTrackInfo on the remote Binder endpoint.
+//
+// Example: call OnRequestSelectedTrackInfo on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestSelectedTrackInfo(
 	ctx context.Context,
 	seq int32,
@@ -1219,7 +1375,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSelectedTrackInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSelectedTrackInfo, "request", _cleanupErr)
 		}
@@ -1245,7 +1404,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSelectedTrackInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSelectedTrackInfo, "reply", _cleanupErr)
 			}
@@ -1254,6 +1416,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestSelectedTrackInfo(
 	return _err
 }
 
+// OnRequestCurrentTvInputId calls onRequestCurrentTvInputId on the remote Binder endpoint.
+//
+// Example: call OnRequestCurrentTvInputId on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestCurrentTvInputId(
 	ctx context.Context,
 	seq int32,
@@ -1274,7 +1439,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentTvInputId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentTvInputId, "request", _cleanupErr)
 		}
@@ -1300,7 +1468,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentTvInputId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentTvInputId, "reply", _cleanupErr)
 			}
@@ -1309,6 +1480,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentTvInputId(
 	return _err
 }
 
+// OnRequestTimeShiftMode calls onRequestTimeShiftMode on the remote Binder endpoint.
+//
+// Example: call OnRequestTimeShiftMode on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestTimeShiftMode(
 	ctx context.Context,
 	seq int32,
@@ -1329,7 +1503,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTimeShiftMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTimeShiftMode, "request", _cleanupErr)
 		}
@@ -1355,7 +1532,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTimeShiftMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTimeShiftMode, "reply", _cleanupErr)
 			}
@@ -1364,6 +1544,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestTimeShiftMode(
 	return _err
 }
 
+// OnRequestAvailableSpeeds calls onRequestAvailableSpeeds on the remote Binder endpoint.
+//
+// Example: call OnRequestAvailableSpeeds on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestAvailableSpeeds(
 	ctx context.Context,
 	seq int32,
@@ -1384,7 +1567,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestAvailableSpeeds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestAvailableSpeeds, "request", _cleanupErr)
 		}
@@ -1410,7 +1596,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestAvailableSpeeds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestAvailableSpeeds, "reply", _cleanupErr)
 			}
@@ -1419,6 +1608,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestAvailableSpeeds(
 	return _err
 }
 
+// OnRequestStartRecording calls onRequestStartRecording on the remote Binder endpoint.
+//
+// Example: call OnRequestStartRecording on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 	ctx context.Context,
 	requestId string,
@@ -1440,7 +1632,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStartRecording, "request", _cleanupErr)
 		}
@@ -1479,7 +1674,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStartRecording, "reply", _cleanupErr)
 			}
@@ -1488,6 +1686,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 	return _err
 }
 
+// OnRequestStopRecording calls onRequestStopRecording on the remote Binder endpoint.
+//
+// Example: call OnRequestStopRecording on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestStopRecording(
 	ctx context.Context,
 	recordingId string,
@@ -1509,7 +1710,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStopRecording(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStopRecording, "request", _cleanupErr)
 		}
@@ -1538,7 +1742,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestStopRecording(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStopRecording, "reply", _cleanupErr)
 			}
@@ -1547,6 +1754,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestStopRecording(
 	return _err
 }
 
+// OnRequestScheduleRecording calls onRequestScheduleRecording on the remote Binder endpoint.
+//
+// Example: call OnRequestScheduleRecording on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 	ctx context.Context,
 	requestId string,
@@ -1571,7 +1781,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording, "request", _cleanupErr)
 		}
@@ -1631,7 +1844,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording, "reply", _cleanupErr)
 			}
@@ -1640,6 +1856,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 	return _err
 }
 
+// OnRequestScheduleRecording2 calls onRequestScheduleRecording2 on the remote Binder endpoint.
+//
+// Example: call OnRequestScheduleRecording2 on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 	ctx context.Context,
 	requestId string,
@@ -1666,7 +1885,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording2, "request", _cleanupErr)
 		}
@@ -1726,7 +1948,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording2, "reply", _cleanupErr)
 			}
@@ -1735,6 +1960,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 	return _err
 }
 
+// OnSetTvRecordingInfo calls onSetTvRecordingInfo on the remote Binder endpoint.
+//
+// Example: call OnSetTvRecordingInfo on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 	ctx context.Context,
 	recordingId string,
@@ -1757,7 +1985,10 @@ func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetTvRecordingInfo, "request", _cleanupErr)
 		}
@@ -1795,7 +2026,10 @@ func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetTvRecordingInfo, "reply", _cleanupErr)
 			}
@@ -1804,6 +2038,9 @@ func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 	return _err
 }
 
+// OnRequestTvRecordingInfo calls onRequestTvRecordingInfo on the remote Binder endpoint.
+//
+// Example: call OnRequestTvRecordingInfo on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfo(
 	ctx context.Context,
 	recordingId string,
@@ -1825,7 +2062,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfo, "request", _cleanupErr)
 		}
@@ -1854,7 +2094,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfo, "reply", _cleanupErr)
 			}
@@ -1863,6 +2106,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfo(
 	return _err
 }
 
+// OnRequestTvRecordingInfoList calls onRequestTvRecordingInfoList on the remote Binder endpoint.
+//
+// Example: call OnRequestTvRecordingInfoList on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfoList(
 	ctx context.Context,
 	type_ int32,
@@ -1884,7 +2130,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfoList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfoList, "request", _cleanupErr)
 		}
@@ -1913,7 +2162,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfoList, "reply", _cleanupErr)
 			}
@@ -1922,6 +2174,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfoList(
 	return _err
 }
 
+// OnRequestSigning calls onRequestSigning on the remote Binder endpoint.
+//
+// Example: call OnRequestSigning on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 	ctx context.Context,
 	id string,
@@ -1946,7 +2201,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning, "request", _cleanupErr)
 		}
@@ -1984,7 +2242,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning, "reply", _cleanupErr)
 			}
@@ -1993,6 +2254,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 	return _err
 }
 
+// OnRequestSigning2 calls onRequestSigning2 on the remote Binder endpoint.
+//
+// Example: call OnRequestSigning2 on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 	ctx context.Context,
 	id string,
@@ -2018,7 +2282,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning2, "request", _cleanupErr)
 		}
@@ -2059,7 +2326,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning2, "reply", _cleanupErr)
 			}
@@ -2068,6 +2338,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 	return _err
 }
 
+// OnRequestCertificate calls onRequestCertificate on the remote Binder endpoint.
+//
+// Example: call OnRequestCertificate on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnRequestCertificate(
 	ctx context.Context,
 	host string,
@@ -2090,7 +2363,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCertificate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCertificate, "request", _cleanupErr)
 		}
@@ -2122,7 +2398,10 @@ func (p *TvInteractiveAppClientProxy) OnRequestCertificate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCertificate, "reply", _cleanupErr)
 			}
@@ -2131,6 +2410,9 @@ func (p *TvInteractiveAppClientProxy) OnRequestCertificate(
 	return _err
 }
 
+// OnAdRequest calls onAdRequest on the remote Binder endpoint.
+//
+// Example: call OnAdRequest on the ITvInteractiveAppClient service using the caller's context.
 func (p *TvInteractiveAppClientProxy) OnAdRequest(
 	ctx context.Context,
 	request tv.AdRequest,
@@ -2152,7 +2434,10 @@ func (p *TvInteractiveAppClientProxy) OnAdRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdRequest, "request", _cleanupErr)
 		}
@@ -2187,7 +2472,10 @@ func (p *TvInteractiveAppClientProxy) OnAdRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdRequest, "reply", _cleanupErr)
 			}

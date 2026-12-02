@@ -52,6 +52,9 @@ func (p *GpsGeofenceHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IGpsGeofenceHardware = (*GpsGeofenceHardwareProxy)(nil)
 
+// IsHardwareGeofenceSupported calls isHardwareGeofenceSupported on the remote Binder endpoint.
+//
+// Example: call IsHardwareGeofenceSupported on the IGpsGeofenceHardware service using the caller's context.
 func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -71,7 +74,10 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	return _result, nil
 }
 
+// AddCircularHardwareGeofence calls addCircularHardwareGeofence on the remote Binder endpoint.
+//
+// Example: call AddCircularHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
 func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -146,7 +158,10 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, "reply", _cleanupErr)
 			}
@@ -218,6 +236,9 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	return _result, nil
 }
 
+// RemoveHardwareGeofence calls removeHardwareGeofence on the remote Binder endpoint.
+//
+// Example: call RemoveHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
 func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -238,7 +259,10 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareRemoveHardwareGeofence, "request", _cleanupErr)
 		}
@@ -264,7 +288,10 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareRemoveHardwareGeofence, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	return _result, nil
 }
 
+// PauseHardwareGeofence calls pauseHardwareGeofence on the remote Binder endpoint.
+//
+// Example: call PauseHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
 func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -309,7 +339,10 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwarePauseHardwareGeofence, "request", _cleanupErr)
 		}
@@ -335,7 +368,10 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwarePauseHardwareGeofence, "reply", _cleanupErr)
 			}
@@ -360,6 +396,9 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	return _result, nil
 }
 
+// ResumeHardwareGeofence calls resumeHardwareGeofence on the remote Binder endpoint.
+//
+// Example: call ResumeHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
 func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -381,7 +420,10 @@ func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareResumeHardwareGeofence, "request", _cleanupErr)
 		}
@@ -410,7 +452,10 @@ func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareResumeHardwareGeofence, "reply", _cleanupErr)
 			}

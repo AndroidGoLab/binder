@@ -43,6 +43,9 @@ func (p *ConnectionlessHandwritingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IConnectionlessHandwritingCallback = (*ConnectionlessHandwritingCallbackProxy)(nil)
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the IConnectionlessHandwritingCallback service using the caller's context.
 func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	ctx context.Context,
 	text string,
@@ -62,7 +65,10 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionlessHandwritingCallback+"."+MethodIConnectionlessHandwritingCallbackOnResult, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionlessHandwritingCallback+"."+MethodIConnectionlessHandwritingCallbackOnResult, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IConnectionlessHandwritingCallback service using the caller's context.
 func (p *ConnectionlessHandwritingCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -118,7 +130,10 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionlessHandwritingCallback+"."+MethodIConnectionlessHandwritingCallbackOnError, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionlessHandwritingCallback+"."+MethodIConnectionlessHandwritingCallbackOnError, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IMeasurementCorrectionsInterface = (*MeasurementCorrectionsInterfaceProxy)(nil)
 
+// SetCorrections calls setCorrections on the remote Binder endpoint.
+//
+// Example: call SetCorrections on the IMeasurementCorrectionsInterface service using the caller's context.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	ctx context.Context,
 	corrections MeasurementCorrections,
@@ -63,7 +66,10 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCorrections, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCorrections, "reply", _cleanupErr)
 			}
@@ -115,6 +124,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	return nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IMeasurementCorrectionsInterface service using the caller's context.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IMeasurementCorrectionsCallback,
@@ -134,7 +146,10 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, "reply", _cleanupErr)
 			}

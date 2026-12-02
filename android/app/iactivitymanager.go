@@ -812,6 +812,9 @@ func (p *ActivityManagerProxy) AsBinder() binder.IBinder {
 
 var _ IActivityManager = (*ActivityManagerProxy)(nil)
 
+// OpenContentUri calls openContentUri on the remote Binder endpoint.
+//
+// Example: call OpenContentUri on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) OpenContentUri(
 	ctx context.Context,
 	uriString string,
@@ -832,7 +835,10 @@ func (p *ActivityManagerProxy) OpenContentUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerOpenContentUri, "request", _cleanupErr)
 		}
@@ -858,7 +864,10 @@ func (p *ActivityManagerProxy) OpenContentUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerOpenContentUri, "reply", _cleanupErr)
 			}
@@ -883,6 +892,9 @@ func (p *ActivityManagerProxy) OpenContentUri(
 	return _result, nil
 }
 
+// RegisterUidObserver calls registerUidObserver on the remote Binder endpoint.
+//
+// Example: call RegisterUidObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterUidObserver(
 	ctx context.Context,
 	observer IUidObserver,
@@ -905,7 +917,10 @@ func (p *ActivityManagerProxy) RegisterUidObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidObserver, "request", _cleanupErr)
 		}
@@ -945,7 +960,10 @@ func (p *ActivityManagerProxy) RegisterUidObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidObserver, "reply", _cleanupErr)
 			}
@@ -973,6 +991,9 @@ func (p *ActivityManagerProxy) RegisterUidObserver(
 	return nil
 }
 
+// UnregisterUidObserver calls unregisterUidObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterUidObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterUidObserver(
 	ctx context.Context,
 	observer IUidObserver,
@@ -992,7 +1013,10 @@ func (p *ActivityManagerProxy) UnregisterUidObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUidObserver, "request", _cleanupErr)
 		}
@@ -1023,7 +1047,10 @@ func (p *ActivityManagerProxy) UnregisterUidObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUidObserver, "reply", _cleanupErr)
 			}
@@ -1051,6 +1078,9 @@ func (p *ActivityManagerProxy) UnregisterUidObserver(
 	return nil
 }
 
+// RegisterUidObserverForUids calls registerUidObserverForUids on the remote Binder endpoint.
+//
+// Example: call RegisterUidObserverForUids on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterUidObserverForUids(
 	ctx context.Context,
 	observer IUidObserver,
@@ -1074,7 +1104,10 @@ func (p *ActivityManagerProxy) RegisterUidObserverForUids(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidObserverForUids, "request", _cleanupErr)
 		}
@@ -1131,7 +1164,10 @@ func (p *ActivityManagerProxy) RegisterUidObserverForUids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidObserverForUids, "reply", _cleanupErr)
 			}
@@ -1165,6 +1201,9 @@ func (p *ActivityManagerProxy) RegisterUidObserverForUids(
 	return _result, nil
 }
 
+// AddUidToObserver calls addUidToObserver on the remote Binder endpoint.
+//
+// Example: call AddUidToObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AddUidToObserver(
 	ctx context.Context,
 	observerToken binder.IBinder,
@@ -1186,7 +1225,10 @@ func (p *ActivityManagerProxy) AddUidToObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddUidToObserver, "request", _cleanupErr)
 		}
@@ -1223,7 +1265,10 @@ func (p *ActivityManagerProxy) AddUidToObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddUidToObserver, "reply", _cleanupErr)
 			}
@@ -1251,6 +1296,9 @@ func (p *ActivityManagerProxy) AddUidToObserver(
 	return nil
 }
 
+// RemoveUidFromObserver calls removeUidFromObserver on the remote Binder endpoint.
+//
+// Example: call RemoveUidFromObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveUidFromObserver(
 	ctx context.Context,
 	observerToken binder.IBinder,
@@ -1272,7 +1320,10 @@ func (p *ActivityManagerProxy) RemoveUidFromObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveUidFromObserver, "request", _cleanupErr)
 		}
@@ -1309,7 +1360,10 @@ func (p *ActivityManagerProxy) RemoveUidFromObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveUidFromObserver, "reply", _cleanupErr)
 			}
@@ -1337,6 +1391,9 @@ func (p *ActivityManagerProxy) RemoveUidFromObserver(
 	return nil
 }
 
+// IsUidActive calls isUidActive on the remote Binder endpoint.
+//
+// Example: call IsUidActive on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsUidActive(
 	ctx context.Context,
 	uid int32,
@@ -1358,7 +1415,10 @@ func (p *ActivityManagerProxy) IsUidActive(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUidActive, "request", _cleanupErr)
 		}
@@ -1387,7 +1447,10 @@ func (p *ActivityManagerProxy) IsUidActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUidActive, "reply", _cleanupErr)
 			}
@@ -1412,6 +1475,9 @@ func (p *ActivityManagerProxy) IsUidActive(
 	return _result, nil
 }
 
+// GetUidProcessState calls getUidProcessState on the remote Binder endpoint.
+//
+// Example: call GetUidProcessState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetUidProcessState(
 	ctx context.Context,
 	uid int32,
@@ -1433,7 +1499,10 @@ func (p *ActivityManagerProxy) GetUidProcessState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidProcessState, "request", _cleanupErr)
 		}
@@ -1462,7 +1531,10 @@ func (p *ActivityManagerProxy) GetUidProcessState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidProcessState, "reply", _cleanupErr)
 			}
@@ -1487,6 +1559,9 @@ func (p *ActivityManagerProxy) GetUidProcessState(
 	return _result, nil
 }
 
+// CheckPermission calls checkPermission on the remote Binder endpoint.
+//
+// Example: call CheckPermission on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -1509,7 +1584,10 @@ func (p *ActivityManagerProxy) CheckPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckPermission, "request", _cleanupErr)
 		}
@@ -1541,7 +1619,10 @@ func (p *ActivityManagerProxy) CheckPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckPermission, "reply", _cleanupErr)
 			}
@@ -1566,6 +1647,9 @@ func (p *ActivityManagerProxy) CheckPermission(
 	return _result, nil
 }
 
+// LogFgsApiBegin calls logFgsApiBegin on the remote Binder endpoint.
+//
+// Example: call LogFgsApiBegin on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) LogFgsApiBegin(
 	ctx context.Context,
 	apiType int32,
@@ -1587,7 +1671,10 @@ func (p *ActivityManagerProxy) LogFgsApiBegin(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiBegin, "request", _cleanupErr)
 		}
@@ -1619,7 +1706,10 @@ func (p *ActivityManagerProxy) LogFgsApiBegin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiBegin, "reply", _cleanupErr)
 			}
@@ -1628,6 +1718,9 @@ func (p *ActivityManagerProxy) LogFgsApiBegin(
 	return _err
 }
 
+// LogFgsApiEnd calls logFgsApiEnd on the remote Binder endpoint.
+//
+// Example: call LogFgsApiEnd on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) LogFgsApiEnd(
 	ctx context.Context,
 	apiType int32,
@@ -1649,7 +1742,10 @@ func (p *ActivityManagerProxy) LogFgsApiEnd(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiEnd, "request", _cleanupErr)
 		}
@@ -1681,7 +1777,10 @@ func (p *ActivityManagerProxy) LogFgsApiEnd(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiEnd, "reply", _cleanupErr)
 			}
@@ -1690,6 +1789,9 @@ func (p *ActivityManagerProxy) LogFgsApiEnd(
 	return _err
 }
 
+// LogFgsApiStateChanged calls logFgsApiStateChanged on the remote Binder endpoint.
+//
+// Example: call LogFgsApiStateChanged on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) LogFgsApiStateChanged(
 	ctx context.Context,
 	apiType int32,
@@ -1712,7 +1814,10 @@ func (p *ActivityManagerProxy) LogFgsApiStateChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiStateChanged, "request", _cleanupErr)
 		}
@@ -1747,7 +1852,10 @@ func (p *ActivityManagerProxy) LogFgsApiStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLogFgsApiStateChanged, "reply", _cleanupErr)
 			}
@@ -1756,6 +1864,9 @@ func (p *ActivityManagerProxy) LogFgsApiStateChanged(
 	return _err
 }
 
+// HandleApplicationCrash calls handleApplicationCrash on the remote Binder endpoint.
+//
+// Example: call HandleApplicationCrash on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HandleApplicationCrash(
 	ctx context.Context,
 	app binder.IBinder,
@@ -1776,7 +1887,10 @@ func (p *ActivityManagerProxy) HandleApplicationCrash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationCrash, "request", _cleanupErr)
 		}
@@ -1816,7 +1930,10 @@ func (p *ActivityManagerProxy) HandleApplicationCrash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationCrash, "reply", _cleanupErr)
 			}
@@ -1844,6 +1961,9 @@ func (p *ActivityManagerProxy) HandleApplicationCrash(
 	return nil
 }
 
+// StartActivity calls startActivity on the remote Binder endpoint.
+//
+// Example: call StartActivity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartActivity(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -1872,7 +1992,10 @@ func (p *ActivityManagerProxy) StartActivity(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivity, "request", _cleanupErr)
 		}
@@ -1952,7 +2075,10 @@ func (p *ActivityManagerProxy) StartActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivity, "reply", _cleanupErr)
 			}
@@ -1985,6 +2111,9 @@ func (p *ActivityManagerProxy) StartActivity(
 	return _result, nil
 }
 
+// StartActivityWithFeature calls startActivityWithFeature on the remote Binder endpoint.
+//
+// Example: call StartActivityWithFeature on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartActivityWithFeature(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2013,7 +2142,10 @@ func (p *ActivityManagerProxy) StartActivityWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityWithFeature, "request", _cleanupErr)
 		}
@@ -2096,7 +2228,10 @@ func (p *ActivityManagerProxy) StartActivityWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityWithFeature, "reply", _cleanupErr)
 			}
@@ -2129,6 +2264,9 @@ func (p *ActivityManagerProxy) StartActivityWithFeature(
 	return _result, nil
 }
 
+// UnhandledBack calls unhandledBack on the remote Binder endpoint.
+//
+// Example: call UnhandledBack on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnhandledBack(
 	ctx context.Context,
 ) (_err error) {
@@ -2148,7 +2286,10 @@ func (p *ActivityManagerProxy) UnhandledBack(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnhandledBack, "request", _cleanupErr)
 		}
@@ -2171,7 +2312,10 @@ func (p *ActivityManagerProxy) UnhandledBack(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnhandledBack, "reply", _cleanupErr)
 			}
@@ -2191,6 +2335,9 @@ func (p *ActivityManagerProxy) UnhandledBack(
 	return nil
 }
 
+// FinishActivity calls finishActivity on the remote Binder endpoint.
+//
+// Example: call FinishActivity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FinishActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2213,7 +2360,10 @@ func (p *ActivityManagerProxy) FinishActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishActivity, "request", _cleanupErr)
 		}
@@ -2259,7 +2409,10 @@ func (p *ActivityManagerProxy) FinishActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishActivity, "reply", _cleanupErr)
 			}
@@ -2292,6 +2445,9 @@ func (p *ActivityManagerProxy) FinishActivity(
 	return _result, nil
 }
 
+// RegisterReceiver calls registerReceiver on the remote Binder endpoint.
+//
+// Example: call RegisterReceiver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterReceiver(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2317,7 +2473,10 @@ func (p *ActivityManagerProxy) RegisterReceiver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterReceiver, "request", _cleanupErr)
 		}
@@ -2376,7 +2535,10 @@ func (p *ActivityManagerProxy) RegisterReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterReceiver, "reply", _cleanupErr)
 			}
@@ -2414,6 +2576,9 @@ func (p *ActivityManagerProxy) RegisterReceiver(
 	return _result, nil
 }
 
+// RegisterReceiverWithFeature calls registerReceiverWithFeature on the remote Binder endpoint.
+//
+// Example: call RegisterReceiverWithFeature on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterReceiverWithFeature(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2440,7 +2605,10 @@ func (p *ActivityManagerProxy) RegisterReceiverWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterReceiverWithFeature, "request", _cleanupErr)
 		}
@@ -2505,7 +2673,10 @@ func (p *ActivityManagerProxy) RegisterReceiverWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterReceiverWithFeature, "reply", _cleanupErr)
 			}
@@ -2543,6 +2714,9 @@ func (p *ActivityManagerProxy) RegisterReceiverWithFeature(
 	return _result, nil
 }
 
+// UnregisterReceiver calls unregisterReceiver on the remote Binder endpoint.
+//
+// Example: call UnregisterReceiver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterReceiver(
 	ctx context.Context,
 	receiver content.IIntentReceiver,
@@ -2562,7 +2736,10 @@ func (p *ActivityManagerProxy) UnregisterReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterReceiver, "request", _cleanupErr)
 		}
@@ -2593,7 +2770,10 @@ func (p *ActivityManagerProxy) UnregisterReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterReceiver, "reply", _cleanupErr)
 			}
@@ -2621,6 +2801,9 @@ func (p *ActivityManagerProxy) UnregisterReceiver(
 	return nil
 }
 
+// BroadcastIntent calls broadcastIntent on the remote Binder endpoint.
+//
+// Example: call BroadcastIntent on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BroadcastIntent(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2652,7 +2835,10 @@ func (p *ActivityManagerProxy) BroadcastIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBroadcastIntent, "request", _cleanupErr)
 		}
@@ -2755,7 +2941,10 @@ func (p *ActivityManagerProxy) BroadcastIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBroadcastIntent, "reply", _cleanupErr)
 			}
@@ -2788,6 +2977,9 @@ func (p *ActivityManagerProxy) BroadcastIntent(
 	return _result, nil
 }
 
+// BroadcastIntentWithFeature calls broadcastIntentWithFeature on the remote Binder endpoint.
+//
+// Example: call BroadcastIntentWithFeature on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BroadcastIntentWithFeature(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2821,7 +3013,10 @@ func (p *ActivityManagerProxy) BroadcastIntentWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBroadcastIntentWithFeature, "request", _cleanupErr)
 		}
@@ -2961,7 +3156,10 @@ func (p *ActivityManagerProxy) BroadcastIntentWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBroadcastIntentWithFeature, "reply", _cleanupErr)
 			}
@@ -2994,6 +3192,9 @@ func (p *ActivityManagerProxy) BroadcastIntentWithFeature(
 	return _result, nil
 }
 
+// UnbroadcastIntent calls unbroadcastIntent on the remote Binder endpoint.
+//
+// Example: call UnbroadcastIntent on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnbroadcastIntent(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -3015,7 +3216,10 @@ func (p *ActivityManagerProxy) UnbroadcastIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbroadcastIntent, "request", _cleanupErr)
 		}
@@ -3058,7 +3262,10 @@ func (p *ActivityManagerProxy) UnbroadcastIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbroadcastIntent, "reply", _cleanupErr)
 			}
@@ -3086,6 +3293,9 @@ func (p *ActivityManagerProxy) UnbroadcastIntent(
 	return nil
 }
 
+// FinishReceiver calls finishReceiver on the remote Binder endpoint.
+//
+// Example: call FinishReceiver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FinishReceiver(
 	ctx context.Context,
 	who binder.IBinder,
@@ -3110,7 +3320,10 @@ func (p *ActivityManagerProxy) FinishReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishReceiver, "request", _cleanupErr)
 		}
@@ -3162,7 +3375,10 @@ func (p *ActivityManagerProxy) FinishReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishReceiver, "reply", _cleanupErr)
 			}
@@ -3171,6 +3387,9 @@ func (p *ActivityManagerProxy) FinishReceiver(
 	return _err
 }
 
+// AttachApplication calls attachApplication on the remote Binder endpoint.
+//
+// Example: call AttachApplication on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AttachApplication(
 	ctx context.Context,
 	app IApplicationThread,
@@ -3191,7 +3410,10 @@ func (p *ActivityManagerProxy) AttachApplication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAttachApplication, "request", _cleanupErr)
 		}
@@ -3225,7 +3447,10 @@ func (p *ActivityManagerProxy) AttachApplication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAttachApplication, "reply", _cleanupErr)
 			}
@@ -3253,6 +3478,9 @@ func (p *ActivityManagerProxy) AttachApplication(
 	return nil
 }
 
+// FinishAttachApplication calls finishAttachApplication on the remote Binder endpoint.
+//
+// Example: call FinishAttachApplication on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FinishAttachApplication(
 	ctx context.Context,
 	startSeq int64,
@@ -3273,7 +3501,10 @@ func (p *ActivityManagerProxy) FinishAttachApplication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishAttachApplication, "request", _cleanupErr)
 		}
@@ -3299,7 +3530,10 @@ func (p *ActivityManagerProxy) FinishAttachApplication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishAttachApplication, "reply", _cleanupErr)
 			}
@@ -3319,6 +3553,9 @@ func (p *ActivityManagerProxy) FinishAttachApplication(
 	return nil
 }
 
+// GetTasks calls getTasks on the remote Binder endpoint.
+//
+// Example: call GetTasks on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -3339,7 +3576,10 @@ func (p *ActivityManagerProxy) GetTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTasks, "request", _cleanupErr)
 		}
@@ -3365,7 +3605,10 @@ func (p *ActivityManagerProxy) GetTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTasks, "reply", _cleanupErr)
 			}
@@ -3408,6 +3651,9 @@ func (p *ActivityManagerProxy) GetTasks(
 	return _result, nil
 }
 
+// MoveTaskToFront calls moveTaskToFront on the remote Binder endpoint.
+//
+// Example: call MoveTaskToFront on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) MoveTaskToFront(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -3431,7 +3677,10 @@ func (p *ActivityManagerProxy) MoveTaskToFront(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveTaskToFront, "request", _cleanupErr)
 		}
@@ -3480,7 +3729,10 @@ func (p *ActivityManagerProxy) MoveTaskToFront(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveTaskToFront, "reply", _cleanupErr)
 			}
@@ -3508,6 +3760,9 @@ func (p *ActivityManagerProxy) MoveTaskToFront(
 	return nil
 }
 
+// GetTaskForActivity calls getTaskForActivity on the remote Binder endpoint.
+//
+// Example: call GetTaskForActivity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetTaskForActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3528,7 +3783,10 @@ func (p *ActivityManagerProxy) GetTaskForActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTaskForActivity, "request", _cleanupErr)
 		}
@@ -3562,7 +3820,10 @@ func (p *ActivityManagerProxy) GetTaskForActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTaskForActivity, "reply", _cleanupErr)
 			}
@@ -3595,6 +3856,9 @@ func (p *ActivityManagerProxy) GetTaskForActivity(
 	return _result, nil
 }
 
+// GetContentProvider calls getContentProvider on the remote Binder endpoint.
+//
+// Example: call GetContentProvider on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetContentProvider(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -3617,7 +3881,10 @@ func (p *ActivityManagerProxy) GetContentProvider(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetContentProvider, "request", _cleanupErr)
 		}
@@ -3660,7 +3927,10 @@ func (p *ActivityManagerProxy) GetContentProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetContentProvider, "reply", _cleanupErr)
 			}
@@ -3698,6 +3968,9 @@ func (p *ActivityManagerProxy) GetContentProvider(
 	return _result, nil
 }
 
+// PublishContentProviders calls publishContentProviders on the remote Binder endpoint.
+//
+// Example: call PublishContentProviders on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) PublishContentProviders(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -3718,7 +3991,10 @@ func (p *ActivityManagerProxy) PublishContentProviders(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPublishContentProviders, "request", _cleanupErr)
 		}
@@ -3772,7 +4048,10 @@ func (p *ActivityManagerProxy) PublishContentProviders(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPublishContentProviders, "reply", _cleanupErr)
 			}
@@ -3800,6 +4079,9 @@ func (p *ActivityManagerProxy) PublishContentProviders(
 	return nil
 }
 
+// RefContentProvider calls refContentProvider on the remote Binder endpoint.
+//
+// Example: call RefContentProvider on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RefContentProvider(
 	ctx context.Context,
 	connection binder.IBinder,
@@ -3821,7 +4103,10 @@ func (p *ActivityManagerProxy) RefContentProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRefContentProvider, "request", _cleanupErr)
 		}
@@ -3858,7 +4143,10 @@ func (p *ActivityManagerProxy) RefContentProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRefContentProvider, "reply", _cleanupErr)
 			}
@@ -3891,6 +4179,9 @@ func (p *ActivityManagerProxy) RefContentProvider(
 	return _result, nil
 }
 
+// GetRunningServiceControlPanel calls getRunningServiceControlPanel on the remote Binder endpoint.
+//
+// Example: call GetRunningServiceControlPanel on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetRunningServiceControlPanel(
 	ctx context.Context,
 	service content.ComponentName,
@@ -3910,7 +4201,10 @@ func (p *ActivityManagerProxy) GetRunningServiceControlPanel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningServiceControlPanel, "request", _cleanupErr)
 		}
@@ -3943,7 +4237,10 @@ func (p *ActivityManagerProxy) GetRunningServiceControlPanel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningServiceControlPanel, "reply", _cleanupErr)
 			}
@@ -3981,6 +4278,9 @@ func (p *ActivityManagerProxy) GetRunningServiceControlPanel(
 	return _result, nil
 }
 
+// StartService calls startService on the remote Binder endpoint.
+//
+// Example: call StartService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartService(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -4004,7 +4304,10 @@ func (p *ActivityManagerProxy) StartService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartService, "request", _cleanupErr)
 		}
@@ -4059,7 +4362,10 @@ func (p *ActivityManagerProxy) StartService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartService, "reply", _cleanupErr)
 			}
@@ -4097,6 +4403,9 @@ func (p *ActivityManagerProxy) StartService(
 	return _result, nil
 }
 
+// StopService calls stopService on the remote Binder endpoint.
+//
+// Example: call StopService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopService(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -4119,7 +4428,10 @@ func (p *ActivityManagerProxy) StopService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopService, "request", _cleanupErr)
 		}
@@ -4165,7 +4477,10 @@ func (p *ActivityManagerProxy) StopService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopService, "reply", _cleanupErr)
 			}
@@ -4198,6 +4513,9 @@ func (p *ActivityManagerProxy) StopService(
 	return _result, nil
 }
 
+// BindService calls bindService on the remote Binder endpoint.
+//
+// Example: call BindService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BindService(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -4223,7 +4541,10 @@ func (p *ActivityManagerProxy) BindService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindService, "request", _cleanupErr)
 		}
@@ -4289,7 +4610,10 @@ func (p *ActivityManagerProxy) BindService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindService, "reply", _cleanupErr)
 			}
@@ -4322,6 +4646,9 @@ func (p *ActivityManagerProxy) BindService(
 	return _result, nil
 }
 
+// BindServiceInstance calls bindServiceInstance on the remote Binder endpoint.
+//
+// Example: call BindServiceInstance on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BindServiceInstance(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -4348,7 +4675,10 @@ func (p *ActivityManagerProxy) BindServiceInstance(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindServiceInstance, "request", _cleanupErr)
 		}
@@ -4417,7 +4747,10 @@ func (p *ActivityManagerProxy) BindServiceInstance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindServiceInstance, "reply", _cleanupErr)
 			}
@@ -4450,6 +4783,9 @@ func (p *ActivityManagerProxy) BindServiceInstance(
 	return _result, nil
 }
 
+// UpdateServiceGroup calls updateServiceGroup on the remote Binder endpoint.
+//
+// Example: call UpdateServiceGroup on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdateServiceGroup(
 	ctx context.Context,
 	connection IServiceConnection,
@@ -4471,7 +4807,10 @@ func (p *ActivityManagerProxy) UpdateServiceGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateServiceGroup, "request", _cleanupErr)
 		}
@@ -4508,7 +4847,10 @@ func (p *ActivityManagerProxy) UpdateServiceGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateServiceGroup, "reply", _cleanupErr)
 			}
@@ -4536,6 +4878,9 @@ func (p *ActivityManagerProxy) UpdateServiceGroup(
 	return nil
 }
 
+// UnbindService calls unbindService on the remote Binder endpoint.
+//
+// Example: call UnbindService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnbindService(
 	ctx context.Context,
 	connection IServiceConnection,
@@ -4555,7 +4900,10 @@ func (p *ActivityManagerProxy) UnbindService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindService, "request", _cleanupErr)
 		}
@@ -4586,7 +4934,10 @@ func (p *ActivityManagerProxy) UnbindService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindService, "reply", _cleanupErr)
 			}
@@ -4619,6 +4970,9 @@ func (p *ActivityManagerProxy) UnbindService(
 	return _result, nil
 }
 
+// PublishService calls publishService on the remote Binder endpoint.
+//
+// Example: call PublishService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) PublishService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4640,7 +4994,10 @@ func (p *ActivityManagerProxy) PublishService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPublishService, "request", _cleanupErr)
 		}
@@ -4687,7 +5044,10 @@ func (p *ActivityManagerProxy) PublishService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPublishService, "reply", _cleanupErr)
 			}
@@ -4715,6 +5075,9 @@ func (p *ActivityManagerProxy) PublishService(
 	return nil
 }
 
+// SetDebugApp calls setDebugApp on the remote Binder endpoint.
+//
+// Example: call SetDebugApp on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetDebugApp(
 	ctx context.Context,
 	packageName string,
@@ -4737,7 +5100,10 @@ func (p *ActivityManagerProxy) SetDebugApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDebugApp, "request", _cleanupErr)
 		}
@@ -4769,7 +5135,10 @@ func (p *ActivityManagerProxy) SetDebugApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDebugApp, "reply", _cleanupErr)
 			}
@@ -4789,6 +5158,9 @@ func (p *ActivityManagerProxy) SetDebugApp(
 	return nil
 }
 
+// SetAgentApp calls setAgentApp on the remote Binder endpoint.
+//
+// Example: call SetAgentApp on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetAgentApp(
 	ctx context.Context,
 	packageName string,
@@ -4810,7 +5182,10 @@ func (p *ActivityManagerProxy) SetAgentApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetAgentApp, "request", _cleanupErr)
 		}
@@ -4839,7 +5214,10 @@ func (p *ActivityManagerProxy) SetAgentApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetAgentApp, "reply", _cleanupErr)
 			}
@@ -4859,6 +5237,9 @@ func (p *ActivityManagerProxy) SetAgentApp(
 	return nil
 }
 
+// SetAlwaysFinish calls setAlwaysFinish on the remote Binder endpoint.
+//
+// Example: call SetAlwaysFinish on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetAlwaysFinish(
 	ctx context.Context,
 	enabled bool,
@@ -4879,7 +5260,10 @@ func (p *ActivityManagerProxy) SetAlwaysFinish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetAlwaysFinish, "request", _cleanupErr)
 		}
@@ -4905,7 +5289,10 @@ func (p *ActivityManagerProxy) SetAlwaysFinish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetAlwaysFinish, "reply", _cleanupErr)
 			}
@@ -4925,6 +5312,9 @@ func (p *ActivityManagerProxy) SetAlwaysFinish(
 	return nil
 }
 
+// StartInstrumentation calls startInstrumentation on the remote Binder endpoint.
+//
+// Example: call StartInstrumentation on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartInstrumentation(
 	ctx context.Context,
 	className content.ComponentName,
@@ -4951,7 +5341,10 @@ func (p *ActivityManagerProxy) StartInstrumentation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartInstrumentation, "request", _cleanupErr)
 		}
@@ -5019,7 +5412,10 @@ func (p *ActivityManagerProxy) StartInstrumentation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartInstrumentation, "reply", _cleanupErr)
 			}
@@ -5052,6 +5448,9 @@ func (p *ActivityManagerProxy) StartInstrumentation(
 	return _result, nil
 }
 
+// AddInstrumentationResults calls addInstrumentationResults on the remote Binder endpoint.
+//
+// Example: call AddInstrumentationResults on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AddInstrumentationResults(
 	ctx context.Context,
 	target IApplicationThread,
@@ -5072,7 +5471,10 @@ func (p *ActivityManagerProxy) AddInstrumentationResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddInstrumentationResults, "request", _cleanupErr)
 		}
@@ -5112,7 +5514,10 @@ func (p *ActivityManagerProxy) AddInstrumentationResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddInstrumentationResults, "reply", _cleanupErr)
 			}
@@ -5140,6 +5545,9 @@ func (p *ActivityManagerProxy) AddInstrumentationResults(
 	return nil
 }
 
+// FinishInstrumentation calls finishInstrumentation on the remote Binder endpoint.
+//
+// Example: call FinishInstrumentation on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FinishInstrumentation(
 	ctx context.Context,
 	target IApplicationThread,
@@ -5161,7 +5569,10 @@ func (p *ActivityManagerProxy) FinishInstrumentation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishInstrumentation, "request", _cleanupErr)
 		}
@@ -5204,7 +5615,10 @@ func (p *ActivityManagerProxy) FinishInstrumentation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishInstrumentation, "reply", _cleanupErr)
 			}
@@ -5232,6 +5646,9 @@ func (p *ActivityManagerProxy) FinishInstrumentation(
 	return nil
 }
 
+// GetConfiguration calls getConfiguration on the remote Binder endpoint.
+//
+// Example: call GetConfiguration on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetConfiguration(
 	ctx context.Context,
 ) (_result contentRes.Configuration, _err error) {
@@ -5251,7 +5668,10 @@ func (p *ActivityManagerProxy) GetConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetConfiguration, "request", _cleanupErr)
 		}
@@ -5274,7 +5694,10 @@ func (p *ActivityManagerProxy) GetConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetConfiguration, "reply", _cleanupErr)
 			}
@@ -5304,6 +5727,9 @@ func (p *ActivityManagerProxy) GetConfiguration(
 	return _result, nil
 }
 
+// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdateConfiguration on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	values contentRes.Configuration,
@@ -5324,7 +5750,10 @@ func (p *ActivityManagerProxy) UpdateConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateConfiguration, "request", _cleanupErr)
 		}
@@ -5356,7 +5785,10 @@ func (p *ActivityManagerProxy) UpdateConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateConfiguration, "reply", _cleanupErr)
 			}
@@ -5381,6 +5813,9 @@ func (p *ActivityManagerProxy) UpdateConfiguration(
 	return _result, nil
 }
 
+// UpdateMccMncConfiguration calls updateMccMncConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdateMccMncConfiguration on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdateMccMncConfiguration(
 	ctx context.Context,
 	mcc string,
@@ -5402,7 +5837,10 @@ func (p *ActivityManagerProxy) UpdateMccMncConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateMccMncConfiguration, "request", _cleanupErr)
 		}
@@ -5431,7 +5869,10 @@ func (p *ActivityManagerProxy) UpdateMccMncConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateMccMncConfiguration, "reply", _cleanupErr)
 			}
@@ -5456,6 +5897,9 @@ func (p *ActivityManagerProxy) UpdateMccMncConfiguration(
 	return _result, nil
 }
 
+// StopServiceToken calls stopServiceToken on the remote Binder endpoint.
+//
+// Example: call StopServiceToken on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopServiceToken(
 	ctx context.Context,
 	className content.ComponentName,
@@ -5477,7 +5921,10 @@ func (p *ActivityManagerProxy) StopServiceToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopServiceToken, "request", _cleanupErr)
 		}
@@ -5520,7 +5967,10 @@ func (p *ActivityManagerProxy) StopServiceToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopServiceToken, "reply", _cleanupErr)
 			}
@@ -5553,6 +6003,9 @@ func (p *ActivityManagerProxy) StopServiceToken(
 	return _result, nil
 }
 
+// SetProcessLimit calls setProcessLimit on the remote Binder endpoint.
+//
+// Example: call SetProcessLimit on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetProcessLimit(
 	ctx context.Context,
 	max_ int32,
@@ -5573,7 +6026,10 @@ func (p *ActivityManagerProxy) SetProcessLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessLimit, "request", _cleanupErr)
 		}
@@ -5599,7 +6055,10 @@ func (p *ActivityManagerProxy) SetProcessLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessLimit, "reply", _cleanupErr)
 			}
@@ -5619,6 +6078,9 @@ func (p *ActivityManagerProxy) SetProcessLimit(
 	return nil
 }
 
+// GetProcessLimit calls getProcessLimit on the remote Binder endpoint.
+//
+// Example: call GetProcessLimit on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetProcessLimit(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5638,7 +6100,10 @@ func (p *ActivityManagerProxy) GetProcessLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "request", _cleanupErr)
 		}
@@ -5661,7 +6126,10 @@ func (p *ActivityManagerProxy) GetProcessLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "reply", _cleanupErr)
 			}
@@ -5686,6 +6154,9 @@ func (p *ActivityManagerProxy) GetProcessLimit(
 	return _result, nil
 }
 
+// CheckUriPermission calls checkUriPermission on the remote Binder endpoint.
+//
+// Example: call CheckUriPermission on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CheckUriPermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -5710,7 +6181,10 @@ func (p *ActivityManagerProxy) CheckUriPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckUriPermission, "request", _cleanupErr)
 		}
@@ -5762,7 +6236,10 @@ func (p *ActivityManagerProxy) CheckUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckUriPermission, "reply", _cleanupErr)
 			}
@@ -5795,6 +6272,9 @@ func (p *ActivityManagerProxy) CheckUriPermission(
 	return _result, nil
 }
 
+// CheckContentUriPermissionFull calls checkContentUriPermissionFull on the remote Binder endpoint.
+//
+// Example: call CheckContentUriPermissionFull on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CheckContentUriPermissionFull(
 	ctx context.Context,
 	uri net.Uri,
@@ -5818,7 +6298,10 @@ func (p *ActivityManagerProxy) CheckContentUriPermissionFull(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckContentUriPermissionFull, "request", _cleanupErr)
 		}
@@ -5863,7 +6346,10 @@ func (p *ActivityManagerProxy) CheckContentUriPermissionFull(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckContentUriPermissionFull, "reply", _cleanupErr)
 			}
@@ -5896,6 +6382,9 @@ func (p *ActivityManagerProxy) CheckContentUriPermissionFull(
 	return _result, nil
 }
 
+// CheckUriPermissions calls checkUriPermissions on the remote Binder endpoint.
+//
+// Example: call CheckUriPermissions on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CheckUriPermissions(
 	ctx context.Context,
 	uris []net.Uri,
@@ -5920,7 +6409,10 @@ func (p *ActivityManagerProxy) CheckUriPermissions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckUriPermissions, "request", _cleanupErr)
 		}
@@ -5986,7 +6478,10 @@ func (p *ActivityManagerProxy) CheckUriPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckUriPermissions, "reply", _cleanupErr)
 			}
@@ -6032,6 +6527,9 @@ func (p *ActivityManagerProxy) CheckUriPermissions(
 	return _result, nil
 }
 
+// GrantUriPermission calls grantUriPermission on the remote Binder endpoint.
+//
+// Example: call GrantUriPermission on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GrantUriPermission(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -6055,7 +6553,10 @@ func (p *ActivityManagerProxy) GrantUriPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGrantUriPermission, "request", _cleanupErr)
 		}
@@ -6104,7 +6605,10 @@ func (p *ActivityManagerProxy) GrantUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGrantUriPermission, "reply", _cleanupErr)
 			}
@@ -6132,6 +6636,9 @@ func (p *ActivityManagerProxy) GrantUriPermission(
 	return nil
 }
 
+// RevokeUriPermission calls revokeUriPermission on the remote Binder endpoint.
+//
+// Example: call RevokeUriPermission on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RevokeUriPermission(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -6155,7 +6662,10 @@ func (p *ActivityManagerProxy) RevokeUriPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRevokeUriPermission, "request", _cleanupErr)
 		}
@@ -6204,7 +6714,10 @@ func (p *ActivityManagerProxy) RevokeUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRevokeUriPermission, "reply", _cleanupErr)
 			}
@@ -6232,6 +6745,9 @@ func (p *ActivityManagerProxy) RevokeUriPermission(
 	return nil
 }
 
+// SetActivityController calls setActivityController on the remote Binder endpoint.
+//
+// Example: call SetActivityController on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetActivityController(
 	ctx context.Context,
 	watcher IActivityController,
@@ -6252,7 +6768,10 @@ func (p *ActivityManagerProxy) SetActivityController(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetActivityController, "request", _cleanupErr)
 		}
@@ -6286,7 +6805,10 @@ func (p *ActivityManagerProxy) SetActivityController(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetActivityController, "reply", _cleanupErr)
 			}
@@ -6314,6 +6836,9 @@ func (p *ActivityManagerProxy) SetActivityController(
 	return nil
 }
 
+// ShowWaitingForDebugger calls showWaitingForDebugger on the remote Binder endpoint.
+//
+// Example: call ShowWaitingForDebugger on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ShowWaitingForDebugger(
 	ctx context.Context,
 	who IApplicationThread,
@@ -6334,7 +6859,10 @@ func (p *ActivityManagerProxy) ShowWaitingForDebugger(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShowWaitingForDebugger, "request", _cleanupErr)
 		}
@@ -6368,7 +6896,10 @@ func (p *ActivityManagerProxy) ShowWaitingForDebugger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShowWaitingForDebugger, "reply", _cleanupErr)
 			}
@@ -6396,6 +6927,9 @@ func (p *ActivityManagerProxy) ShowWaitingForDebugger(
 	return nil
 }
 
+// SignalPersistentProcesses calls signalPersistentProcesses on the remote Binder endpoint.
+//
+// Example: call SignalPersistentProcesses on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SignalPersistentProcesses(
 	ctx context.Context,
 	signal int32,
@@ -6416,7 +6950,10 @@ func (p *ActivityManagerProxy) SignalPersistentProcesses(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSignalPersistentProcesses, "request", _cleanupErr)
 		}
@@ -6442,7 +6979,10 @@ func (p *ActivityManagerProxy) SignalPersistentProcesses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSignalPersistentProcesses, "reply", _cleanupErr)
 			}
@@ -6462,6 +7002,9 @@ func (p *ActivityManagerProxy) SignalPersistentProcesses(
 	return nil
 }
 
+// GetRecentTasks calls getRecentTasks on the remote Binder endpoint.
+//
+// Example: call GetRecentTasks on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -6484,7 +7027,10 @@ func (p *ActivityManagerProxy) GetRecentTasks(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRecentTasks, "request", _cleanupErr)
 		}
@@ -6516,7 +7062,10 @@ func (p *ActivityManagerProxy) GetRecentTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRecentTasks, "reply", _cleanupErr)
 			}
@@ -6546,6 +7095,9 @@ func (p *ActivityManagerProxy) GetRecentTasks(
 	return _result, nil
 }
 
+// ServiceDoneExecuting calls serviceDoneExecuting on the remote Binder endpoint.
+//
+// Example: call ServiceDoneExecuting on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ServiceDoneExecuting(
 	ctx context.Context,
 	token binder.IBinder,
@@ -6569,7 +7121,10 @@ func (p *ActivityManagerProxy) ServiceDoneExecuting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerServiceDoneExecuting, "request", _cleanupErr)
 		}
@@ -6618,7 +7173,10 @@ func (p *ActivityManagerProxy) ServiceDoneExecuting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerServiceDoneExecuting, "reply", _cleanupErr)
 			}
@@ -6627,6 +7185,9 @@ func (p *ActivityManagerProxy) ServiceDoneExecuting(
 	return _err
 }
 
+// GetIntentSender calls getIntentSender on the remote Binder endpoint.
+//
+// Example: call GetIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetIntentSender(
 	ctx context.Context,
 	type_ int32,
@@ -6655,7 +7216,10 @@ func (p *ActivityManagerProxy) GetIntentSender(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentSender, "request", _cleanupErr)
 		}
@@ -6753,7 +7317,10 @@ func (p *ActivityManagerProxy) GetIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentSender, "reply", _cleanupErr)
 			}
@@ -6789,6 +7356,9 @@ func (p *ActivityManagerProxy) GetIntentSender(
 	return _result, nil
 }
 
+// GetIntentSenderWithFeature calls getIntentSenderWithFeature on the remote Binder endpoint.
+//
+// Example: call GetIntentSenderWithFeature on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetIntentSenderWithFeature(
 	ctx context.Context,
 	type_ int32,
@@ -6818,7 +7388,10 @@ func (p *ActivityManagerProxy) GetIntentSenderWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentSenderWithFeature, "request", _cleanupErr)
 		}
@@ -6919,7 +7492,10 @@ func (p *ActivityManagerProxy) GetIntentSenderWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentSenderWithFeature, "reply", _cleanupErr)
 			}
@@ -6955,6 +7531,9 @@ func (p *ActivityManagerProxy) GetIntentSenderWithFeature(
 	return _result, nil
 }
 
+// CancelIntentSender calls cancelIntentSender on the remote Binder endpoint.
+//
+// Example: call CancelIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CancelIntentSender(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -6974,7 +7553,10 @@ func (p *ActivityManagerProxy) CancelIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCancelIntentSender, "request", _cleanupErr)
 		}
@@ -7005,7 +7587,10 @@ func (p *ActivityManagerProxy) CancelIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCancelIntentSender, "reply", _cleanupErr)
 			}
@@ -7033,6 +7618,9 @@ func (p *ActivityManagerProxy) CancelIntentSender(
 	return nil
 }
 
+// GetInfoForIntentSender calls getInfoForIntentSender on the remote Binder endpoint.
+//
+// Example: call GetInfoForIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetInfoForIntentSender(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -7052,7 +7640,10 @@ func (p *ActivityManagerProxy) GetInfoForIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetInfoForIntentSender, "request", _cleanupErr)
 		}
@@ -7083,7 +7674,10 @@ func (p *ActivityManagerProxy) GetInfoForIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetInfoForIntentSender, "reply", _cleanupErr)
 			}
@@ -7121,6 +7715,9 @@ func (p *ActivityManagerProxy) GetInfoForIntentSender(
 	return _result, nil
 }
 
+// RegisterIntentSenderCancelListenerEx calls registerIntentSenderCancelListenerEx on the remote Binder endpoint.
+//
+// Example: call RegisterIntentSenderCancelListenerEx on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterIntentSenderCancelListenerEx(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -7141,7 +7738,10 @@ func (p *ActivityManagerProxy) RegisterIntentSenderCancelListenerEx(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterIntentSenderCancelListenerEx, "request", _cleanupErr)
 		}
@@ -7179,7 +7779,10 @@ func (p *ActivityManagerProxy) RegisterIntentSenderCancelListenerEx(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterIntentSenderCancelListenerEx, "reply", _cleanupErr)
 			}
@@ -7212,6 +7815,9 @@ func (p *ActivityManagerProxy) RegisterIntentSenderCancelListenerEx(
 	return _result, nil
 }
 
+// UnregisterIntentSenderCancelListener calls unregisterIntentSenderCancelListener on the remote Binder endpoint.
+//
+// Example: call UnregisterIntentSenderCancelListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterIntentSenderCancelListener(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -7232,7 +7838,10 @@ func (p *ActivityManagerProxy) UnregisterIntentSenderCancelListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterIntentSenderCancelListener, "request", _cleanupErr)
 		}
@@ -7270,7 +7879,10 @@ func (p *ActivityManagerProxy) UnregisterIntentSenderCancelListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterIntentSenderCancelListener, "reply", _cleanupErr)
 			}
@@ -7298,6 +7910,9 @@ func (p *ActivityManagerProxy) UnregisterIntentSenderCancelListener(
 	return nil
 }
 
+// EnterSafeMode calls enterSafeMode on the remote Binder endpoint.
+//
+// Example: call EnterSafeMode on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) EnterSafeMode(
 	ctx context.Context,
 ) (_err error) {
@@ -7317,7 +7932,10 @@ func (p *ActivityManagerProxy) EnterSafeMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnterSafeMode, "request", _cleanupErr)
 		}
@@ -7340,7 +7958,10 @@ func (p *ActivityManagerProxy) EnterSafeMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnterSafeMode, "reply", _cleanupErr)
 			}
@@ -7360,6 +7981,9 @@ func (p *ActivityManagerProxy) EnterSafeMode(
 	return nil
 }
 
+// NoteWakeupAlarm calls noteWakeupAlarm on the remote Binder endpoint.
+//
+// Example: call NoteWakeupAlarm on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) NoteWakeupAlarm(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -7383,7 +8007,10 @@ func (p *ActivityManagerProxy) NoteWakeupAlarm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteWakeupAlarm, "request", _cleanupErr)
 		}
@@ -7432,7 +8059,10 @@ func (p *ActivityManagerProxy) NoteWakeupAlarm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteWakeupAlarm, "reply", _cleanupErr)
 			}
@@ -7460,6 +8090,9 @@ func (p *ActivityManagerProxy) NoteWakeupAlarm(
 	return nil
 }
 
+// RemoveContentProvider calls removeContentProvider on the remote Binder endpoint.
+//
+// Example: call RemoveContentProvider on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveContentProvider(
 	ctx context.Context,
 	connection binder.IBinder,
@@ -7480,7 +8113,10 @@ func (p *ActivityManagerProxy) RemoveContentProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProvider, "request", _cleanupErr)
 		}
@@ -7514,7 +8150,10 @@ func (p *ActivityManagerProxy) RemoveContentProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProvider, "reply", _cleanupErr)
 			}
@@ -7523,6 +8162,9 @@ func (p *ActivityManagerProxy) RemoveContentProvider(
 	return _err
 }
 
+// SetRequestedOrientation calls setRequestedOrientation on the remote Binder endpoint.
+//
+// Example: call SetRequestedOrientation on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetRequestedOrientation(
 	ctx context.Context,
 	token binder.IBinder,
@@ -7543,7 +8185,10 @@ func (p *ActivityManagerProxy) SetRequestedOrientation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetRequestedOrientation, "request", _cleanupErr)
 		}
@@ -7577,7 +8222,10 @@ func (p *ActivityManagerProxy) SetRequestedOrientation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetRequestedOrientation, "reply", _cleanupErr)
 			}
@@ -7605,6 +8253,9 @@ func (p *ActivityManagerProxy) SetRequestedOrientation(
 	return nil
 }
 
+// UnbindFinished calls unbindFinished on the remote Binder endpoint.
+//
+// Example: call UnbindFinished on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnbindFinished(
 	ctx context.Context,
 	token binder.IBinder,
@@ -7626,7 +8277,10 @@ func (p *ActivityManagerProxy) UnbindFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindFinished, "request", _cleanupErr)
 		}
@@ -7669,7 +8323,10 @@ func (p *ActivityManagerProxy) UnbindFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindFinished, "reply", _cleanupErr)
 			}
@@ -7697,6 +8354,9 @@ func (p *ActivityManagerProxy) UnbindFinished(
 	return nil
 }
 
+// SetProcessImportant calls setProcessImportant on the remote Binder endpoint.
+//
+// Example: call SetProcessImportant on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetProcessImportant(
 	ctx context.Context,
 	token binder.IBinder,
@@ -7719,7 +8379,10 @@ func (p *ActivityManagerProxy) SetProcessImportant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessImportant, "request", _cleanupErr)
 		}
@@ -7759,7 +8422,10 @@ func (p *ActivityManagerProxy) SetProcessImportant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessImportant, "reply", _cleanupErr)
 			}
@@ -7787,6 +8453,9 @@ func (p *ActivityManagerProxy) SetProcessImportant(
 	return nil
 }
 
+// SetServiceForeground calls setServiceForeground on the remote Binder endpoint.
+//
+// Example: call SetServiceForeground on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetServiceForeground(
 	ctx context.Context,
 	className content.ComponentName,
@@ -7811,7 +8480,10 @@ func (p *ActivityManagerProxy) SetServiceForeground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetServiceForeground, "request", _cleanupErr)
 		}
@@ -7869,7 +8541,10 @@ func (p *ActivityManagerProxy) SetServiceForeground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetServiceForeground, "reply", _cleanupErr)
 			}
@@ -7897,6 +8572,9 @@ func (p *ActivityManagerProxy) SetServiceForeground(
 	return nil
 }
 
+// GetForegroundServiceType calls getForegroundServiceType on the remote Binder endpoint.
+//
+// Example: call GetForegroundServiceType on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetForegroundServiceType(
 	ctx context.Context,
 	className content.ComponentName,
@@ -7917,7 +8595,10 @@ func (p *ActivityManagerProxy) GetForegroundServiceType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetForegroundServiceType, "request", _cleanupErr)
 		}
@@ -7957,7 +8638,10 @@ func (p *ActivityManagerProxy) GetForegroundServiceType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetForegroundServiceType, "reply", _cleanupErr)
 			}
@@ -7990,6 +8674,9 @@ func (p *ActivityManagerProxy) GetForegroundServiceType(
 	return _result, nil
 }
 
+// MoveActivityTaskToBack calls moveActivityTaskToBack on the remote Binder endpoint.
+//
+// Example: call MoveActivityTaskToBack on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) MoveActivityTaskToBack(
 	ctx context.Context,
 	token binder.IBinder,
@@ -8010,7 +8697,10 @@ func (p *ActivityManagerProxy) MoveActivityTaskToBack(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveActivityTaskToBack, "request", _cleanupErr)
 		}
@@ -8044,7 +8734,10 @@ func (p *ActivityManagerProxy) MoveActivityTaskToBack(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveActivityTaskToBack, "reply", _cleanupErr)
 			}
@@ -8077,6 +8770,9 @@ func (p *ActivityManagerProxy) MoveActivityTaskToBack(
 	return _result, nil
 }
 
+// GetMemoryInfo calls getMemoryInfo on the remote Binder endpoint.
+//
+// Example: call GetMemoryInfo on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetMemoryInfo(
 	ctx context.Context,
 ) (_outOutInfo ActivityManagerMemoryInfo, _err error) {
@@ -8096,7 +8792,10 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo, "request", _cleanupErr)
 		}
@@ -8120,7 +8819,10 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo, "reply", _cleanupErr)
 			}
@@ -8170,6 +8872,9 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 	return _outOutInfo, nil
 }
 
+// GetProcessesInErrorState calls getProcessesInErrorState on the remote Binder endpoint.
+//
+// Example: call GetProcessesInErrorState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetProcessesInErrorState(
 	ctx context.Context,
 ) (_result []ActivityManagerProcessErrorStateInfo, _err error) {
@@ -8189,7 +8894,10 @@ func (p *ActivityManagerProxy) GetProcessesInErrorState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessesInErrorState, "request", _cleanupErr)
 		}
@@ -8212,7 +8920,10 @@ func (p *ActivityManagerProxy) GetProcessesInErrorState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessesInErrorState, "reply", _cleanupErr)
 			}
@@ -8255,6 +8966,9 @@ func (p *ActivityManagerProxy) GetProcessesInErrorState(
 	return _result, nil
 }
 
+// ClearApplicationUserData calls clearApplicationUserData on the remote Binder endpoint.
+//
+// Example: call ClearApplicationUserData on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ClearApplicationUserData(
 	ctx context.Context,
 	packageName string,
@@ -8277,7 +8991,10 @@ func (p *ActivityManagerProxy) ClearApplicationUserData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerClearApplicationUserData, "request", _cleanupErr)
 		}
@@ -8317,7 +9034,10 @@ func (p *ActivityManagerProxy) ClearApplicationUserData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerClearApplicationUserData, "reply", _cleanupErr)
 			}
@@ -8350,6 +9070,9 @@ func (p *ActivityManagerProxy) ClearApplicationUserData(
 	return _result, nil
 }
 
+// StopAppForUser calls stopAppForUser on the remote Binder endpoint.
+//
+// Example: call StopAppForUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopAppForUser(
 	ctx context.Context,
 	packageName string,
@@ -8371,7 +9094,10 @@ func (p *ActivityManagerProxy) StopAppForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopAppForUser, "request", _cleanupErr)
 		}
@@ -8400,7 +9126,10 @@ func (p *ActivityManagerProxy) StopAppForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopAppForUser, "reply", _cleanupErr)
 			}
@@ -8420,6 +9149,9 @@ func (p *ActivityManagerProxy) StopAppForUser(
 	return nil
 }
 
+// RegisterForegroundServiceObserver calls registerForegroundServiceObserver on the remote Binder endpoint.
+//
+// Example: call RegisterForegroundServiceObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterForegroundServiceObserver(
 	ctx context.Context,
 	callback IForegroundServiceObserver,
@@ -8439,7 +9171,10 @@ func (p *ActivityManagerProxy) RegisterForegroundServiceObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterForegroundServiceObserver, "request", _cleanupErr)
 		}
@@ -8470,7 +9205,10 @@ func (p *ActivityManagerProxy) RegisterForegroundServiceObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterForegroundServiceObserver, "reply", _cleanupErr)
 			}
@@ -8503,6 +9241,9 @@ func (p *ActivityManagerProxy) RegisterForegroundServiceObserver(
 	return _result, nil
 }
 
+// ForceStopPackage calls forceStopPackage on the remote Binder endpoint.
+//
+// Example: call ForceStopPackage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ForceStopPackage(
 	ctx context.Context,
 	packageName string,
@@ -8524,7 +9265,10 @@ func (p *ActivityManagerProxy) ForceStopPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceStopPackage, "request", _cleanupErr)
 		}
@@ -8553,7 +9297,10 @@ func (p *ActivityManagerProxy) ForceStopPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceStopPackage, "reply", _cleanupErr)
 			}
@@ -8573,6 +9320,9 @@ func (p *ActivityManagerProxy) ForceStopPackage(
 	return nil
 }
 
+// ForceStopPackageEvenWhenStopping calls forceStopPackageEvenWhenStopping on the remote Binder endpoint.
+//
+// Example: call ForceStopPackageEvenWhenStopping on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ForceStopPackageEvenWhenStopping(
 	ctx context.Context,
 	packageName string,
@@ -8594,7 +9344,10 @@ func (p *ActivityManagerProxy) ForceStopPackageEvenWhenStopping(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceStopPackageEvenWhenStopping, "request", _cleanupErr)
 		}
@@ -8623,7 +9376,10 @@ func (p *ActivityManagerProxy) ForceStopPackageEvenWhenStopping(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceStopPackageEvenWhenStopping, "reply", _cleanupErr)
 			}
@@ -8643,6 +9399,9 @@ func (p *ActivityManagerProxy) ForceStopPackageEvenWhenStopping(
 	return nil
 }
 
+// KillPids calls killPids on the remote Binder endpoint.
+//
+// Example: call KillPids on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillPids(
 	ctx context.Context,
 	pids []int32,
@@ -8665,7 +9424,10 @@ func (p *ActivityManagerProxy) KillPids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillPids, "request", _cleanupErr)
 		}
@@ -8711,7 +9473,10 @@ func (p *ActivityManagerProxy) KillPids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillPids, "reply", _cleanupErr)
 			}
@@ -8736,6 +9501,9 @@ func (p *ActivityManagerProxy) KillPids(
 	return _result, nil
 }
 
+// GetServices calls getServices on the remote Binder endpoint.
+//
+// Example: call GetServices on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetServices(
 	ctx context.Context,
 	maxNum int32,
@@ -8757,7 +9525,10 @@ func (p *ActivityManagerProxy) GetServices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetServices, "request", _cleanupErr)
 		}
@@ -8786,7 +9557,10 @@ func (p *ActivityManagerProxy) GetServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetServices, "reply", _cleanupErr)
 			}
@@ -8829,6 +9603,9 @@ func (p *ActivityManagerProxy) GetServices(
 	return _result, nil
 }
 
+// GetRunningAppProcesses calls getRunningAppProcesses on the remote Binder endpoint.
+//
+// Example: call GetRunningAppProcesses on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetRunningAppProcesses(
 	ctx context.Context,
 ) (_result []ActivityManagerRunningAppProcessInfo, _err error) {
@@ -8848,7 +9625,10 @@ func (p *ActivityManagerProxy) GetRunningAppProcesses(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningAppProcesses, "request", _cleanupErr)
 		}
@@ -8871,7 +9651,10 @@ func (p *ActivityManagerProxy) GetRunningAppProcesses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningAppProcesses, "reply", _cleanupErr)
 			}
@@ -8914,6 +9697,9 @@ func (p *ActivityManagerProxy) GetRunningAppProcesses(
 	return _result, nil
 }
 
+// PeekService calls peekService on the remote Binder endpoint.
+//
+// Example: call PeekService on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) PeekService(
 	ctx context.Context,
 	service content.Intent,
@@ -8935,7 +9721,10 @@ func (p *ActivityManagerProxy) PeekService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPeekService, "request", _cleanupErr)
 		}
@@ -8974,7 +9763,10 @@ func (p *ActivityManagerProxy) PeekService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPeekService, "reply", _cleanupErr)
 			}
@@ -9008,6 +9800,9 @@ func (p *ActivityManagerProxy) PeekService(
 	return _result, nil
 }
 
+// ProfileControl calls profileControl on the remote Binder endpoint.
+//
+// Example: call ProfileControl on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ProfileControl(
 	ctx context.Context,
 	process string,
@@ -9032,7 +9827,10 @@ func (p *ActivityManagerProxy) ProfileControl(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerProfileControl, "request", _cleanupErr)
 		}
@@ -9076,7 +9874,10 @@ func (p *ActivityManagerProxy) ProfileControl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerProfileControl, "reply", _cleanupErr)
 			}
@@ -9101,6 +9902,9 @@ func (p *ActivityManagerProxy) ProfileControl(
 	return _result, nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) Shutdown(
 	ctx context.Context,
 	timeout int32,
@@ -9121,7 +9925,10 @@ func (p *ActivityManagerProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShutdown, "request", _cleanupErr)
 		}
@@ -9147,7 +9954,10 @@ func (p *ActivityManagerProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShutdown, "reply", _cleanupErr)
 			}
@@ -9172,6 +9982,9 @@ func (p *ActivityManagerProxy) Shutdown(
 	return _result, nil
 }
 
+// StopAppSwitches calls stopAppSwitches on the remote Binder endpoint.
+//
+// Example: call StopAppSwitches on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopAppSwitches(
 	ctx context.Context,
 ) (_err error) {
@@ -9191,7 +10004,10 @@ func (p *ActivityManagerProxy) StopAppSwitches(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopAppSwitches, "request", _cleanupErr)
 		}
@@ -9214,7 +10030,10 @@ func (p *ActivityManagerProxy) StopAppSwitches(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopAppSwitches, "reply", _cleanupErr)
 			}
@@ -9234,6 +10053,9 @@ func (p *ActivityManagerProxy) StopAppSwitches(
 	return nil
 }
 
+// ResumeAppSwitches calls resumeAppSwitches on the remote Binder endpoint.
+//
+// Example: call ResumeAppSwitches on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ResumeAppSwitches(
 	ctx context.Context,
 ) (_err error) {
@@ -9253,7 +10075,10 @@ func (p *ActivityManagerProxy) ResumeAppSwitches(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResumeAppSwitches, "request", _cleanupErr)
 		}
@@ -9276,7 +10101,10 @@ func (p *ActivityManagerProxy) ResumeAppSwitches(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResumeAppSwitches, "reply", _cleanupErr)
 			}
@@ -9296,6 +10124,9 @@ func (p *ActivityManagerProxy) ResumeAppSwitches(
 	return nil
 }
 
+// BindBackupAgent calls bindBackupAgent on the remote Binder endpoint.
+//
+// Example: call BindBackupAgent on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BindBackupAgent(
 	ctx context.Context,
 	packageName string,
@@ -9319,7 +10150,10 @@ func (p *ActivityManagerProxy) BindBackupAgent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindBackupAgent, "request", _cleanupErr)
 		}
@@ -9354,7 +10188,10 @@ func (p *ActivityManagerProxy) BindBackupAgent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBindBackupAgent, "reply", _cleanupErr)
 			}
@@ -9379,6 +10216,9 @@ func (p *ActivityManagerProxy) BindBackupAgent(
 	return _result, nil
 }
 
+// BackupAgentCreated calls backupAgentCreated on the remote Binder endpoint.
+//
+// Example: call BackupAgentCreated on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BackupAgentCreated(
 	ctx context.Context,
 	packageName string,
@@ -9400,7 +10240,10 @@ func (p *ActivityManagerProxy) BackupAgentCreated(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBackupAgentCreated, "request", _cleanupErr)
 		}
@@ -9437,7 +10280,10 @@ func (p *ActivityManagerProxy) BackupAgentCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBackupAgentCreated, "reply", _cleanupErr)
 			}
@@ -9465,6 +10311,9 @@ func (p *ActivityManagerProxy) BackupAgentCreated(
 	return nil
 }
 
+// UnbindBackupAgent calls unbindBackupAgent on the remote Binder endpoint.
+//
+// Example: call UnbindBackupAgent on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnbindBackupAgent(
 	ctx context.Context,
 	appInfo types.ApplicationInfo,
@@ -9485,7 +10334,10 @@ func (p *ActivityManagerProxy) UnbindBackupAgent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindBackupAgent, "request", _cleanupErr)
 		}
@@ -9517,7 +10369,10 @@ func (p *ActivityManagerProxy) UnbindBackupAgent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnbindBackupAgent, "reply", _cleanupErr)
 			}
@@ -9537,6 +10392,9 @@ func (p *ActivityManagerProxy) UnbindBackupAgent(
 	return nil
 }
 
+// HandleIncomingUser calls handleIncomingUser on the remote Binder endpoint.
+//
+// Example: call HandleIncomingUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HandleIncomingUser(
 	ctx context.Context,
 	allowAll bool,
@@ -9561,7 +10419,10 @@ func (p *ActivityManagerProxy) HandleIncomingUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleIncomingUser, "request", _cleanupErr)
 		}
@@ -9605,7 +10466,10 @@ func (p *ActivityManagerProxy) HandleIncomingUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleIncomingUser, "reply", _cleanupErr)
 			}
@@ -9630,6 +10494,9 @@ func (p *ActivityManagerProxy) HandleIncomingUser(
 	return _result, nil
 }
 
+// AddPackageDependency calls addPackageDependency on the remote Binder endpoint.
+//
+// Example: call AddPackageDependency on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AddPackageDependency(
 	ctx context.Context,
 	packageName string,
@@ -9650,7 +10517,10 @@ func (p *ActivityManagerProxy) AddPackageDependency(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddPackageDependency, "request", _cleanupErr)
 		}
@@ -9676,7 +10546,10 @@ func (p *ActivityManagerProxy) AddPackageDependency(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddPackageDependency, "reply", _cleanupErr)
 			}
@@ -9696,6 +10569,9 @@ func (p *ActivityManagerProxy) AddPackageDependency(
 	return nil
 }
 
+// KillApplication calls killApplication on the remote Binder endpoint.
+//
+// Example: call KillApplication on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillApplication(
 	ctx context.Context,
 	pkg string,
@@ -9720,7 +10596,10 @@ func (p *ActivityManagerProxy) KillApplication(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillApplication, "request", _cleanupErr)
 		}
@@ -9758,7 +10637,10 @@ func (p *ActivityManagerProxy) KillApplication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillApplication, "reply", _cleanupErr)
 			}
@@ -9778,6 +10660,9 @@ func (p *ActivityManagerProxy) KillApplication(
 	return nil
 }
 
+// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+//
+// Example: call CloseSystemDialogs on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CloseSystemDialogs(
 	ctx context.Context,
 	reason string,
@@ -9798,7 +10683,10 @@ func (p *ActivityManagerProxy) CloseSystemDialogs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCloseSystemDialogs, "request", _cleanupErr)
 		}
@@ -9824,7 +10712,10 @@ func (p *ActivityManagerProxy) CloseSystemDialogs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCloseSystemDialogs, "reply", _cleanupErr)
 			}
@@ -9844,6 +10735,9 @@ func (p *ActivityManagerProxy) CloseSystemDialogs(
 	return nil
 }
 
+// GetProcessMemoryInfo calls getProcessMemoryInfo on the remote Binder endpoint.
+//
+// Example: call GetProcessMemoryInfo on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetProcessMemoryInfo(
 	ctx context.Context,
 	pids []int32,
@@ -9864,7 +10758,10 @@ func (p *ActivityManagerProxy) GetProcessMemoryInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessMemoryInfo, "request", _cleanupErr)
 		}
@@ -9904,7 +10801,10 @@ func (p *ActivityManagerProxy) GetProcessMemoryInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessMemoryInfo, "reply", _cleanupErr)
 			}
@@ -9947,6 +10847,9 @@ func (p *ActivityManagerProxy) GetProcessMemoryInfo(
 	return _result, nil
 }
 
+// KillApplicationProcess calls killApplicationProcess on the remote Binder endpoint.
+//
+// Example: call KillApplicationProcess on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillApplicationProcess(
 	ctx context.Context,
 	processName string,
@@ -9968,7 +10871,10 @@ func (p *ActivityManagerProxy) KillApplicationProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillApplicationProcess, "request", _cleanupErr)
 		}
@@ -9997,7 +10903,10 @@ func (p *ActivityManagerProxy) KillApplicationProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillApplicationProcess, "reply", _cleanupErr)
 			}
@@ -10017,6 +10926,9 @@ func (p *ActivityManagerProxy) KillApplicationProcess(
 	return nil
 }
 
+// HandleApplicationWtf calls handleApplicationWtf on the remote Binder endpoint.
+//
+// Example: call HandleApplicationWtf on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HandleApplicationWtf(
 	ctx context.Context,
 	app binder.IBinder,
@@ -10040,7 +10952,10 @@ func (p *ActivityManagerProxy) HandleApplicationWtf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationWtf, "request", _cleanupErr)
 		}
@@ -10089,7 +11004,10 @@ func (p *ActivityManagerProxy) HandleApplicationWtf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationWtf, "reply", _cleanupErr)
 			}
@@ -10122,6 +11040,9 @@ func (p *ActivityManagerProxy) HandleApplicationWtf(
 	return _result, nil
 }
 
+// KillBackgroundProcesses calls killBackgroundProcesses on the remote Binder endpoint.
+//
+// Example: call KillBackgroundProcesses on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillBackgroundProcesses(
 	ctx context.Context,
 	packageName string,
@@ -10143,7 +11064,10 @@ func (p *ActivityManagerProxy) KillBackgroundProcesses(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillBackgroundProcesses, "request", _cleanupErr)
 		}
@@ -10172,7 +11096,10 @@ func (p *ActivityManagerProxy) KillBackgroundProcesses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillBackgroundProcesses, "reply", _cleanupErr)
 			}
@@ -10192,6 +11119,9 @@ func (p *ActivityManagerProxy) KillBackgroundProcesses(
 	return nil
 }
 
+// IsUserAMonkey calls isUserAMonkey on the remote Binder endpoint.
+//
+// Example: call IsUserAMonkey on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsUserAMonkey(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -10211,7 +11141,10 @@ func (p *ActivityManagerProxy) IsUserAMonkey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUserAMonkey, "request", _cleanupErr)
 		}
@@ -10234,7 +11167,10 @@ func (p *ActivityManagerProxy) IsUserAMonkey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUserAMonkey, "reply", _cleanupErr)
 			}
@@ -10259,6 +11195,9 @@ func (p *ActivityManagerProxy) IsUserAMonkey(
 	return _result, nil
 }
 
+// GetRunningExternalApplications calls getRunningExternalApplications on the remote Binder endpoint.
+//
+// Example: call GetRunningExternalApplications on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetRunningExternalApplications(
 	ctx context.Context,
 ) (_result []types.ApplicationInfo, _err error) {
@@ -10278,7 +11217,10 @@ func (p *ActivityManagerProxy) GetRunningExternalApplications(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningExternalApplications, "request", _cleanupErr)
 		}
@@ -10301,7 +11243,10 @@ func (p *ActivityManagerProxy) GetRunningExternalApplications(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningExternalApplications, "reply", _cleanupErr)
 			}
@@ -10344,6 +11289,9 @@ func (p *ActivityManagerProxy) GetRunningExternalApplications(
 	return _result, nil
 }
 
+// FinishHeavyWeightApp calls finishHeavyWeightApp on the remote Binder endpoint.
+//
+// Example: call FinishHeavyWeightApp on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FinishHeavyWeightApp(
 	ctx context.Context,
 ) (_err error) {
@@ -10363,7 +11311,10 @@ func (p *ActivityManagerProxy) FinishHeavyWeightApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishHeavyWeightApp, "request", _cleanupErr)
 		}
@@ -10386,7 +11337,10 @@ func (p *ActivityManagerProxy) FinishHeavyWeightApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFinishHeavyWeightApp, "reply", _cleanupErr)
 			}
@@ -10406,6 +11360,9 @@ func (p *ActivityManagerProxy) FinishHeavyWeightApp(
 	return nil
 }
 
+// HandleApplicationStrictModeViolation calls handleApplicationStrictModeViolation on the remote Binder endpoint.
+//
+// Example: call HandleApplicationStrictModeViolation on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HandleApplicationStrictModeViolation(
 	ctx context.Context,
 	app binder.IBinder,
@@ -10427,7 +11384,10 @@ func (p *ActivityManagerProxy) HandleApplicationStrictModeViolation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationStrictModeViolation, "request", _cleanupErr)
 		}
@@ -10470,7 +11430,10 @@ func (p *ActivityManagerProxy) HandleApplicationStrictModeViolation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHandleApplicationStrictModeViolation, "reply", _cleanupErr)
 			}
@@ -10498,6 +11461,9 @@ func (p *ActivityManagerProxy) HandleApplicationStrictModeViolation(
 	return nil
 }
 
+// RegisterStrictModeCallback calls registerStrictModeCallback on the remote Binder endpoint.
+//
+// Example: call RegisterStrictModeCallback on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterStrictModeCallback(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -10517,7 +11483,10 @@ func (p *ActivityManagerProxy) RegisterStrictModeCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterStrictModeCallback, "request", _cleanupErr)
 		}
@@ -10548,7 +11517,10 @@ func (p *ActivityManagerProxy) RegisterStrictModeCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterStrictModeCallback, "reply", _cleanupErr)
 			}
@@ -10576,6 +11548,9 @@ func (p *ActivityManagerProxy) RegisterStrictModeCallback(
 	return nil
 }
 
+// IsTopActivityImmersive calls isTopActivityImmersive on the remote Binder endpoint.
+//
+// Example: call IsTopActivityImmersive on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsTopActivityImmersive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -10595,7 +11570,10 @@ func (p *ActivityManagerProxy) IsTopActivityImmersive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsTopActivityImmersive, "request", _cleanupErr)
 		}
@@ -10618,7 +11596,10 @@ func (p *ActivityManagerProxy) IsTopActivityImmersive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsTopActivityImmersive, "reply", _cleanupErr)
 			}
@@ -10643,6 +11624,9 @@ func (p *ActivityManagerProxy) IsTopActivityImmersive(
 	return _result, nil
 }
 
+// CrashApplicationWithType calls crashApplicationWithType on the remote Binder endpoint.
+//
+// Example: call CrashApplicationWithType on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CrashApplicationWithType(
 	ctx context.Context,
 	uid int32,
@@ -10669,7 +11653,10 @@ func (p *ActivityManagerProxy) CrashApplicationWithType(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCrashApplicationWithType, "request", _cleanupErr)
 		}
@@ -10713,7 +11700,10 @@ func (p *ActivityManagerProxy) CrashApplicationWithType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCrashApplicationWithType, "reply", _cleanupErr)
 			}
@@ -10733,6 +11723,9 @@ func (p *ActivityManagerProxy) CrashApplicationWithType(
 	return nil
 }
 
+// CrashApplicationWithTypeWithExtras calls crashApplicationWithTypeWithExtras on the remote Binder endpoint.
+//
+// Example: call CrashApplicationWithTypeWithExtras on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CrashApplicationWithTypeWithExtras(
 	ctx context.Context,
 	uid int32,
@@ -10759,7 +11752,10 @@ func (p *ActivityManagerProxy) CrashApplicationWithTypeWithExtras(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCrashApplicationWithTypeWithExtras, "request", _cleanupErr)
 		}
@@ -10813,7 +11809,10 @@ func (p *ActivityManagerProxy) CrashApplicationWithTypeWithExtras(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCrashApplicationWithTypeWithExtras, "reply", _cleanupErr)
 			}
@@ -10841,6 +11840,9 @@ func (p *ActivityManagerProxy) CrashApplicationWithTypeWithExtras(
 	return nil
 }
 
+// GetMimeTypeFilterAsync calls getMimeTypeFilterAsync on the remote Binder endpoint.
+//
+// Example: call GetMimeTypeFilterAsync on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetMimeTypeFilterAsync(
 	ctx context.Context,
 	uri net.Uri,
@@ -10862,7 +11864,10 @@ func (p *ActivityManagerProxy) GetMimeTypeFilterAsync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMimeTypeFilterAsync, "request", _cleanupErr)
 		}
@@ -10907,7 +11912,10 @@ func (p *ActivityManagerProxy) GetMimeTypeFilterAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMimeTypeFilterAsync, "reply", _cleanupErr)
 			}
@@ -10916,6 +11924,9 @@ func (p *ActivityManagerProxy) GetMimeTypeFilterAsync(
 	return _err
 }
 
+// DumpHeap calls dumpHeap on the remote Binder endpoint.
+//
+// Example: call DumpHeap on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) DumpHeap(
 	ctx context.Context,
 	process string,
@@ -10942,7 +11953,10 @@ func (p *ActivityManagerProxy) DumpHeap(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerDumpHeap, "request", _cleanupErr)
 		}
@@ -10996,7 +12010,10 @@ func (p *ActivityManagerProxy) DumpHeap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerDumpHeap, "reply", _cleanupErr)
 			}
@@ -11029,6 +12046,9 @@ func (p *ActivityManagerProxy) DumpHeap(
 	return _result, nil
 }
 
+// IsUserRunning calls isUserRunning on the remote Binder endpoint.
+//
+// Example: call IsUserRunning on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsUserRunning(
 	ctx context.Context,
 	userid int32,
@@ -11050,7 +12070,10 @@ func (p *ActivityManagerProxy) IsUserRunning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUserRunning, "request", _cleanupErr)
 		}
@@ -11079,7 +12102,10 @@ func (p *ActivityManagerProxy) IsUserRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsUserRunning, "reply", _cleanupErr)
 			}
@@ -11104,6 +12130,9 @@ func (p *ActivityManagerProxy) IsUserRunning(
 	return _result, nil
 }
 
+// SetPackageScreenCompatMode calls setPackageScreenCompatMode on the remote Binder endpoint.
+//
+// Example: call SetPackageScreenCompatMode on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetPackageScreenCompatMode(
 	ctx context.Context,
 	packageName string,
@@ -11125,7 +12154,10 @@ func (p *ActivityManagerProxy) SetPackageScreenCompatMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetPackageScreenCompatMode, "request", _cleanupErr)
 		}
@@ -11154,7 +12186,10 @@ func (p *ActivityManagerProxy) SetPackageScreenCompatMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetPackageScreenCompatMode, "reply", _cleanupErr)
 			}
@@ -11174,6 +12209,9 @@ func (p *ActivityManagerProxy) SetPackageScreenCompatMode(
 	return nil
 }
 
+// SwitchUser calls switchUser on the remote Binder endpoint.
+//
+// Example: call SwitchUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SwitchUser(
 	ctx context.Context,
 	userid int32,
@@ -11194,7 +12232,10 @@ func (p *ActivityManagerProxy) SwitchUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSwitchUser, "request", _cleanupErr)
 		}
@@ -11220,7 +12261,10 @@ func (p *ActivityManagerProxy) SwitchUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSwitchUser, "reply", _cleanupErr)
 			}
@@ -11245,6 +12289,9 @@ func (p *ActivityManagerProxy) SwitchUser(
 	return _result, nil
 }
 
+// GetSwitchingFromUserMessage calls getSwitchingFromUserMessage on the remote Binder endpoint.
+//
+// Example: call GetSwitchingFromUserMessage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetSwitchingFromUserMessage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -11264,7 +12311,10 @@ func (p *ActivityManagerProxy) GetSwitchingFromUserMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetSwitchingFromUserMessage, "request", _cleanupErr)
 		}
@@ -11287,7 +12337,10 @@ func (p *ActivityManagerProxy) GetSwitchingFromUserMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetSwitchingFromUserMessage, "reply", _cleanupErr)
 			}
@@ -11312,6 +12365,9 @@ func (p *ActivityManagerProxy) GetSwitchingFromUserMessage(
 	return _result, nil
 }
 
+// GetSwitchingToUserMessage calls getSwitchingToUserMessage on the remote Binder endpoint.
+//
+// Example: call GetSwitchingToUserMessage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetSwitchingToUserMessage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -11331,7 +12387,10 @@ func (p *ActivityManagerProxy) GetSwitchingToUserMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetSwitchingToUserMessage, "request", _cleanupErr)
 		}
@@ -11354,7 +12413,10 @@ func (p *ActivityManagerProxy) GetSwitchingToUserMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetSwitchingToUserMessage, "reply", _cleanupErr)
 			}
@@ -11379,6 +12441,9 @@ func (p *ActivityManagerProxy) GetSwitchingToUserMessage(
 	return _result, nil
 }
 
+// SetStopUserOnSwitch calls setStopUserOnSwitch on the remote Binder endpoint.
+//
+// Example: call SetStopUserOnSwitch on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetStopUserOnSwitch(
 	ctx context.Context,
 	value int32,
@@ -11399,7 +12464,10 @@ func (p *ActivityManagerProxy) SetStopUserOnSwitch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetStopUserOnSwitch, "request", _cleanupErr)
 		}
@@ -11425,7 +12493,10 @@ func (p *ActivityManagerProxy) SetStopUserOnSwitch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetStopUserOnSwitch, "reply", _cleanupErr)
 			}
@@ -11445,6 +12516,9 @@ func (p *ActivityManagerProxy) SetStopUserOnSwitch(
 	return nil
 }
 
+// RemoveTask calls removeTask on the remote Binder endpoint.
+//
+// Example: call RemoveTask on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
@@ -11465,7 +12539,10 @@ func (p *ActivityManagerProxy) RemoveTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveTask, "request", _cleanupErr)
 		}
@@ -11491,7 +12568,10 @@ func (p *ActivityManagerProxy) RemoveTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveTask, "reply", _cleanupErr)
 			}
@@ -11516,6 +12596,9 @@ func (p *ActivityManagerProxy) RemoveTask(
 	return _result, nil
 }
 
+// RegisterProcessObserver calls registerProcessObserver on the remote Binder endpoint.
+//
+// Example: call RegisterProcessObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterProcessObserver(
 	ctx context.Context,
 	observer IProcessObserver,
@@ -11535,7 +12618,10 @@ func (p *ActivityManagerProxy) RegisterProcessObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterProcessObserver, "request", _cleanupErr)
 		}
@@ -11566,7 +12652,10 @@ func (p *ActivityManagerProxy) RegisterProcessObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterProcessObserver, "reply", _cleanupErr)
 			}
@@ -11594,6 +12683,9 @@ func (p *ActivityManagerProxy) RegisterProcessObserver(
 	return nil
 }
 
+// UnregisterProcessObserver calls unregisterProcessObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterProcessObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterProcessObserver(
 	ctx context.Context,
 	observer IProcessObserver,
@@ -11613,7 +12705,10 @@ func (p *ActivityManagerProxy) UnregisterProcessObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterProcessObserver, "request", _cleanupErr)
 		}
@@ -11644,7 +12739,10 @@ func (p *ActivityManagerProxy) UnregisterProcessObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterProcessObserver, "reply", _cleanupErr)
 			}
@@ -11672,6 +12770,9 @@ func (p *ActivityManagerProxy) UnregisterProcessObserver(
 	return nil
 }
 
+// IsIntentSenderTargetedToPackage calls isIntentSenderTargetedToPackage on the remote Binder endpoint.
+//
+// Example: call IsIntentSenderTargetedToPackage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsIntentSenderTargetedToPackage(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -11691,7 +12792,10 @@ func (p *ActivityManagerProxy) IsIntentSenderTargetedToPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsIntentSenderTargetedToPackage, "request", _cleanupErr)
 		}
@@ -11722,7 +12826,10 @@ func (p *ActivityManagerProxy) IsIntentSenderTargetedToPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsIntentSenderTargetedToPackage, "reply", _cleanupErr)
 			}
@@ -11755,6 +12862,9 @@ func (p *ActivityManagerProxy) IsIntentSenderTargetedToPackage(
 	return _result, nil
 }
 
+// UpdatePersistentConfiguration calls updatePersistentConfiguration on the remote Binder endpoint.
+//
+// Example: call UpdatePersistentConfiguration on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdatePersistentConfiguration(
 	ctx context.Context,
 	values contentRes.Configuration,
@@ -11775,7 +12885,10 @@ func (p *ActivityManagerProxy) UpdatePersistentConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdatePersistentConfiguration, "request", _cleanupErr)
 		}
@@ -11807,7 +12920,10 @@ func (p *ActivityManagerProxy) UpdatePersistentConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdatePersistentConfiguration, "reply", _cleanupErr)
 			}
@@ -11827,6 +12943,9 @@ func (p *ActivityManagerProxy) UpdatePersistentConfiguration(
 	return nil
 }
 
+// UpdatePersistentConfigurationWithAttribution calls updatePersistentConfigurationWithAttribution on the remote Binder endpoint.
+//
+// Example: call UpdatePersistentConfigurationWithAttribution on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdatePersistentConfigurationWithAttribution(
 	ctx context.Context,
 	values contentRes.Configuration,
@@ -11849,7 +12968,10 @@ func (p *ActivityManagerProxy) UpdatePersistentConfigurationWithAttribution(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdatePersistentConfigurationWithAttribution, "request", _cleanupErr)
 		}
@@ -11887,7 +13009,10 @@ func (p *ActivityManagerProxy) UpdatePersistentConfigurationWithAttribution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdatePersistentConfigurationWithAttribution, "reply", _cleanupErr)
 			}
@@ -11907,6 +13032,9 @@ func (p *ActivityManagerProxy) UpdatePersistentConfigurationWithAttribution(
 	return nil
 }
 
+// GetProcessPss calls getProcessPss on the remote Binder endpoint.
+//
+// Example: call GetProcessPss on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetProcessPss(
 	ctx context.Context,
 	pids []int32,
@@ -11927,7 +13055,10 @@ func (p *ActivityManagerProxy) GetProcessPss(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessPss, "request", _cleanupErr)
 		}
@@ -11967,7 +13098,10 @@ func (p *ActivityManagerProxy) GetProcessPss(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessPss, "reply", _cleanupErr)
 			}
@@ -12005,6 +13139,9 @@ func (p *ActivityManagerProxy) GetProcessPss(
 	return _result, nil
 }
 
+// ShowBootMessage calls showBootMessage on the remote Binder endpoint.
+//
+// Example: call ShowBootMessage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ShowBootMessage(
 	ctx context.Context,
 	msg string,
@@ -12025,7 +13162,10 @@ func (p *ActivityManagerProxy) ShowBootMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShowBootMessage, "request", _cleanupErr)
 		}
@@ -12055,7 +13195,10 @@ func (p *ActivityManagerProxy) ShowBootMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShowBootMessage, "reply", _cleanupErr)
 			}
@@ -12083,6 +13226,9 @@ func (p *ActivityManagerProxy) ShowBootMessage(
 	return nil
 }
 
+// KillAllBackgroundProcesses calls killAllBackgroundProcesses on the remote Binder endpoint.
+//
+// Example: call KillAllBackgroundProcesses on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillAllBackgroundProcesses(
 	ctx context.Context,
 ) (_err error) {
@@ -12102,7 +13248,10 @@ func (p *ActivityManagerProxy) KillAllBackgroundProcesses(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillAllBackgroundProcesses, "request", _cleanupErr)
 		}
@@ -12125,7 +13274,10 @@ func (p *ActivityManagerProxy) KillAllBackgroundProcesses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillAllBackgroundProcesses, "reply", _cleanupErr)
 			}
@@ -12145,6 +13297,9 @@ func (p *ActivityManagerProxy) KillAllBackgroundProcesses(
 	return nil
 }
 
+// GetContentProviderExternal calls getContentProviderExternal on the remote Binder endpoint.
+//
+// Example: call GetContentProviderExternal on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetContentProviderExternal(
 	ctx context.Context,
 	name string,
@@ -12167,7 +13322,10 @@ func (p *ActivityManagerProxy) GetContentProviderExternal(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetContentProviderExternal, "request", _cleanupErr)
 		}
@@ -12207,7 +13365,10 @@ func (p *ActivityManagerProxy) GetContentProviderExternal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetContentProviderExternal, "reply", _cleanupErr)
 			}
@@ -12245,6 +13406,9 @@ func (p *ActivityManagerProxy) GetContentProviderExternal(
 	return _result, nil
 }
 
+// RemoveContentProviderExternal calls removeContentProviderExternal on the remote Binder endpoint.
+//
+// Example: call RemoveContentProviderExternal on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveContentProviderExternal(
 	ctx context.Context,
 	name string,
@@ -12265,7 +13429,10 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProviderExternal, "request", _cleanupErr)
 		}
@@ -12299,7 +13466,10 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProviderExternal, "reply", _cleanupErr)
 			}
@@ -12327,6 +13497,9 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternal(
 	return nil
 }
 
+// RemoveContentProviderExternalAsUser calls removeContentProviderExternalAsUser on the remote Binder endpoint.
+//
+// Example: call RemoveContentProviderExternalAsUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveContentProviderExternalAsUser(
 	ctx context.Context,
 	name string,
@@ -12348,7 +13521,10 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternalAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProviderExternalAsUser, "request", _cleanupErr)
 		}
@@ -12385,7 +13561,10 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternalAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveContentProviderExternalAsUser, "reply", _cleanupErr)
 			}
@@ -12413,6 +13592,9 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternalAsUser(
 	return nil
 }
 
+// GetMyMemoryState calls getMyMemoryState on the remote Binder endpoint.
+//
+// Example: call GetMyMemoryState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetMyMemoryState(
 	ctx context.Context,
 ) (_outOutInfo ActivityManagerRunningAppProcessInfo, _err error) {
@@ -12432,7 +13614,10 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState, "request", _cleanupErr)
 		}
@@ -12456,7 +13641,10 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState, "reply", _cleanupErr)
 			}
@@ -12506,6 +13694,9 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 	return _outOutInfo, nil
 }
 
+// KillProcessesBelowForeground calls killProcessesBelowForeground on the remote Binder endpoint.
+//
+// Example: call KillProcessesBelowForeground on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillProcessesBelowForeground(
 	ctx context.Context,
 	reason string,
@@ -12526,7 +13717,10 @@ func (p *ActivityManagerProxy) KillProcessesBelowForeground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillProcessesBelowForeground, "request", _cleanupErr)
 		}
@@ -12552,7 +13746,10 @@ func (p *ActivityManagerProxy) KillProcessesBelowForeground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillProcessesBelowForeground, "reply", _cleanupErr)
 			}
@@ -12577,6 +13774,9 @@ func (p *ActivityManagerProxy) KillProcessesBelowForeground(
 	return _result, nil
 }
 
+// GetCurrentUser calls getCurrentUser on the remote Binder endpoint.
+//
+// Example: call GetCurrentUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetCurrentUser(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -12596,7 +13796,10 @@ func (p *ActivityManagerProxy) GetCurrentUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetCurrentUser, "request", _cleanupErr)
 		}
@@ -12619,7 +13822,10 @@ func (p *ActivityManagerProxy) GetCurrentUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetCurrentUser, "reply", _cleanupErr)
 			}
@@ -12649,6 +13855,9 @@ func (p *ActivityManagerProxy) GetCurrentUser(
 	return _result, nil
 }
 
+// GetCurrentUserId calls getCurrentUserId on the remote Binder endpoint.
+//
+// Example: call GetCurrentUserId on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetCurrentUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -12668,7 +13877,10 @@ func (p *ActivityManagerProxy) GetCurrentUserId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetCurrentUserId, "request", _cleanupErr)
 		}
@@ -12691,7 +13903,10 @@ func (p *ActivityManagerProxy) GetCurrentUserId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetCurrentUserId, "reply", _cleanupErr)
 			}
@@ -12716,6 +13931,9 @@ func (p *ActivityManagerProxy) GetCurrentUserId(
 	return _result, nil
 }
 
+// GetLaunchedFromUid calls getLaunchedFromUid on the remote Binder endpoint.
+//
+// Example: call GetLaunchedFromUid on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetLaunchedFromUid(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -12735,7 +13953,10 @@ func (p *ActivityManagerProxy) GetLaunchedFromUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLaunchedFromUid, "request", _cleanupErr)
 		}
@@ -12766,7 +13987,10 @@ func (p *ActivityManagerProxy) GetLaunchedFromUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLaunchedFromUid, "reply", _cleanupErr)
 			}
@@ -12799,6 +14023,9 @@ func (p *ActivityManagerProxy) GetLaunchedFromUid(
 	return _result, nil
 }
 
+// UnstableProviderDied calls unstableProviderDied on the remote Binder endpoint.
+//
+// Example: call UnstableProviderDied on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnstableProviderDied(
 	ctx context.Context,
 	connection binder.IBinder,
@@ -12818,7 +14045,10 @@ func (p *ActivityManagerProxy) UnstableProviderDied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnstableProviderDied, "request", _cleanupErr)
 		}
@@ -12849,7 +14079,10 @@ func (p *ActivityManagerProxy) UnstableProviderDied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnstableProviderDied, "reply", _cleanupErr)
 			}
@@ -12877,6 +14110,9 @@ func (p *ActivityManagerProxy) UnstableProviderDied(
 	return nil
 }
 
+// IsIntentSenderAnActivity calls isIntentSenderAnActivity on the remote Binder endpoint.
+//
+// Example: call IsIntentSenderAnActivity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsIntentSenderAnActivity(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -12896,7 +14132,10 @@ func (p *ActivityManagerProxy) IsIntentSenderAnActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsIntentSenderAnActivity, "request", _cleanupErr)
 		}
@@ -12927,7 +14166,10 @@ func (p *ActivityManagerProxy) IsIntentSenderAnActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsIntentSenderAnActivity, "reply", _cleanupErr)
 			}
@@ -12960,6 +14202,9 @@ func (p *ActivityManagerProxy) IsIntentSenderAnActivity(
 	return _result, nil
 }
 
+// StartActivityAsUser calls startActivityAsUser on the remote Binder endpoint.
+//
+// Example: call StartActivityAsUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -12988,7 +14233,10 @@ func (p *ActivityManagerProxy) StartActivityAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityAsUser, "request", _cleanupErr)
 		}
@@ -13071,7 +14319,10 @@ func (p *ActivityManagerProxy) StartActivityAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityAsUser, "reply", _cleanupErr)
 			}
@@ -13104,6 +14355,9 @@ func (p *ActivityManagerProxy) StartActivityAsUser(
 	return _result, nil
 }
 
+// StartActivityAsUserWithFeature calls startActivityAsUserWithFeature on the remote Binder endpoint.
+//
+// Example: call StartActivityAsUserWithFeature on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartActivityAsUserWithFeature(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -13132,7 +14386,10 @@ func (p *ActivityManagerProxy) StartActivityAsUserWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityAsUserWithFeature, "request", _cleanupErr)
 		}
@@ -13218,7 +14475,10 @@ func (p *ActivityManagerProxy) StartActivityAsUserWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityAsUserWithFeature, "reply", _cleanupErr)
 			}
@@ -13251,6 +14511,9 @@ func (p *ActivityManagerProxy) StartActivityAsUserWithFeature(
 	return _result, nil
 }
 
+// StopUser calls stopUser on the remote Binder endpoint.
+//
+// Example: call StopUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopUser(
 	ctx context.Context,
 	userid int32,
@@ -13272,7 +14535,10 @@ func (p *ActivityManagerProxy) StopUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopUser, "request", _cleanupErr)
 		}
@@ -13309,7 +14575,10 @@ func (p *ActivityManagerProxy) StopUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopUser, "reply", _cleanupErr)
 			}
@@ -13342,6 +14611,9 @@ func (p *ActivityManagerProxy) StopUser(
 	return _result, nil
 }
 
+// StopUserWithDelayedLocking calls stopUserWithDelayedLocking on the remote Binder endpoint.
+//
+// Example: call StopUserWithDelayedLocking on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopUserWithDelayedLocking(
 	ctx context.Context,
 	userid int32,
@@ -13363,7 +14635,10 @@ func (p *ActivityManagerProxy) StopUserWithDelayedLocking(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopUserWithDelayedLocking, "request", _cleanupErr)
 		}
@@ -13400,7 +14675,10 @@ func (p *ActivityManagerProxy) StopUserWithDelayedLocking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopUserWithDelayedLocking, "reply", _cleanupErr)
 			}
@@ -13433,6 +14711,9 @@ func (p *ActivityManagerProxy) StopUserWithDelayedLocking(
 	return _result, nil
 }
 
+// RegisterUserSwitchObserver calls registerUserSwitchObserver on the remote Binder endpoint.
+//
+// Example: call RegisterUserSwitchObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterUserSwitchObserver(
 	ctx context.Context,
 	observer IUserSwitchObserver,
@@ -13453,7 +14734,10 @@ func (p *ActivityManagerProxy) RegisterUserSwitchObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUserSwitchObserver, "request", _cleanupErr)
 		}
@@ -13487,7 +14771,10 @@ func (p *ActivityManagerProxy) RegisterUserSwitchObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUserSwitchObserver, "reply", _cleanupErr)
 			}
@@ -13515,6 +14802,9 @@ func (p *ActivityManagerProxy) RegisterUserSwitchObserver(
 	return nil
 }
 
+// UnregisterUserSwitchObserver calls unregisterUserSwitchObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterUserSwitchObserver on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterUserSwitchObserver(
 	ctx context.Context,
 	observer IUserSwitchObserver,
@@ -13534,7 +14824,10 @@ func (p *ActivityManagerProxy) UnregisterUserSwitchObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUserSwitchObserver, "request", _cleanupErr)
 		}
@@ -13565,7 +14858,10 @@ func (p *ActivityManagerProxy) UnregisterUserSwitchObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUserSwitchObserver, "reply", _cleanupErr)
 			}
@@ -13593,6 +14889,9 @@ func (p *ActivityManagerProxy) UnregisterUserSwitchObserver(
 	return nil
 }
 
+// GetRunningUserIds calls getRunningUserIds on the remote Binder endpoint.
+//
+// Example: call GetRunningUserIds on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetRunningUserIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -13612,7 +14911,10 @@ func (p *ActivityManagerProxy) GetRunningUserIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningUserIds, "request", _cleanupErr)
 		}
@@ -13635,7 +14937,10 @@ func (p *ActivityManagerProxy) GetRunningUserIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetRunningUserIds, "reply", _cleanupErr)
 			}
@@ -13673,6 +14978,9 @@ func (p *ActivityManagerProxy) GetRunningUserIds(
 	return _result, nil
 }
 
+// RequestSystemServerHeapDump calls requestSystemServerHeapDump on the remote Binder endpoint.
+//
+// Example: call RequestSystemServerHeapDump on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestSystemServerHeapDump(
 	ctx context.Context,
 ) (_err error) {
@@ -13692,7 +15000,10 @@ func (p *ActivityManagerProxy) RequestSystemServerHeapDump(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestSystemServerHeapDump, "request", _cleanupErr)
 		}
@@ -13715,7 +15026,10 @@ func (p *ActivityManagerProxy) RequestSystemServerHeapDump(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestSystemServerHeapDump, "reply", _cleanupErr)
 			}
@@ -13735,6 +15049,9 @@ func (p *ActivityManagerProxy) RequestSystemServerHeapDump(
 	return nil
 }
 
+// RequestBugReport calls requestBugReport on the remote Binder endpoint.
+//
+// Example: call RequestBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestBugReport(
 	ctx context.Context,
 	bugreportType int32,
@@ -13755,7 +15072,10 @@ func (p *ActivityManagerProxy) RequestBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestBugReport, "request", _cleanupErr)
 		}
@@ -13781,7 +15101,10 @@ func (p *ActivityManagerProxy) RequestBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestBugReport, "reply", _cleanupErr)
 			}
@@ -13801,6 +15124,9 @@ func (p *ActivityManagerProxy) RequestBugReport(
 	return nil
 }
 
+// RequestBugReportWithDescription calls requestBugReportWithDescription on the remote Binder endpoint.
+//
+// Example: call RequestBugReportWithDescription on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestBugReportWithDescription(
 	ctx context.Context,
 	shareTitle string,
@@ -13823,7 +15149,10 @@ func (p *ActivityManagerProxy) RequestBugReportWithDescription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestBugReportWithDescription, "request", _cleanupErr)
 		}
@@ -13855,7 +15184,10 @@ func (p *ActivityManagerProxy) RequestBugReportWithDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestBugReportWithDescription, "reply", _cleanupErr)
 			}
@@ -13875,6 +15207,9 @@ func (p *ActivityManagerProxy) RequestBugReportWithDescription(
 	return nil
 }
 
+// RequestTelephonyBugReport calls requestTelephonyBugReport on the remote Binder endpoint.
+//
+// Example: call RequestTelephonyBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestTelephonyBugReport(
 	ctx context.Context,
 	shareTitle string,
@@ -13896,7 +15231,10 @@ func (p *ActivityManagerProxy) RequestTelephonyBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestTelephonyBugReport, "request", _cleanupErr)
 		}
@@ -13925,7 +15263,10 @@ func (p *ActivityManagerProxy) RequestTelephonyBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestTelephonyBugReport, "reply", _cleanupErr)
 			}
@@ -13945,6 +15286,9 @@ func (p *ActivityManagerProxy) RequestTelephonyBugReport(
 	return nil
 }
 
+// RequestWifiBugReport calls requestWifiBugReport on the remote Binder endpoint.
+//
+// Example: call RequestWifiBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestWifiBugReport(
 	ctx context.Context,
 	shareTitle string,
@@ -13966,7 +15310,10 @@ func (p *ActivityManagerProxy) RequestWifiBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestWifiBugReport, "request", _cleanupErr)
 		}
@@ -13995,7 +15342,10 @@ func (p *ActivityManagerProxy) RequestWifiBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestWifiBugReport, "reply", _cleanupErr)
 			}
@@ -14015,6 +15365,9 @@ func (p *ActivityManagerProxy) RequestWifiBugReport(
 	return nil
 }
 
+// RequestInteractiveBugReportWithDescription calls requestInteractiveBugReportWithDescription on the remote Binder endpoint.
+//
+// Example: call RequestInteractiveBugReportWithDescription on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestInteractiveBugReportWithDescription(
 	ctx context.Context,
 	shareTitle string,
@@ -14036,7 +15389,10 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReportWithDescription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestInteractiveBugReportWithDescription, "request", _cleanupErr)
 		}
@@ -14065,7 +15421,10 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReportWithDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestInteractiveBugReportWithDescription, "reply", _cleanupErr)
 			}
@@ -14085,6 +15444,9 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReportWithDescription(
 	return nil
 }
 
+// RequestInteractiveBugReport calls requestInteractiveBugReport on the remote Binder endpoint.
+//
+// Example: call RequestInteractiveBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestInteractiveBugReport(
 	ctx context.Context,
 ) (_err error) {
@@ -14104,7 +15466,10 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestInteractiveBugReport, "request", _cleanupErr)
 		}
@@ -14127,7 +15492,10 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestInteractiveBugReport, "reply", _cleanupErr)
 			}
@@ -14147,6 +15515,9 @@ func (p *ActivityManagerProxy) RequestInteractiveBugReport(
 	return nil
 }
 
+// RequestFullBugReport calls requestFullBugReport on the remote Binder endpoint.
+//
+// Example: call RequestFullBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestFullBugReport(
 	ctx context.Context,
 ) (_err error) {
@@ -14166,7 +15537,10 @@ func (p *ActivityManagerProxy) RequestFullBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestFullBugReport, "request", _cleanupErr)
 		}
@@ -14189,7 +15563,10 @@ func (p *ActivityManagerProxy) RequestFullBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestFullBugReport, "reply", _cleanupErr)
 			}
@@ -14209,6 +15586,9 @@ func (p *ActivityManagerProxy) RequestFullBugReport(
 	return nil
 }
 
+// RequestRemoteBugReport calls requestRemoteBugReport on the remote Binder endpoint.
+//
+// Example: call RequestRemoteBugReport on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RequestRemoteBugReport(
 	ctx context.Context,
 	nonce int64,
@@ -14229,7 +15609,10 @@ func (p *ActivityManagerProxy) RequestRemoteBugReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestRemoteBugReport, "request", _cleanupErr)
 		}
@@ -14255,7 +15638,10 @@ func (p *ActivityManagerProxy) RequestRemoteBugReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRequestRemoteBugReport, "reply", _cleanupErr)
 			}
@@ -14275,6 +15661,9 @@ func (p *ActivityManagerProxy) RequestRemoteBugReport(
 	return nil
 }
 
+// LaunchBugReportHandlerApp calls launchBugReportHandlerApp on the remote Binder endpoint.
+//
+// Example: call LaunchBugReportHandlerApp on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) LaunchBugReportHandlerApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -14294,7 +15683,10 @@ func (p *ActivityManagerProxy) LaunchBugReportHandlerApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLaunchBugReportHandlerApp, "request", _cleanupErr)
 		}
@@ -14317,7 +15709,10 @@ func (p *ActivityManagerProxy) LaunchBugReportHandlerApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerLaunchBugReportHandlerApp, "reply", _cleanupErr)
 			}
@@ -14342,6 +15737,9 @@ func (p *ActivityManagerProxy) LaunchBugReportHandlerApp(
 	return _result, nil
 }
 
+// GetBugreportWhitelistedPackages calls getBugreportWhitelistedPackages on the remote Binder endpoint.
+//
+// Example: call GetBugreportWhitelistedPackages on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetBugreportWhitelistedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -14361,7 +15759,10 @@ func (p *ActivityManagerProxy) GetBugreportWhitelistedPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBugreportWhitelistedPackages, "request", _cleanupErr)
 		}
@@ -14384,7 +15785,10 @@ func (p *ActivityManagerProxy) GetBugreportWhitelistedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBugreportWhitelistedPackages, "reply", _cleanupErr)
 			}
@@ -14422,6 +15826,9 @@ func (p *ActivityManagerProxy) GetBugreportWhitelistedPackages(
 	return _result, nil
 }
 
+// GetIntentForIntentSender calls getIntentForIntentSender on the remote Binder endpoint.
+//
+// Example: call GetIntentForIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetIntentForIntentSender(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -14441,7 +15848,10 @@ func (p *ActivityManagerProxy) GetIntentForIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentForIntentSender, "request", _cleanupErr)
 		}
@@ -14472,7 +15882,10 @@ func (p *ActivityManagerProxy) GetIntentForIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetIntentForIntentSender, "reply", _cleanupErr)
 			}
@@ -14510,6 +15923,9 @@ func (p *ActivityManagerProxy) GetIntentForIntentSender(
 	return _result, nil
 }
 
+// GetLaunchedFromPackage calls getLaunchedFromPackage on the remote Binder endpoint.
+//
+// Example: call GetLaunchedFromPackage on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetLaunchedFromPackage(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -14529,7 +15945,10 @@ func (p *ActivityManagerProxy) GetLaunchedFromPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLaunchedFromPackage, "request", _cleanupErr)
 		}
@@ -14560,7 +15979,10 @@ func (p *ActivityManagerProxy) GetLaunchedFromPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLaunchedFromPackage, "reply", _cleanupErr)
 			}
@@ -14593,6 +16015,9 @@ func (p *ActivityManagerProxy) GetLaunchedFromPackage(
 	return _result, nil
 }
 
+// KillUid calls killUid on the remote Binder endpoint.
+//
+// Example: call KillUid on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillUid(
 	ctx context.Context,
 	appId int32,
@@ -14615,7 +16040,10 @@ func (p *ActivityManagerProxy) KillUid(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillUid, "request", _cleanupErr)
 		}
@@ -14647,7 +16075,10 @@ func (p *ActivityManagerProxy) KillUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillUid, "reply", _cleanupErr)
 			}
@@ -14667,6 +16098,9 @@ func (p *ActivityManagerProxy) KillUid(
 	return nil
 }
 
+// SetUserIsMonkey calls setUserIsMonkey on the remote Binder endpoint.
+//
+// Example: call SetUserIsMonkey on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetUserIsMonkey(
 	ctx context.Context,
 	monkey bool,
@@ -14687,7 +16121,10 @@ func (p *ActivityManagerProxy) SetUserIsMonkey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetUserIsMonkey, "request", _cleanupErr)
 		}
@@ -14713,7 +16150,10 @@ func (p *ActivityManagerProxy) SetUserIsMonkey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetUserIsMonkey, "reply", _cleanupErr)
 			}
@@ -14733,6 +16173,9 @@ func (p *ActivityManagerProxy) SetUserIsMonkey(
 	return nil
 }
 
+// Hang calls hang on the remote Binder endpoint.
+//
+// Example: call Hang on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) Hang(
 	ctx context.Context,
 	who binder.IBinder,
@@ -14753,7 +16196,10 @@ func (p *ActivityManagerProxy) Hang(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHang, "request", _cleanupErr)
 		}
@@ -14787,7 +16233,10 @@ func (p *ActivityManagerProxy) Hang(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHang, "reply", _cleanupErr)
 			}
@@ -14815,6 +16264,9 @@ func (p *ActivityManagerProxy) Hang(
 	return nil
 }
 
+// GetAllRootTaskInfos calls getAllRootTaskInfos on the remote Binder endpoint.
+//
+// Example: call GetAllRootTaskInfos on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetAllRootTaskInfos(
 	ctx context.Context,
 ) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
@@ -14834,7 +16286,10 @@ func (p *ActivityManagerProxy) GetAllRootTaskInfos(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetAllRootTaskInfos, "request", _cleanupErr)
 		}
@@ -14857,7 +16312,10 @@ func (p *ActivityManagerProxy) GetAllRootTaskInfos(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetAllRootTaskInfos, "reply", _cleanupErr)
 			}
@@ -14900,6 +16358,9 @@ func (p *ActivityManagerProxy) GetAllRootTaskInfos(
 	return _result, nil
 }
 
+// MoveTaskToRootTask calls moveTaskToRootTask on the remote Binder endpoint.
+//
+// Example: call MoveTaskToRootTask on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) MoveTaskToRootTask(
 	ctx context.Context,
 	taskId int32,
@@ -14922,7 +16383,10 @@ func (p *ActivityManagerProxy) MoveTaskToRootTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveTaskToRootTask, "request", _cleanupErr)
 		}
@@ -14954,7 +16418,10 @@ func (p *ActivityManagerProxy) MoveTaskToRootTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMoveTaskToRootTask, "reply", _cleanupErr)
 			}
@@ -14974,6 +16441,9 @@ func (p *ActivityManagerProxy) MoveTaskToRootTask(
 	return nil
 }
 
+// SetFocusedRootTask calls setFocusedRootTask on the remote Binder endpoint.
+//
+// Example: call SetFocusedRootTask on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetFocusedRootTask(
 	ctx context.Context,
 	taskId int32,
@@ -14994,7 +16464,10 @@ func (p *ActivityManagerProxy) SetFocusedRootTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetFocusedRootTask, "request", _cleanupErr)
 		}
@@ -15020,7 +16493,10 @@ func (p *ActivityManagerProxy) SetFocusedRootTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetFocusedRootTask, "reply", _cleanupErr)
 			}
@@ -15040,6 +16516,9 @@ func (p *ActivityManagerProxy) SetFocusedRootTask(
 	return nil
 }
 
+// GetFocusedRootTaskInfo calls getFocusedRootTaskInfo on the remote Binder endpoint.
+//
+// Example: call GetFocusedRootTaskInfo on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetFocusedRootTaskInfo(
 	ctx context.Context,
 ) (_result ActivityTaskManagerRootTaskInfo, _err error) {
@@ -15059,7 +16538,10 @@ func (p *ActivityManagerProxy) GetFocusedRootTaskInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetFocusedRootTaskInfo, "request", _cleanupErr)
 		}
@@ -15082,7 +16564,10 @@ func (p *ActivityManagerProxy) GetFocusedRootTaskInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetFocusedRootTaskInfo, "reply", _cleanupErr)
 			}
@@ -15112,6 +16597,9 @@ func (p *ActivityManagerProxy) GetFocusedRootTaskInfo(
 	return _result, nil
 }
 
+// Restart calls restart on the remote Binder endpoint.
+//
+// Example: call Restart on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) Restart(
 	ctx context.Context,
 ) (_err error) {
@@ -15131,7 +16619,10 @@ func (p *ActivityManagerProxy) Restart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRestart, "request", _cleanupErr)
 		}
@@ -15154,7 +16645,10 @@ func (p *ActivityManagerProxy) Restart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRestart, "reply", _cleanupErr)
 			}
@@ -15174,6 +16668,9 @@ func (p *ActivityManagerProxy) Restart(
 	return nil
 }
 
+// PerformIdleMaintenance calls performIdleMaintenance on the remote Binder endpoint.
+//
+// Example: call PerformIdleMaintenance on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) PerformIdleMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -15193,7 +16690,10 @@ func (p *ActivityManagerProxy) PerformIdleMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPerformIdleMaintenance, "request", _cleanupErr)
 		}
@@ -15216,7 +16716,10 @@ func (p *ActivityManagerProxy) PerformIdleMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerPerformIdleMaintenance, "reply", _cleanupErr)
 			}
@@ -15236,6 +16739,9 @@ func (p *ActivityManagerProxy) PerformIdleMaintenance(
 	return nil
 }
 
+// AppNotRespondingViaProvider calls appNotRespondingViaProvider on the remote Binder endpoint.
+//
+// Example: call AppNotRespondingViaProvider on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AppNotRespondingViaProvider(
 	ctx context.Context,
 	connection binder.IBinder,
@@ -15255,7 +16761,10 @@ func (p *ActivityManagerProxy) AppNotRespondingViaProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAppNotRespondingViaProvider, "request", _cleanupErr)
 		}
@@ -15286,7 +16795,10 @@ func (p *ActivityManagerProxy) AppNotRespondingViaProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAppNotRespondingViaProvider, "reply", _cleanupErr)
 			}
@@ -15314,6 +16826,9 @@ func (p *ActivityManagerProxy) AppNotRespondingViaProvider(
 	return nil
 }
 
+// GetTaskBounds calls getTaskBounds on the remote Binder endpoint.
+//
+// Example: call GetTaskBounds on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetTaskBounds(
 	ctx context.Context,
 	taskId int32,
@@ -15334,7 +16849,10 @@ func (p *ActivityManagerProxy) GetTaskBounds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTaskBounds, "request", _cleanupErr)
 		}
@@ -15360,7 +16878,10 @@ func (p *ActivityManagerProxy) GetTaskBounds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTaskBounds, "reply", _cleanupErr)
 			}
@@ -15390,6 +16911,9 @@ func (p *ActivityManagerProxy) GetTaskBounds(
 	return _result, nil
 }
 
+// SetProcessMemoryTrimLevel calls setProcessMemoryTrimLevel on the remote Binder endpoint.
+//
+// Example: call SetProcessMemoryTrimLevel on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetProcessMemoryTrimLevel(
 	ctx context.Context,
 	process string,
@@ -15412,7 +16936,10 @@ func (p *ActivityManagerProxy) SetProcessMemoryTrimLevel(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessMemoryTrimLevel, "request", _cleanupErr)
 		}
@@ -15444,7 +16971,10 @@ func (p *ActivityManagerProxy) SetProcessMemoryTrimLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessMemoryTrimLevel, "reply", _cleanupErr)
 			}
@@ -15469,6 +16999,9 @@ func (p *ActivityManagerProxy) SetProcessMemoryTrimLevel(
 	return _result, nil
 }
 
+// GetTagForIntentSender calls getTagForIntentSender on the remote Binder endpoint.
+//
+// Example: call GetTagForIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetTagForIntentSender(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -15489,7 +17022,10 @@ func (p *ActivityManagerProxy) GetTagForIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTagForIntentSender, "request", _cleanupErr)
 		}
@@ -15523,7 +17059,10 @@ func (p *ActivityManagerProxy) GetTagForIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetTagForIntentSender, "reply", _cleanupErr)
 			}
@@ -15556,6 +17095,9 @@ func (p *ActivityManagerProxy) GetTagForIntentSender(
 	return _result, nil
 }
 
+// StartUserInBackground calls startUserInBackground on the remote Binder endpoint.
+//
+// Example: call StartUserInBackground on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartUserInBackground(
 	ctx context.Context,
 	userid int32,
@@ -15576,7 +17118,10 @@ func (p *ActivityManagerProxy) StartUserInBackground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackground, "request", _cleanupErr)
 		}
@@ -15602,7 +17147,10 @@ func (p *ActivityManagerProxy) StartUserInBackground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackground, "reply", _cleanupErr)
 			}
@@ -15627,6 +17175,9 @@ func (p *ActivityManagerProxy) StartUserInBackground(
 	return _result, nil
 }
 
+// IsInLockTaskMode calls isInLockTaskMode on the remote Binder endpoint.
+//
+// Example: call IsInLockTaskMode on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsInLockTaskMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -15646,7 +17197,10 @@ func (p *ActivityManagerProxy) IsInLockTaskMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsInLockTaskMode, "request", _cleanupErr)
 		}
@@ -15669,7 +17223,10 @@ func (p *ActivityManagerProxy) IsInLockTaskMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsInLockTaskMode, "reply", _cleanupErr)
 			}
@@ -15694,6 +17251,9 @@ func (p *ActivityManagerProxy) IsInLockTaskMode(
 	return _result, nil
 }
 
+// StartActivityFromRecents calls startActivityFromRecents on the remote Binder endpoint.
+//
+// Example: call StartActivityFromRecents on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartActivityFromRecents(
 	ctx context.Context,
 	taskId int32,
@@ -15714,7 +17274,10 @@ func (p *ActivityManagerProxy) StartActivityFromRecents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityFromRecents, "request", _cleanupErr)
 		}
@@ -15750,7 +17313,10 @@ func (p *ActivityManagerProxy) StartActivityFromRecents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartActivityFromRecents, "reply", _cleanupErr)
 			}
@@ -15783,6 +17349,9 @@ func (p *ActivityManagerProxy) StartActivityFromRecents(
 	return _result, nil
 }
 
+// StartSystemLockTaskMode calls startSystemLockTaskMode on the remote Binder endpoint.
+//
+// Example: call StartSystemLockTaskMode on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartSystemLockTaskMode(
 	ctx context.Context,
 	taskId int32,
@@ -15803,7 +17372,10 @@ func (p *ActivityManagerProxy) StartSystemLockTaskMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartSystemLockTaskMode, "request", _cleanupErr)
 		}
@@ -15829,7 +17401,10 @@ func (p *ActivityManagerProxy) StartSystemLockTaskMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartSystemLockTaskMode, "reply", _cleanupErr)
 			}
@@ -15849,6 +17424,9 @@ func (p *ActivityManagerProxy) StartSystemLockTaskMode(
 	return nil
 }
 
+// IsTopOfTask calls isTopOfTask on the remote Binder endpoint.
+//
+// Example: call IsTopOfTask on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsTopOfTask(
 	ctx context.Context,
 	token binder.IBinder,
@@ -15868,7 +17446,10 @@ func (p *ActivityManagerProxy) IsTopOfTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsTopOfTask, "request", _cleanupErr)
 		}
@@ -15899,7 +17480,10 @@ func (p *ActivityManagerProxy) IsTopOfTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsTopOfTask, "reply", _cleanupErr)
 			}
@@ -15932,6 +17516,9 @@ func (p *ActivityManagerProxy) IsTopOfTask(
 	return _result, nil
 }
 
+// BootAnimationComplete calls bootAnimationComplete on the remote Binder endpoint.
+//
+// Example: call BootAnimationComplete on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BootAnimationComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -15951,7 +17538,10 @@ func (p *ActivityManagerProxy) BootAnimationComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBootAnimationComplete, "request", _cleanupErr)
 		}
@@ -15974,7 +17564,10 @@ func (p *ActivityManagerProxy) BootAnimationComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBootAnimationComplete, "reply", _cleanupErr)
 			}
@@ -15994,6 +17587,9 @@ func (p *ActivityManagerProxy) BootAnimationComplete(
 	return nil
 }
 
+// SetThemeOverlayReady calls setThemeOverlayReady on the remote Binder endpoint.
+//
+// Example: call SetThemeOverlayReady on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetThemeOverlayReady(
 	ctx context.Context,
 ) (_err error) {
@@ -16014,7 +17610,10 @@ func (p *ActivityManagerProxy) SetThemeOverlayReady(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetThemeOverlayReady, "request", _cleanupErr)
 		}
@@ -16040,7 +17639,10 @@ func (p *ActivityManagerProxy) SetThemeOverlayReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetThemeOverlayReady, "reply", _cleanupErr)
 			}
@@ -16060,6 +17662,9 @@ func (p *ActivityManagerProxy) SetThemeOverlayReady(
 	return nil
 }
 
+// RegisterTaskStackListener calls registerTaskStackListener on the remote Binder endpoint.
+//
+// Example: call RegisterTaskStackListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
@@ -16079,7 +17684,10 @@ func (p *ActivityManagerProxy) RegisterTaskStackListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterTaskStackListener, "request", _cleanupErr)
 		}
@@ -16110,7 +17718,10 @@ func (p *ActivityManagerProxy) RegisterTaskStackListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterTaskStackListener, "reply", _cleanupErr)
 			}
@@ -16138,6 +17749,9 @@ func (p *ActivityManagerProxy) RegisterTaskStackListener(
 	return nil
 }
 
+// UnregisterTaskStackListener calls unregisterTaskStackListener on the remote Binder endpoint.
+//
+// Example: call UnregisterTaskStackListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
@@ -16157,7 +17771,10 @@ func (p *ActivityManagerProxy) UnregisterTaskStackListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterTaskStackListener, "request", _cleanupErr)
 		}
@@ -16188,7 +17805,10 @@ func (p *ActivityManagerProxy) UnregisterTaskStackListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterTaskStackListener, "reply", _cleanupErr)
 			}
@@ -16216,6 +17836,9 @@ func (p *ActivityManagerProxy) UnregisterTaskStackListener(
 	return nil
 }
 
+// NotifyCleartextNetwork calls notifyCleartextNetwork on the remote Binder endpoint.
+//
+// Example: call NotifyCleartextNetwork on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) NotifyCleartextNetwork(
 	ctx context.Context,
 	uid int32,
@@ -16237,7 +17860,10 @@ func (p *ActivityManagerProxy) NotifyCleartextNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNotifyCleartextNetwork, "request", _cleanupErr)
 		}
@@ -16266,7 +17892,10 @@ func (p *ActivityManagerProxy) NotifyCleartextNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNotifyCleartextNetwork, "reply", _cleanupErr)
 			}
@@ -16286,6 +17915,9 @@ func (p *ActivityManagerProxy) NotifyCleartextNetwork(
 	return nil
 }
 
+// SetTaskResizeable calls setTaskResizeable on the remote Binder endpoint.
+//
+// Example: call SetTaskResizeable on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetTaskResizeable(
 	ctx context.Context,
 	taskId int32,
@@ -16307,7 +17939,10 @@ func (p *ActivityManagerProxy) SetTaskResizeable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetTaskResizeable, "request", _cleanupErr)
 		}
@@ -16336,7 +17971,10 @@ func (p *ActivityManagerProxy) SetTaskResizeable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetTaskResizeable, "reply", _cleanupErr)
 			}
@@ -16356,6 +17994,9 @@ func (p *ActivityManagerProxy) SetTaskResizeable(
 	return nil
 }
 
+// ResizeTask calls resizeTask on the remote Binder endpoint.
+//
+// Example: call ResizeTask on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ResizeTask(
 	ctx context.Context,
 	taskId int32,
@@ -16378,7 +18019,10 @@ func (p *ActivityManagerProxy) ResizeTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResizeTask, "request", _cleanupErr)
 		}
@@ -16416,7 +18060,10 @@ func (p *ActivityManagerProxy) ResizeTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResizeTask, "reply", _cleanupErr)
 			}
@@ -16436,6 +18083,9 @@ func (p *ActivityManagerProxy) ResizeTask(
 	return nil
 }
 
+// GetLockTaskModeState calls getLockTaskModeState on the remote Binder endpoint.
+//
+// Example: call GetLockTaskModeState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetLockTaskModeState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -16455,7 +18105,10 @@ func (p *ActivityManagerProxy) GetLockTaskModeState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLockTaskModeState, "request", _cleanupErr)
 		}
@@ -16478,7 +18131,10 @@ func (p *ActivityManagerProxy) GetLockTaskModeState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLockTaskModeState, "reply", _cleanupErr)
 			}
@@ -16503,6 +18159,9 @@ func (p *ActivityManagerProxy) GetLockTaskModeState(
 	return _result, nil
 }
 
+// SetDumpHeapDebugLimit calls setDumpHeapDebugLimit on the remote Binder endpoint.
+//
+// Example: call SetDumpHeapDebugLimit on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetDumpHeapDebugLimit(
 	ctx context.Context,
 	processName string,
@@ -16526,7 +18185,10 @@ func (p *ActivityManagerProxy) SetDumpHeapDebugLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDumpHeapDebugLimit, "request", _cleanupErr)
 		}
@@ -16561,7 +18223,10 @@ func (p *ActivityManagerProxy) SetDumpHeapDebugLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDumpHeapDebugLimit, "reply", _cleanupErr)
 			}
@@ -16581,6 +18246,9 @@ func (p *ActivityManagerProxy) SetDumpHeapDebugLimit(
 	return nil
 }
 
+// DumpHeapFinished calls dumpHeapFinished on the remote Binder endpoint.
+//
+// Example: call DumpHeapFinished on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) DumpHeapFinished(
 	ctx context.Context,
 	path string,
@@ -16601,7 +18269,10 @@ func (p *ActivityManagerProxy) DumpHeapFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerDumpHeapFinished, "request", _cleanupErr)
 		}
@@ -16627,7 +18298,10 @@ func (p *ActivityManagerProxy) DumpHeapFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerDumpHeapFinished, "reply", _cleanupErr)
 			}
@@ -16647,6 +18321,9 @@ func (p *ActivityManagerProxy) DumpHeapFinished(
 	return nil
 }
 
+// UpdateLockTaskPackages calls updateLockTaskPackages on the remote Binder endpoint.
+//
+// Example: call UpdateLockTaskPackages on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UpdateLockTaskPackages(
 	ctx context.Context,
 	packages []string,
@@ -16668,7 +18345,10 @@ func (p *ActivityManagerProxy) UpdateLockTaskPackages(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateLockTaskPackages, "request", _cleanupErr)
 		}
@@ -16711,7 +18391,10 @@ func (p *ActivityManagerProxy) UpdateLockTaskPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUpdateLockTaskPackages, "reply", _cleanupErr)
 			}
@@ -16731,6 +18414,9 @@ func (p *ActivityManagerProxy) UpdateLockTaskPackages(
 	return nil
 }
 
+// NoteAlarmStart calls noteAlarmStart on the remote Binder endpoint.
+//
+// Example: call NoteAlarmStart on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) NoteAlarmStart(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -16753,7 +18439,10 @@ func (p *ActivityManagerProxy) NoteAlarmStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteAlarmStart, "request", _cleanupErr)
 		}
@@ -16799,7 +18488,10 @@ func (p *ActivityManagerProxy) NoteAlarmStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteAlarmStart, "reply", _cleanupErr)
 			}
@@ -16827,6 +18519,9 @@ func (p *ActivityManagerProxy) NoteAlarmStart(
 	return nil
 }
 
+// NoteAlarmFinish calls noteAlarmFinish on the remote Binder endpoint.
+//
+// Example: call NoteAlarmFinish on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) NoteAlarmFinish(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -16849,7 +18544,10 @@ func (p *ActivityManagerProxy) NoteAlarmFinish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteAlarmFinish, "request", _cleanupErr)
 		}
@@ -16895,7 +18593,10 @@ func (p *ActivityManagerProxy) NoteAlarmFinish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNoteAlarmFinish, "reply", _cleanupErr)
 			}
@@ -16923,6 +18624,9 @@ func (p *ActivityManagerProxy) NoteAlarmFinish(
 	return nil
 }
 
+// GetPackageProcessState calls getPackageProcessState on the remote Binder endpoint.
+//
+// Example: call GetPackageProcessState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetPackageProcessState(
 	ctx context.Context,
 	packageName string,
@@ -16944,7 +18648,10 @@ func (p *ActivityManagerProxy) GetPackageProcessState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetPackageProcessState, "request", _cleanupErr)
 		}
@@ -16973,7 +18680,10 @@ func (p *ActivityManagerProxy) GetPackageProcessState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetPackageProcessState, "reply", _cleanupErr)
 			}
@@ -16998,6 +18708,9 @@ func (p *ActivityManagerProxy) GetPackageProcessState(
 	return _result, nil
 }
 
+// StartBinderTracking calls startBinderTracking on the remote Binder endpoint.
+//
+// Example: call StartBinderTracking on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartBinderTracking(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -17017,7 +18730,10 @@ func (p *ActivityManagerProxy) StartBinderTracking(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartBinderTracking, "request", _cleanupErr)
 		}
@@ -17040,7 +18756,10 @@ func (p *ActivityManagerProxy) StartBinderTracking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartBinderTracking, "reply", _cleanupErr)
 			}
@@ -17065,6 +18784,9 @@ func (p *ActivityManagerProxy) StartBinderTracking(
 	return _result, nil
 }
 
+// StopBinderTrackingAndDump calls stopBinderTrackingAndDump on the remote Binder endpoint.
+//
+// Example: call StopBinderTrackingAndDump on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopBinderTrackingAndDump(
 	ctx context.Context,
 	fd int32,
@@ -17085,7 +18807,10 @@ func (p *ActivityManagerProxy) StopBinderTrackingAndDump(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopBinderTrackingAndDump, "request", _cleanupErr)
 		}
@@ -17111,7 +18836,10 @@ func (p *ActivityManagerProxy) StopBinderTrackingAndDump(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopBinderTrackingAndDump, "reply", _cleanupErr)
 			}
@@ -17136,6 +18864,9 @@ func (p *ActivityManagerProxy) StopBinderTrackingAndDump(
 	return _result, nil
 }
 
+// SuppressResizeConfigChanges calls suppressResizeConfigChanges on the remote Binder endpoint.
+//
+// Example: call SuppressResizeConfigChanges on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SuppressResizeConfigChanges(
 	ctx context.Context,
 	suppress bool,
@@ -17156,7 +18887,10 @@ func (p *ActivityManagerProxy) SuppressResizeConfigChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSuppressResizeConfigChanges, "request", _cleanupErr)
 		}
@@ -17182,7 +18916,10 @@ func (p *ActivityManagerProxy) SuppressResizeConfigChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSuppressResizeConfigChanges, "reply", _cleanupErr)
 			}
@@ -17202,6 +18939,9 @@ func (p *ActivityManagerProxy) SuppressResizeConfigChanges(
 	return nil
 }
 
+// UnlockUser calls unlockUser on the remote Binder endpoint.
+//
+// Example: call UnlockUser on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnlockUser(
 	ctx context.Context,
 	userid int32,
@@ -17224,7 +18964,10 @@ func (p *ActivityManagerProxy) UnlockUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnlockUser, "request", _cleanupErr)
 		}
@@ -17264,7 +19007,10 @@ func (p *ActivityManagerProxy) UnlockUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnlockUser, "reply", _cleanupErr)
 			}
@@ -17297,6 +19043,9 @@ func (p *ActivityManagerProxy) UnlockUser(
 	return _result, nil
 }
 
+// UnlockUser2 calls unlockUser2 on the remote Binder endpoint.
+//
+// Example: call UnlockUser2 on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnlockUser2(
 	ctx context.Context,
 	listener os.IProgressListener,
@@ -17317,7 +19066,10 @@ func (p *ActivityManagerProxy) UnlockUser2(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnlockUser2, "request", _cleanupErr)
 		}
@@ -17351,7 +19103,10 @@ func (p *ActivityManagerProxy) UnlockUser2(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnlockUser2, "reply", _cleanupErr)
 			}
@@ -17384,6 +19139,9 @@ func (p *ActivityManagerProxy) UnlockUser2(
 	return _result, nil
 }
 
+// KillPackageDependents calls killPackageDependents on the remote Binder endpoint.
+//
+// Example: call KillPackageDependents on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillPackageDependents(
 	ctx context.Context,
 	packageName string,
@@ -17405,7 +19163,10 @@ func (p *ActivityManagerProxy) KillPackageDependents(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillPackageDependents, "request", _cleanupErr)
 		}
@@ -17434,7 +19195,10 @@ func (p *ActivityManagerProxy) KillPackageDependents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillPackageDependents, "reply", _cleanupErr)
 			}
@@ -17454,6 +19218,9 @@ func (p *ActivityManagerProxy) KillPackageDependents(
 	return nil
 }
 
+// MakePackageIdle calls makePackageIdle on the remote Binder endpoint.
+//
+// Example: call MakePackageIdle on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) MakePackageIdle(
 	ctx context.Context,
 	packageName string,
@@ -17475,7 +19242,10 @@ func (p *ActivityManagerProxy) MakePackageIdle(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMakePackageIdle, "request", _cleanupErr)
 		}
@@ -17504,7 +19274,10 @@ func (p *ActivityManagerProxy) MakePackageIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerMakePackageIdle, "reply", _cleanupErr)
 			}
@@ -17524,6 +19297,9 @@ func (p *ActivityManagerProxy) MakePackageIdle(
 	return nil
 }
 
+// SetDeterministicUidIdle calls setDeterministicUidIdle on the remote Binder endpoint.
+//
+// Example: call SetDeterministicUidIdle on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetDeterministicUidIdle(
 	ctx context.Context,
 	deterministic bool,
@@ -17544,7 +19320,10 @@ func (p *ActivityManagerProxy) SetDeterministicUidIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDeterministicUidIdle, "request", _cleanupErr)
 		}
@@ -17570,7 +19349,10 @@ func (p *ActivityManagerProxy) SetDeterministicUidIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetDeterministicUidIdle, "reply", _cleanupErr)
 			}
@@ -17590,6 +19372,9 @@ func (p *ActivityManagerProxy) SetDeterministicUidIdle(
 	return nil
 }
 
+// GetMemoryTrimLevel calls getMemoryTrimLevel on the remote Binder endpoint.
+//
+// Example: call GetMemoryTrimLevel on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetMemoryTrimLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -17609,7 +19394,10 @@ func (p *ActivityManagerProxy) GetMemoryTrimLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryTrimLevel, "request", _cleanupErr)
 		}
@@ -17632,7 +19420,10 @@ func (p *ActivityManagerProxy) GetMemoryTrimLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryTrimLevel, "reply", _cleanupErr)
 			}
@@ -17657,6 +19448,9 @@ func (p *ActivityManagerProxy) GetMemoryTrimLevel(
 	return _result, nil
 }
 
+// IsVrModePackageEnabled calls isVrModePackageEnabled on the remote Binder endpoint.
+//
+// Example: call IsVrModePackageEnabled on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsVrModePackageEnabled(
 	ctx context.Context,
 	packageName content.ComponentName,
@@ -17677,7 +19471,10 @@ func (p *ActivityManagerProxy) IsVrModePackageEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsVrModePackageEnabled, "request", _cleanupErr)
 		}
@@ -17709,7 +19506,10 @@ func (p *ActivityManagerProxy) IsVrModePackageEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsVrModePackageEnabled, "reply", _cleanupErr)
 			}
@@ -17734,6 +19534,9 @@ func (p *ActivityManagerProxy) IsVrModePackageEnabled(
 	return _result, nil
 }
 
+// NotifyLockedProfile calls notifyLockedProfile on the remote Binder endpoint.
+//
+// Example: call NotifyLockedProfile on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) NotifyLockedProfile(
 	ctx context.Context,
 ) (_err error) {
@@ -17754,7 +19557,10 @@ func (p *ActivityManagerProxy) NotifyLockedProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNotifyLockedProfile, "request", _cleanupErr)
 		}
@@ -17780,7 +19586,10 @@ func (p *ActivityManagerProxy) NotifyLockedProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerNotifyLockedProfile, "reply", _cleanupErr)
 			}
@@ -17800,6 +19609,9 @@ func (p *ActivityManagerProxy) NotifyLockedProfile(
 	return nil
 }
 
+// StartConfirmDeviceCredentialIntent calls startConfirmDeviceCredentialIntent on the remote Binder endpoint.
+//
+// Example: call StartConfirmDeviceCredentialIntent on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartConfirmDeviceCredentialIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -17820,7 +19632,10 @@ func (p *ActivityManagerProxy) StartConfirmDeviceCredentialIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartConfirmDeviceCredentialIntent, "request", _cleanupErr)
 		}
@@ -17862,7 +19677,10 @@ func (p *ActivityManagerProxy) StartConfirmDeviceCredentialIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartConfirmDeviceCredentialIntent, "reply", _cleanupErr)
 			}
@@ -17890,6 +19708,9 @@ func (p *ActivityManagerProxy) StartConfirmDeviceCredentialIntent(
 	return nil
 }
 
+// SendIdleJobTrigger calls sendIdleJobTrigger on the remote Binder endpoint.
+//
+// Example: call SendIdleJobTrigger on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SendIdleJobTrigger(
 	ctx context.Context,
 ) (_err error) {
@@ -17909,7 +19730,10 @@ func (p *ActivityManagerProxy) SendIdleJobTrigger(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSendIdleJobTrigger, "request", _cleanupErr)
 		}
@@ -17932,7 +19756,10 @@ func (p *ActivityManagerProxy) SendIdleJobTrigger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSendIdleJobTrigger, "reply", _cleanupErr)
 			}
@@ -17952,6 +19779,9 @@ func (p *ActivityManagerProxy) SendIdleJobTrigger(
 	return nil
 }
 
+// SendIntentSender calls sendIntentSender on the remote Binder endpoint.
+//
+// Example: call SendIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SendIntentSender(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -17979,7 +19809,10 @@ func (p *ActivityManagerProxy) SendIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSendIntentSender, "request", _cleanupErr)
 		}
@@ -18058,7 +19891,10 @@ func (p *ActivityManagerProxy) SendIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSendIntentSender, "reply", _cleanupErr)
 			}
@@ -18091,6 +19927,9 @@ func (p *ActivityManagerProxy) SendIntentSender(
 	return _result, nil
 }
 
+// IsBackgroundRestricted calls isBackgroundRestricted on the remote Binder endpoint.
+//
+// Example: call IsBackgroundRestricted on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsBackgroundRestricted(
 	ctx context.Context,
 	packageName string,
@@ -18111,7 +19950,10 @@ func (p *ActivityManagerProxy) IsBackgroundRestricted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsBackgroundRestricted, "request", _cleanupErr)
 		}
@@ -18137,7 +19979,10 @@ func (p *ActivityManagerProxy) IsBackgroundRestricted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsBackgroundRestricted, "reply", _cleanupErr)
 			}
@@ -18162,6 +20007,9 @@ func (p *ActivityManagerProxy) IsBackgroundRestricted(
 	return _result, nil
 }
 
+// SetRenderThread calls setRenderThread on the remote Binder endpoint.
+//
+// Example: call SetRenderThread on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetRenderThread(
 	ctx context.Context,
 	tid int32,
@@ -18182,7 +20030,10 @@ func (p *ActivityManagerProxy) SetRenderThread(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetRenderThread, "request", _cleanupErr)
 		}
@@ -18208,7 +20059,10 @@ func (p *ActivityManagerProxy) SetRenderThread(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetRenderThread, "reply", _cleanupErr)
 			}
@@ -18228,6 +20082,9 @@ func (p *ActivityManagerProxy) SetRenderThread(
 	return nil
 }
 
+// SetHasTopUi calls setHasTopUi on the remote Binder endpoint.
+//
+// Example: call SetHasTopUi on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetHasTopUi(
 	ctx context.Context,
 	hasTopUi bool,
@@ -18248,7 +20105,10 @@ func (p *ActivityManagerProxy) SetHasTopUi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetHasTopUi, "request", _cleanupErr)
 		}
@@ -18274,7 +20134,10 @@ func (p *ActivityManagerProxy) SetHasTopUi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetHasTopUi, "reply", _cleanupErr)
 			}
@@ -18294,6 +20157,9 @@ func (p *ActivityManagerProxy) SetHasTopUi(
 	return nil
 }
 
+// CancelTaskWindowTransition calls cancelTaskWindowTransition on the remote Binder endpoint.
+//
+// Example: call CancelTaskWindowTransition on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CancelTaskWindowTransition(
 	ctx context.Context,
 	taskId int32,
@@ -18314,7 +20180,10 @@ func (p *ActivityManagerProxy) CancelTaskWindowTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCancelTaskWindowTransition, "request", _cleanupErr)
 		}
@@ -18340,7 +20209,10 @@ func (p *ActivityManagerProxy) CancelTaskWindowTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCancelTaskWindowTransition, "reply", _cleanupErr)
 			}
@@ -18360,6 +20232,9 @@ func (p *ActivityManagerProxy) CancelTaskWindowTransition(
 	return nil
 }
 
+// ScheduleApplicationInfoChanged calls scheduleApplicationInfoChanged on the remote Binder endpoint.
+//
+// Example: call ScheduleApplicationInfoChanged on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ScheduleApplicationInfoChanged(
 	ctx context.Context,
 	packageNames []string,
@@ -18381,7 +20256,10 @@ func (p *ActivityManagerProxy) ScheduleApplicationInfoChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerScheduleApplicationInfoChanged, "request", _cleanupErr)
 		}
@@ -18424,7 +20302,10 @@ func (p *ActivityManagerProxy) ScheduleApplicationInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerScheduleApplicationInfoChanged, "reply", _cleanupErr)
 			}
@@ -18444,6 +20325,9 @@ func (p *ActivityManagerProxy) ScheduleApplicationInfoChanged(
 	return nil
 }
 
+// SetPersistentVrThread calls setPersistentVrThread on the remote Binder endpoint.
+//
+// Example: call SetPersistentVrThread on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetPersistentVrThread(
 	ctx context.Context,
 	tid int32,
@@ -18464,7 +20348,10 @@ func (p *ActivityManagerProxy) SetPersistentVrThread(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetPersistentVrThread, "request", _cleanupErr)
 		}
@@ -18490,7 +20377,10 @@ func (p *ActivityManagerProxy) SetPersistentVrThread(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetPersistentVrThread, "reply", _cleanupErr)
 			}
@@ -18510,6 +20400,9 @@ func (p *ActivityManagerProxy) SetPersistentVrThread(
 	return nil
 }
 
+// WaitForNetworkStateUpdate calls waitForNetworkStateUpdate on the remote Binder endpoint.
+//
+// Example: call WaitForNetworkStateUpdate on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) WaitForNetworkStateUpdate(
 	ctx context.Context,
 	procStateSeq int64,
@@ -18530,7 +20423,10 @@ func (p *ActivityManagerProxy) WaitForNetworkStateUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForNetworkStateUpdate, "request", _cleanupErr)
 		}
@@ -18556,7 +20452,10 @@ func (p *ActivityManagerProxy) WaitForNetworkStateUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForNetworkStateUpdate, "reply", _cleanupErr)
 			}
@@ -18576,6 +20475,9 @@ func (p *ActivityManagerProxy) WaitForNetworkStateUpdate(
 	return nil
 }
 
+// BackgroundAllowlistUid calls backgroundAllowlistUid on the remote Binder endpoint.
+//
+// Example: call BackgroundAllowlistUid on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) BackgroundAllowlistUid(
 	ctx context.Context,
 	uid int32,
@@ -18596,7 +20498,10 @@ func (p *ActivityManagerProxy) BackgroundAllowlistUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBackgroundAllowlistUid, "request", _cleanupErr)
 		}
@@ -18622,7 +20527,10 @@ func (p *ActivityManagerProxy) BackgroundAllowlistUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerBackgroundAllowlistUid, "reply", _cleanupErr)
 			}
@@ -18642,6 +20550,9 @@ func (p *ActivityManagerProxy) BackgroundAllowlistUid(
 	return nil
 }
 
+// StartUserInBackgroundWithListener calls startUserInBackgroundWithListener on the remote Binder endpoint.
+//
+// Example: call StartUserInBackgroundWithListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartUserInBackgroundWithListener(
 	ctx context.Context,
 	userid int32,
@@ -18662,7 +20573,10 @@ func (p *ActivityManagerProxy) StartUserInBackgroundWithListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackgroundWithListener, "request", _cleanupErr)
 		}
@@ -18696,7 +20610,10 @@ func (p *ActivityManagerProxy) StartUserInBackgroundWithListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackgroundWithListener, "reply", _cleanupErr)
 			}
@@ -18729,6 +20646,9 @@ func (p *ActivityManagerProxy) StartUserInBackgroundWithListener(
 	return _result, nil
 }
 
+// StartDelegateShellPermissionIdentity calls startDelegateShellPermissionIdentity on the remote Binder endpoint.
+//
+// Example: call StartDelegateShellPermissionIdentity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartDelegateShellPermissionIdentity(
 	ctx context.Context,
 	uid int32,
@@ -18750,7 +20670,10 @@ func (p *ActivityManagerProxy) StartDelegateShellPermissionIdentity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartDelegateShellPermissionIdentity, "request", _cleanupErr)
 		}
@@ -18793,7 +20716,10 @@ func (p *ActivityManagerProxy) StartDelegateShellPermissionIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartDelegateShellPermissionIdentity, "reply", _cleanupErr)
 			}
@@ -18813,6 +20739,9 @@ func (p *ActivityManagerProxy) StartDelegateShellPermissionIdentity(
 	return nil
 }
 
+// StopDelegateShellPermissionIdentity calls stopDelegateShellPermissionIdentity on the remote Binder endpoint.
+//
+// Example: call StopDelegateShellPermissionIdentity on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopDelegateShellPermissionIdentity(
 	ctx context.Context,
 ) (_err error) {
@@ -18832,7 +20761,10 @@ func (p *ActivityManagerProxy) StopDelegateShellPermissionIdentity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopDelegateShellPermissionIdentity, "request", _cleanupErr)
 		}
@@ -18855,7 +20787,10 @@ func (p *ActivityManagerProxy) StopDelegateShellPermissionIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopDelegateShellPermissionIdentity, "reply", _cleanupErr)
 			}
@@ -18875,6 +20810,9 @@ func (p *ActivityManagerProxy) StopDelegateShellPermissionIdentity(
 	return nil
 }
 
+// GetDelegatedShellPermissions calls getDelegatedShellPermissions on the remote Binder endpoint.
+//
+// Example: call GetDelegatedShellPermissions on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetDelegatedShellPermissions(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -18894,7 +20832,10 @@ func (p *ActivityManagerProxy) GetDelegatedShellPermissions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetDelegatedShellPermissions, "request", _cleanupErr)
 		}
@@ -18917,7 +20858,10 @@ func (p *ActivityManagerProxy) GetDelegatedShellPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetDelegatedShellPermissions, "reply", _cleanupErr)
 			}
@@ -18955,6 +20899,9 @@ func (p *ActivityManagerProxy) GetDelegatedShellPermissions(
 	return _result, nil
 }
 
+// GetLifeMonitor calls getLifeMonitor on the remote Binder endpoint.
+//
+// Example: call GetLifeMonitor on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetLifeMonitor(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -18974,7 +20921,10 @@ func (p *ActivityManagerProxy) GetLifeMonitor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLifeMonitor, "request", _cleanupErr)
 		}
@@ -18997,7 +20947,10 @@ func (p *ActivityManagerProxy) GetLifeMonitor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetLifeMonitor, "reply", _cleanupErr)
 			}
@@ -19022,6 +20975,9 @@ func (p *ActivityManagerProxy) GetLifeMonitor(
 	return _result, nil
 }
 
+// StartUserInForegroundWithListener calls startUserInForegroundWithListener on the remote Binder endpoint.
+//
+// Example: call StartUserInForegroundWithListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartUserInForegroundWithListener(
 	ctx context.Context,
 	userid int32,
@@ -19042,7 +20998,10 @@ func (p *ActivityManagerProxy) StartUserInForegroundWithListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInForegroundWithListener, "request", _cleanupErr)
 		}
@@ -19076,7 +21035,10 @@ func (p *ActivityManagerProxy) StartUserInForegroundWithListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInForegroundWithListener, "reply", _cleanupErr)
 			}
@@ -19109,6 +21071,9 @@ func (p *ActivityManagerProxy) StartUserInForegroundWithListener(
 	return _result, nil
 }
 
+// AppNotResponding calls appNotResponding on the remote Binder endpoint.
+//
+// Example: call AppNotResponding on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AppNotResponding(
 	ctx context.Context,
 	reason string,
@@ -19129,7 +21094,10 @@ func (p *ActivityManagerProxy) AppNotResponding(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAppNotResponding, "request", _cleanupErr)
 		}
@@ -19155,7 +21123,10 @@ func (p *ActivityManagerProxy) AppNotResponding(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAppNotResponding, "reply", _cleanupErr)
 			}
@@ -19175,6 +21146,9 @@ func (p *ActivityManagerProxy) AppNotResponding(
 	return nil
 }
 
+// GetHistoricalProcessStartReasons calls getHistoricalProcessStartReasons on the remote Binder endpoint.
+//
+// Example: call GetHistoricalProcessStartReasons on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetHistoricalProcessStartReasons(
 	ctx context.Context,
 	packageName string,
@@ -19197,7 +21171,10 @@ func (p *ActivityManagerProxy) GetHistoricalProcessStartReasons(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetHistoricalProcessStartReasons, "request", _cleanupErr)
 		}
@@ -19229,7 +21206,10 @@ func (p *ActivityManagerProxy) GetHistoricalProcessStartReasons(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetHistoricalProcessStartReasons, "reply", _cleanupErr)
 			}
@@ -19259,6 +21239,9 @@ func (p *ActivityManagerProxy) GetHistoricalProcessStartReasons(
 	return _result, nil
 }
 
+// AddApplicationStartInfoCompleteListener calls addApplicationStartInfoCompleteListener on the remote Binder endpoint.
+//
+// Example: call AddApplicationStartInfoCompleteListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AddApplicationStartInfoCompleteListener(
 	ctx context.Context,
 	listener IApplicationStartInfoCompleteListener,
@@ -19279,7 +21262,10 @@ func (p *ActivityManagerProxy) AddApplicationStartInfoCompleteListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddApplicationStartInfoCompleteListener, "request", _cleanupErr)
 		}
@@ -19313,7 +21299,10 @@ func (p *ActivityManagerProxy) AddApplicationStartInfoCompleteListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddApplicationStartInfoCompleteListener, "reply", _cleanupErr)
 			}
@@ -19341,6 +21330,9 @@ func (p *ActivityManagerProxy) AddApplicationStartInfoCompleteListener(
 	return nil
 }
 
+// RemoveApplicationStartInfoCompleteListener calls removeApplicationStartInfoCompleteListener on the remote Binder endpoint.
+//
+// Example: call RemoveApplicationStartInfoCompleteListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RemoveApplicationStartInfoCompleteListener(
 	ctx context.Context,
 	listener IApplicationStartInfoCompleteListener,
@@ -19361,7 +21353,10 @@ func (p *ActivityManagerProxy) RemoveApplicationStartInfoCompleteListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveApplicationStartInfoCompleteListener, "request", _cleanupErr)
 		}
@@ -19395,7 +21390,10 @@ func (p *ActivityManagerProxy) RemoveApplicationStartInfoCompleteListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRemoveApplicationStartInfoCompleteListener, "reply", _cleanupErr)
 			}
@@ -19423,6 +21421,9 @@ func (p *ActivityManagerProxy) RemoveApplicationStartInfoCompleteListener(
 	return nil
 }
 
+// AddStartInfoTimestamp calls addStartInfoTimestamp on the remote Binder endpoint.
+//
+// Example: call AddStartInfoTimestamp on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) AddStartInfoTimestamp(
 	ctx context.Context,
 	key int32,
@@ -19445,7 +21446,10 @@ func (p *ActivityManagerProxy) AddStartInfoTimestamp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddStartInfoTimestamp, "request", _cleanupErr)
 		}
@@ -19477,7 +21481,10 @@ func (p *ActivityManagerProxy) AddStartInfoTimestamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerAddStartInfoTimestamp, "reply", _cleanupErr)
 			}
@@ -19497,6 +21504,9 @@ func (p *ActivityManagerProxy) AddStartInfoTimestamp(
 	return nil
 }
 
+// GetHistoricalProcessExitReasons calls getHistoricalProcessExitReasons on the remote Binder endpoint.
+//
+// Example: call GetHistoricalProcessExitReasons on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetHistoricalProcessExitReasons(
 	ctx context.Context,
 	packageName string,
@@ -19519,7 +21529,10 @@ func (p *ActivityManagerProxy) GetHistoricalProcessExitReasons(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetHistoricalProcessExitReasons, "request", _cleanupErr)
 		}
@@ -19555,7 +21568,10 @@ func (p *ActivityManagerProxy) GetHistoricalProcessExitReasons(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetHistoricalProcessExitReasons, "reply", _cleanupErr)
 			}
@@ -19593,6 +21609,9 @@ func (p *ActivityManagerProxy) GetHistoricalProcessExitReasons(
 	return _result, nil
 }
 
+// KillProcessesWhenImperceptible calls killProcessesWhenImperceptible on the remote Binder endpoint.
+//
+// Example: call KillProcessesWhenImperceptible on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillProcessesWhenImperceptible(
 	ctx context.Context,
 	pids []int32,
@@ -19614,7 +21633,10 @@ func (p *ActivityManagerProxy) KillProcessesWhenImperceptible(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillProcessesWhenImperceptible, "request", _cleanupErr)
 		}
@@ -19657,7 +21679,10 @@ func (p *ActivityManagerProxy) KillProcessesWhenImperceptible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillProcessesWhenImperceptible, "reply", _cleanupErr)
 			}
@@ -19677,6 +21702,9 @@ func (p *ActivityManagerProxy) KillProcessesWhenImperceptible(
 	return nil
 }
 
+// SetActivityLocusContext calls setActivityLocusContext on the remote Binder endpoint.
+//
+// Example: call SetActivityLocusContext on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetActivityLocusContext(
 	ctx context.Context,
 	activity content.ComponentName,
@@ -19698,7 +21726,10 @@ func (p *ActivityManagerProxy) SetActivityLocusContext(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetActivityLocusContext, "request", _cleanupErr)
 		}
@@ -19747,7 +21778,10 @@ func (p *ActivityManagerProxy) SetActivityLocusContext(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetActivityLocusContext, "reply", _cleanupErr)
 			}
@@ -19775,6 +21809,9 @@ func (p *ActivityManagerProxy) SetActivityLocusContext(
 	return nil
 }
 
+// SetProcessStateSummary calls setProcessStateSummary on the remote Binder endpoint.
+//
+// Example: call SetProcessStateSummary on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) SetProcessStateSummary(
 	ctx context.Context,
 	state []byte,
@@ -19795,7 +21832,10 @@ func (p *ActivityManagerProxy) SetProcessStateSummary(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessStateSummary, "request", _cleanupErr)
 		}
@@ -19821,7 +21861,10 @@ func (p *ActivityManagerProxy) SetProcessStateSummary(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerSetProcessStateSummary, "reply", _cleanupErr)
 			}
@@ -19841,6 +21884,9 @@ func (p *ActivityManagerProxy) SetProcessStateSummary(
 	return nil
 }
 
+// IsAppFreezerSupported calls isAppFreezerSupported on the remote Binder endpoint.
+//
+// Example: call IsAppFreezerSupported on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsAppFreezerSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19860,7 +21906,10 @@ func (p *ActivityManagerProxy) IsAppFreezerSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsAppFreezerSupported, "request", _cleanupErr)
 		}
@@ -19883,7 +21932,10 @@ func (p *ActivityManagerProxy) IsAppFreezerSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsAppFreezerSupported, "reply", _cleanupErr)
 			}
@@ -19908,6 +21960,9 @@ func (p *ActivityManagerProxy) IsAppFreezerSupported(
 	return _result, nil
 }
 
+// IsAppFreezerEnabled calls isAppFreezerEnabled on the remote Binder endpoint.
+//
+// Example: call IsAppFreezerEnabled on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsAppFreezerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19927,7 +21982,10 @@ func (p *ActivityManagerProxy) IsAppFreezerEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsAppFreezerEnabled, "request", _cleanupErr)
 		}
@@ -19950,7 +22008,10 @@ func (p *ActivityManagerProxy) IsAppFreezerEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsAppFreezerEnabled, "reply", _cleanupErr)
 			}
@@ -19975,6 +22036,9 @@ func (p *ActivityManagerProxy) IsAppFreezerEnabled(
 	return _result, nil
 }
 
+// KillUidForPermissionChange calls killUidForPermissionChange on the remote Binder endpoint.
+//
+// Example: call KillUidForPermissionChange on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) KillUidForPermissionChange(
 	ctx context.Context,
 	appId int32,
@@ -19997,7 +22061,10 @@ func (p *ActivityManagerProxy) KillUidForPermissionChange(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillUidForPermissionChange, "request", _cleanupErr)
 		}
@@ -20029,7 +22096,10 @@ func (p *ActivityManagerProxy) KillUidForPermissionChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerKillUidForPermissionChange, "reply", _cleanupErr)
 			}
@@ -20049,6 +22119,9 @@ func (p *ActivityManagerProxy) KillUidForPermissionChange(
 	return nil
 }
 
+// ResetAppErrors calls resetAppErrors on the remote Binder endpoint.
+//
+// Example: call ResetAppErrors on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ResetAppErrors(
 	ctx context.Context,
 ) (_err error) {
@@ -20068,7 +22141,10 @@ func (p *ActivityManagerProxy) ResetAppErrors(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResetAppErrors, "request", _cleanupErr)
 		}
@@ -20091,7 +22167,10 @@ func (p *ActivityManagerProxy) ResetAppErrors(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerResetAppErrors, "reply", _cleanupErr)
 			}
@@ -20111,6 +22190,9 @@ func (p *ActivityManagerProxy) ResetAppErrors(
 	return nil
 }
 
+// EnableAppFreezer calls enableAppFreezer on the remote Binder endpoint.
+//
+// Example: call EnableAppFreezer on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) EnableAppFreezer(
 	ctx context.Context,
 	enable bool,
@@ -20131,7 +22213,10 @@ func (p *ActivityManagerProxy) EnableAppFreezer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnableAppFreezer, "request", _cleanupErr)
 		}
@@ -20157,7 +22242,10 @@ func (p *ActivityManagerProxy) EnableAppFreezer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnableAppFreezer, "reply", _cleanupErr)
 			}
@@ -20182,6 +22270,9 @@ func (p *ActivityManagerProxy) EnableAppFreezer(
 	return _result, nil
 }
 
+// EnableFgsNotificationRateLimit calls enableFgsNotificationRateLimit on the remote Binder endpoint.
+//
+// Example: call EnableFgsNotificationRateLimit on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) EnableFgsNotificationRateLimit(
 	ctx context.Context,
 	enable bool,
@@ -20202,7 +22293,10 @@ func (p *ActivityManagerProxy) EnableFgsNotificationRateLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnableFgsNotificationRateLimit, "request", _cleanupErr)
 		}
@@ -20228,7 +22322,10 @@ func (p *ActivityManagerProxy) EnableFgsNotificationRateLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerEnableFgsNotificationRateLimit, "reply", _cleanupErr)
 			}
@@ -20253,6 +22350,9 @@ func (p *ActivityManagerProxy) EnableFgsNotificationRateLimit(
 	return _result, nil
 }
 
+// HoldLock calls holdLock on the remote Binder endpoint.
+//
+// Example: call HoldLock on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HoldLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -20273,7 +22373,10 @@ func (p *ActivityManagerProxy) HoldLock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHoldLock, "request", _cleanupErr)
 		}
@@ -20307,7 +22410,10 @@ func (p *ActivityManagerProxy) HoldLock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHoldLock, "reply", _cleanupErr)
 			}
@@ -20335,6 +22441,9 @@ func (p *ActivityManagerProxy) HoldLock(
 	return nil
 }
 
+// StartProfile calls startProfile on the remote Binder endpoint.
+//
+// Example: call StartProfile on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20355,7 +22464,10 @@ func (p *ActivityManagerProxy) StartProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartProfile, "request", _cleanupErr)
 		}
@@ -20381,7 +22493,10 @@ func (p *ActivityManagerProxy) StartProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartProfile, "reply", _cleanupErr)
 			}
@@ -20406,6 +22521,9 @@ func (p *ActivityManagerProxy) StartProfile(
 	return _result, nil
 }
 
+// StopProfile calls stopProfile on the remote Binder endpoint.
+//
+// Example: call StopProfile on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StopProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20426,7 +22544,10 @@ func (p *ActivityManagerProxy) StopProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopProfile, "request", _cleanupErr)
 		}
@@ -20452,7 +22573,10 @@ func (p *ActivityManagerProxy) StopProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStopProfile, "reply", _cleanupErr)
 			}
@@ -20477,6 +22601,9 @@ func (p *ActivityManagerProxy) StopProfile(
 	return _result, nil
 }
 
+// QueryIntentComponentsForIntentSender calls queryIntentComponentsForIntentSender on the remote Binder endpoint.
+//
+// Example: call QueryIntentComponentsForIntentSender on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) QueryIntentComponentsForIntentSender(
 	ctx context.Context,
 	sender content.IIntentSender,
@@ -20497,7 +22624,10 @@ func (p *ActivityManagerProxy) QueryIntentComponentsForIntentSender(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerQueryIntentComponentsForIntentSender, "request", _cleanupErr)
 		}
@@ -20531,7 +22661,10 @@ func (p *ActivityManagerProxy) QueryIntentComponentsForIntentSender(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerQueryIntentComponentsForIntentSender, "reply", _cleanupErr)
 			}
@@ -20569,6 +22702,9 @@ func (p *ActivityManagerProxy) QueryIntentComponentsForIntentSender(
 	return _result, nil
 }
 
+// GetUidProcessCapabilities calls getUidProcessCapabilities on the remote Binder endpoint.
+//
+// Example: call GetUidProcessCapabilities on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetUidProcessCapabilities(
 	ctx context.Context,
 	uid int32,
@@ -20590,7 +22726,10 @@ func (p *ActivityManagerProxy) GetUidProcessCapabilities(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidProcessCapabilities, "request", _cleanupErr)
 		}
@@ -20619,7 +22758,10 @@ func (p *ActivityManagerProxy) GetUidProcessCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidProcessCapabilities, "reply", _cleanupErr)
 			}
@@ -20644,6 +22786,9 @@ func (p *ActivityManagerProxy) GetUidProcessCapabilities(
 	return _result, nil
 }
 
+// WaitForBroadcastIdle calls waitForBroadcastIdle on the remote Binder endpoint.
+//
+// Example: call WaitForBroadcastIdle on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) WaitForBroadcastIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -20663,7 +22808,10 @@ func (p *ActivityManagerProxy) WaitForBroadcastIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForBroadcastIdle, "request", _cleanupErr)
 		}
@@ -20686,7 +22834,10 @@ func (p *ActivityManagerProxy) WaitForBroadcastIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForBroadcastIdle, "reply", _cleanupErr)
 			}
@@ -20706,6 +22857,9 @@ func (p *ActivityManagerProxy) WaitForBroadcastIdle(
 	return nil
 }
 
+// WaitForBroadcastBarrier calls waitForBroadcastBarrier on the remote Binder endpoint.
+//
+// Example: call WaitForBroadcastBarrier on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) WaitForBroadcastBarrier(
 	ctx context.Context,
 ) (_err error) {
@@ -20725,7 +22879,10 @@ func (p *ActivityManagerProxy) WaitForBroadcastBarrier(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForBroadcastBarrier, "request", _cleanupErr)
 		}
@@ -20748,7 +22905,10 @@ func (p *ActivityManagerProxy) WaitForBroadcastBarrier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerWaitForBroadcastBarrier, "reply", _cleanupErr)
 			}
@@ -20768,6 +22928,9 @@ func (p *ActivityManagerProxy) WaitForBroadcastBarrier(
 	return nil
 }
 
+// ForceDelayBroadcastDelivery calls forceDelayBroadcastDelivery on the remote Binder endpoint.
+//
+// Example: call ForceDelayBroadcastDelivery on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ForceDelayBroadcastDelivery(
 	ctx context.Context,
 	targetPackage string,
@@ -20789,7 +22952,10 @@ func (p *ActivityManagerProxy) ForceDelayBroadcastDelivery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceDelayBroadcastDelivery, "request", _cleanupErr)
 		}
@@ -20818,7 +22984,10 @@ func (p *ActivityManagerProxy) ForceDelayBroadcastDelivery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerForceDelayBroadcastDelivery, "reply", _cleanupErr)
 			}
@@ -20838,6 +23007,9 @@ func (p *ActivityManagerProxy) ForceDelayBroadcastDelivery(
 	return nil
 }
 
+// IsModernBroadcastQueueEnabled calls isModernBroadcastQueueEnabled on the remote Binder endpoint.
+//
+// Example: call IsModernBroadcastQueueEnabled on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsModernBroadcastQueueEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20857,7 +23029,10 @@ func (p *ActivityManagerProxy) IsModernBroadcastQueueEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsModernBroadcastQueueEnabled, "request", _cleanupErr)
 		}
@@ -20880,7 +23055,10 @@ func (p *ActivityManagerProxy) IsModernBroadcastQueueEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsModernBroadcastQueueEnabled, "reply", _cleanupErr)
 			}
@@ -20905,6 +23083,9 @@ func (p *ActivityManagerProxy) IsModernBroadcastQueueEnabled(
 	return _result, nil
 }
 
+// IsProcessFrozen calls isProcessFrozen on the remote Binder endpoint.
+//
+// Example: call IsProcessFrozen on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) IsProcessFrozen(
 	ctx context.Context,
 	pid int32,
@@ -20925,7 +23106,10 @@ func (p *ActivityManagerProxy) IsProcessFrozen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsProcessFrozen, "request", _cleanupErr)
 		}
@@ -20951,7 +23135,10 @@ func (p *ActivityManagerProxy) IsProcessFrozen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerIsProcessFrozen, "reply", _cleanupErr)
 			}
@@ -20976,6 +23163,9 @@ func (p *ActivityManagerProxy) IsProcessFrozen(
 	return _result, nil
 }
 
+// GetBackgroundRestrictionExemptionReason calls getBackgroundRestrictionExemptionReason on the remote Binder endpoint.
+//
+// Example: call GetBackgroundRestrictionExemptionReason on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetBackgroundRestrictionExemptionReason(
 	ctx context.Context,
 	uid int32,
@@ -20996,7 +23186,10 @@ func (p *ActivityManagerProxy) GetBackgroundRestrictionExemptionReason(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBackgroundRestrictionExemptionReason, "request", _cleanupErr)
 		}
@@ -21022,7 +23215,10 @@ func (p *ActivityManagerProxy) GetBackgroundRestrictionExemptionReason(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBackgroundRestrictionExemptionReason, "reply", _cleanupErr)
 			}
@@ -21047,6 +23243,9 @@ func (p *ActivityManagerProxy) GetBackgroundRestrictionExemptionReason(
 	return _result, nil
 }
 
+// StartUserInBackgroundVisibleOnDisplay calls startUserInBackgroundVisibleOnDisplay on the remote Binder endpoint.
+//
+// Example: call StartUserInBackgroundVisibleOnDisplay on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartUserInBackgroundVisibleOnDisplay(
 	ctx context.Context,
 	userid int32,
@@ -21068,7 +23267,10 @@ func (p *ActivityManagerProxy) StartUserInBackgroundVisibleOnDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackgroundVisibleOnDisplay, "request", _cleanupErr)
 		}
@@ -21105,7 +23307,10 @@ func (p *ActivityManagerProxy) StartUserInBackgroundVisibleOnDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartUserInBackgroundVisibleOnDisplay, "reply", _cleanupErr)
 			}
@@ -21138,6 +23343,9 @@ func (p *ActivityManagerProxy) StartUserInBackgroundVisibleOnDisplay(
 	return _result, nil
 }
 
+// StartProfileWithListener calls startProfileWithListener on the remote Binder endpoint.
+//
+// Example: call StartProfileWithListener on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) StartProfileWithListener(
 	ctx context.Context,
 	userid int32,
@@ -21158,7 +23366,10 @@ func (p *ActivityManagerProxy) StartProfileWithListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartProfileWithListener, "request", _cleanupErr)
 		}
@@ -21192,7 +23403,10 @@ func (p *ActivityManagerProxy) StartProfileWithListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerStartProfileWithListener, "reply", _cleanupErr)
 			}
@@ -21225,6 +23439,9 @@ func (p *ActivityManagerProxy) StartProfileWithListener(
 	return _result, nil
 }
 
+// RestartUserInBackground calls restartUserInBackground on the remote Binder endpoint.
+//
+// Example: call RestartUserInBackground on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RestartUserInBackground(
 	ctx context.Context,
 	userStartMode int32,
@@ -21246,7 +23463,10 @@ func (p *ActivityManagerProxy) RestartUserInBackground(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRestartUserInBackground, "request", _cleanupErr)
 		}
@@ -21275,7 +23495,10 @@ func (p *ActivityManagerProxy) RestartUserInBackground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRestartUserInBackground, "reply", _cleanupErr)
 			}
@@ -21300,6 +23523,9 @@ func (p *ActivityManagerProxy) RestartUserInBackground(
 	return _result, nil
 }
 
+// GetDisplayIdsForStartingVisibleBackgroundUsers calls getDisplayIdsForStartingVisibleBackgroundUsers on the remote Binder endpoint.
+//
+// Example: call GetDisplayIdsForStartingVisibleBackgroundUsers on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetDisplayIdsForStartingVisibleBackgroundUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -21319,7 +23545,10 @@ func (p *ActivityManagerProxy) GetDisplayIdsForStartingVisibleBackgroundUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetDisplayIdsForStartingVisibleBackgroundUsers, "request", _cleanupErr)
 		}
@@ -21342,7 +23571,10 @@ func (p *ActivityManagerProxy) GetDisplayIdsForStartingVisibleBackgroundUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetDisplayIdsForStartingVisibleBackgroundUsers, "reply", _cleanupErr)
 			}
@@ -21380,6 +23612,9 @@ func (p *ActivityManagerProxy) GetDisplayIdsForStartingVisibleBackgroundUsers(
 	return _result, nil
 }
 
+// ShouldServiceTimeOut calls shouldServiceTimeOut on the remote Binder endpoint.
+//
+// Example: call ShouldServiceTimeOut on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) ShouldServiceTimeOut(
 	ctx context.Context,
 	className content.ComponentName,
@@ -21400,7 +23635,10 @@ func (p *ActivityManagerProxy) ShouldServiceTimeOut(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShouldServiceTimeOut, "request", _cleanupErr)
 		}
@@ -21440,7 +23678,10 @@ func (p *ActivityManagerProxy) ShouldServiceTimeOut(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerShouldServiceTimeOut, "reply", _cleanupErr)
 			}
@@ -21473,6 +23714,9 @@ func (p *ActivityManagerProxy) ShouldServiceTimeOut(
 	return _result, nil
 }
 
+// HasServiceTimeLimitExceeded calls hasServiceTimeLimitExceeded on the remote Binder endpoint.
+//
+// Example: call HasServiceTimeLimitExceeded on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) HasServiceTimeLimitExceeded(
 	ctx context.Context,
 	className content.ComponentName,
@@ -21493,7 +23737,10 @@ func (p *ActivityManagerProxy) HasServiceTimeLimitExceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHasServiceTimeLimitExceeded, "request", _cleanupErr)
 		}
@@ -21533,7 +23780,10 @@ func (p *ActivityManagerProxy) HasServiceTimeLimitExceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerHasServiceTimeLimitExceeded, "reply", _cleanupErr)
 			}
@@ -21566,6 +23816,9 @@ func (p *ActivityManagerProxy) HasServiceTimeLimitExceeded(
 	return _result, nil
 }
 
+// RegisterUidFrozenStateChangedCallback calls registerUidFrozenStateChangedCallback on the remote Binder endpoint.
+//
+// Example: call RegisterUidFrozenStateChangedCallback on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) RegisterUidFrozenStateChangedCallback(
 	ctx context.Context,
 	callback IUidFrozenStateChangedCallback,
@@ -21585,7 +23838,10 @@ func (p *ActivityManagerProxy) RegisterUidFrozenStateChangedCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidFrozenStateChangedCallback, "request", _cleanupErr)
 		}
@@ -21616,7 +23872,10 @@ func (p *ActivityManagerProxy) RegisterUidFrozenStateChangedCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerRegisterUidFrozenStateChangedCallback, "reply", _cleanupErr)
 			}
@@ -21644,6 +23903,9 @@ func (p *ActivityManagerProxy) RegisterUidFrozenStateChangedCallback(
 	return nil
 }
 
+// UnregisterUidFrozenStateChangedCallback calls unregisterUidFrozenStateChangedCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterUidFrozenStateChangedCallback on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) UnregisterUidFrozenStateChangedCallback(
 	ctx context.Context,
 	callback IUidFrozenStateChangedCallback,
@@ -21663,7 +23925,10 @@ func (p *ActivityManagerProxy) UnregisterUidFrozenStateChangedCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUidFrozenStateChangedCallback, "request", _cleanupErr)
 		}
@@ -21694,7 +23959,10 @@ func (p *ActivityManagerProxy) UnregisterUidFrozenStateChangedCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerUnregisterUidFrozenStateChangedCallback, "reply", _cleanupErr)
 			}
@@ -21722,6 +23990,9 @@ func (p *ActivityManagerProxy) UnregisterUidFrozenStateChangedCallback(
 	return nil
 }
 
+// GetUidFrozenState calls getUidFrozenState on the remote Binder endpoint.
+//
+// Example: call GetUidFrozenState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetUidFrozenState(
 	ctx context.Context,
 	uids []int32,
@@ -21742,7 +24013,10 @@ func (p *ActivityManagerProxy) GetUidFrozenState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidFrozenState, "request", _cleanupErr)
 		}
@@ -21782,7 +24056,10 @@ func (p *ActivityManagerProxy) GetUidFrozenState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetUidFrozenState, "reply", _cleanupErr)
 			}
@@ -21820,6 +24097,9 @@ func (p *ActivityManagerProxy) GetUidFrozenState(
 	return _result, nil
 }
 
+// CheckPermissionForDevice calls checkPermissionForDevice on the remote Binder endpoint.
+//
+// Example: call CheckPermissionForDevice on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) CheckPermissionForDevice(
 	ctx context.Context,
 	permission string,
@@ -21843,7 +24123,10 @@ func (p *ActivityManagerProxy) CheckPermissionForDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckPermissionForDevice, "request", _cleanupErr)
 		}
@@ -21878,7 +24161,10 @@ func (p *ActivityManagerProxy) CheckPermissionForDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerCheckPermissionForDevice, "reply", _cleanupErr)
 			}
@@ -21903,6 +24189,9 @@ func (p *ActivityManagerProxy) CheckPermissionForDevice(
 	return _result, nil
 }
 
+// FrozenBinderTransactionDetected calls frozenBinderTransactionDetected on the remote Binder endpoint.
+//
+// Example: call FrozenBinderTransactionDetected on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) FrozenBinderTransactionDetected(
 	ctx context.Context,
 	debugPid int32,
@@ -21926,7 +24215,10 @@ func (p *ActivityManagerProxy) FrozenBinderTransactionDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFrozenBinderTransactionDetected, "request", _cleanupErr)
 		}
@@ -21961,7 +24253,10 @@ func (p *ActivityManagerProxy) FrozenBinderTransactionDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerFrozenBinderTransactionDetected, "reply", _cleanupErr)
 			}
@@ -21970,6 +24265,9 @@ func (p *ActivityManagerProxy) FrozenBinderTransactionDetected(
 	return _err
 }
 
+// GetBindingUidProcessState calls getBindingUidProcessState on the remote Binder endpoint.
+//
+// Example: call GetBindingUidProcessState on the IActivityManager service using the caller's context.
 func (p *ActivityManagerProxy) GetBindingUidProcessState(
 	ctx context.Context,
 	uid int32,
@@ -21991,7 +24289,10 @@ func (p *ActivityManagerProxy) GetBindingUidProcessState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBindingUidProcessState, "request", _cleanupErr)
 		}
@@ -22020,7 +24321,10 @@ func (p *ActivityManagerProxy) GetBindingUidProcessState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetBindingUidProcessState, "reply", _cleanupErr)
 			}

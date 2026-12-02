@@ -55,6 +55,9 @@ func (p *SocketKeepaliveCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISocketKeepaliveCallback = (*SocketKeepaliveCallbackProxy)(nil)
 
+// OnStarted calls onStarted on the remote Binder endpoint.
+//
+// Example: call OnStarted on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	return _err
 }
 
+// OnStopped calls onStopped on the remote Binder endpoint.
+//
+// Example: call OnStopped on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -125,7 +137,10 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, "request", _cleanupErr)
 		}
@@ -148,7 +163,10 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, "reply", _cleanupErr)
 			}
@@ -157,6 +175,9 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -177,7 +198,10 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, "request", _cleanupErr)
 		}
@@ -203,7 +227,10 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, "reply", _cleanupErr)
 			}
@@ -212,6 +239,9 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 	return _err
 }
 
+// OnDataReceived calls onDataReceived on the remote Binder endpoint.
+//
+// Example: call OnDataReceived on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	ctx context.Context,
 ) (_err error) {
@@ -231,7 +261,10 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, "request", _cleanupErr)
 		}
@@ -254,7 +287,10 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, "reply", _cleanupErr)
 			}
@@ -263,6 +299,9 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	return _err
 }
 
+// OnPaused calls onPaused on the remote Binder endpoint.
+//
+// Example: call OnPaused on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -282,7 +321,10 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, "request", _cleanupErr)
 		}
@@ -305,7 +347,10 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, "reply", _cleanupErr)
 			}
@@ -314,6 +359,9 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	return _err
 }
 
+// OnResumed calls onResumed on the remote Binder endpoint.
+//
+// Example: call OnResumed on the ISocketKeepaliveCallback service using the caller's context.
 func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -333,7 +381,10 @@ func (p *SocketKeepaliveCallbackProxy) OnResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, "request", _cleanupErr)
 		}
@@ -356,7 +407,10 @@ func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, "reply", _cleanupErr)
 			}

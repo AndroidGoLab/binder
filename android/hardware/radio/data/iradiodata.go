@@ -86,6 +86,9 @@ func (p *RadioDataProxy) AsBinder() binder.IBinder {
 
 var _ IRadioData = (*RadioDataProxy)(nil)
 
+// AllocatePduSessionId calls allocatePduSessionId on the remote Binder endpoint.
+//
+// Example: call AllocatePduSessionId on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) AllocatePduSessionId(
 	ctx context.Context,
 	serial int32,
@@ -106,7 +109,10 @@ func (p *RadioDataProxy) AllocatePduSessionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataAllocatePduSessionId, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *RadioDataProxy) AllocatePduSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataAllocatePduSessionId, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *RadioDataProxy) AllocatePduSessionId(
 	return _err
 }
 
+// CancelHandover calls cancelHandover on the remote Binder endpoint.
+//
+// Example: call CancelHandover on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) CancelHandover(
 	ctx context.Context,
 	serial int32,
@@ -162,7 +174,10 @@ func (p *RadioDataProxy) CancelHandover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataCancelHandover, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *RadioDataProxy) CancelHandover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataCancelHandover, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *RadioDataProxy) CancelHandover(
 	return _err
 }
 
+// DeactivateDataCall calls deactivateDataCall on the remote Binder endpoint.
+//
+// Example: call DeactivateDataCall on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) DeactivateDataCall(
 	ctx context.Context,
 	serial int32,
@@ -222,7 +243,10 @@ func (p *RadioDataProxy) DeactivateDataCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataDeactivateDataCall, "request", _cleanupErr)
 		}
@@ -254,7 +278,10 @@ func (p *RadioDataProxy) DeactivateDataCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataDeactivateDataCall, "reply", _cleanupErr)
 			}
@@ -263,6 +290,9 @@ func (p *RadioDataProxy) DeactivateDataCall(
 	return _err
 }
 
+// GetDataCallList calls getDataCallList on the remote Binder endpoint.
+//
+// Example: call GetDataCallList on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) GetDataCallList(
 	ctx context.Context,
 	serial int32,
@@ -283,7 +313,10 @@ func (p *RadioDataProxy) GetDataCallList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataGetDataCallList, "request", _cleanupErr)
 		}
@@ -309,7 +342,10 @@ func (p *RadioDataProxy) GetDataCallList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataGetDataCallList, "reply", _cleanupErr)
 			}
@@ -318,6 +354,9 @@ func (p *RadioDataProxy) GetDataCallList(
 	return _err
 }
 
+// GetSlicingConfig calls getSlicingConfig on the remote Binder endpoint.
+//
+// Example: call GetSlicingConfig on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) GetSlicingConfig(
 	ctx context.Context,
 	serial int32,
@@ -338,7 +377,10 @@ func (p *RadioDataProxy) GetSlicingConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataGetSlicingConfig, "request", _cleanupErr)
 		}
@@ -364,7 +406,10 @@ func (p *RadioDataProxy) GetSlicingConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataGetSlicingConfig, "reply", _cleanupErr)
 			}
@@ -373,6 +418,9 @@ func (p *RadioDataProxy) GetSlicingConfig(
 	return _err
 }
 
+// ReleasePduSessionId calls releasePduSessionId on the remote Binder endpoint.
+//
+// Example: call ReleasePduSessionId on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) ReleasePduSessionId(
 	ctx context.Context,
 	serial int32,
@@ -394,7 +442,10 @@ func (p *RadioDataProxy) ReleasePduSessionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataReleasePduSessionId, "request", _cleanupErr)
 		}
@@ -423,7 +474,10 @@ func (p *RadioDataProxy) ReleasePduSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataReleasePduSessionId, "reply", _cleanupErr)
 			}
@@ -432,6 +486,9 @@ func (p *RadioDataProxy) ReleasePduSessionId(
 	return _err
 }
 
+// ResponseAcknowledgement calls responseAcknowledgement on the remote Binder endpoint.
+//
+// Example: call ResponseAcknowledgement on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) ResponseAcknowledgement(
 	ctx context.Context,
 ) (_err error) {
@@ -451,7 +508,10 @@ func (p *RadioDataProxy) ResponseAcknowledgement(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataResponseAcknowledgement, "request", _cleanupErr)
 		}
@@ -474,7 +534,10 @@ func (p *RadioDataProxy) ResponseAcknowledgement(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataResponseAcknowledgement, "reply", _cleanupErr)
 			}
@@ -483,6 +546,9 @@ func (p *RadioDataProxy) ResponseAcknowledgement(
 	return _err
 }
 
+// SetDataAllowed calls setDataAllowed on the remote Binder endpoint.
+//
+// Example: call SetDataAllowed on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetDataAllowed(
 	ctx context.Context,
 	serial int32,
@@ -504,7 +570,10 @@ func (p *RadioDataProxy) SetDataAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataAllowed, "request", _cleanupErr)
 		}
@@ -533,7 +602,10 @@ func (p *RadioDataProxy) SetDataAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataAllowed, "reply", _cleanupErr)
 			}
@@ -542,6 +614,9 @@ func (p *RadioDataProxy) SetDataAllowed(
 	return _err
 }
 
+// SetDataProfile calls setDataProfile on the remote Binder endpoint.
+//
+// Example: call SetDataProfile on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetDataProfile(
 	ctx context.Context,
 	serial int32,
@@ -563,7 +638,10 @@ func (p *RadioDataProxy) SetDataProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataProfile, "request", _cleanupErr)
 		}
@@ -608,7 +686,10 @@ func (p *RadioDataProxy) SetDataProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataProfile, "reply", _cleanupErr)
 			}
@@ -617,6 +698,9 @@ func (p *RadioDataProxy) SetDataProfile(
 	return _err
 }
 
+// SetDataThrottling calls setDataThrottling on the remote Binder endpoint.
+//
+// Example: call SetDataThrottling on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetDataThrottling(
 	ctx context.Context,
 	serial int32,
@@ -639,7 +723,10 @@ func (p *RadioDataProxy) SetDataThrottling(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataThrottling, "request", _cleanupErr)
 		}
@@ -671,7 +758,10 @@ func (p *RadioDataProxy) SetDataThrottling(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetDataThrottling, "reply", _cleanupErr)
 			}
@@ -680,6 +770,9 @@ func (p *RadioDataProxy) SetDataThrottling(
 	return _err
 }
 
+// SetInitialAttachApn calls setInitialAttachApn on the remote Binder endpoint.
+//
+// Example: call SetInitialAttachApn on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetInitialAttachApn(
 	ctx context.Context,
 	serial int32,
@@ -701,7 +794,10 @@ func (p *RadioDataProxy) SetInitialAttachApn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetInitialAttachApn, "request", _cleanupErr)
 		}
@@ -744,7 +840,10 @@ func (p *RadioDataProxy) SetInitialAttachApn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetInitialAttachApn, "reply", _cleanupErr)
 			}
@@ -753,6 +852,9 @@ func (p *RadioDataProxy) SetInitialAttachApn(
 	return _err
 }
 
+// SetResponseFunctions calls setResponseFunctions on the remote Binder endpoint.
+//
+// Example: call SetResponseFunctions on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetResponseFunctions(
 	ctx context.Context,
 	radioDataResponse IRadioDataResponse,
@@ -773,7 +875,10 @@ func (p *RadioDataProxy) SetResponseFunctions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetResponseFunctions, "request", _cleanupErr)
 		}
@@ -811,7 +916,10 @@ func (p *RadioDataProxy) SetResponseFunctions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetResponseFunctions, "reply", _cleanupErr)
 			}
@@ -820,6 +928,9 @@ func (p *RadioDataProxy) SetResponseFunctions(
 	return _err
 }
 
+// SetupDataCall calls setupDataCall on the remote Binder endpoint.
+//
+// Example: call SetupDataCall on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) SetupDataCall(
 	ctx context.Context,
 	serial int32,
@@ -849,7 +960,10 @@ func (p *RadioDataProxy) SetupDataCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetupDataCall, "request", _cleanupErr)
 		}
@@ -948,7 +1062,10 @@ func (p *RadioDataProxy) SetupDataCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataSetupDataCall, "reply", _cleanupErr)
 			}
@@ -957,6 +1074,9 @@ func (p *RadioDataProxy) SetupDataCall(
 	return _err
 }
 
+// StartHandover calls startHandover on the remote Binder endpoint.
+//
+// Example: call StartHandover on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) StartHandover(
 	ctx context.Context,
 	serial int32,
@@ -978,7 +1098,10 @@ func (p *RadioDataProxy) StartHandover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStartHandover, "request", _cleanupErr)
 		}
@@ -1007,7 +1130,10 @@ func (p *RadioDataProxy) StartHandover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStartHandover, "reply", _cleanupErr)
 			}
@@ -1016,6 +1142,9 @@ func (p *RadioDataProxy) StartHandover(
 	return _err
 }
 
+// StartKeepalive calls startKeepalive on the remote Binder endpoint.
+//
+// Example: call StartKeepalive on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) StartKeepalive(
 	ctx context.Context,
 	serial int32,
@@ -1037,7 +1166,10 @@ func (p *RadioDataProxy) StartKeepalive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStartKeepalive, "request", _cleanupErr)
 		}
@@ -1072,7 +1204,10 @@ func (p *RadioDataProxy) StartKeepalive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStartKeepalive, "reply", _cleanupErr)
 			}
@@ -1081,6 +1216,9 @@ func (p *RadioDataProxy) StartKeepalive(
 	return _err
 }
 
+// StopKeepalive calls stopKeepalive on the remote Binder endpoint.
+//
+// Example: call StopKeepalive on the IRadioData service using the caller's context.
 func (p *RadioDataProxy) StopKeepalive(
 	ctx context.Context,
 	serial int32,
@@ -1102,7 +1240,10 @@ func (p *RadioDataProxy) StopKeepalive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStopKeepalive, "request", _cleanupErr)
 		}
@@ -1131,7 +1272,10 @@ func (p *RadioDataProxy) StopKeepalive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioData+"."+MethodIRadioDataStopKeepalive, "reply", _cleanupErr)
 			}

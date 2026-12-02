@@ -52,6 +52,9 @@ func (p *PresentationSessionProxy) AsBinder() binder.IBinder {
 
 var _ IPresentationSession = (*PresentationSessionProxy)(nil)
 
+// GetEphemeralKeyPair calls getEphemeralKeyPair on the remote Binder endpoint.
+//
+// Example: call GetEphemeralKeyPair on the IPresentationSession service using the caller's context.
 func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -71,7 +74,10 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	return _result, nil
 }
 
+// GetAuthChallenge calls getAuthChallenge on the remote Binder endpoint.
+//
+// Example: call GetAuthChallenge on the IPresentationSession service using the caller's context.
 func (p *PresentationSessionProxy) GetAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -138,7 +150,10 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	return _result, nil
 }
 
+// SetReaderEphemeralPublicKey calls setReaderEphemeralPublicKey on the remote Binder endpoint.
+//
+// Example: call SetReaderEphemeralPublicKey on the IPresentationSession service using the caller's context.
 func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
@@ -206,7 +227,10 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, "request", _cleanupErr)
 		}
@@ -240,7 +264,10 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, "reply", _cleanupErr)
 			}
@@ -260,6 +287,9 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	return nil
 }
 
+// SetSessionTranscript calls setSessionTranscript on the remote Binder endpoint.
+//
+// Example: call SetSessionTranscript on the IPresentationSession service using the caller's context.
 func (p *PresentationSessionProxy) SetSessionTranscript(
 	ctx context.Context,
 	sessionTranscript []byte,
@@ -280,7 +310,10 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, "request", _cleanupErr)
 		}
@@ -314,7 +347,10 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, "reply", _cleanupErr)
 			}
@@ -334,6 +370,9 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	return nil
 }
 
+// GetCredential calls getCredential on the remote Binder endpoint.
+//
+// Example: call GetCredential on the IPresentationSession service using the caller's context.
 func (p *PresentationSessionProxy) GetCredential(
 	ctx context.Context,
 	credentialData []byte,
@@ -353,7 +392,10 @@ func (p *PresentationSessionProxy) GetCredential(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, "request", _cleanupErr)
 		}
@@ -388,7 +430,10 @@ func (p *PresentationSessionProxy) GetCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *ImsMediaProxy) AsBinder() binder.IBinder {
 
 var _ IImsMedia = (*ImsMediaProxy)(nil)
 
+// SetListener calls setListener on the remote Binder endpoint.
+//
+// Example: call SetListener on the IImsMedia service using the caller's context.
 func (p *ImsMediaProxy) SetListener(
 	ctx context.Context,
 	mediaListener IImsMediaListener,
@@ -65,7 +68,10 @@ func (p *ImsMediaProxy) SetListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaSetListener, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *ImsMediaProxy) SetListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaSetListener, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *ImsMediaProxy) SetListener(
 	return _err
 }
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the IImsMedia service using the caller's context.
 func (p *ImsMediaProxy) OpenSession(
 	ctx context.Context,
 	sessionId int32,
@@ -127,7 +139,10 @@ func (p *ImsMediaProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaOpenSession, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *ImsMediaProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaOpenSession, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *ImsMediaProxy) OpenSession(
 	return _err
 }
 
+// CloseSession calls closeSession on the remote Binder endpoint.
+//
+// Example: call CloseSession on the IImsMedia service using the caller's context.
 func (p *ImsMediaProxy) CloseSession(
 	ctx context.Context,
 	sessionId int32,
@@ -200,7 +221,10 @@ func (p *ImsMediaProxy) CloseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaCloseSession, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *ImsMediaProxy) CloseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMedia+"."+MethodIImsMediaCloseSession, "reply", _cleanupErr)
 			}

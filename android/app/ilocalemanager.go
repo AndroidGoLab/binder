@@ -53,6 +53,9 @@ func (p *LocaleManagerProxy) AsBinder() binder.IBinder {
 
 var _ ILocaleManager = (*LocaleManagerProxy)(nil)
 
+// SetApplicationLocales calls setApplicationLocales on the remote Binder endpoint.
+//
+// Example: call SetApplicationLocales on the ILocaleManager service using the caller's context.
 func (p *LocaleManagerProxy) SetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -76,7 +79,10 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerSetApplicationLocales, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerSetApplicationLocales, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	return nil
 }
 
+// GetApplicationLocales calls getApplicationLocales on the remote Binder endpoint.
+//
+// Example: call GetApplicationLocales on the ILocaleManager service using the caller's context.
 func (p *LocaleManagerProxy) GetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -158,7 +170,10 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	return _result, nil
 }
 
+// GetSystemLocales calls getSystemLocales on the remote Binder endpoint.
+//
+// Example: call GetSystemLocales on the ILocaleManager service using the caller's context.
 func (p *LocaleManagerProxy) GetSystemLocales(
 	ctx context.Context,
 ) (_result os.LocaleList, _err error) {
@@ -236,7 +257,10 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, "request", _cleanupErr)
 		}
@@ -259,7 +283,10 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 	return _result, nil
 }
 
+// SetOverrideLocaleConfig calls setOverrideLocaleConfig on the remote Binder endpoint.
+//
+// Example: call SetOverrideLocaleConfig on the ILocaleManager service using the caller's context.
 func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
@@ -311,7 +341,10 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerSetOverrideLocaleConfig, "request", _cleanupErr)
 		}
@@ -349,7 +382,10 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerSetOverrideLocaleConfig, "reply", _cleanupErr)
 			}
@@ -369,6 +405,9 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	return nil
 }
 
+// GetOverrideLocaleConfig calls getOverrideLocaleConfig on the remote Binder endpoint.
+//
+// Example: call GetOverrideLocaleConfig on the ILocaleManager service using the caller's context.
 func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
@@ -390,7 +429,10 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, "request", _cleanupErr)
 		}
@@ -419,7 +461,10 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, "reply", _cleanupErr)
 			}

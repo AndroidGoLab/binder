@@ -112,6 +112,9 @@ func (p *ColorDisplayManagerProxy) AsBinder() binder.IBinder {
 
 var _ IColorDisplayManager = (*ColorDisplayManagerProxy)(nil)
 
+// IsDeviceColorManaged calls isDeviceColorManaged on the remote Binder endpoint.
+//
+// Example: call IsDeviceColorManaged on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -131,7 +134,10 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, "request", _cleanupErr)
 		}
@@ -154,7 +160,10 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, "reply", _cleanupErr)
 			}
@@ -179,6 +188,9 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	return _result, nil
 }
 
+// SetSaturationLevel calls setSaturationLevel on the remote Binder endpoint.
+//
+// Example: call SetSaturationLevel on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	ctx context.Context,
 	saturationLevel int32,
@@ -199,7 +211,10 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, "request", _cleanupErr)
 		}
@@ -225,7 +240,10 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, "reply", _cleanupErr)
 			}
@@ -250,6 +268,9 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	return _result, nil
 }
 
+// SetAppSaturationLevel calls setAppSaturationLevel on the remote Binder endpoint.
+//
+// Example: call SetAppSaturationLevel on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	ctx context.Context,
 	packageName string,
@@ -271,7 +292,10 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, "request", _cleanupErr)
 		}
@@ -300,7 +324,10 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, "reply", _cleanupErr)
 			}
@@ -325,6 +352,9 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	return _result, nil
 }
 
+// IsSaturationActivated calls isSaturationActivated on the remote Binder endpoint.
+//
+// Example: call IsSaturationActivated on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -344,7 +374,10 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, "request", _cleanupErr)
 		}
@@ -367,7 +400,10 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, "reply", _cleanupErr)
 			}
@@ -392,6 +428,9 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	return _result, nil
 }
 
+// GetTransformCapabilities calls getTransformCapabilities on the remote Binder endpoint.
+//
+// Example: call GetTransformCapabilities on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -411,7 +450,10 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, "request", _cleanupErr)
 		}
@@ -434,7 +476,10 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, "reply", _cleanupErr)
 			}
@@ -459,6 +504,9 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	return _result, nil
 }
 
+// IsNightDisplayActivated calls isNightDisplayActivated on the remote Binder endpoint.
+//
+// Example: call IsNightDisplayActivated on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -478,7 +526,10 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, "request", _cleanupErr)
 		}
@@ -501,7 +552,10 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, "reply", _cleanupErr)
 			}
@@ -526,6 +580,9 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	return _result, nil
 }
 
+// SetNightDisplayActivated calls setNightDisplayActivated on the remote Binder endpoint.
+//
+// Example: call SetNightDisplayActivated on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	ctx context.Context,
 	activated bool,
@@ -546,7 +603,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, "request", _cleanupErr)
 		}
@@ -572,7 +632,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, "reply", _cleanupErr)
 			}
@@ -597,6 +660,9 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	return _result, nil
 }
 
+// GetNightDisplayColorTemperature calls getNightDisplayColorTemperature on the remote Binder endpoint.
+//
+// Example: call GetNightDisplayColorTemperature on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -616,7 +682,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, "request", _cleanupErr)
 		}
@@ -639,7 +708,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, "reply", _cleanupErr)
 			}
@@ -664,6 +736,9 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	return _result, nil
 }
 
+// SetNightDisplayColorTemperature calls setNightDisplayColorTemperature on the remote Binder endpoint.
+//
+// Example: call SetNightDisplayColorTemperature on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	ctx context.Context,
 	temperature int32,
@@ -684,7 +759,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, "request", _cleanupErr)
 		}
@@ -710,7 +788,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, "reply", _cleanupErr)
 			}
@@ -735,6 +816,9 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	return _result, nil
 }
 
+// GetNightDisplayAutoMode calls getNightDisplayAutoMode on the remote Binder endpoint.
+//
+// Example: call GetNightDisplayAutoMode on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -754,7 +838,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, "request", _cleanupErr)
 		}
@@ -777,7 +864,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, "reply", _cleanupErr)
 			}
@@ -802,6 +892,9 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	return _result, nil
 }
 
+// GetNightDisplayAutoModeRaw calls getNightDisplayAutoModeRaw on the remote Binder endpoint.
+//
+// Example: call GetNightDisplayAutoModeRaw on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -821,7 +914,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, "request", _cleanupErr)
 		}
@@ -844,7 +940,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, "reply", _cleanupErr)
 			}
@@ -869,6 +968,9 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	return _result, nil
 }
 
+// SetNightDisplayAutoMode calls setNightDisplayAutoMode on the remote Binder endpoint.
+//
+// Example: call SetNightDisplayAutoMode on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	ctx context.Context,
 	autoMode int32,
@@ -889,7 +991,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, "request", _cleanupErr)
 		}
@@ -915,7 +1020,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, "reply", _cleanupErr)
 			}
@@ -940,6 +1048,9 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	return _result, nil
 }
 
+// GetNightDisplayCustomStartTime calls getNightDisplayCustomStartTime on the remote Binder endpoint.
+//
+// Example: call GetNightDisplayCustomStartTime on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
@@ -959,7 +1070,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, "request", _cleanupErr)
 		}
@@ -982,7 +1096,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, "reply", _cleanupErr)
 			}
@@ -1012,6 +1129,9 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	return _result, nil
 }
 
+// SetNightDisplayCustomStartTime calls setNightDisplayCustomStartTime on the remote Binder endpoint.
+//
+// Example: call SetNightDisplayCustomStartTime on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	ctx context.Context,
 	time Time,
@@ -1032,7 +1152,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, "request", _cleanupErr)
 		}
@@ -1064,7 +1187,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, "reply", _cleanupErr)
 			}
@@ -1089,6 +1215,9 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	return _result, nil
 }
 
+// GetNightDisplayCustomEndTime calls getNightDisplayCustomEndTime on the remote Binder endpoint.
+//
+// Example: call GetNightDisplayCustomEndTime on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
@@ -1108,7 +1237,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, "request", _cleanupErr)
 		}
@@ -1131,7 +1263,10 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, "reply", _cleanupErr)
 			}
@@ -1161,6 +1296,9 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	return _result, nil
 }
 
+// SetNightDisplayCustomEndTime calls setNightDisplayCustomEndTime on the remote Binder endpoint.
+//
+// Example: call SetNightDisplayCustomEndTime on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	ctx context.Context,
 	time Time,
@@ -1181,7 +1319,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, "request", _cleanupErr)
 		}
@@ -1213,7 +1354,10 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, "reply", _cleanupErr)
 			}
@@ -1238,6 +1382,9 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	return _result, nil
 }
 
+// GetColorMode calls getColorMode on the remote Binder endpoint.
+//
+// Example: call GetColorMode on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetColorMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1257,7 +1404,10 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, "request", _cleanupErr)
 		}
@@ -1280,7 +1430,10 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, "reply", _cleanupErr)
 			}
@@ -1305,6 +1458,9 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	return _result, nil
 }
 
+// SetColorMode calls setColorMode on the remote Binder endpoint.
+//
+// Example: call SetColorMode on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetColorMode(
 	ctx context.Context,
 	colorMode int32,
@@ -1325,7 +1481,10 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, "request", _cleanupErr)
 		}
@@ -1351,7 +1510,10 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, "reply", _cleanupErr)
 			}
@@ -1371,6 +1533,9 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 	return nil
 }
 
+// IsDisplayWhiteBalanceEnabled calls isDisplayWhiteBalanceEnabled on the remote Binder endpoint.
+//
+// Example: call IsDisplayWhiteBalanceEnabled on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1390,7 +1555,10 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, "request", _cleanupErr)
 		}
@@ -1413,7 +1581,10 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, "reply", _cleanupErr)
 			}
@@ -1438,6 +1609,9 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	return _result, nil
 }
 
+// SetDisplayWhiteBalanceEnabled calls setDisplayWhiteBalanceEnabled on the remote Binder endpoint.
+//
+// Example: call SetDisplayWhiteBalanceEnabled on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1458,7 +1632,10 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, "request", _cleanupErr)
 		}
@@ -1484,7 +1661,10 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, "reply", _cleanupErr)
 			}
@@ -1509,6 +1689,9 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	return _result, nil
 }
 
+// IsReduceBrightColorsActivated calls isReduceBrightColorsActivated on the remote Binder endpoint.
+//
+// Example: call IsReduceBrightColorsActivated on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1528,7 +1711,10 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, "request", _cleanupErr)
 		}
@@ -1551,7 +1737,10 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, "reply", _cleanupErr)
 			}
@@ -1576,6 +1765,9 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	return _result, nil
 }
 
+// SetReduceBrightColorsActivated calls setReduceBrightColorsActivated on the remote Binder endpoint.
+//
+// Example: call SetReduceBrightColorsActivated on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	ctx context.Context,
 	activated bool,
@@ -1596,7 +1788,10 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, "request", _cleanupErr)
 		}
@@ -1622,7 +1817,10 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, "reply", _cleanupErr)
 			}
@@ -1647,6 +1845,9 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	return _result, nil
 }
 
+// GetReduceBrightColorsStrength calls getReduceBrightColorsStrength on the remote Binder endpoint.
+//
+// Example: call GetReduceBrightColorsStrength on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1666,7 +1867,10 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, "request", _cleanupErr)
 		}
@@ -1689,7 +1893,10 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, "reply", _cleanupErr)
 			}
@@ -1714,6 +1921,9 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	return _result, nil
 }
 
+// SetReduceBrightColorsStrength calls setReduceBrightColorsStrength on the remote Binder endpoint.
+//
+// Example: call SetReduceBrightColorsStrength on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	ctx context.Context,
 	strength int32,
@@ -1734,7 +1944,10 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, "request", _cleanupErr)
 		}
@@ -1760,7 +1973,10 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, "reply", _cleanupErr)
 			}
@@ -1785,6 +2001,9 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	return _result, nil
 }
 
+// GetReduceBrightColorsOffsetFactor calls getReduceBrightColorsOffsetFactor on the remote Binder endpoint.
+//
+// Example: call GetReduceBrightColorsOffsetFactor on the IColorDisplayManager service using the caller's context.
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1804,7 +2023,10 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, "request", _cleanupErr)
 		}
@@ -1827,7 +2049,10 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, "reply", _cleanupErr)
 			}

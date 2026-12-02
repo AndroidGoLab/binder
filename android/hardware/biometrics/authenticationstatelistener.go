@@ -52,6 +52,9 @@ func (p *AuthenticationStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ AuthenticationStateListener = (*AuthenticationStateListenerProxy)(nil)
 
+// OnAuthenticationStarted calls onAuthenticationStarted on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationStarted on the AuthenticationStateListener service using the caller's context.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	ctx context.Context,
 	requestReason int32,
@@ -72,7 +75,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	return _err
 }
 
+// OnAuthenticationStopped calls onAuthenticationStopped on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationStopped on the AuthenticationStateListener service using the caller's context.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -126,7 +138,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, "request", _cleanupErr)
 		}
@@ -149,7 +164,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, "reply", _cleanupErr)
 			}
@@ -158,6 +176,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	return _err
 }
 
+// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationSucceeded on the AuthenticationStateListener service using the caller's context.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	requestReason int32,
@@ -179,7 +200,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
@@ -208,7 +232,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, "reply", _cleanupErr)
 			}
@@ -217,6 +244,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
+// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationFailed on the AuthenticationStateListener service using the caller's context.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	ctx context.Context,
 	requestReason int32,
@@ -238,7 +268,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, "request", _cleanupErr)
 		}
@@ -267,7 +300,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, "reply", _cleanupErr)
 			}
@@ -276,6 +312,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	return _err
 }
 
+// OnAuthenticationAcquired calls onAuthenticationAcquired on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationAcquired on the AuthenticationStateListener service using the caller's context.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	ctx context.Context,
 	biometricSourceType BiometricSourceType,
@@ -298,7 +337,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, "request", _cleanupErr)
 		}
@@ -336,7 +378,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, "reply", _cleanupErr)
 			}

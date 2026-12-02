@@ -46,6 +46,9 @@ func (p *GnssMeasurementInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IGnssMeasurementInterface = (*GnssMeasurementInterfaceProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IGnssMeasurementInterface service using the caller's context.
 func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,
@@ -67,7 +70,10 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IGnssMeasurementInterface service using the caller's context.
 func (p *GnssMeasurementInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -151,7 +163,10 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 	return nil
 }
 
+// SetCallbackWithOptions calls setCallbackWithOptions on the remote Binder endpoint.
+//
+// Example: call SetCallbackWithOptions on the IGnssMeasurementInterface service using the caller's context.
 func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,
@@ -214,7 +235,10 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, "request", _cleanupErr)
 		}
@@ -254,7 +278,10 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, "reply", _cleanupErr)
 			}

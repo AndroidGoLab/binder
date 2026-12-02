@@ -52,6 +52,9 @@ func (p *SuspendControlServiceInternalProxy) AsBinder() binder.IBinder {
 
 var _ ISuspendControlServiceInternal = (*SuspendControlServiceInternalProxy)(nil)
 
+// EnableAutosuspend calls enableAutosuspend on the remote Binder endpoint.
+//
+// Example: call EnableAutosuspend on the ISuspendControlServiceInternal service using the caller's context.
 func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	ctx context.Context,
 	token binder.IBinder,
@@ -71,7 +74,10 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	return _result, nil
 }
 
+// ForceSuspend calls forceSuspend on the remote Binder endpoint.
+//
+// Example: call ForceSuspend on the ISuspendControlServiceInternal service using the caller's context.
 func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -154,7 +166,10 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	return _result, nil
 }
 
+// GetWakeLockStats calls getWakeLockStats on the remote Binder endpoint.
+//
+// Example: call GetWakeLockStats on the ISuspendControlServiceInternal service using the caller's context.
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result []WakeLockInfo, _err error) {
@@ -221,7 +242,10 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, "reply", _cleanupErr)
 			}
@@ -287,6 +314,9 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	return _result, nil
 }
 
+// GetWakeupStats calls getWakeupStats on the remote Binder endpoint.
+//
+// Example: call GetWakeupStats on the ISuspendControlServiceInternal service using the caller's context.
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
 ) (_result []WakeupInfo, _err error) {
@@ -306,7 +336,10 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, "request", _cleanupErr)
 		}
@@ -329,7 +362,10 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, "reply", _cleanupErr)
 			}
@@ -372,6 +408,9 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	return _result, nil
 }
 
+// GetSuspendStats calls getSuspendStats on the remote Binder endpoint.
+//
+// Example: call GetSuspendStats on the ISuspendControlServiceInternal service using the caller's context.
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
 ) (_result SuspendInfo, _err error) {
@@ -391,7 +430,10 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, "reply", _cleanupErr)
 			}

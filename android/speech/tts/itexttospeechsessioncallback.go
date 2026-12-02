@@ -46,6 +46,9 @@ func (p *TextToSpeechSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechSessionCallback = (*TextToSpeechSessionCallbackProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the ITextToSpeechSessionCallback service using the caller's context.
 func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	ctx context.Context,
 	session ITextToSpeechSession,
@@ -66,7 +69,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the ITextToSpeechSessionCallback service using the caller's context.
 func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -132,7 +144,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, "reply", _cleanupErr)
 			}
@@ -164,6 +182,9 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ITextToSpeechSessionCallback service using the caller's context.
 func (p *TextToSpeechSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorInfo string,
@@ -184,7 +205,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, "request", _cleanupErr)
 		}
@@ -210,7 +234,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, "reply", _cleanupErr)
 			}

@@ -46,6 +46,9 @@ func (p *GameServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGameService = (*GameServiceProxy)(nil)
 
+// Connected calls connected on the remote Binder endpoint.
+//
+// Example: call Connected on the IGameService service using the caller's context.
 func (p *GameServiceProxy) Connected(
 	ctx context.Context,
 	gameServiceController IGameServiceController,
@@ -65,7 +68,10 @@ func (p *GameServiceProxy) Connected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceConnected, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *GameServiceProxy) Connected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceConnected, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *GameServiceProxy) Connected(
 	return _err
 }
 
+// Disconnected calls disconnected on the remote Binder endpoint.
+//
+// Example: call Disconnected on the IGameService service using the caller's context.
 func (p *GameServiceProxy) Disconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -124,7 +136,10 @@ func (p *GameServiceProxy) Disconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceDisconnected, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *GameServiceProxy) Disconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceDisconnected, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *GameServiceProxy) Disconnected(
 	return _err
 }
 
+// GameStarted calls gameStarted on the remote Binder endpoint.
+//
+// Example: call GameStarted on the IGameService service using the caller's context.
 func (p *GameServiceProxy) GameStarted(
 	ctx context.Context,
 	gameStartedEvent GameStartedEvent,
@@ -176,7 +197,10 @@ func (p *GameServiceProxy) GameStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceGameStarted, "request", _cleanupErr)
 		}
@@ -208,7 +232,10 @@ func (p *GameServiceProxy) GameStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceGameStarted, "reply", _cleanupErr)
 			}

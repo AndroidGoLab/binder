@@ -79,6 +79,9 @@ func (p *EvsEnumeratorProxy) AsBinder() binder.IBinder {
 
 var _ IEvsEnumerator = (*EvsEnumeratorProxy)(nil)
 
+// CloseCamera calls closeCamera on the remote Binder endpoint.
+//
+// Example: call CloseCamera on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) CloseCamera(
 	ctx context.Context,
 	carCamera IEvsCamera,
@@ -98,7 +101,10 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	return nil
 }
 
+// CloseDisplay calls closeDisplay on the remote Binder endpoint.
+//
+// Example: call CloseDisplay on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) CloseDisplay(
 	ctx context.Context,
 	display IEvsDisplay,
@@ -176,7 +188,10 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, "request", _cleanupErr)
 		}
@@ -207,7 +222,10 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, "reply", _cleanupErr)
 			}
@@ -235,6 +253,9 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	return nil
 }
 
+// CloseUltrasonicsArray calls closeUltrasonicsArray on the remote Binder endpoint.
+//
+// Example: call CloseUltrasonicsArray on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	ctx context.Context,
 	evsUltrasonicsArray IEvsUltrasonicsArray,
@@ -254,7 +275,10 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, "request", _cleanupErr)
 		}
@@ -285,7 +309,10 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, "reply", _cleanupErr)
 			}
@@ -313,6 +340,9 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	return nil
 }
 
+// GetCameraList calls getCameraList on the remote Binder endpoint.
+//
+// Example: call GetCameraList on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetCameraList(
 	ctx context.Context,
 ) (_result []CameraDesc, _err error) {
@@ -332,7 +362,10 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, "request", _cleanupErr)
 		}
@@ -355,7 +388,10 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, "reply", _cleanupErr)
 			}
@@ -398,6 +434,9 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 	return _result, nil
 }
 
+// GetDisplayIdList calls getDisplayIdList on the remote Binder endpoint.
+//
+// Example: call GetDisplayIdList on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -417,7 +456,10 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, "request", _cleanupErr)
 		}
@@ -440,7 +482,10 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, "reply", _cleanupErr)
 			}
@@ -465,6 +510,9 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	return _result, nil
 }
 
+// GetDisplayState calls getDisplayState on the remote Binder endpoint.
+//
+// Example: call GetDisplayState on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
@@ -484,7 +532,10 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, "reply", _cleanupErr)
 			}
@@ -533,6 +587,9 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 	return _result, nil
 }
 
+// GetStreamList calls getStreamList on the remote Binder endpoint.
+//
+// Example: call GetStreamList on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetStreamList(
 	ctx context.Context,
 	description CameraDesc,
@@ -553,7 +610,10 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, "request", _cleanupErr)
 		}
@@ -585,7 +645,10 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, "reply", _cleanupErr)
 			}
@@ -628,6 +691,9 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	return _result, nil
 }
 
+// GetUltrasonicsArrayList calls getUltrasonicsArrayList on the remote Binder endpoint.
+//
+// Example: call GetUltrasonicsArrayList on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	ctx context.Context,
 ) (_result []UltrasonicsArrayDesc, _err error) {
@@ -647,7 +713,10 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, "request", _cleanupErr)
 		}
@@ -670,7 +739,10 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, "reply", _cleanupErr)
 			}
@@ -713,6 +785,9 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	return _result, nil
 }
 
+// IsHardware calls isHardware on the remote Binder endpoint.
+//
+// Example: call IsHardware on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) IsHardware(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -732,7 +807,10 @@ func (p *EvsEnumeratorProxy) IsHardware(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorIsHardware, "request", _cleanupErr)
 		}
@@ -755,7 +833,10 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorIsHardware, "reply", _cleanupErr)
 			}
@@ -780,6 +861,9 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	return _result, nil
 }
 
+// OpenCamera calls openCamera on the remote Binder endpoint.
+//
+// Example: call OpenCamera on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) OpenCamera(
 	ctx context.Context,
 	cameraId string,
@@ -800,7 +884,10 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, "request", _cleanupErr)
 		}
@@ -836,7 +923,10 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, "reply", _cleanupErr)
 			}
@@ -872,6 +962,9 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	return _result, nil
 }
 
+// OpenDisplay calls openDisplay on the remote Binder endpoint.
+//
+// Example: call OpenDisplay on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) OpenDisplay(
 	ctx context.Context,
 	id int32,
@@ -891,7 +984,10 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, "request", _cleanupErr)
 		}
@@ -918,7 +1014,10 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, "reply", _cleanupErr)
 			}
@@ -954,6 +1053,9 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	return _result, nil
 }
 
+// OpenUltrasonicsArray calls openUltrasonicsArray on the remote Binder endpoint.
+//
+// Example: call OpenUltrasonicsArray on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	ctx context.Context,
 	ultrasonicsArrayId string,
@@ -973,7 +1075,10 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, "request", _cleanupErr)
 		}
@@ -1000,7 +1105,10 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, "reply", _cleanupErr)
 			}
@@ -1036,6 +1144,9 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	return _result, nil
 }
 
+// RegisterStatusCallback calls registerStatusCallback on the remote Binder endpoint.
+//
+// Example: call RegisterStatusCallback on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	ctx context.Context,
 	callback IEvsEnumeratorStatusCallback,
@@ -1055,7 +1166,10 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, "request", _cleanupErr)
 		}
@@ -1086,7 +1200,10 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, "reply", _cleanupErr)
 			}
@@ -1114,6 +1231,9 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	return nil
 }
 
+// GetDisplayStateById calls getDisplayStateById on the remote Binder endpoint.
+//
+// Example: call GetDisplayStateById on the IEvsEnumerator service using the caller's context.
 func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	ctx context.Context,
 	id int32,
@@ -1134,7 +1254,10 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, "request", _cleanupErr)
 		}
@@ -1160,7 +1283,10 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, "reply", _cleanupErr)
 			}

@@ -53,6 +53,9 @@ func (p *OnsProxy) AsBinder() binder.IBinder {
 
 var _ IOns = (*OnsProxy)(nil)
 
+// SetEnable calls setEnable on the remote Binder endpoint.
+//
+// Example: call SetEnable on the IOns service using the caller's context.
 func (p *OnsProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
@@ -74,7 +77,10 @@ func (p *OnsProxy) SetEnable(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetEnable, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *OnsProxy) SetEnable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetEnable, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *OnsProxy) SetEnable(
 	return _result, nil
 }
 
+// IsEnabled calls isEnabled on the remote Binder endpoint.
+//
+// Example: call IsEnabled on the IOns service using the caller's context.
 func (p *OnsProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -148,7 +160,10 @@ func (p *OnsProxy) IsEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsIsEnabled, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *OnsProxy) IsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsIsEnabled, "reply", _cleanupErr)
 			}
@@ -199,6 +217,9 @@ func (p *OnsProxy) IsEnabled(
 	return _result, nil
 }
 
+// SetPreferredDataSubscriptionId calls setPreferredDataSubscriptionId on the remote Binder endpoint.
+//
+// Example: call SetPreferredDataSubscriptionId on the IOns service using the caller's context.
 func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -221,7 +242,10 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
@@ -261,7 +285,10 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	return nil
 }
 
+// GetPreferredDataSubscriptionId calls getPreferredDataSubscriptionId on the remote Binder endpoint.
+//
+// Example: call GetPreferredDataSubscriptionId on the IOns service using the caller's context.
 func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -309,7 +339,10 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
@@ -338,7 +371,10 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, "reply", _cleanupErr)
 			}
@@ -363,6 +399,9 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	return _result, nil
 }
 
+// UpdateAvailableNetworks calls updateAvailableNetworks on the remote Binder endpoint.
+//
+// Example: call UpdateAvailableNetworks on the IOns service using the caller's context.
 func (p *OnsProxy) UpdateAvailableNetworks(
 	ctx context.Context,
 	availableNetworks []androidTelephony.AvailableNetworkInfo,
@@ -384,7 +423,10 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, "request", _cleanupErr)
 		}
@@ -441,7 +483,10 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, "reply", _cleanupErr)
 			}

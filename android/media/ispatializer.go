@@ -98,6 +98,9 @@ func (p *SpatializerProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializer = (*SpatializerProxy)(nil)
 
+// Release calls release on the remote Binder endpoint.
+//
+// Example: call Release on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -117,7 +120,10 @@ func (p *SpatializerProxy) Release(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRelease, "request", _cleanupErr)
 		}
@@ -140,7 +146,10 @@ func (p *SpatializerProxy) Release(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRelease, "reply", _cleanupErr)
 			}
@@ -160,6 +169,9 @@ func (p *SpatializerProxy) Release(
 	return nil
 }
 
+// GetSupportedLevels calls getSupportedLevels on the remote Binder endpoint.
+//
+// Example: call GetSupportedLevels on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetSupportedLevels(
 	ctx context.Context,
 ) (_result []common.SpatializationLevel, _err error) {
@@ -179,7 +191,10 @@ func (p *SpatializerProxy) GetSupportedLevels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, "request", _cleanupErr)
 		}
@@ -202,7 +217,10 @@ func (p *SpatializerProxy) GetSupportedLevels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, "reply", _cleanupErr)
 			}
@@ -241,6 +259,9 @@ func (p *SpatializerProxy) GetSupportedLevels(
 	return _result, nil
 }
 
+// SetLevel calls setLevel on the remote Binder endpoint.
+//
+// Example: call SetLevel on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetLevel(
 	ctx context.Context,
 	level common.SpatializationLevel,
@@ -261,7 +282,10 @@ func (p *SpatializerProxy) SetLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetLevel, "request", _cleanupErr)
 		}
@@ -287,7 +311,10 @@ func (p *SpatializerProxy) SetLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetLevel, "reply", _cleanupErr)
 			}
@@ -307,6 +334,9 @@ func (p *SpatializerProxy) SetLevel(
 	return nil
 }
 
+// GetLevel calls getLevel on the remote Binder endpoint.
+//
+// Example: call GetLevel on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetLevel(
 	ctx context.Context,
 ) (_result common.SpatializationLevel, _err error) {
@@ -326,7 +356,10 @@ func (p *SpatializerProxy) GetLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetLevel, "request", _cleanupErr)
 		}
@@ -349,7 +382,10 @@ func (p *SpatializerProxy) GetLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetLevel, "reply", _cleanupErr)
 			}
@@ -375,6 +411,9 @@ func (p *SpatializerProxy) GetLevel(
 	return _result, nil
 }
 
+// IsHeadTrackingSupported calls isHeadTrackingSupported on the remote Binder endpoint.
+//
+// Example: call IsHeadTrackingSupported on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) IsHeadTrackingSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -394,7 +433,10 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, "request", _cleanupErr)
 		}
@@ -417,7 +459,10 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, "reply", _cleanupErr)
 			}
@@ -442,6 +487,9 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 	return _result, nil
 }
 
+// GetSupportedHeadTrackingModes calls getSupportedHeadTrackingModes on the remote Binder endpoint.
+//
+// Example: call GetSupportedHeadTrackingModes on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	ctx context.Context,
 ) (_result []common.HeadTrackingMode, _err error) {
@@ -461,7 +509,10 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, "reply", _cleanupErr)
 			}
@@ -523,6 +577,9 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	return _result, nil
 }
 
+// SetDesiredHeadTrackingMode calls setDesiredHeadTrackingMode on the remote Binder endpoint.
+//
+// Example: call SetDesiredHeadTrackingMode on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	ctx context.Context,
 	mode common.HeadTrackingMode,
@@ -543,7 +600,10 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, "request", _cleanupErr)
 		}
@@ -569,7 +629,10 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, "reply", _cleanupErr)
 			}
@@ -589,6 +652,9 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	return nil
 }
 
+// GetActualHeadTrackingMode calls getActualHeadTrackingMode on the remote Binder endpoint.
+//
+// Example: call GetActualHeadTrackingMode on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	ctx context.Context,
 ) (_result common.HeadTrackingMode, _err error) {
@@ -608,7 +674,10 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, "request", _cleanupErr)
 		}
@@ -631,7 +700,10 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, "reply", _cleanupErr)
 			}
@@ -657,6 +729,9 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	return _result, nil
 }
 
+// RecenterHeadTracker calls recenterHeadTracker on the remote Binder endpoint.
+//
+// Example: call RecenterHeadTracker on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) RecenterHeadTracker(
 	ctx context.Context,
 ) (_err error) {
@@ -676,7 +751,10 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, "request", _cleanupErr)
 		}
@@ -699,7 +777,10 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, "reply", _cleanupErr)
 			}
@@ -719,6 +800,9 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 	return nil
 }
 
+// SetGlobalTransform calls setGlobalTransform on the remote Binder endpoint.
+//
+// Example: call SetGlobalTransform on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetGlobalTransform(
 	ctx context.Context,
 	screenToStage []float32,
@@ -739,7 +823,10 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, "request", _cleanupErr)
 		}
@@ -775,7 +862,10 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, "reply", _cleanupErr)
 			}
@@ -795,6 +885,9 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	return nil
 }
 
+// SetHeadSensor calls setHeadSensor on the remote Binder endpoint.
+//
+// Example: call SetHeadSensor on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetHeadSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -815,7 +908,10 @@ func (p *SpatializerProxy) SetHeadSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, "request", _cleanupErr)
 		}
@@ -841,7 +937,10 @@ func (p *SpatializerProxy) SetHeadSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, "reply", _cleanupErr)
 			}
@@ -861,6 +960,9 @@ func (p *SpatializerProxy) SetHeadSensor(
 	return nil
 }
 
+// SetScreenSensor calls setScreenSensor on the remote Binder endpoint.
+//
+// Example: call SetScreenSensor on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetScreenSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -881,7 +983,10 @@ func (p *SpatializerProxy) SetScreenSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, "request", _cleanupErr)
 		}
@@ -907,7 +1012,10 @@ func (p *SpatializerProxy) SetScreenSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, "reply", _cleanupErr)
 			}
@@ -927,6 +1035,9 @@ func (p *SpatializerProxy) SetScreenSensor(
 	return nil
 }
 
+// SetDisplayOrientation calls setDisplayOrientation on the remote Binder endpoint.
+//
+// Example: call SetDisplayOrientation on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetDisplayOrientation(
 	ctx context.Context,
 	physicalToLogicalAngle float32,
@@ -947,7 +1058,10 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, "request", _cleanupErr)
 		}
@@ -973,7 +1087,10 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, "reply", _cleanupErr)
 			}
@@ -993,6 +1110,9 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	return nil
 }
 
+// SetHingeAngle calls setHingeAngle on the remote Binder endpoint.
+//
+// Example: call SetHingeAngle on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetHingeAngle(
 	ctx context.Context,
 	hingeAngle float32,
@@ -1013,7 +1133,10 @@ func (p *SpatializerProxy) SetHingeAngle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, "request", _cleanupErr)
 		}
@@ -1039,7 +1162,10 @@ func (p *SpatializerProxy) SetHingeAngle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, "reply", _cleanupErr)
 			}
@@ -1059,6 +1185,9 @@ func (p *SpatializerProxy) SetHingeAngle(
 	return nil
 }
 
+// SetFoldState calls setFoldState on the remote Binder endpoint.
+//
+// Example: call SetFoldState on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetFoldState(
 	ctx context.Context,
 	folded bool,
@@ -1079,7 +1208,10 @@ func (p *SpatializerProxy) SetFoldState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetFoldState, "request", _cleanupErr)
 		}
@@ -1105,7 +1237,10 @@ func (p *SpatializerProxy) SetFoldState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetFoldState, "reply", _cleanupErr)
 			}
@@ -1125,6 +1260,9 @@ func (p *SpatializerProxy) SetFoldState(
 	return nil
 }
 
+// GetSupportedModes calls getSupportedModes on the remote Binder endpoint.
+//
+// Example: call GetSupportedModes on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetSupportedModes(
 	ctx context.Context,
 ) (_result []common.SpatializationMode, _err error) {
@@ -1144,7 +1282,10 @@ func (p *SpatializerProxy) GetSupportedModes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, "request", _cleanupErr)
 		}
@@ -1167,7 +1308,10 @@ func (p *SpatializerProxy) GetSupportedModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, "reply", _cleanupErr)
 			}
@@ -1206,6 +1350,9 @@ func (p *SpatializerProxy) GetSupportedModes(
 	return _result, nil
 }
 
+// RegisterHeadTrackingCallback calls registerHeadTrackingCallback on the remote Binder endpoint.
+//
+// Example: call RegisterHeadTrackingCallback on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	ctx context.Context,
 	callback ISpatializerHeadTrackingCallback,
@@ -1225,7 +1372,10 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, "request", _cleanupErr)
 		}
@@ -1256,7 +1406,10 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, "reply", _cleanupErr)
 			}
@@ -1284,6 +1437,9 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	return nil
 }
 
+// SetParameter calls setParameter on the remote Binder endpoint.
+//
+// Example: call SetParameter on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) SetParameter(
 	ctx context.Context,
 	key int32,
@@ -1305,7 +1461,10 @@ func (p *SpatializerProxy) SetParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetParameter, "request", _cleanupErr)
 		}
@@ -1342,7 +1501,10 @@ func (p *SpatializerProxy) SetParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetParameter, "reply", _cleanupErr)
 			}
@@ -1362,6 +1524,9 @@ func (p *SpatializerProxy) SetParameter(
 	return nil
 }
 
+// GetParameter calls getParameter on the remote Binder endpoint.
+//
+// Example: call GetParameter on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetParameter(
 	ctx context.Context,
 	key int32,
@@ -1384,7 +1549,10 @@ func (p *SpatializerProxy) GetParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetParameter, "request", _cleanupErr)
 		}
@@ -1421,7 +1589,10 @@ func (p *SpatializerProxy) GetParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetParameter, "reply", _cleanupErr)
 			}
@@ -1457,6 +1628,9 @@ func (p *SpatializerProxy) GetParameter(
 	return _outValue, nil
 }
 
+// GetOutput calls getOutput on the remote Binder endpoint.
+//
+// Example: call GetOutput on the ISpatializer service using the caller's context.
 func (p *SpatializerProxy) GetOutput(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1476,7 +1650,10 @@ func (p *SpatializerProxy) GetOutput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetOutput, "request", _cleanupErr)
 		}
@@ -1499,7 +1676,10 @@ func (p *SpatializerProxy) GetOutput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetOutput, "reply", _cleanupErr)
 			}

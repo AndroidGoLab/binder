@@ -51,6 +51,9 @@ func (p *SoundDoseProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDose = (*SoundDoseProxy)(nil)
 
+// SetOutputRs2UpperBound calls setOutputRs2UpperBound on the remote Binder endpoint.
+//
+// Example: call SetOutputRs2UpperBound on the ISoundDose service using the caller's context.
 func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	ctx context.Context,
 	rs2ValueDbA float32,
@@ -71,7 +74,10 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	return nil
 }
 
+// GetOutputRs2UpperBound calls getOutputRs2UpperBound on the remote Binder endpoint.
+//
+// Example: call GetOutputRs2UpperBound on the ISoundDose service using the caller's context.
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -136,7 +148,10 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, "reply", _cleanupErr)
 			}
@@ -184,6 +202,9 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	return _result, nil
 }
 
+// RegisterSoundDoseCallback calls registerSoundDoseCallback on the remote Binder endpoint.
+//
+// Example: call RegisterSoundDoseCallback on the ISoundDose service using the caller's context.
 func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	ctx context.Context,
 	callback ISoundDoseIHalSoundDoseCallback,
@@ -203,7 +224,10 @@ func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseRegisterSoundDoseCallback, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseRegisterSoundDoseCallback, "reply", _cleanupErr)
 			}

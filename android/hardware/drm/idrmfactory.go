@@ -46,6 +46,9 @@ func (p *DrmFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IDrmFactory = (*DrmFactoryProxy)(nil)
 
+// CreateDrmPlugin calls createDrmPlugin on the remote Binder endpoint.
+//
+// Example: call CreateDrmPlugin on the IDrmFactory service using the caller's context.
 func (p *DrmFactoryProxy) CreateDrmPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -66,7 +69,10 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	return _result, nil
 }
 
+// CreateCryptoPlugin calls createCryptoPlugin on the remote Binder endpoint.
+//
+// Example: call CreateCryptoPlugin on the IDrmFactory service using the caller's context.
 func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -158,7 +170,10 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, "request", _cleanupErr)
 		}
@@ -202,7 +217,10 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	return _result, nil
 }
 
+// GetSupportedCryptoSchemes calls getSupportedCryptoSchemes on the remote Binder endpoint.
+//
+// Example: call GetSupportedCryptoSchemes on the IDrmFactory service using the caller's context.
 func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	ctx context.Context,
 ) (_result CryptoSchemes, _err error) {
@@ -257,7 +278,10 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, "request", _cleanupErr)
 		}
@@ -280,7 +304,10 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, "reply", _cleanupErr)
 			}

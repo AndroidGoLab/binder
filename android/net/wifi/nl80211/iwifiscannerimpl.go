@@ -86,6 +86,9 @@ func (p *WifiScannerImplProxy) AsBinder() binder.IBinder {
 
 var _ IWifiScannerImpl = (*WifiScannerImplProxy)(nil)
 
+// GetScanResults calls getScanResults on the remote Binder endpoint.
+//
+// Example: call GetScanResults on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) GetScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
@@ -105,7 +108,10 @@ func (p *WifiScannerImplProxy) GetScanResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, "request", _cleanupErr)
 		}
@@ -128,7 +134,10 @@ func (p *WifiScannerImplProxy) GetScanResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, "reply", _cleanupErr)
 			}
@@ -161,6 +170,9 @@ func (p *WifiScannerImplProxy) GetScanResults(
 	return _result, nil
 }
 
+// GetPnoScanResults calls getPnoScanResults on the remote Binder endpoint.
+//
+// Example: call GetPnoScanResults on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) GetPnoScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
@@ -180,7 +192,10 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, "reply", _cleanupErr)
 			}
@@ -236,6 +254,9 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 	return _result, nil
 }
 
+// GetMaxSsidsPerScan calls getMaxSsidsPerScan on the remote Binder endpoint.
+//
+// Example: call GetMaxSsidsPerScan on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -255,7 +276,10 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, "request", _cleanupErr)
 		}
@@ -278,7 +302,10 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, "reply", _cleanupErr)
 			}
@@ -303,6 +330,9 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	return _result, nil
 }
 
+// Scan calls scan on the remote Binder endpoint.
+//
+// Example: call Scan on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) Scan(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
@@ -322,7 +352,10 @@ func (p *WifiScannerImplProxy) Scan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, "request", _cleanupErr)
 		}
@@ -353,7 +386,10 @@ func (p *WifiScannerImplProxy) Scan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, "reply", _cleanupErr)
 			}
@@ -386,6 +422,9 @@ func (p *WifiScannerImplProxy) Scan(
 	return _result, nil
 }
 
+// ScanRequest calls scanRequest on the remote Binder endpoint.
+//
+// Example: call ScanRequest on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) ScanRequest(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
@@ -405,7 +444,10 @@ func (p *WifiScannerImplProxy) ScanRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, "request", _cleanupErr)
 		}
@@ -436,7 +478,10 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, "reply", _cleanupErr)
 			}
@@ -469,6 +514,9 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	return _result, nil
 }
 
+// SubscribeScanEvents calls subscribeScanEvents on the remote Binder endpoint.
+//
+// Example: call SubscribeScanEvents on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	ctx context.Context,
 	handler IScanEvent,
@@ -488,7 +536,10 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, "request", _cleanupErr)
 		}
@@ -519,7 +570,10 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, "reply", _cleanupErr)
 			}
@@ -528,6 +582,9 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	return _err
 }
 
+// UnsubscribeScanEvents calls unsubscribeScanEvents on the remote Binder endpoint.
+//
+// Example: call UnsubscribeScanEvents on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -547,7 +604,10 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, "request", _cleanupErr)
 		}
@@ -570,7 +630,10 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, "reply", _cleanupErr)
 			}
@@ -579,6 +642,9 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	return _err
 }
 
+// SubscribePnoScanEvents calls subscribePnoScanEvents on the remote Binder endpoint.
+//
+// Example: call SubscribePnoScanEvents on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	ctx context.Context,
 	handler IPnoScanEvent,
@@ -598,7 +664,10 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, "request", _cleanupErr)
 		}
@@ -629,7 +698,10 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, "reply", _cleanupErr)
 			}
@@ -638,6 +710,9 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	return _err
 }
 
+// UnsubscribePnoScanEvents calls unsubscribePnoScanEvents on the remote Binder endpoint.
+//
+// Example: call UnsubscribePnoScanEvents on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -657,7 +732,10 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, "request", _cleanupErr)
 		}
@@ -680,7 +758,10 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, "reply", _cleanupErr)
 			}
@@ -689,6 +770,9 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	return _err
 }
 
+// StartPnoScan calls startPnoScan on the remote Binder endpoint.
+//
+// Example: call StartPnoScan on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) StartPnoScan(
 	ctx context.Context,
 	pnoSettings *PnoSettings,
@@ -708,7 +792,10 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, "request", _cleanupErr)
 		}
@@ -739,7 +826,10 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, "reply", _cleanupErr)
 			}
@@ -772,6 +862,9 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	return _result, nil
 }
 
+// StopPnoScan calls stopPnoScan on the remote Binder endpoint.
+//
+// Example: call StopPnoScan on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) StopPnoScan(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -791,7 +884,10 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, "request", _cleanupErr)
 		}
@@ -814,7 +910,10 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, "reply", _cleanupErr)
 			}
@@ -839,6 +938,9 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	return _result, nil
 }
 
+// AbortScan calls abortScan on the remote Binder endpoint.
+//
+// Example: call AbortScan on the IWifiScannerImpl service using the caller's context.
 func (p *WifiScannerImplProxy) AbortScan(
 	ctx context.Context,
 ) (_err error) {
@@ -858,7 +960,10 @@ func (p *WifiScannerImplProxy) AbortScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, "request", _cleanupErr)
 		}
@@ -881,7 +986,10 @@ func (p *WifiScannerImplProxy) AbortScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, "reply", _cleanupErr)
 			}

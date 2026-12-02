@@ -43,6 +43,9 @@ func (p *InputSensorEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IInputSensorEventListener = (*InputSensorEventListenerProxy)(nil)
 
+// OnInputSensorChanged calls onInputSensorChanged on the remote Binder endpoint.
+//
+// Example: call OnInputSensorChanged on the IInputSensorEventListener service using the caller's context.
 func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	ctx context.Context,
 	deviceId int32,
@@ -67,7 +70,10 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, "request", _cleanupErr)
 		}
@@ -119,7 +125,10 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	return _err
 }
 
+// OnInputSensorAccuracyChanged calls onInputSensorAccuracyChanged on the remote Binder endpoint.
+//
+// Example: call OnInputSensorAccuracyChanged on the IInputSensorEventListener service using the caller's context.
 func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 	ctx context.Context,
 	deviceId int32,
@@ -150,7 +162,10 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, "reply", _cleanupErr)
 			}

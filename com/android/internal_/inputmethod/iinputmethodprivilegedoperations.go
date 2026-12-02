@@ -91,6 +91,9 @@ func (p *InputMethodPrivilegedOperationsProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodPrivilegedOperations = (*InputMethodPrivilegedOperationsProxy)(nil)
 
+// SetImeWindowStatusAsync calls setImeWindowStatusAsync on the remote Binder endpoint.
+//
+// Example: call SetImeWindowStatusAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	ctx context.Context,
 	vis int32,
@@ -112,7 +115,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, "request", _cleanupErr)
 		}
@@ -141,7 +147,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, "reply", _cleanupErr)
 			}
@@ -150,6 +159,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	return _err
 }
 
+// ReportStartInputAsync calls reportStartInputAsync on the remote Binder endpoint.
+//
+// Example: call ReportStartInputAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	ctx context.Context,
 	startInputToken binder.IBinder,
@@ -169,7 +181,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, "request", _cleanupErr)
 		}
@@ -200,7 +215,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	return _err
 }
 
+// CreateInputContentUriToken calls createInputContentUriToken on the remote Binder endpoint.
+//
+// Example: call CreateInputContentUriToken on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	ctx context.Context,
 	contentUri net.Uri,
@@ -230,7 +251,10 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, "reply", _cleanupErr)
 			}
@@ -284,6 +311,9 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	return _err
 }
 
+// ReportFullscreenModeAsync calls reportFullscreenModeAsync on the remote Binder endpoint.
+//
+// Example: call ReportFullscreenModeAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	ctx context.Context,
 	fullscreen bool,
@@ -304,7 +334,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, "request", _cleanupErr)
 		}
@@ -330,7 +363,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, "reply", _cleanupErr)
 			}
@@ -339,6 +375,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	return _err
 }
 
+// SetInputMethod calls setInputMethod on the remote Binder endpoint.
+//
+// Example: call SetInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	ctx context.Context,
 	id string,
@@ -360,7 +399,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, "request", _cleanupErr)
 		}
@@ -395,7 +437,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, "reply", _cleanupErr)
 			}
@@ -404,6 +449,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	return _err
 }
 
+// SetInputMethodAndSubtype calls setInputMethodAndSubtype on the remote Binder endpoint.
+//
+// Example: call SetInputMethodAndSubtype on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	ctx context.Context,
 	id string,
@@ -425,7 +473,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, "request", _cleanupErr)
 		}
@@ -470,7 +521,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, "reply", _cleanupErr)
 			}
@@ -479,6 +533,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	return _err
 }
 
+// HideMySoftInput calls hideMySoftInput on the remote Binder endpoint.
+//
+// Example: call HideMySoftInput on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -502,7 +559,10 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, "request", _cleanupErr)
 		}
@@ -549,7 +609,10 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, "reply", _cleanupErr)
 			}
@@ -558,6 +621,9 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	return _err
 }
 
+// ShowMySoftInput calls showMySoftInput on the remote Binder endpoint.
+//
+// Example: call ShowMySoftInput on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -581,7 +647,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, "request", _cleanupErr)
 		}
@@ -628,7 +697,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, "reply", _cleanupErr)
 			}
@@ -637,6 +709,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	return _err
 }
 
+// UpdateStatusIconAsync calls updateStatusIconAsync on the remote Binder endpoint.
+//
+// Example: call UpdateStatusIconAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	ctx context.Context,
 	packageName string,
@@ -658,7 +733,10 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, "request", _cleanupErr)
 		}
@@ -687,7 +765,10 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, "reply", _cleanupErr)
 			}
@@ -696,6 +777,9 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	return _err
 }
 
+// SwitchToPreviousInputMethod calls switchToPreviousInputMethod on the remote Binder endpoint.
+//
+// Example: call SwitchToPreviousInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -716,7 +800,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, "request", _cleanupErr)
 		}
@@ -748,7 +835,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, "reply", _cleanupErr)
 			}
@@ -757,6 +847,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	return _err
 }
 
+// SwitchToNextInputMethod calls switchToNextInputMethod on the remote Binder endpoint.
+//
+// Example: call SwitchToNextInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	ctx context.Context,
 	onlyCurrentIme bool,
@@ -778,7 +871,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, "request", _cleanupErr)
 		}
@@ -813,7 +909,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, "reply", _cleanupErr)
 			}
@@ -822,6 +921,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	return _err
 }
 
+// ShouldOfferSwitchingToNextInputMethod calls shouldOfferSwitchingToNextInputMethod on the remote Binder endpoint.
+//
+// Example: call ShouldOfferSwitchingToNextInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -842,7 +944,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, "request", _cleanupErr)
 		}
@@ -874,7 +979,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, "reply", _cleanupErr)
 			}
@@ -883,6 +991,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 	return _err
 }
 
+// NotifyUserActionAsync calls notifyUserActionAsync on the remote Binder endpoint.
+//
+// Example: call NotifyUserActionAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -902,7 +1013,10 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, "request", _cleanupErr)
 		}
@@ -925,7 +1039,10 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, "reply", _cleanupErr)
 			}
@@ -934,6 +1051,9 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	return _err
 }
 
+// ApplyImeVisibilityAsync calls applyImeVisibilityAsync on the remote Binder endpoint.
+//
+// Example: call ApplyImeVisibilityAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	ctx context.Context,
 	showOrHideInputToken binder.IBinder,
@@ -955,7 +1075,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, "request", _cleanupErr)
 		}
@@ -998,7 +1121,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, "reply", _cleanupErr)
 			}
@@ -1007,6 +1133,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	return _err
 }
 
+// OnStylusHandwritingReady calls onStylusHandwritingReady on the remote Binder endpoint.
+//
+// Example: call OnStylusHandwritingReady on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	ctx context.Context,
 	requestId int32,
@@ -1028,7 +1157,10 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, "request", _cleanupErr)
 		}
@@ -1057,7 +1189,10 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, "reply", _cleanupErr)
 			}
@@ -1066,6 +1201,9 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	return _err
 }
 
+// ResetStylusHandwriting calls resetStylusHandwriting on the remote Binder endpoint.
+//
+// Example: call ResetStylusHandwriting on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	ctx context.Context,
 	requestId int32,
@@ -1086,7 +1224,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, "request", _cleanupErr)
 		}
@@ -1112,7 +1253,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, "reply", _cleanupErr)
 			}
@@ -1121,6 +1265,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	return _err
 }
 
+// SwitchKeyboardLayoutAsync calls switchKeyboardLayoutAsync on the remote Binder endpoint.
+//
+// Example: call SwitchKeyboardLayoutAsync on the IInputMethodPrivilegedOperations service using the caller's context.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 	ctx context.Context,
 	direction int32,
@@ -1141,7 +1288,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, "request", _cleanupErr)
 		}
@@ -1167,7 +1317,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, "reply", _cleanupErr)
 			}

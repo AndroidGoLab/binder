@@ -48,6 +48,9 @@ func (p *SharedSecretProxy) AsBinder() binder.IBinder {
 
 var _ ISharedSecret = (*SharedSecretProxy)(nil)
 
+// GetSharedSecretParameters calls getSharedSecretParameters on the remote Binder endpoint.
+//
+// Example: call GetSharedSecretParameters on the ISharedSecret service using the caller's context.
 func (p *SharedSecretProxy) GetSharedSecretParameters(
 	ctx context.Context,
 ) (_result SharedSecretParameters, _err error) {
@@ -67,7 +70,10 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 	return _result, nil
 }
 
+// ComputeSharedSecret calls computeSharedSecret on the remote Binder endpoint.
+//
+// Example: call ComputeSharedSecret on the ISharedSecret service using the caller's context.
 func (p *SharedSecretProxy) ComputeSharedSecret(
 	ctx context.Context,
 	params []SharedSecretParameters,
@@ -140,7 +152,10 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, "reply", _cleanupErr)
 			}

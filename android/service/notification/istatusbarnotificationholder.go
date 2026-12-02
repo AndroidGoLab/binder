@@ -40,6 +40,9 @@ func (p *StatusBarNotificationHolderProxy) AsBinder() binder.IBinder {
 
 var _ IStatusBarNotificationHolder = (*StatusBarNotificationHolderProxy)(nil)
 
+// Get calls get on the remote Binder endpoint.
+//
+// Example: call Get on the IStatusBarNotificationHolder service using the caller's context.
 func (p *StatusBarNotificationHolderProxy) Get(
 	ctx context.Context,
 ) (_result StatusBarNotification, _err error) {
@@ -58,7 +61,10 @@ func (p *StatusBarNotificationHolderProxy) Get(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *StatusBarNotificationHolderProxy) Get(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, "reply", _cleanupErr)
 			}

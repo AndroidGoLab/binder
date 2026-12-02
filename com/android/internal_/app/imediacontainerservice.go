@@ -52,6 +52,9 @@ func (p *MediaContainerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaContainerService = (*MediaContainerServiceProxy)(nil)
 
+// CopyPackage calls copyPackage on the remote Binder endpoint.
+//
+// Example: call CopyPackage on the IMediaContainerService service using the caller's context.
 func (p *MediaContainerServiceProxy) CopyPackage(
 	ctx context.Context,
 	packagePath string,
@@ -72,7 +75,10 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	return _result, nil
 }
 
+// GetMinimalPackageInfo calls getMinimalPackageInfo on the remote Binder endpoint.
+//
+// Example: call GetMinimalPackageInfo on the IMediaContainerService service using the caller's context.
 func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	ctx context.Context,
 	packagePath string,
@@ -161,7 +173,10 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	return _result, nil
 }
 
+// GetObbInfo calls getObbInfo on the remote Binder endpoint.
+//
+// Example: call GetObbInfo on the IMediaContainerService service using the caller's context.
 func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
@@ -243,7 +264,10 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, "request", _cleanupErr)
 		}
@@ -269,7 +293,10 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	return _result, nil
 }
 
+// CalculateInstalledSize calls calculateInstalledSize on the remote Binder endpoint.
+//
+// Example: call CalculateInstalledSize on the IMediaContainerService service using the caller's context.
 func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	ctx context.Context,
 	packagePath string,
@@ -320,7 +350,10 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, "request", _cleanupErr)
 		}
@@ -349,7 +382,10 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, "reply", _cleanupErr)
 			}

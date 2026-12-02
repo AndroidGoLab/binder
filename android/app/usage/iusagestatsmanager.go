@@ -157,6 +157,9 @@ func (p *UsageStatsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUsageStatsManager = (*UsageStatsManagerProxy)(nil)
 
+// QueryUsageStats calls queryUsageStats on the remote Binder endpoint.
+//
+// Example: call QueryUsageStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryUsageStats(
 	ctx context.Context,
 	bucketType int32,
@@ -180,7 +183,10 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, "request", _cleanupErr)
 		}
@@ -218,7 +224,10 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, "reply", _cleanupErr)
 			}
@@ -248,6 +257,9 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	return _result, nil
 }
 
+// QueryConfigurationStats calls queryConfigurationStats on the remote Binder endpoint.
+//
+// Example: call QueryConfigurationStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	ctx context.Context,
 	bucketType int32,
@@ -271,7 +283,10 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, "request", _cleanupErr)
 		}
@@ -306,7 +321,10 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, "reply", _cleanupErr)
 			}
@@ -336,6 +354,9 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	return _result, nil
 }
 
+// QueryEventStats calls queryEventStats on the remote Binder endpoint.
+//
+// Example: call QueryEventStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEventStats(
 	ctx context.Context,
 	bucketType int32,
@@ -359,7 +380,10 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, "request", _cleanupErr)
 		}
@@ -394,7 +418,10 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, "reply", _cleanupErr)
 			}
@@ -424,6 +451,9 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	return _result, nil
 }
 
+// QueryEvents calls queryEvents on the remote Binder endpoint.
+//
+// Example: call QueryEvents on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEvents(
 	ctx context.Context,
 	beginTime int64,
@@ -446,7 +476,10 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, "request", _cleanupErr)
 		}
@@ -478,7 +511,10 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, "reply", _cleanupErr)
 			}
@@ -508,6 +544,9 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	return _result, nil
 }
 
+// QueryEventsForPackage calls queryEventsForPackage on the remote Binder endpoint.
+//
+// Example: call QueryEventsForPackage on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	ctx context.Context,
 	beginTime int64,
@@ -530,7 +569,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, "request", _cleanupErr)
 		}
@@ -562,7 +604,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, "reply", _cleanupErr)
 			}
@@ -592,6 +637,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	return _result, nil
 }
 
+// QueryEventsForUser calls queryEventsForUser on the remote Binder endpoint.
+//
+// Example: call QueryEventsForUser on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -614,7 +662,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, "request", _cleanupErr)
 		}
@@ -649,7 +700,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, "reply", _cleanupErr)
 			}
@@ -679,6 +733,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	return _result, nil
 }
 
+// QueryEventsForPackageForUser calls queryEventsForPackageForUser on the remote Binder endpoint.
+//
+// Example: call QueryEventsForPackageForUser on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -702,7 +759,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, "request", _cleanupErr)
 		}
@@ -740,7 +800,10 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, "reply", _cleanupErr)
 			}
@@ -770,6 +833,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	return _result, nil
 }
 
+// QueryEventsWithFilter calls queryEventsWithFilter on the remote Binder endpoint.
+//
+// Example: call QueryEventsWithFilter on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	ctx context.Context,
 	query UsageEventsQuery,
@@ -791,7 +857,10 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, "request", _cleanupErr)
 		}
@@ -826,7 +895,10 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, "reply", _cleanupErr)
 			}
@@ -856,6 +928,9 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	return _result, nil
 }
 
+// SetAppInactive calls setAppInactive on the remote Binder endpoint.
+//
+// Example: call SetAppInactive on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) SetAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -878,7 +953,10 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppInactive, "request", _cleanupErr)
 		}
@@ -910,7 +988,10 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppInactive, "reply", _cleanupErr)
 			}
@@ -930,6 +1011,9 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	return nil
 }
 
+// IsAppStandbyEnabled calls isAppStandbyEnabled on the remote Binder endpoint.
+//
+// Example: call IsAppStandbyEnabled on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -949,7 +1033,10 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppStandbyEnabled, "request", _cleanupErr)
 		}
@@ -972,7 +1059,10 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppStandbyEnabled, "reply", _cleanupErr)
 			}
@@ -997,6 +1087,9 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	return _result, nil
 }
 
+// IsAppInactive calls isAppInactive on the remote Binder endpoint.
+//
+// Example: call IsAppInactive on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) IsAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -1018,7 +1111,10 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppInactive, "request", _cleanupErr)
 		}
@@ -1050,7 +1146,10 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppInactive, "reply", _cleanupErr)
 			}
@@ -1075,6 +1174,9 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	return _result, nil
 }
 
+// OnCarrierPrivilegedAppsChanged calls onCarrierPrivilegedAppsChanged on the remote Binder endpoint.
+//
+// Example: call OnCarrierPrivilegedAppsChanged on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1094,7 +1196,10 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, "request", _cleanupErr)
 		}
@@ -1117,7 +1222,10 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, "reply", _cleanupErr)
 			}
@@ -1137,6 +1245,9 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	return nil
 }
 
+// ReportChooserSelection calls reportChooserSelection on the remote Binder endpoint.
+//
+// Example: call ReportChooserSelection on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	ctx context.Context,
 	packageName string,
@@ -1161,7 +1272,10 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportChooserSelection, "request", _cleanupErr)
 		}
@@ -1213,7 +1327,10 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportChooserSelection, "reply", _cleanupErr)
 			}
@@ -1233,6 +1350,9 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	return nil
 }
 
+// GetAppStandbyBucket calls getAppStandbyBucket on the remote Binder endpoint.
+//
+// Example: call GetAppStandbyBucket on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1254,7 +1374,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBucket, "request", _cleanupErr)
 		}
@@ -1286,7 +1409,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBucket, "reply", _cleanupErr)
 			}
@@ -1311,6 +1437,9 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	return _result, nil
 }
 
+// SetAppStandbyBucket calls setAppStandbyBucket on the remote Binder endpoint.
+//
+// Example: call SetAppStandbyBucket on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1333,7 +1462,10 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBucket, "request", _cleanupErr)
 		}
@@ -1365,7 +1497,10 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBucket, "reply", _cleanupErr)
 			}
@@ -1385,6 +1520,9 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	return nil
 }
 
+// GetAppStandbyBuckets calls getAppStandbyBuckets on the remote Binder endpoint.
+//
+// Example: call GetAppStandbyBuckets on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1405,7 +1543,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, "request", _cleanupErr)
 		}
@@ -1434,7 +1575,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, "reply", _cleanupErr)
 			}
@@ -1464,6 +1608,9 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	return _result, nil
 }
 
+// SetAppStandbyBuckets calls setAppStandbyBuckets on the remote Binder endpoint.
+//
+// Example: call SetAppStandbyBuckets on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	ctx context.Context,
 	appBuckets pm.ParceledListSlice,
@@ -1485,7 +1632,10 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBuckets, "request", _cleanupErr)
 		}
@@ -1520,7 +1670,10 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBuckets, "reply", _cleanupErr)
 			}
@@ -1540,6 +1693,9 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	return nil
 }
 
+// GetAppMinStandbyBucket calls getAppMinStandbyBucket on the remote Binder endpoint.
+//
+// Example: call GetAppMinStandbyBucket on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1561,7 +1717,10 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppMinStandbyBucket, "request", _cleanupErr)
 		}
@@ -1593,7 +1752,10 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppMinStandbyBucket, "reply", _cleanupErr)
 			}
@@ -1618,6 +1780,9 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	return _result, nil
 }
 
+// SetEstimatedLaunchTime calls setEstimatedLaunchTime on the remote Binder endpoint.
+//
+// Example: call SetEstimatedLaunchTime on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	ctx context.Context,
 	packageName string,
@@ -1640,7 +1805,10 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTime, "request", _cleanupErr)
 		}
@@ -1672,7 +1840,10 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTime, "reply", _cleanupErr)
 			}
@@ -1692,6 +1863,9 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	return nil
 }
 
+// SetEstimatedLaunchTimes calls setEstimatedLaunchTimes on the remote Binder endpoint.
+//
+// Example: call SetEstimatedLaunchTimes on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	ctx context.Context,
 	appLaunchTimes pm.ParceledListSlice,
@@ -1713,7 +1887,10 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTimes, "request", _cleanupErr)
 		}
@@ -1748,7 +1925,10 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTimes, "reply", _cleanupErr)
 			}
@@ -1768,6 +1948,9 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	return nil
 }
 
+// RegisterAppUsageObserver calls registerAppUsageObserver on the remote Binder endpoint.
+//
+// Example: call RegisterAppUsageObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -1791,7 +1974,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, "request", _cleanupErr)
 		}
@@ -1850,7 +2036,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, "reply", _cleanupErr)
 			}
@@ -1878,6 +2067,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	return nil
 }
 
+// UnregisterAppUsageObserver calls unregisterAppUsageObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterAppUsageObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -1899,7 +2091,10 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageObserver, "request", _cleanupErr)
 		}
@@ -1928,7 +2123,10 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageObserver, "reply", _cleanupErr)
 			}
@@ -1948,6 +2146,9 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	return nil
 }
 
+// RegisterUsageSessionObserver calls registerUsageSessionObserver on the remote Binder endpoint.
+//
+// Example: call RegisterUsageSessionObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -1973,7 +2174,10 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, "request", _cleanupErr)
 		}
@@ -2044,7 +2248,10 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, "reply", _cleanupErr)
 			}
@@ -2072,6 +2279,9 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	return nil
 }
 
+// UnregisterUsageSessionObserver calls unregisterUsageSessionObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterUsageSessionObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -2093,7 +2303,10 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterUsageSessionObserver, "request", _cleanupErr)
 		}
@@ -2122,7 +2335,10 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterUsageSessionObserver, "reply", _cleanupErr)
 			}
@@ -2142,6 +2358,9 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	return nil
 }
 
+// RegisterAppUsageLimitObserver calls registerAppUsageLimitObserver on the remote Binder endpoint.
+//
+// Example: call RegisterAppUsageLimitObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2166,7 +2385,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, "request", _cleanupErr)
 		}
@@ -2228,7 +2450,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, "reply", _cleanupErr)
 			}
@@ -2256,6 +2481,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	return nil
 }
 
+// UnregisterAppUsageLimitObserver calls unregisterAppUsageLimitObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterAppUsageLimitObserver on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2277,7 +2505,10 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, "request", _cleanupErr)
 		}
@@ -2306,7 +2537,10 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, "reply", _cleanupErr)
 			}
@@ -2326,6 +2560,9 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	return nil
 }
 
+// ReportUsageStart calls reportUsageStart on the remote Binder endpoint.
+//
+// Example: call ReportUsageStart on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2347,7 +2584,10 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, "request", _cleanupErr)
 		}
@@ -2384,7 +2624,10 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, "reply", _cleanupErr)
 			}
@@ -2412,6 +2655,9 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	return nil
 }
 
+// ReportPastUsageStart calls reportPastUsageStart on the remote Binder endpoint.
+//
+// Example: call ReportPastUsageStart on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2434,7 +2680,10 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, "request", _cleanupErr)
 		}
@@ -2474,7 +2723,10 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, "reply", _cleanupErr)
 			}
@@ -2502,6 +2754,9 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	return nil
 }
 
+// ReportUsageStop calls reportUsageStop on the remote Binder endpoint.
+//
+// Example: call ReportUsageStop on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportUsageStop(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2523,7 +2778,10 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, "request", _cleanupErr)
 		}
@@ -2560,7 +2818,10 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, "reply", _cleanupErr)
 			}
@@ -2588,6 +2849,9 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	return nil
 }
 
+// ReportUserInteraction calls reportUserInteraction on the remote Binder endpoint.
+//
+// Example: call ReportUserInteraction on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	ctx context.Context,
 	packageName string,
@@ -2609,7 +2873,10 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteraction, "request", _cleanupErr)
 		}
@@ -2638,7 +2905,10 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteraction, "reply", _cleanupErr)
 			}
@@ -2658,6 +2928,9 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	return nil
 }
 
+// ReportUserInteractionWithBundle calls reportUserInteractionWithBundle on the remote Binder endpoint.
+//
+// Example: call ReportUserInteractionWithBundle on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	ctx context.Context,
 	packageName string,
@@ -2680,7 +2953,10 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteractionWithBundle, "request", _cleanupErr)
 		}
@@ -2718,7 +2994,10 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteractionWithBundle, "reply", _cleanupErr)
 			}
@@ -2738,6 +3017,9 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	return nil
 }
 
+// GetUsageSource calls getUsageSource on the remote Binder endpoint.
+//
+// Example: call GetUsageSource on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetUsageSource(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2757,7 +3039,10 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetUsageSource, "request", _cleanupErr)
 		}
@@ -2780,7 +3065,10 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetUsageSource, "reply", _cleanupErr)
 			}
@@ -2805,6 +3093,9 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 	return _result, nil
 }
 
+// ForceUsageSourceSettingRead calls forceUsageSourceSettingRead on the remote Binder endpoint.
+//
+// Example: call ForceUsageSourceSettingRead on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	ctx context.Context,
 ) (_err error) {
@@ -2824,7 +3115,10 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerForceUsageSourceSettingRead, "request", _cleanupErr)
 		}
@@ -2847,7 +3141,10 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerForceUsageSourceSettingRead, "reply", _cleanupErr)
 			}
@@ -2867,6 +3164,9 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	return nil
 }
 
+// GetLastTimeAnyComponentUsed calls getLastTimeAnyComponentUsed on the remote Binder endpoint.
+//
+// Example: call GetLastTimeAnyComponentUsed on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	ctx context.Context,
 	packageName string,
@@ -2888,7 +3188,10 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, "request", _cleanupErr)
 		}
@@ -2917,7 +3220,10 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, "reply", _cleanupErr)
 			}
@@ -2942,6 +3248,9 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	return _result, nil
 }
 
+// QueryBroadcastResponseStats calls queryBroadcastResponseStats on the remote Binder endpoint.
+//
+// Example: call QueryBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -2964,7 +3273,10 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, "request", _cleanupErr)
 		}
@@ -2999,7 +3311,10 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, "reply", _cleanupErr)
 			}
@@ -3029,6 +3344,9 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	return _result, nil
 }
 
+// ClearBroadcastResponseStats calls clearBroadcastResponseStats on the remote Binder endpoint.
+//
+// Example: call ClearBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3051,7 +3369,10 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastResponseStats, "request", _cleanupErr)
 		}
@@ -3086,7 +3407,10 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastResponseStats, "reply", _cleanupErr)
 			}
@@ -3106,6 +3430,9 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	return nil
 }
 
+// ClearBroadcastEvents calls clearBroadcastEvents on the remote Binder endpoint.
+//
+// Example: call ClearBroadcastEvents on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -3126,7 +3453,10 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastEvents, "request", _cleanupErr)
 		}
@@ -3155,7 +3485,10 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastEvents, "reply", _cleanupErr)
 			}
@@ -3175,6 +3508,9 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	return nil
 }
 
+// IsPackageExemptedFromBroadcastResponseStats calls isPackageExemptedFromBroadcastResponseStats on the remote Binder endpoint.
+//
+// Example: call IsPackageExemptedFromBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3196,7 +3532,10 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, "request", _cleanupErr)
 		}
@@ -3225,7 +3564,10 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, "reply", _cleanupErr)
 			}
@@ -3250,6 +3592,9 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	return _result, nil
 }
 
+// GetAppStandbyConstant calls getAppStandbyConstant on the remote Binder endpoint.
+//
+// Example: call GetAppStandbyConstant on the IUsageStatsManager service using the caller's context.
 func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	ctx context.Context,
 	key string,
@@ -3270,7 +3615,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyConstant, "request", _cleanupErr)
 		}
@@ -3296,7 +3644,10 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyConstant, "reply", _cleanupErr)
 			}

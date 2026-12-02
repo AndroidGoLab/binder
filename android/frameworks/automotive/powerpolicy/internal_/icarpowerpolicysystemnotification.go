@@ -46,6 +46,9 @@ func (p *CarPowerPolicySystemNotificationProxy) AsBinder() binder.IBinder {
 
 var _ ICarPowerPolicySystemNotification = (*CarPowerPolicySystemNotificationProxy)(nil)
 
+// NotifyCarServiceReady calls notifyCarServiceReady on the remote Binder endpoint.
+//
+// Example: call NotifyCarServiceReady on the ICarPowerPolicySystemNotification service using the caller's context.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	ctx context.Context,
 ) (_result PolicyState, _err error) {
@@ -65,7 +68,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	return _result, nil
 }
 
+// NotifyPowerPolicyChange calls notifyPowerPolicyChange on the remote Binder endpoint.
+//
+// Example: call NotifyPowerPolicyChange on the ICarPowerPolicySystemNotification service using the caller's context.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	ctx context.Context,
 	policyId string,
@@ -139,7 +151,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	return nil
 }
 
+// NotifyPowerPolicyDefinition calls notifyPowerPolicyDefinition on the remote Binder endpoint.
+//
+// Example: call NotifyPowerPolicyDefinition on the ICarPowerPolicySystemNotification service using the caller's context.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	ctx context.Context,
 	policyId string,
@@ -210,7 +231,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, "request", _cleanupErr)
 		}
@@ -262,7 +286,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, "reply", _cleanupErr)
 			}

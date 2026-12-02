@@ -87,6 +87,9 @@ func (p *ImageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IImageService = (*ImageServiceProxy)(nil)
 
+// CreateBackingImage calls createBackingImage on the remote Binder endpoint.
+//
+// Example: call CreateBackingImage on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) CreateBackingImage(
 	ctx context.Context,
 	name string,
@@ -109,7 +112,10 @@ func (p *ImageServiceProxy) CreateBackingImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, "request", _cleanupErr)
 		}
@@ -149,7 +155,10 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, "reply", _cleanupErr)
 			}
@@ -177,6 +186,9 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	return nil
 }
 
+// DeleteBackingImage calls deleteBackingImage on the remote Binder endpoint.
+//
+// Example: call DeleteBackingImage on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) DeleteBackingImage(
 	ctx context.Context,
 	name string,
@@ -197,7 +209,10 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, "request", _cleanupErr)
 		}
@@ -223,7 +238,10 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, "reply", _cleanupErr)
 			}
@@ -243,6 +261,9 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	return nil
 }
 
+// MapImageDevice calls mapImageDevice on the remote Binder endpoint.
+//
+// Example: call MapImageDevice on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) MapImageDevice(
 	ctx context.Context,
 	name string,
@@ -264,7 +285,10 @@ func (p *ImageServiceProxy) MapImageDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, "request", _cleanupErr)
 		}
@@ -294,7 +318,10 @@ func (p *ImageServiceProxy) MapImageDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, "reply", _cleanupErr)
 			}
@@ -344,6 +371,9 @@ func (p *ImageServiceProxy) MapImageDevice(
 	return _outMapping, nil
 }
 
+// UnmapImageDevice calls unmapImageDevice on the remote Binder endpoint.
+//
+// Example: call UnmapImageDevice on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) UnmapImageDevice(
 	ctx context.Context,
 	name string,
@@ -364,7 +394,10 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, "request", _cleanupErr)
 		}
@@ -390,7 +423,10 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, "reply", _cleanupErr)
 			}
@@ -410,6 +446,9 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	return nil
 }
 
+// BackingImageExists calls backingImageExists on the remote Binder endpoint.
+//
+// Example: call BackingImageExists on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) BackingImageExists(
 	ctx context.Context,
 	name string,
@@ -430,7 +469,10 @@ func (p *ImageServiceProxy) BackingImageExists(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, "request", _cleanupErr)
 		}
@@ -456,7 +498,10 @@ func (p *ImageServiceProxy) BackingImageExists(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, "reply", _cleanupErr)
 			}
@@ -481,6 +526,9 @@ func (p *ImageServiceProxy) BackingImageExists(
 	return _result, nil
 }
 
+// IsImageMapped calls isImageMapped on the remote Binder endpoint.
+//
+// Example: call IsImageMapped on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) IsImageMapped(
 	ctx context.Context,
 	name string,
@@ -501,7 +549,10 @@ func (p *ImageServiceProxy) IsImageMapped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, "request", _cleanupErr)
 		}
@@ -527,7 +578,10 @@ func (p *ImageServiceProxy) IsImageMapped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, "reply", _cleanupErr)
 			}
@@ -552,6 +606,9 @@ func (p *ImageServiceProxy) IsImageMapped(
 	return _result, nil
 }
 
+// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+//
+// Example: call GetAvbPublicKey on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
@@ -572,7 +629,10 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
@@ -599,7 +659,10 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, "reply", _cleanupErr)
 			}
@@ -654,6 +717,9 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
+// GetAllBackingImages calls getAllBackingImages on the remote Binder endpoint.
+//
+// Example: call GetAllBackingImages on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) GetAllBackingImages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -673,7 +739,10 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, "request", _cleanupErr)
 		}
@@ -696,7 +765,10 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, "reply", _cleanupErr)
 			}
@@ -734,6 +806,9 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	return _result, nil
 }
 
+// ZeroFillNewImage calls zeroFillNewImage on the remote Binder endpoint.
+//
+// Example: call ZeroFillNewImage on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) ZeroFillNewImage(
 	ctx context.Context,
 	name string,
@@ -755,7 +830,10 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, "request", _cleanupErr)
 		}
@@ -784,7 +862,10 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, "reply", _cleanupErr)
 			}
@@ -804,6 +885,9 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	return nil
 }
 
+// RemoveAllImages calls removeAllImages on the remote Binder endpoint.
+//
+// Example: call RemoveAllImages on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) RemoveAllImages(
 	ctx context.Context,
 ) (_err error) {
@@ -823,7 +907,10 @@ func (p *ImageServiceProxy) RemoveAllImages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, "request", _cleanupErr)
 		}
@@ -846,7 +933,10 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, "reply", _cleanupErr)
 			}
@@ -866,6 +956,9 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	return nil
 }
 
+// DisableImage calls disableImage on the remote Binder endpoint.
+//
+// Example: call DisableImage on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) DisableImage(
 	ctx context.Context,
 	name string,
@@ -886,7 +979,10 @@ func (p *ImageServiceProxy) DisableImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDisableImage, "request", _cleanupErr)
 		}
@@ -912,7 +1008,10 @@ func (p *ImageServiceProxy) DisableImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDisableImage, "reply", _cleanupErr)
 			}
@@ -932,6 +1031,9 @@ func (p *ImageServiceProxy) DisableImage(
 	return nil
 }
 
+// RemoveDisabledImages calls removeDisabledImages on the remote Binder endpoint.
+//
+// Example: call RemoveDisabledImages on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) RemoveDisabledImages(
 	ctx context.Context,
 ) (_err error) {
@@ -951,7 +1053,10 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, "request", _cleanupErr)
 		}
@@ -974,7 +1079,10 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, "reply", _cleanupErr)
 			}
@@ -994,6 +1102,9 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	return nil
 }
 
+// IsImageDisabled calls isImageDisabled on the remote Binder endpoint.
+//
+// Example: call IsImageDisabled on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) IsImageDisabled(
 	ctx context.Context,
 	name string,
@@ -1014,7 +1125,10 @@ func (p *ImageServiceProxy) IsImageDisabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, "request", _cleanupErr)
 		}
@@ -1040,7 +1154,10 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, "reply", _cleanupErr)
 			}
@@ -1065,6 +1182,9 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	return _result, nil
 }
 
+// GetMappedImageDevice calls getMappedImageDevice on the remote Binder endpoint.
+//
+// Example: call GetMappedImageDevice on the IImageService service using the caller's context.
 func (p *ImageServiceProxy) GetMappedImageDevice(
 	ctx context.Context,
 	name string,
@@ -1085,7 +1205,10 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, "request", _cleanupErr)
 		}
@@ -1111,7 +1234,10 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, "reply", _cleanupErr)
 			}

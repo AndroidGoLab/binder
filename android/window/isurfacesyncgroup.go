@@ -43,6 +43,9 @@ func (p *SurfaceSyncGroupProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceSyncGroup = (*SurfaceSyncGroupProxy)(nil)
 
+// OnAddedToSyncGroup calls onAddedToSyncGroup on the remote Binder endpoint.
+//
+// Example: call OnAddedToSyncGroup on the ISurfaceSyncGroup service using the caller's context.
 func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	ctx context.Context,
 	parentSyncGroupToken binder.IBinder,
@@ -63,7 +66,10 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	return _result, nil
 }
 
+// AddToSync calls addToSync on the remote Binder endpoint.
+//
+// Example: call AddToSync on the ISurfaceSyncGroup service using the caller's context.
 func (p *SurfaceSyncGroupProxy) AddToSync(
 	ctx context.Context,
 	surfaceSyncGroup ISurfaceSyncGroup,
@@ -150,7 +162,10 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, "reply", _cleanupErr)
 			}

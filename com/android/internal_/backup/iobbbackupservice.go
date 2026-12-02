@@ -44,6 +44,9 @@ func (p *ObbBackupServiceProxy) AsBinder() binder.IBinder {
 
 var _ IObbBackupService = (*ObbBackupServiceProxy)(nil)
 
+// BackupObbs calls backupObbs on the remote Binder endpoint.
+//
+// Example: call BackupObbs on the IObbBackupService service using the caller's context.
 func (p *ObbBackupServiceProxy) BackupObbs(
 	ctx context.Context,
 	packageName string,
@@ -66,7 +69,10 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, "reply", _cleanupErr)
 			}
@@ -115,6 +124,9 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	return _err
 }
 
+// RestoreObbFile calls restoreObbFile on the remote Binder endpoint.
+//
+// Example: call RestoreObbFile on the IObbBackupService service using the caller's context.
 func (p *ObbBackupServiceProxy) RestoreObbFile(
 	ctx context.Context,
 	pkgName string,
@@ -142,7 +154,10 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, "request", _cleanupErr)
 		}
@@ -197,7 +212,10 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, "reply", _cleanupErr)
 			}

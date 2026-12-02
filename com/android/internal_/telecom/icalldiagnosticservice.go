@@ -66,6 +66,9 @@ func (p *CallDiagnosticServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallDiagnosticService = (*CallDiagnosticServiceProxy)(nil)
 
+// SetAdapter calls setAdapter on the remote Binder endpoint.
+//
+// Example: call SetAdapter on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) SetAdapter(
 	ctx context.Context,
 	adapter ICallDiagnosticServiceAdapter,
@@ -85,7 +88,10 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceSetAdapter, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceSetAdapter, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	return _err
 }
 
+// InitializeDiagnosticCall calls initializeDiagnosticCall on the remote Binder endpoint.
+//
+// Example: call InitializeDiagnosticCall on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -144,7 +156,10 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceInitializeDiagnosticCall, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceInitializeDiagnosticCall, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	return _err
 }
 
+// UpdateCall calls updateCall on the remote Binder endpoint.
+//
+// Example: call UpdateCall on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) UpdateCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -205,7 +226,10 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCall, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCall, "reply", _cleanupErr)
 			}
@@ -247,6 +274,9 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	return _err
 }
 
+// UpdateCallAudioState calls updateCallAudioState on the remote Binder endpoint.
+//
+// Example: call UpdateCallAudioState on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	ctx context.Context,
 	callAudioState androidTelecom.CallAudioState,
@@ -267,7 +297,10 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, "reply", _cleanupErr)
 			}
@@ -308,6 +344,9 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	return _err
 }
 
+// RemoveDiagnosticCall calls removeDiagnosticCall on the remote Binder endpoint.
+//
+// Example: call RemoveDiagnosticCall on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	ctx context.Context,
 	callId string,
@@ -328,7 +367,10 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, "request", _cleanupErr)
 		}
@@ -354,7 +396,10 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, "reply", _cleanupErr)
 			}
@@ -363,6 +408,9 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	return _err
 }
 
+// ReceiveDeviceToDeviceMessage calls receiveDeviceToDeviceMessage on the remote Binder endpoint.
+//
+// Example: call ReceiveDeviceToDeviceMessage on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	ctx context.Context,
 	callId string,
@@ -385,7 +433,10 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, "request", _cleanupErr)
 		}
@@ -417,7 +468,10 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, "reply", _cleanupErr)
 			}
@@ -426,6 +480,9 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	return _err
 }
 
+// CallQualityChanged calls callQualityChanged on the remote Binder endpoint.
+//
+// Example: call CallQualityChanged on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	ctx context.Context,
 	callId string,
@@ -447,7 +504,10 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, "request", _cleanupErr)
 		}
@@ -482,7 +542,10 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, "reply", _cleanupErr)
 			}
@@ -491,6 +554,9 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	return _err
 }
 
+// ReceiveBluetoothCallQualityReport calls receiveBluetoothCallQualityReport on the remote Binder endpoint.
+//
+// Example: call ReceiveBluetoothCallQualityReport on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	ctx context.Context,
 	qualityReport androidTelecom.BluetoothCallQualityReport,
@@ -511,7 +577,10 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, "request", _cleanupErr)
 		}
@@ -543,7 +612,10 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, "reply", _cleanupErr)
 			}
@@ -552,6 +624,9 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	return _err
 }
 
+// NotifyCallDisconnected calls notifyCallDisconnected on the remote Binder endpoint.
+//
+// Example: call NotifyCallDisconnected on the ICallDiagnosticService service using the caller's context.
 func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	ctx context.Context,
 	callId string,
@@ -572,7 +647,10 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceNotifyCallDisconnected, "request", _cleanupErr)
 		}
@@ -608,7 +686,10 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceNotifyCallDisconnected, "reply", _cleanupErr)
 			}

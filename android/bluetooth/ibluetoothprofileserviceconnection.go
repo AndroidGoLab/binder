@@ -44,6 +44,9 @@ func (p *BluetoothProfileServiceConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothProfileServiceConnection = (*BluetoothProfileServiceConnectionProxy)(nil)
 
+// OnServiceConnected calls onServiceConnected on the remote Binder endpoint.
+//
+// Example: call OnServiceConnected on the IBluetoothProfileServiceConnection service using the caller's context.
 func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	ctx context.Context,
 	comp content.ComponentName,
@@ -64,7 +67,10 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceConnected, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceConnected, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	return _err
 }
 
+// OnServiceDisconnected calls onServiceDisconnected on the remote Binder endpoint.
+//
+// Example: call OnServiceDisconnected on the IBluetoothProfileServiceConnection service using the caller's context.
 func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 	ctx context.Context,
 	comp content.ComponentName,
@@ -133,7 +145,10 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, "reply", _cleanupErr)
 			}

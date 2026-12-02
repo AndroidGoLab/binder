@@ -51,6 +51,9 @@ func (p *DumpstateDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstateDevice = (*DumpstateDeviceProxy)(nil)
 
+// DumpstateBoard calls dumpstateBoard on the remote Binder endpoint.
+//
+// Example: call DumpstateBoard on the IDumpstateDevice service using the caller's context.
 func (p *DumpstateDeviceProxy) DumpstateBoard(
 	ctx context.Context,
 	fd []int32,
@@ -73,7 +76,10 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, "request", _cleanupErr)
 		}
@@ -115,7 +121,10 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 	return nil
 }
 
+// GetVerboseLoggingEnabled calls getVerboseLoggingEnabled on the remote Binder endpoint.
+//
+// Example: call GetVerboseLoggingEnabled on the IDumpstateDevice service using the caller's context.
 func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -154,7 +166,10 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	return _result, nil
 }
 
+// SetVerboseLoggingEnabled calls setVerboseLoggingEnabled on the remote Binder endpoint.
+//
+// Example: call SetVerboseLoggingEnabled on the IDumpstateDevice service using the caller's context.
 func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	ctx context.Context,
 	enable bool,
@@ -222,7 +243,10 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, "reply", _cleanupErr)
 			}

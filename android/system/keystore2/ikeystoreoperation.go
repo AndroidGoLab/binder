@@ -49,6 +49,9 @@ func (p *KeystoreOperationProxy) AsBinder() binder.IBinder {
 
 var _ IKeystoreOperation = (*KeystoreOperationProxy)(nil)
 
+// UpdateAad calls updateAad on the remote Binder endpoint.
+//
+// Example: call UpdateAad on the IKeystoreOperation service using the caller's context.
 func (p *KeystoreOperationProxy) UpdateAad(
 	ctx context.Context,
 	aadInput []byte,
@@ -69,7 +72,10 @@ func (p *KeystoreOperationProxy) UpdateAad(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *KeystoreOperationProxy) UpdateAad(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *KeystoreOperationProxy) UpdateAad(
 	return nil
 }
 
+// Update calls update on the remote Binder endpoint.
+//
+// Example: call Update on the IKeystoreOperation service using the caller's context.
 func (p *KeystoreOperationProxy) Update(
 	ctx context.Context,
 	input []byte,
@@ -143,7 +155,10 @@ func (p *KeystoreOperationProxy) Update(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *KeystoreOperationProxy) Update(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *KeystoreOperationProxy) Update(
 	return _result, nil
 }
 
+// Finish calls finish on the remote Binder endpoint.
+//
+// Example: call Finish on the IKeystoreOperation service using the caller's context.
 func (p *KeystoreOperationProxy) Finish(
 	ctx context.Context,
 	input []byte,
@@ -223,7 +244,10 @@ func (p *KeystoreOperationProxy) Finish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, "request", _cleanupErr)
 		}
@@ -252,7 +276,10 @@ func (p *KeystoreOperationProxy) Finish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *KeystoreOperationProxy) Finish(
 	return _result, nil
 }
 
+// Abort calls abort on the remote Binder endpoint.
+//
+// Example: call Abort on the IKeystoreOperation service using the caller's context.
 func (p *KeystoreOperationProxy) Abort(
 	ctx context.Context,
 ) (_err error) {
@@ -296,7 +326,10 @@ func (p *KeystoreOperationProxy) Abort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationAbort, "request", _cleanupErr)
 		}
@@ -319,7 +352,10 @@ func (p *KeystoreOperationProxy) Abort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationAbort, "reply", _cleanupErr)
 			}

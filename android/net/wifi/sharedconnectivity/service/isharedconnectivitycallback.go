@@ -56,6 +56,9 @@ func (p *SharedConnectivityCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISharedConnectivityCallback = (*SharedConnectivityCallbackProxy)(nil)
 
+// OnHotspotNetworksUpdated calls onHotspotNetworksUpdated on the remote Binder endpoint.
+//
+// Example: call OnHotspotNetworksUpdated on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	ctx context.Context,
 	networks []app.HotspotNetwork,
@@ -79,7 +82,10 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	return _err
 }
 
+// OnHotspotNetworkConnectionStatusChanged calls onHotspotNetworkConnectionStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnHotspotNetworkConnectionStatusChanged on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.HotspotNetworkConnectionStatus,
@@ -145,7 +157,10 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	return _err
 }
 
+// OnKnownNetworksUpdated calls onKnownNetworksUpdated on the remote Binder endpoint.
+//
+// Example: call OnKnownNetworksUpdated on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	ctx context.Context,
 	networks []app.KnownNetwork,
@@ -203,7 +224,10 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, "reply", _cleanupErr)
 			}
@@ -246,6 +273,9 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	return _err
 }
 
+// OnKnownNetworkConnectionStatusChanged calls onKnownNetworkConnectionStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnKnownNetworkConnectionStatusChanged on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.KnownNetworkConnectionStatus,
@@ -269,7 +299,10 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, "request", _cleanupErr)
 		}
@@ -295,7 +328,10 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, "reply", _cleanupErr)
 			}
@@ -304,6 +340,9 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	return _err
 }
 
+// OnSharedConnectivitySettingsChanged calls onSharedConnectivitySettingsChanged on the remote Binder endpoint.
+//
+// Example: call OnSharedConnectivitySettingsChanged on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	ctx context.Context,
 	state *app.SharedConnectivitySettingsState,
@@ -327,7 +366,10 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, "request", _cleanupErr)
 		}
@@ -353,7 +395,10 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, "reply", _cleanupErr)
 			}
@@ -362,6 +407,9 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	return _err
 }
 
+// OnServiceConnected calls onServiceConnected on the remote Binder endpoint.
+//
+// Example: call OnServiceConnected on the ISharedConnectivityCallback service using the caller's context.
 func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	ctx context.Context,
 ) (_err error) {
@@ -381,7 +429,10 @@ func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, "request", _cleanupErr)
 		}
@@ -404,7 +455,10 @@ func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, "reply", _cleanupErr)
 			}

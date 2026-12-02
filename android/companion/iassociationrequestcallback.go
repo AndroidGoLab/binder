@@ -47,6 +47,9 @@ func (p *AssociationRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAssociationRequestCallback = (*AssociationRequestCallbackProxy)(nil)
 
+// OnAssociationPending calls onAssociationPending on the remote Binder endpoint.
+//
+// Example: call OnAssociationPending on the IAssociationRequestCallback service using the caller's context.
 func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -66,7 +69,10 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	return _err
 }
 
+// OnAssociationCreated calls onAssociationCreated on the remote Binder endpoint.
+//
+// Example: call OnAssociationCreated on the IAssociationRequestCallback service using the caller's context.
 func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -128,7 +140,10 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, "reply", _cleanupErr)
 			}
@@ -169,6 +187,9 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	return _err
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IAssociationRequestCallback service using the caller's context.
 func (p *AssociationRequestCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ string,
@@ -188,7 +209,10 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -215,7 +239,10 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, "reply", _cleanupErr)
 			}

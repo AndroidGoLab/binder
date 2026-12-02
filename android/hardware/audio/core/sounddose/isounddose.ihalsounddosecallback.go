@@ -44,6 +44,9 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDoseIHalSoundDoseCallback = (*SoundDoseIHalSoundDoseCallbackProxy)(nil)
 
+// OnMomentaryExposureWarning calls onMomentaryExposureWarning on the remote Binder endpoint.
+//
+// Example: call OnMomentaryExposureWarning on the ISoundDoseIHalSoundDoseCallback service using the caller's context.
 func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	ctx context.Context,
 	currentDbA float32,
@@ -65,7 +68,10 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	return _err
 }
 
+// OnNewMelValues calls onNewMelValues on the remote Binder endpoint.
+//
+// Example: call OnNewMelValues on the ISoundDoseIHalSoundDoseCallback service using the caller's context.
 func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	ctx context.Context,
 	melRecord ISoundDoseIHalSoundDoseCallbackMelRecord,
@@ -130,7 +142,10 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, "reply", _cleanupErr)
 			}

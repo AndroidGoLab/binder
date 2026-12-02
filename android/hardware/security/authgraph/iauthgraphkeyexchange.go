@@ -49,6 +49,9 @@ func (p *AuthGraphKeyExchangeProxy) AsBinder() binder.IBinder {
 
 var _ IAuthGraphKeyExchange = (*AuthGraphKeyExchangeProxy)(nil)
 
+// Create calls create on the remote Binder endpoint.
+//
+// Example: call Create on the IAuthGraphKeyExchange service using the caller's context.
 func (p *AuthGraphKeyExchangeProxy) Create(
 	ctx context.Context,
 ) (_result SessionInitiationInfo, _err error) {
@@ -68,7 +71,10 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	return _result, nil
 }
 
+// Init calls init on the remote Binder endpoint.
+//
+// Example: call Init on the IAuthGraphKeyExchange service using the caller's context.
 func (p *AuthGraphKeyExchangeProxy) Init(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -144,7 +156,10 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, "reply", _cleanupErr)
 			}
@@ -229,6 +247,9 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	return _result, nil
 }
 
+// Finish calls finish on the remote Binder endpoint.
+//
+// Example: call Finish on the IAuthGraphKeyExchange service using the caller's context.
 func (p *AuthGraphKeyExchangeProxy) Finish(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -254,7 +275,10 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, "request", _cleanupErr)
 		}
@@ -327,7 +351,10 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, "reply", _cleanupErr)
 			}
@@ -357,6 +384,9 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	return _result, nil
 }
 
+// AuthenticationComplete calls authenticationComplete on the remote Binder endpoint.
+//
+// Example: call AuthenticationComplete on the IAuthGraphKeyExchange service using the caller's context.
 func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	ctx context.Context,
 	peerSignature SessionIdSignature,
@@ -378,7 +408,10 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, "request", _cleanupErr)
 		}
@@ -429,7 +462,10 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, "reply", _cleanupErr)
 			}

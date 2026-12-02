@@ -107,6 +107,9 @@ func (p *SplitScreenProxy) AsBinder() binder.IBinder {
 
 var _ ISplitScreen = (*SplitScreenProxy)(nil)
 
+// RegisterSplitScreenListener calls registerSplitScreenListener on the remote Binder endpoint.
+//
+// Example: call RegisterSplitScreenListener on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
@@ -126,7 +129,10 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, "request", _cleanupErr)
 		}
@@ -157,7 +163,10 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, "reply", _cleanupErr)
 			}
@@ -166,6 +175,9 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	return _err
 }
 
+// UnregisterSplitScreenListener calls unregisterSplitScreenListener on the remote Binder endpoint.
+//
+// Example: call UnregisterSplitScreenListener on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
@@ -185,7 +197,10 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, "request", _cleanupErr)
 		}
@@ -216,7 +231,10 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, "reply", _cleanupErr)
 			}
@@ -225,6 +243,9 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	return _err
 }
 
+// RegisterSplitSelectListener calls registerSplitSelectListener on the remote Binder endpoint.
+//
+// Example: call RegisterSplitSelectListener on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
@@ -244,7 +265,10 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, "reply", _cleanupErr)
 			}
@@ -284,6 +311,9 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	return _err
 }
 
+// UnregisterSplitSelectListener calls unregisterSplitSelectListener on the remote Binder endpoint.
+//
+// Example: call UnregisterSplitSelectListener on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
@@ -303,7 +333,10 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, "request", _cleanupErr)
 		}
@@ -334,7 +367,10 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	return _err
 }
 
+// RemoveFromSideStage calls removeFromSideStage on the remote Binder endpoint.
+//
+// Example: call RemoveFromSideStage on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) RemoveFromSideStage(
 	ctx context.Context,
 	taskId int32,
@@ -363,7 +402,10 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, "request", _cleanupErr)
 		}
@@ -389,7 +431,10 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, "reply", _cleanupErr)
 			}
@@ -398,6 +443,9 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 	return _err
 }
 
+// ExitSplitScreen calls exitSplitScreen on the remote Binder endpoint.
+//
+// Example: call ExitSplitScreen on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) ExitSplitScreen(
 	ctx context.Context,
 	toTopTaskId int32,
@@ -418,7 +466,10 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, "request", _cleanupErr)
 		}
@@ -444,7 +495,10 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, "reply", _cleanupErr)
 			}
@@ -453,6 +507,9 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 	return _err
 }
 
+// ExitSplitScreenOnHide calls exitSplitScreenOnHide on the remote Binder endpoint.
+//
+// Example: call ExitSplitScreenOnHide on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	ctx context.Context,
 	exitSplitScreenOnHide bool,
@@ -473,7 +530,10 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, "request", _cleanupErr)
 		}
@@ -499,7 +559,10 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, "reply", _cleanupErr)
 			}
@@ -508,6 +571,9 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	return _err
 }
 
+// StartTask calls startTask on the remote Binder endpoint.
+//
+// Example: call StartTask on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartTask(
 	ctx context.Context,
 	taskId int32,
@@ -529,7 +595,10 @@ func (p *SplitScreenProxy) StartTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTask, "request", _cleanupErr)
 		}
@@ -568,7 +637,10 @@ func (p *SplitScreenProxy) StartTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTask, "reply", _cleanupErr)
 			}
@@ -577,6 +649,9 @@ func (p *SplitScreenProxy) StartTask(
 	return _err
 }
 
+// StartShortcut calls startShortcut on the remote Binder endpoint.
+//
+// Example: call StartShortcut on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartShortcut(
 	ctx context.Context,
 	packageName string,
@@ -601,7 +676,10 @@ func (p *SplitScreenProxy) StartShortcut(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, "request", _cleanupErr)
 		}
@@ -661,7 +739,10 @@ func (p *SplitScreenProxy) StartShortcut(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, "reply", _cleanupErr)
 			}
@@ -670,6 +751,9 @@ func (p *SplitScreenProxy) StartShortcut(
 	return _err
 }
 
+// StartIntent calls startIntent on the remote Binder endpoint.
+//
+// Example: call StartIntent on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartIntent(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -694,7 +778,10 @@ func (p *SplitScreenProxy) StartIntent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, "request", _cleanupErr)
 		}
@@ -760,7 +847,10 @@ func (p *SplitScreenProxy) StartIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, "reply", _cleanupErr)
 			}
@@ -769,6 +859,9 @@ func (p *SplitScreenProxy) StartIntent(
 	return _err
 }
 
+// StartTasks calls startTasks on the remote Binder endpoint.
+//
+// Example: call StartTasks on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartTasks(
 	ctx context.Context,
 	taskId1 int32,
@@ -795,7 +888,10 @@ func (p *SplitScreenProxy) StartTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, "request", _cleanupErr)
 		}
@@ -867,7 +963,10 @@ func (p *SplitScreenProxy) StartTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, "reply", _cleanupErr)
 			}
@@ -876,6 +975,9 @@ func (p *SplitScreenProxy) StartTasks(
 	return _err
 }
 
+// StartIntentAndTask calls startIntentAndTask on the remote Binder endpoint.
+//
+// Example: call StartIntentAndTask on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartIntentAndTask(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -903,7 +1005,10 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, "request", _cleanupErr)
 		}
@@ -984,7 +1089,10 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, "reply", _cleanupErr)
 			}
@@ -993,6 +1101,9 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	return _err
 }
 
+// StartShortcutAndTask calls startShortcutAndTask on the remote Binder endpoint.
+//
+// Example: call StartShortcutAndTask on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartShortcutAndTask(
 	ctx context.Context,
 	shortcutInfo pm.ShortcutInfo,
@@ -1019,7 +1130,10 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, "request", _cleanupErr)
 		}
@@ -1097,7 +1211,10 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, "reply", _cleanupErr)
 			}
@@ -1106,6 +1223,9 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	return _err
 }
 
+// StartTasksWithLegacyTransition calls startTasksWithLegacyTransition on the remote Binder endpoint.
+//
+// Example: call StartTasksWithLegacyTransition on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	ctx context.Context,
 	taskId1 int32,
@@ -1132,7 +1252,10 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, "request", _cleanupErr)
 		}
@@ -1204,7 +1327,10 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, "reply", _cleanupErr)
 			}
@@ -1213,6 +1339,9 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	return _err
 }
 
+// StartIntentAndTaskWithLegacyTransition calls startIntentAndTaskWithLegacyTransition on the remote Binder endpoint.
+//
+// Example: call StartIntentAndTaskWithLegacyTransition on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -1240,7 +1369,10 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, "request", _cleanupErr)
 		}
@@ -1321,7 +1453,10 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, "reply", _cleanupErr)
 			}
@@ -1330,6 +1465,9 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	return _err
 }
 
+// StartShortcutAndTaskWithLegacyTransition calls startShortcutAndTaskWithLegacyTransition on the remote Binder endpoint.
+//
+// Example: call StartShortcutAndTaskWithLegacyTransition on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	ctx context.Context,
 	shortcutInfo pm.ShortcutInfo,
@@ -1356,7 +1494,10 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, "request", _cleanupErr)
 		}
@@ -1434,7 +1575,10 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, "reply", _cleanupErr)
 			}
@@ -1443,6 +1587,9 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	return _err
 }
 
+// StartIntentsWithLegacyTransition calls startIntentsWithLegacyTransition on the remote Binder endpoint.
+//
+// Example: call StartIntentsWithLegacyTransition on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	ctx context.Context,
 	pendingIntent1 app.PendingIntent,
@@ -1473,7 +1620,10 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, "request", _cleanupErr)
 		}
@@ -1581,7 +1731,10 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, "reply", _cleanupErr)
 			}
@@ -1590,6 +1743,9 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	return _err
 }
 
+// StartIntents calls startIntents on the remote Binder endpoint.
+//
+// Example: call StartIntents on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) StartIntents(
 	ctx context.Context,
 	pendingIntent1 app.PendingIntent,
@@ -1620,7 +1776,10 @@ func (p *SplitScreenProxy) StartIntents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, "request", _cleanupErr)
 		}
@@ -1728,7 +1887,10 @@ func (p *SplitScreenProxy) StartIntents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, "reply", _cleanupErr)
 			}
@@ -1737,6 +1899,9 @@ func (p *SplitScreenProxy) StartIntents(
 	return _err
 }
 
+// OnGoingToRecentsLegacy calls onGoingToRecentsLegacy on the remote Binder endpoint.
+//
+// Example: call OnGoingToRecentsLegacy on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
@@ -1757,7 +1922,10 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, "request", _cleanupErr)
 		}
@@ -1803,7 +1971,10 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, "reply", _cleanupErr)
 			}
@@ -1846,6 +2017,9 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	return _result, nil
 }
 
+// OnStartingSplitLegacy calls onStartingSplitLegacy on the remote Binder endpoint.
+//
+// Example: call OnStartingSplitLegacy on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
@@ -1866,7 +2040,10 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, "request", _cleanupErr)
 		}
@@ -1912,7 +2089,10 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, "reply", _cleanupErr)
 			}
@@ -1955,6 +2135,9 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	return _result, nil
 }
 
+// SwitchSplitPosition calls switchSplitPosition on the remote Binder endpoint.
+//
+// Example: call SwitchSplitPosition on the ISplitScreen service using the caller's context.
 func (p *SplitScreenProxy) SwitchSplitPosition(
 	ctx context.Context,
 ) (_err error) {
@@ -1974,7 +2157,10 @@ func (p *SplitScreenProxy) SwitchSplitPosition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, "request", _cleanupErr)
 		}
@@ -1997,7 +2183,10 @@ func (p *SplitScreenProxy) SwitchSplitPosition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, "reply", _cleanupErr)
 			}

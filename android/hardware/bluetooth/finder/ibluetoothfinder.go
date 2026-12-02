@@ -46,6 +46,9 @@ func (p *BluetoothFinderProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothFinder = (*BluetoothFinderProxy)(nil)
 
+// SendEids calls sendEids on the remote Binder endpoint.
+//
+// Example: call SendEids on the IBluetoothFinder service using the caller's context.
 func (p *BluetoothFinderProxy) SendEids(
 	ctx context.Context,
 	eids []Eid,
@@ -66,7 +69,10 @@ func (p *BluetoothFinderProxy) SendEids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *BluetoothFinderProxy) SendEids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *BluetoothFinderProxy) SendEids(
 	return nil
 }
 
+// SetPoweredOffFinderMode calls setPoweredOffFinderMode on the remote Binder endpoint.
+//
+// Example: call SetPoweredOffFinderMode on the IBluetoothFinder service using the caller's context.
 func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	ctx context.Context,
 	enable bool,
@@ -148,7 +160,10 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	return nil
 }
 
+// GetPoweredOffFinderMode calls getPoweredOffFinderMode on the remote Binder endpoint.
+//
+// Example: call GetPoweredOffFinderMode on the IBluetoothFinder service using the caller's context.
 func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -213,7 +234,10 @@ func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, "reply", _cleanupErr)
 			}

@@ -44,6 +44,9 @@ func (p *RecognitionServiceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionServiceManager = (*RecognitionServiceManagerProxy)(nil)
 
+// CreateSession calls createSession on the remote Binder endpoint.
+//
+// Example: call CreateSession on the IRecognitionServiceManager service using the caller's context.
 func (p *RecognitionServiceManagerProxy) CreateSession(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -66,7 +69,10 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerCreateSession, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerCreateSession, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	return _err
 }
 
+// SetTemporaryComponent calls setTemporaryComponent on the remote Binder endpoint.
+//
+// Example: call SetTemporaryComponent on the IRecognitionServiceManager service using the caller's context.
 func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -145,7 +157,10 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerSetTemporaryComponent, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerSetTemporaryComponent, "reply", _cleanupErr)
 			}

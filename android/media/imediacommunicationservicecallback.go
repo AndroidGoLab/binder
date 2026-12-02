@@ -43,6 +43,9 @@ func (p *MediaCommunicationServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMediaCommunicationServiceCallback = (*MediaCommunicationServiceCallbackProxy)(nil)
 
+// OnSession2Created calls onSession2Created on the remote Binder endpoint.
+//
+// Example: call OnSession2Created on the IMediaCommunicationServiceCallback service using the caller's context.
 func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	ctx context.Context,
 	token *Session2Token,
@@ -67,7 +70,10 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	return _err
 }
 
+// OnSession2Changed calls onSession2Changed on the remote Binder endpoint.
+//
+// Example: call OnSession2Changed on the IMediaCommunicationServiceCallback service using the caller's context.
 func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	ctx context.Context,
 	tokens MediaParceledListSlice,
@@ -125,7 +137,10 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, "reply", _cleanupErr)
 			}

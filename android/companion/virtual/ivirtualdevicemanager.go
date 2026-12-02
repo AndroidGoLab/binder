@@ -84,6 +84,9 @@ func (p *VirtualDeviceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceManager = (*VirtualDeviceManagerProxy)(nil)
 
+// CreateVirtualDevice calls createVirtualDevice on the remote Binder endpoint.
+//
+// Example: call CreateVirtualDevice on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	ctx context.Context,
 	token binder.IBinder,
@@ -108,7 +111,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, "request", _cleanupErr)
 		}
@@ -174,7 +180,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, "reply", _cleanupErr)
 			}
@@ -210,6 +219,9 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	return _result, nil
 }
 
+// GetVirtualDevices calls getVirtualDevices on the remote Binder endpoint.
+//
+// Example: call GetVirtualDevices on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	ctx context.Context,
 ) (_result []VirtualDevice, _err error) {
@@ -228,7 +240,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, "request", _cleanupErr)
 		}
@@ -252,7 +267,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, "reply", _cleanupErr)
 			}
@@ -303,6 +321,9 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	return _result, nil
 }
 
+// GetVirtualDevice calls getVirtualDevice on the remote Binder endpoint.
+//
+// Example: call GetVirtualDevice on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -322,7 +343,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, "request", _cleanupErr)
 		}
@@ -349,7 +373,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, "reply", _cleanupErr)
 			}
@@ -387,6 +414,9 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	return _result, nil
 }
 
+// RegisterVirtualDeviceListener calls registerVirtualDeviceListener on the remote Binder endpoint.
+//
+// Example: call RegisterVirtualDeviceListener on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -406,7 +436,10 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerRegisterVirtualDeviceListener, "request", _cleanupErr)
 		}
@@ -437,7 +470,10 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerRegisterVirtualDeviceListener, "reply", _cleanupErr)
 			}
@@ -465,6 +501,9 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	return nil
 }
 
+// UnregisterVirtualDeviceListener calls unregisterVirtualDeviceListener on the remote Binder endpoint.
+//
+// Example: call UnregisterVirtualDeviceListener on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -484,7 +523,10 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerUnregisterVirtualDeviceListener, "request", _cleanupErr)
 		}
@@ -515,7 +557,10 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerUnregisterVirtualDeviceListener, "reply", _cleanupErr)
 			}
@@ -543,6 +588,9 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	return nil
 }
 
+// GetDeviceIdForDisplayId calls getDeviceIdForDisplayId on the remote Binder endpoint.
+//
+// Example: call GetDeviceIdForDisplayId on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	ctx context.Context,
 	displayId int32,
@@ -563,7 +611,10 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDeviceIdForDisplayId, "request", _cleanupErr)
 		}
@@ -589,7 +640,10 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDeviceIdForDisplayId, "reply", _cleanupErr)
 			}
@@ -614,6 +668,9 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	return _result, nil
 }
 
+// GetDisplayNameForPersistentDeviceId calls getDisplayNameForPersistentDeviceId on the remote Binder endpoint.
+//
+// Example: call GetDisplayNameForPersistentDeviceId on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	ctx context.Context,
 	persistentDeviceId string,
@@ -633,7 +690,10 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDisplayNameForPersistentDeviceId, "request", _cleanupErr)
 		}
@@ -660,7 +720,10 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDisplayNameForPersistentDeviceId, "reply", _cleanupErr)
 			}
@@ -693,6 +756,9 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	return _result, nil
 }
 
+// IsValidVirtualDeviceId calls isValidVirtualDeviceId on the remote Binder endpoint.
+//
+// Example: call IsValidVirtualDeviceId on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	ctx context.Context,
 	deviceId int32,
@@ -713,7 +779,10 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerIsValidVirtualDeviceId, "request", _cleanupErr)
 		}
@@ -739,7 +808,10 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerIsValidVirtualDeviceId, "reply", _cleanupErr)
 			}
@@ -764,6 +836,9 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	return _result, nil
 }
 
+// GetDevicePolicy calls getDevicePolicy on the remote Binder endpoint.
+//
+// Example: call GetDevicePolicy on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	ctx context.Context,
 	deviceId int32,
@@ -785,7 +860,10 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDevicePolicy, "request", _cleanupErr)
 		}
@@ -814,7 +892,10 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetDevicePolicy, "reply", _cleanupErr)
 			}
@@ -839,6 +920,9 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	return _result, nil
 }
 
+// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call CreateVirtualDisplay on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig display.VirtualDisplayConfig,
@@ -861,7 +945,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDisplay, "request", _cleanupErr)
 		}
@@ -911,7 +998,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -944,6 +1034,9 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
+// GetAudioPlaybackSessionId calls getAudioPlaybackSessionId on the remote Binder endpoint.
+//
+// Example: call GetAudioPlaybackSessionId on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -964,7 +1057,10 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAudioPlaybackSessionId, "request", _cleanupErr)
 		}
@@ -990,7 +1086,10 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAudioPlaybackSessionId, "reply", _cleanupErr)
 			}
@@ -1015,6 +1114,9 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	return _result, nil
 }
 
+// GetAudioRecordingSessionId calls getAudioRecordingSessionId on the remote Binder endpoint.
+//
+// Example: call GetAudioRecordingSessionId on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -1035,7 +1137,10 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAudioRecordingSessionId, "request", _cleanupErr)
 		}
@@ -1061,7 +1166,10 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAudioRecordingSessionId, "reply", _cleanupErr)
 			}
@@ -1086,6 +1194,9 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	return _result, nil
 }
 
+// PlaySoundEffect calls playSoundEffect on the remote Binder endpoint.
+//
+// Example: call PlaySoundEffect on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	ctx context.Context,
 	deviceId int32,
@@ -1107,7 +1218,10 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerPlaySoundEffect, "request", _cleanupErr)
 		}
@@ -1136,7 +1250,10 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerPlaySoundEffect, "reply", _cleanupErr)
 			}
@@ -1156,6 +1273,9 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	return nil
 }
 
+// IsVirtualDeviceOwnedMirrorDisplay calls isVirtualDeviceOwnedMirrorDisplay on the remote Binder endpoint.
+//
+// Example: call IsVirtualDeviceOwnedMirrorDisplay on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -1176,7 +1296,10 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerIsVirtualDeviceOwnedMirrorDisplay, "request", _cleanupErr)
 		}
@@ -1202,7 +1325,10 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerIsVirtualDeviceOwnedMirrorDisplay, "reply", _cleanupErr)
 			}
@@ -1227,6 +1353,9 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	return _result, nil
 }
 
+// GetAllPersistentDeviceIds calls getAllPersistentDeviceIds on the remote Binder endpoint.
+//
+// Example: call GetAllPersistentDeviceIds on the IVirtualDeviceManager service using the caller's context.
 func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1246,7 +1375,10 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, "request", _cleanupErr)
 		}
@@ -1269,7 +1401,10 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, "reply", _cleanupErr)
 			}

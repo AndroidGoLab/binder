@@ -40,6 +40,9 @@ func (p *SetOpportunisticDataCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISetOpportunisticDataCallback = (*SetOpportunisticDataCallbackProxy)(nil)
 
+// OnComplete calls onComplete on the remote Binder endpoint.
+//
+// Example: call OnComplete on the ISetOpportunisticDataCallback service using the caller's context.
 func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 	ctx context.Context,
 	result int32,
@@ -60,7 +63,10 @@ func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetOpportunisticDataCallback+"."+MethodISetOpportunisticDataCallbackOnComplete, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetOpportunisticDataCallback+"."+MethodISetOpportunisticDataCallbackOnComplete, "reply", _cleanupErr)
 			}

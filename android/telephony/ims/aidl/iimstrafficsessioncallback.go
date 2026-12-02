@@ -44,6 +44,9 @@ func (p *ImsTrafficSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsTrafficSessionCallback = (*ImsTrafficSessionCallbackProxy)(nil)
 
+// OnReady calls onReady on the remote Binder endpoint.
+//
+// Example: call OnReady on the IImsTrafficSessionCallback service using the caller's context.
 func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	ctx context.Context,
 ) (_err error) {
@@ -63,7 +66,10 @@ func (p *ImsTrafficSessionCallbackProxy) OnReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnReady, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnReady, "reply", _cleanupErr)
 			}
@@ -95,6 +104,9 @@ func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IImsTrafficSessionCallback service using the caller's context.
 func (p *ImsTrafficSessionCallbackProxy) OnError(
 	ctx context.Context,
 	info feature.ConnectionFailureInfo,
@@ -115,7 +127,10 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnError, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnError, "reply", _cleanupErr)
 			}

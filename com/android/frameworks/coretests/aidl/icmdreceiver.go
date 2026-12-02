@@ -46,6 +46,9 @@ func (p *CmdReceiverProxy) AsBinder() binder.IBinder {
 
 var _ ICmdReceiver = (*CmdReceiverProxy)(nil)
 
+// DoSomeWork calls doSomeWork on the remote Binder endpoint.
+//
+// Example: call DoSomeWork on the ICmdReceiver service using the caller's context.
 func (p *CmdReceiverProxy) DoSomeWork(
 	ctx context.Context,
 	durationMs int32,
@@ -66,7 +69,10 @@ func (p *CmdReceiverProxy) DoSomeWork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *CmdReceiverProxy) DoSomeWork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *CmdReceiverProxy) DoSomeWork(
 	return nil
 }
 
+// ShowApplicationOverlay calls showApplicationOverlay on the remote Binder endpoint.
+//
+// Example: call ShowApplicationOverlay on the ICmdReceiver service using the caller's context.
 func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	ctx context.Context,
 ) (_err error) {
@@ -131,7 +143,10 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, "reply", _cleanupErr)
 			}
@@ -174,6 +192,9 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	return nil
 }
 
+// FinishHost calls finishHost on the remote Binder endpoint.
+//
+// Example: call FinishHost on the ICmdReceiver service using the caller's context.
 func (p *CmdReceiverProxy) FinishHost(
 	ctx context.Context,
 ) (_err error) {
@@ -193,7 +214,10 @@ func (p *CmdReceiverProxy) FinishHost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, "request", _cleanupErr)
 		}
@@ -216,7 +240,10 @@ func (p *CmdReceiverProxy) FinishHost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, "reply", _cleanupErr)
 			}

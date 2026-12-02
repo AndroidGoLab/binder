@@ -40,6 +40,9 @@ func (p *PackageDataObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageDataObserver = (*PackageDataObserverProxy)(nil)
 
+// OnRemoveCompleted calls onRemoveCompleted on the remote Binder endpoint.
+//
+// Example: call OnRemoveCompleted on the IPackageDataObserver service using the caller's context.
 func (p *PackageDataObserverProxy) OnRemoveCompleted(
 	ctx context.Context,
 	packageName string,
@@ -61,7 +64,10 @@ func (p *PackageDataObserverProxy) OnRemoveCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDataObserver+"."+MethodIPackageDataObserverOnRemoveCompleted, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *PackageDataObserverProxy) OnRemoveCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDataObserver+"."+MethodIPackageDataObserverOnRemoveCompleted, "reply", _cleanupErr)
 			}

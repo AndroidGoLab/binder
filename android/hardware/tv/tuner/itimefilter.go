@@ -52,6 +52,9 @@ func (p *TimeFilterProxy) AsBinder() binder.IBinder {
 
 var _ ITimeFilter = (*TimeFilterProxy)(nil)
 
+// SetTimeStamp calls setTimeStamp on the remote Binder endpoint.
+//
+// Example: call SetTimeStamp on the ITimeFilter service using the caller's context.
 func (p *TimeFilterProxy) SetTimeStamp(
 	ctx context.Context,
 	timeStamp int64,
@@ -72,7 +75,10 @@ func (p *TimeFilterProxy) SetTimeStamp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterSetTimeStamp, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *TimeFilterProxy) SetTimeStamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterSetTimeStamp, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *TimeFilterProxy) SetTimeStamp(
 	return nil
 }
 
+// ClearTimeStamp calls clearTimeStamp on the remote Binder endpoint.
+//
+// Example: call ClearTimeStamp on the ITimeFilter service using the caller's context.
 func (p *TimeFilterProxy) ClearTimeStamp(
 	ctx context.Context,
 ) (_err error) {
@@ -137,7 +149,10 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterClearTimeStamp, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterClearTimeStamp, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 	return nil
 }
 
+// GetTimeStamp calls getTimeStamp on the remote Binder endpoint.
+//
+// Example: call GetTimeStamp on the ITimeFilter service using the caller's context.
 func (p *TimeFilterProxy) GetTimeStamp(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -199,7 +220,10 @@ func (p *TimeFilterProxy) GetTimeStamp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterGetTimeStamp, "request", _cleanupErr)
 		}
@@ -222,7 +246,10 @@ func (p *TimeFilterProxy) GetTimeStamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterGetTimeStamp, "reply", _cleanupErr)
 			}
@@ -247,6 +274,9 @@ func (p *TimeFilterProxy) GetTimeStamp(
 	return _result, nil
 }
 
+// GetSourceTime calls getSourceTime on the remote Binder endpoint.
+//
+// Example: call GetSourceTime on the ITimeFilter service using the caller's context.
 func (p *TimeFilterProxy) GetSourceTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -266,7 +296,10 @@ func (p *TimeFilterProxy) GetSourceTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterGetSourceTime, "request", _cleanupErr)
 		}
@@ -289,7 +322,10 @@ func (p *TimeFilterProxy) GetSourceTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterGetSourceTime, "reply", _cleanupErr)
 			}
@@ -314,6 +350,9 @@ func (p *TimeFilterProxy) GetSourceTime(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the ITimeFilter service using the caller's context.
 func (p *TimeFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -333,7 +372,10 @@ func (p *TimeFilterProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterClose, "request", _cleanupErr)
 		}
@@ -356,7 +398,10 @@ func (p *TimeFilterProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeFilter+"."+MethodITimeFilterClose, "reply", _cleanupErr)
 			}

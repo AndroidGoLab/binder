@@ -56,6 +56,9 @@ func (p *SearchUiServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISearchUiService = (*SearchUiServiceProxy)(nil)
 
+// OnCreateSearchSession calls onCreateSearchSession on the remote Binder endpoint.
+//
+// Example: call OnCreateSearchSession on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	ctx context.Context,
 	context_ appSearch.SearchContext,
@@ -77,7 +80,10 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, "request", _cleanupErr)
 		}
@@ -118,7 +124,10 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	return _err
 }
 
+// OnQuery calls onQuery on the remote Binder endpoint.
+//
+// Example: call OnQuery on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnQuery(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -148,7 +160,10 @@ func (p *SearchUiServiceProxy) OnQuery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnQuery, "request", _cleanupErr)
 		}
@@ -197,7 +212,10 @@ func (p *SearchUiServiceProxy) OnQuery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnQuery, "reply", _cleanupErr)
 			}
@@ -206,6 +224,9 @@ func (p *SearchUiServiceProxy) OnQuery(
 	return _err
 }
 
+// OnNotifyEvent calls onNotifyEvent on the remote Binder endpoint.
+//
+// Example: call OnNotifyEvent on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnNotifyEvent(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -228,7 +249,10 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, "request", _cleanupErr)
 		}
@@ -278,7 +302,10 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, "reply", _cleanupErr)
 			}
@@ -287,6 +314,9 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 	return _err
 }
 
+// OnRegisterEmptyQueryResultUpdateCallback calls onRegisterEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+//
+// Example: call OnRegisterEmptyQueryResultUpdateCallback on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -307,7 +337,10 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
 		}
@@ -347,7 +380,10 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback, "reply", _cleanupErr)
 			}
@@ -356,6 +392,9 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	return _err
 }
 
+// OnUnregisterEmptyQueryResultUpdateCallback calls onUnregisterEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+//
+// Example: call OnUnregisterEmptyQueryResultUpdateCallback on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -376,7 +415,10 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
 		}
@@ -416,7 +458,10 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback, "reply", _cleanupErr)
 			}
@@ -425,6 +470,9 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	return _err
 }
 
+// OnDestroy calls onDestroy on the remote Binder endpoint.
+//
+// Example: call OnDestroy on the ISearchUiService service using the caller's context.
 func (p *SearchUiServiceProxy) OnDestroy(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -445,7 +493,10 @@ func (p *SearchUiServiceProxy) OnDestroy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, "request", _cleanupErr)
 		}
@@ -477,7 +528,10 @@ func (p *SearchUiServiceProxy) OnDestroy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, "reply", _cleanupErr)
 			}

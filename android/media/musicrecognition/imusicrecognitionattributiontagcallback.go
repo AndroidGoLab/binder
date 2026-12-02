@@ -40,6 +40,9 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) AsBinder() binder.IBinder 
 
 var _ IMusicRecognitionAttributionTagCallback = (*MusicRecognitionAttributionTagCallbackProxy)(nil)
 
+// OnAttributionTag calls onAttributionTag on the remote Binder endpoint.
+//
+// Example: call OnAttributionTag on the IMusicRecognitionAttributionTagCallback service using the caller's context.
 func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	ctx context.Context,
 ) (_err error) {
@@ -60,7 +63,10 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, "reply", _cleanupErr)
 			}

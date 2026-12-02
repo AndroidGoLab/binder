@@ -43,6 +43,9 @@ func (p *GnssVisibilityControlCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssVisibilityControlCallback = (*GnssVisibilityControlCallbackProxy)(nil)
 
+// NfwNotifyCb calls nfwNotifyCb on the remote Binder endpoint.
+//
+// Example: call NfwNotifyCb on the IGnssVisibilityControlCallback service using the caller's context.
 func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	ctx context.Context,
 	notification IGnssVisibilityControlCallbackNfwNotification,
@@ -63,7 +66,10 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, "reply", _cleanupErr)
 			}
@@ -115,6 +124,9 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	return nil
 }
 
+// IsInEmergencySession calls isInEmergencySession on the remote Binder endpoint.
+//
+// Example: call IsInEmergencySession on the IGnssVisibilityControlCallback service using the caller's context.
 func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -134,7 +146,10 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, "reply", _cleanupErr)
 			}

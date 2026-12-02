@@ -52,6 +52,9 @@ func (p *EvsDisplayProxy) AsBinder() binder.IBinder {
 
 var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 
+// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+//
+// Example: call GetDisplayInfo on the IEvsDisplay service using the caller's context.
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
 ) (_result DisplayDesc, _err error) {
@@ -71,7 +74,10 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 	return _result, nil
 }
 
+// GetDisplayState calls getDisplayState on the remote Binder endpoint.
+//
+// Example: call GetDisplayState on the IEvsDisplay service using the caller's context.
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
@@ -143,7 +155,10 @@ func (p *EvsDisplayProxy) GetDisplayState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *EvsDisplayProxy) GetDisplayState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, "reply", _cleanupErr)
 			}
@@ -192,6 +210,9 @@ func (p *EvsDisplayProxy) GetDisplayState(
 	return _result, nil
 }
 
+// GetTargetBuffer calls getTargetBuffer on the remote Binder endpoint.
+//
+// Example: call GetTargetBuffer on the IEvsDisplay service using the caller's context.
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
 ) (_result BufferDesc, _err error) {
@@ -211,7 +232,10 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, "reply", _cleanupErr)
 			}
@@ -264,6 +291,9 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 	return _result, nil
 }
 
+// ReturnTargetBufferForDisplay calls returnTargetBufferForDisplay on the remote Binder endpoint.
+//
+// Example: call ReturnTargetBufferForDisplay on the IEvsDisplay service using the caller's context.
 func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	ctx context.Context,
 	buffer BufferDesc,
@@ -284,7 +314,10 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, "request", _cleanupErr)
 		}
@@ -316,7 +349,10 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, "reply", _cleanupErr)
 			}
@@ -336,6 +372,9 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	return nil
 }
 
+// SetDisplayState calls setDisplayState on the remote Binder endpoint.
+//
+// Example: call SetDisplayState on the IEvsDisplay service using the caller's context.
 func (p *EvsDisplayProxy) SetDisplayState(
 	ctx context.Context,
 	state DisplayState,
@@ -356,7 +395,10 @@ func (p *EvsDisplayProxy) SetDisplayState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, "request", _cleanupErr)
 		}
@@ -382,7 +424,10 @@ func (p *EvsDisplayProxy) SetDisplayState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, "reply", _cleanupErr)
 			}

@@ -51,6 +51,9 @@ func (p *FillCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFillCallback = (*FillCallbackProxy)(nil)
 
+// OnCancellable calls onCancellable on the remote Binder endpoint.
+//
+// Example: call OnCancellable on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -70,7 +73,10 @@ func (p *FillCallbackProxy) OnCancellable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *FillCallbackProxy) OnCancellable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *FillCallbackProxy) OnCancellable(
 	return nil
 }
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) OnSuccess(
 	ctx context.Context,
 	inlineSuggestionsData []autofill.Dataset,
@@ -150,7 +162,10 @@ func (p *FillCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -217,7 +232,10 @@ func (p *FillCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -245,6 +263,9 @@ func (p *FillCallbackProxy) OnSuccess(
 	return nil
 }
 
+// IsCompleted calls isCompleted on the remote Binder endpoint.
+//
+// Example: call IsCompleted on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) IsCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -264,7 +285,10 @@ func (p *FillCallbackProxy) IsCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackIsCompleted, "request", _cleanupErr)
 		}
@@ -287,7 +311,10 @@ func (p *FillCallbackProxy) IsCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackIsCompleted, "reply", _cleanupErr)
 			}
@@ -312,6 +339,9 @@ func (p *FillCallbackProxy) IsCompleted(
 	return _result, nil
 }
 
+// Cancel calls cancel on the remote Binder endpoint.
+//
+// Example: call Cancel on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
@@ -331,7 +361,10 @@ func (p *FillCallbackProxy) Cancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackCancel, "request", _cleanupErr)
 		}
@@ -354,7 +387,10 @@ func (p *FillCallbackProxy) Cancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackCancel, "reply", _cleanupErr)
 			}

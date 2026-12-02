@@ -76,6 +76,9 @@ func (p *FrontendProxy) AsBinder() binder.IBinder {
 
 var _ IFrontend = (*FrontendProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IFrontend service using the caller's context.
 func (p *FrontendProxy) SetCallback(
 	ctx context.Context,
 	callback IFrontendCallback,
@@ -95,7 +98,10 @@ func (p *FrontendProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendSetCallback, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *FrontendProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendSetCallback, "reply", _cleanupErr)
 			}
@@ -154,6 +163,9 @@ func (p *FrontendProxy) SetCallback(
 	return nil
 }
 
+// Tune calls tune on the remote Binder endpoint.
+//
+// Example: call Tune on the IFrontend service using the caller's context.
 func (p *FrontendProxy) Tune(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -174,7 +186,10 @@ func (p *FrontendProxy) Tune(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendTune, "request", _cleanupErr)
 		}
@@ -206,7 +221,10 @@ func (p *FrontendProxy) Tune(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendTune, "reply", _cleanupErr)
 			}
@@ -226,6 +244,9 @@ func (p *FrontendProxy) Tune(
 	return nil
 }
 
+// StopTune calls stopTune on the remote Binder endpoint.
+//
+// Example: call StopTune on the IFrontend service using the caller's context.
 func (p *FrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
@@ -245,7 +266,10 @@ func (p *FrontendProxy) StopTune(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendStopTune, "request", _cleanupErr)
 		}
@@ -268,7 +292,10 @@ func (p *FrontendProxy) StopTune(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendStopTune, "reply", _cleanupErr)
 			}
@@ -288,6 +315,9 @@ func (p *FrontendProxy) StopTune(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IFrontend service using the caller's context.
 func (p *FrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -307,7 +337,10 @@ func (p *FrontendProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendClose, "request", _cleanupErr)
 		}
@@ -330,7 +363,10 @@ func (p *FrontendProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendClose, "reply", _cleanupErr)
 			}
@@ -350,6 +386,9 @@ func (p *FrontendProxy) Close(
 	return nil
 }
 
+// Scan calls scan on the remote Binder endpoint.
+//
+// Example: call Scan on the IFrontend service using the caller's context.
 func (p *FrontendProxy) Scan(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -371,7 +410,10 @@ func (p *FrontendProxy) Scan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendScan, "request", _cleanupErr)
 		}
@@ -406,7 +448,10 @@ func (p *FrontendProxy) Scan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendScan, "reply", _cleanupErr)
 			}
@@ -426,6 +471,9 @@ func (p *FrontendProxy) Scan(
 	return nil
 }
 
+// StopScan calls stopScan on the remote Binder endpoint.
+//
+// Example: call StopScan on the IFrontend service using the caller's context.
 func (p *FrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
@@ -445,7 +493,10 @@ func (p *FrontendProxy) StopScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendStopScan, "request", _cleanupErr)
 		}
@@ -468,7 +519,10 @@ func (p *FrontendProxy) StopScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendStopScan, "reply", _cleanupErr)
 			}
@@ -488,6 +542,9 @@ func (p *FrontendProxy) StopScan(
 	return nil
 }
 
+// GetStatus calls getStatus on the remote Binder endpoint.
+//
+// Example: call GetStatus on the IFrontend service using the caller's context.
 func (p *FrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
@@ -508,7 +565,10 @@ func (p *FrontendProxy) GetStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetStatus, "request", _cleanupErr)
 		}
@@ -544,7 +604,10 @@ func (p *FrontendProxy) GetStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetStatus, "reply", _cleanupErr)
 			}
@@ -587,6 +650,9 @@ func (p *FrontendProxy) GetStatus(
 	return _result, nil
 }
 
+// SetLnb calls setLnb on the remote Binder endpoint.
+//
+// Example: call SetLnb on the IFrontend service using the caller's context.
 func (p *FrontendProxy) SetLnb(
 	ctx context.Context,
 	lnbId int32,
@@ -607,7 +673,10 @@ func (p *FrontendProxy) SetLnb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendSetLnb, "request", _cleanupErr)
 		}
@@ -633,7 +702,10 @@ func (p *FrontendProxy) SetLnb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendSetLnb, "reply", _cleanupErr)
 			}
@@ -653,6 +725,9 @@ func (p *FrontendProxy) SetLnb(
 	return nil
 }
 
+// LinkCiCam calls linkCiCam on the remote Binder endpoint.
+//
+// Example: call LinkCiCam on the IFrontend service using the caller's context.
 func (p *FrontendProxy) LinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -673,7 +748,10 @@ func (p *FrontendProxy) LinkCiCam(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendLinkCiCam, "request", _cleanupErr)
 		}
@@ -699,7 +777,10 @@ func (p *FrontendProxy) LinkCiCam(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendLinkCiCam, "reply", _cleanupErr)
 			}
@@ -724,6 +805,9 @@ func (p *FrontendProxy) LinkCiCam(
 	return _result, nil
 }
 
+// UnlinkCiCam calls unlinkCiCam on the remote Binder endpoint.
+//
+// Example: call UnlinkCiCam on the IFrontend service using the caller's context.
 func (p *FrontendProxy) UnlinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -744,7 +828,10 @@ func (p *FrontendProxy) UnlinkCiCam(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendUnlinkCiCam, "request", _cleanupErr)
 		}
@@ -770,7 +857,10 @@ func (p *FrontendProxy) UnlinkCiCam(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendUnlinkCiCam, "reply", _cleanupErr)
 			}
@@ -790,6 +880,9 @@ func (p *FrontendProxy) UnlinkCiCam(
 	return nil
 }
 
+// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+//
+// Example: call GetHardwareInfo on the IFrontend service using the caller's context.
 func (p *FrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -809,7 +902,10 @@ func (p *FrontendProxy) GetHardwareInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetHardwareInfo, "request", _cleanupErr)
 		}
@@ -832,7 +928,10 @@ func (p *FrontendProxy) GetHardwareInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetHardwareInfo, "reply", _cleanupErr)
 			}
@@ -857,6 +956,9 @@ func (p *FrontendProxy) GetHardwareInfo(
 	return _result, nil
 }
 
+// RemoveOutputPid calls removeOutputPid on the remote Binder endpoint.
+//
+// Example: call RemoveOutputPid on the IFrontend service using the caller's context.
 func (p *FrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
@@ -877,7 +979,10 @@ func (p *FrontendProxy) RemoveOutputPid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendRemoveOutputPid, "request", _cleanupErr)
 		}
@@ -903,7 +1008,10 @@ func (p *FrontendProxy) RemoveOutputPid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendRemoveOutputPid, "reply", _cleanupErr)
 			}
@@ -923,6 +1031,9 @@ func (p *FrontendProxy) RemoveOutputPid(
 	return nil
 }
 
+// GetFrontendStatusReadiness calls getFrontendStatusReadiness on the remote Binder endpoint.
+//
+// Example: call GetFrontendStatusReadiness on the IFrontend service using the caller's context.
 func (p *FrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
@@ -943,7 +1054,10 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, "request", _cleanupErr)
 		}
@@ -979,7 +1093,10 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, "reply", _cleanupErr)
 			}

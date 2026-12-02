@@ -55,6 +55,9 @@ func (p *FeatureFlagsProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureFlags = (*FeatureFlagsProxy)(nil)
 
+// SyncFlags calls syncFlags on the remote Binder endpoint.
+//
+// Example: call SyncFlags on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) SyncFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -75,7 +78,10 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *FeatureFlagsProxy) SyncFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, "reply", _cleanupErr)
 			}
@@ -164,6 +173,9 @@ func (p *FeatureFlagsProxy) SyncFlags(
 	return _result, nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) RegisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -183,7 +195,10 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsRegisterCallback, "request", _cleanupErr)
 		}
@@ -214,7 +229,10 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsRegisterCallback, "reply", _cleanupErr)
 			}
@@ -242,6 +260,9 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	return nil
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -261,7 +282,10 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsUnregisterCallback, "request", _cleanupErr)
 		}
@@ -292,7 +316,10 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsUnregisterCallback, "reply", _cleanupErr)
 			}
@@ -320,6 +347,9 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	return nil
 }
 
+// QueryFlags calls queryFlags on the remote Binder endpoint.
+//
+// Example: call QueryFlags on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) QueryFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -340,7 +370,10 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *FeatureFlagsProxy) QueryFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, "reply", _cleanupErr)
 			}
@@ -429,6 +465,9 @@ func (p *FeatureFlagsProxy) QueryFlags(
 	return _result, nil
 }
 
+// OverrideFlag calls overrideFlag on the remote Binder endpoint.
+//
+// Example: call OverrideFlag on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) OverrideFlag(
 	ctx context.Context,
 	flag SyncableFlag,
@@ -449,7 +488,10 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsOverrideFlag, "request", _cleanupErr)
 		}
@@ -481,7 +523,10 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsOverrideFlag, "reply", _cleanupErr)
 			}
@@ -501,6 +546,9 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	return nil
 }
 
+// ResetFlag calls resetFlag on the remote Binder endpoint.
+//
+// Example: call ResetFlag on the IFeatureFlags service using the caller's context.
 func (p *FeatureFlagsProxy) ResetFlag(
 	ctx context.Context,
 	flag SyncableFlag,
@@ -521,7 +569,10 @@ func (p *FeatureFlagsProxy) ResetFlag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsResetFlag, "request", _cleanupErr)
 		}
@@ -553,7 +604,10 @@ func (p *FeatureFlagsProxy) ResetFlag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsResetFlag, "reply", _cleanupErr)
 			}

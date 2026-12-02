@@ -66,6 +66,9 @@ func (p *NfcFCardEmulationProxy) AsBinder() binder.IBinder {
 
 var _ INfcFCardEmulation = (*NfcFCardEmulationProxy)(nil)
 
+// GetSystemCodeForService calls getSystemCodeForService on the remote Binder endpoint.
+//
+// Example: call GetSystemCodeForService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -87,7 +90,10 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	return _result, nil
 }
 
+// RegisterSystemCodeForService calls registerSystemCodeForService on the remote Binder endpoint.
+//
+// Example: call RegisterSystemCodeForService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -169,7 +181,10 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, "request", _cleanupErr)
 		}
@@ -207,7 +222,10 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, "reply", _cleanupErr)
 			}
@@ -232,6 +250,9 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	return _result, nil
 }
 
+// RemoveSystemCodeForService calls removeSystemCodeForService on the remote Binder endpoint.
+//
+// Example: call RemoveSystemCodeForService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -253,7 +274,10 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, "request", _cleanupErr)
 		}
@@ -288,7 +312,10 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, "reply", _cleanupErr)
 			}
@@ -313,6 +340,9 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	return _result, nil
 }
 
+// GetNfcid2ForService calls getNfcid2ForService on the remote Binder endpoint.
+//
+// Example: call GetNfcid2ForService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -334,7 +364,10 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, "request", _cleanupErr)
 		}
@@ -369,7 +402,10 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, "reply", _cleanupErr)
 			}
@@ -394,6 +430,9 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	return _result, nil
 }
 
+// SetNfcid2ForService calls setNfcid2ForService on the remote Binder endpoint.
+//
+// Example: call SetNfcid2ForService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -416,7 +455,10 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, "request", _cleanupErr)
 		}
@@ -454,7 +496,10 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, "reply", _cleanupErr)
 			}
@@ -479,6 +524,9 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	return _result, nil
 }
 
+// EnableNfcFForegroundService calls enableNfcFForegroundService on the remote Binder endpoint.
+//
+// Example: call EnableNfcFForegroundService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -499,7 +547,10 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, "request", _cleanupErr)
 		}
@@ -531,7 +582,10 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, "reply", _cleanupErr)
 			}
@@ -556,6 +610,9 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	return _result, nil
 }
 
+// DisableNfcFForegroundService calls disableNfcFForegroundService on the remote Binder endpoint.
+//
+// Example: call DisableNfcFForegroundService on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -575,7 +632,10 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationDisableNfcFForegroundService, "request", _cleanupErr)
 		}
@@ -598,7 +658,10 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationDisableNfcFForegroundService, "reply", _cleanupErr)
 			}
@@ -623,6 +686,9 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	return _result, nil
 }
 
+// GetNfcFServices calls getNfcFServices on the remote Binder endpoint.
+//
+// Example: call GetNfcFServices on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	ctx context.Context,
 ) (_result []cardemulation.NfcFServiceInfo, _err error) {
@@ -642,7 +708,10 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, "request", _cleanupErr)
 		}
@@ -669,7 +738,10 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, "reply", _cleanupErr)
 			}
@@ -720,6 +792,9 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	return _result, nil
 }
 
+// GetMaxNumOfRegisterableSystemCodes calls getMaxNumOfRegisterableSystemCodes on the remote Binder endpoint.
+//
+// Example: call GetMaxNumOfRegisterableSystemCodes on the INfcFCardEmulation service using the caller's context.
 func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -739,7 +814,10 @@ func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, "request", _cleanupErr)
 		}
@@ -762,7 +840,10 @@ func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, "reply", _cleanupErr)
 			}

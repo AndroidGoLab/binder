@@ -43,6 +43,9 @@ func (p *UpdateLockProxy) AsBinder() binder.IBinder {
 
 var _ IUpdateLock = (*UpdateLockProxy)(nil)
 
+// AcquireUpdateLock calls acquireUpdateLock on the remote Binder endpoint.
+//
+// Example: call AcquireUpdateLock on the IUpdateLock service using the caller's context.
 func (p *UpdateLockProxy) AcquireUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -63,7 +66,10 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	return nil
 }
 
+// ReleaseUpdateLock calls releaseUpdateLock on the remote Binder endpoint.
+//
+// Example: call ReleaseUpdateLock on the IUpdateLock service using the caller's context.
 func (p *UpdateLockProxy) ReleaseUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -144,7 +156,10 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, "reply", _cleanupErr)
 			}

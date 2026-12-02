@@ -97,6 +97,9 @@ func (p *MediaProjectionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMediaProjectionManager = (*MediaProjectionManagerProxy)(nil)
 
+// HasProjectionPermission calls hasProjectionPermission on the remote Binder endpoint.
+//
+// Example: call HasProjectionPermission on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	ctx context.Context,
 	processUid int32,
@@ -118,7 +121,10 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, "request", _cleanupErr)
 		}
@@ -147,7 +153,10 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, "reply", _cleanupErr)
 			}
@@ -172,6 +181,9 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	return _result, nil
 }
 
+// CreateProjection calls createProjection on the remote Binder endpoint.
+//
+// Example: call CreateProjection on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) CreateProjection(
 	ctx context.Context,
 	processUid int32,
@@ -194,7 +206,10 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, "request", _cleanupErr)
 		}
@@ -230,7 +245,10 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, "reply", _cleanupErr)
 			}
@@ -266,6 +284,9 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	return _result, nil
 }
 
+// GetProjection calls getProjection on the remote Binder endpoint.
+//
+// Example: call GetProjection on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) GetProjection(
 	ctx context.Context,
 	processUid int32,
@@ -286,7 +307,10 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, "request", _cleanupErr)
 		}
@@ -316,7 +340,10 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, "reply", _cleanupErr)
 			}
@@ -352,6 +379,9 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	return _result, nil
 }
 
+// IsCurrentProjection calls isCurrentProjection on the remote Binder endpoint.
+//
+// Example: call IsCurrentProjection on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	ctx context.Context,
 	projection IMediaProjection,
@@ -371,7 +401,10 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, "request", _cleanupErr)
 		}
@@ -402,7 +435,10 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, "reply", _cleanupErr)
 			}
@@ -435,6 +471,9 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	return _result, nil
 }
 
+// RequestConsentForInvalidProjection calls requestConsentForInvalidProjection on the remote Binder endpoint.
+//
+// Example: call RequestConsentForInvalidProjection on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	ctx context.Context,
 	projection IMediaProjection,
@@ -454,7 +493,10 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, "request", _cleanupErr)
 		}
@@ -485,7 +527,10 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, "reply", _cleanupErr)
 			}
@@ -513,6 +558,9 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	return nil
 }
 
+// GetActiveProjectionInfo calls getActiveProjectionInfo on the remote Binder endpoint.
+//
+// Example: call GetActiveProjectionInfo on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	ctx context.Context,
 ) (_result MediaProjectionInfo, _err error) {
@@ -532,7 +580,10 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, "request", _cleanupErr)
 		}
@@ -555,7 +606,10 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, "reply", _cleanupErr)
 			}
@@ -585,6 +639,9 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	return _result, nil
 }
 
+// StopActiveProjection calls stopActiveProjection on the remote Binder endpoint.
+//
+// Example: call StopActiveProjection on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	ctx context.Context,
 ) (_err error) {
@@ -604,7 +661,10 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, "request", _cleanupErr)
 		}
@@ -627,7 +687,10 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, "reply", _cleanupErr)
 			}
@@ -647,6 +710,9 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	return nil
 }
 
+// NotifyActiveProjectionCapturedContentResized calls notifyActiveProjectionCapturedContentResized on the remote Binder endpoint.
+//
+// Example: call NotifyActiveProjectionCapturedContentResized on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResized(
 	ctx context.Context,
 	width int32,
@@ -668,7 +734,10 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, "request", _cleanupErr)
 		}
@@ -697,7 +766,10 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, "reply", _cleanupErr)
 			}
@@ -717,6 +789,9 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 	return nil
 }
 
+// NotifyActiveProjectionCapturedContentVisibilityChanged calls notifyActiveProjectionCapturedContentVisibilityChanged on the remote Binder endpoint.
+//
+// Example: call NotifyActiveProjectionCapturedContentVisibilityChanged on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
@@ -737,7 +812,10 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, "request", _cleanupErr)
 		}
@@ -763,7 +841,10 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, "reply", _cleanupErr)
 			}
@@ -783,6 +864,9 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 	return nil
 }
 
+// AddCallback calls addCallback on the remote Binder endpoint.
+//
+// Example: call AddCallback on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
@@ -802,7 +886,10 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, "request", _cleanupErr)
 		}
@@ -833,7 +920,10 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, "reply", _cleanupErr)
 			}
@@ -871,6 +961,9 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	return _result, nil
 }
 
+// RemoveCallback calls removeCallback on the remote Binder endpoint.
+//
+// Example: call RemoveCallback on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) RemoveCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
@@ -890,7 +983,10 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, "request", _cleanupErr)
 		}
@@ -921,7 +1017,10 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, "reply", _cleanupErr)
 			}
@@ -949,6 +1048,9 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	return nil
 }
 
+// SetContentRecordingSession calls setContentRecordingSession on the remote Binder endpoint.
+//
+// Example: call SetContentRecordingSession on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	ctx context.Context,
 	incomingSession view.ContentRecordingSession,
@@ -969,7 +1071,10 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, "request", _cleanupErr)
 		}
@@ -1009,7 +1114,10 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, "reply", _cleanupErr)
 			}
@@ -1042,6 +1150,9 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	return _result, nil
 }
 
+// SetUserReviewGrantedConsentResult calls setUserReviewGrantedConsentResult on the remote Binder endpoint.
+//
+// Example: call SetUserReviewGrantedConsentResult on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	ctx context.Context,
 	consentResult ReviewGrantedConsentResult,
@@ -1062,7 +1173,10 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, "request", _cleanupErr)
 		}
@@ -1096,7 +1210,10 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, "reply", _cleanupErr)
 			}
@@ -1124,6 +1241,9 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	return nil
 }
 
+// NotifyPermissionRequestInitiated calls notifyPermissionRequestInitiated on the remote Binder endpoint.
+//
+// Example: call NotifyPermissionRequestInitiated on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 	ctx context.Context,
 	hostProcessUid int32,
@@ -1145,7 +1265,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, "request", _cleanupErr)
 		}
@@ -1174,7 +1297,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, "reply", _cleanupErr)
 			}
@@ -1183,6 +1309,9 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 	return _err
 }
 
+// NotifyPermissionRequestDisplayed calls notifyPermissionRequestDisplayed on the remote Binder endpoint.
+//
+// Example: call NotifyPermissionRequestDisplayed on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	ctx context.Context,
 	hostProcessUid int32,
@@ -1203,7 +1332,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, "request", _cleanupErr)
 		}
@@ -1229,7 +1361,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, "reply", _cleanupErr)
 			}
@@ -1238,6 +1373,9 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	return _err
 }
 
+// NotifyPermissionRequestCancelled calls notifyPermissionRequestCancelled on the remote Binder endpoint.
+//
+// Example: call NotifyPermissionRequestCancelled on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	ctx context.Context,
 	hostProcessUid int32,
@@ -1258,7 +1396,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, "request", _cleanupErr)
 		}
@@ -1284,7 +1425,10 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, "reply", _cleanupErr)
 			}
@@ -1293,6 +1437,9 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	return _err
 }
 
+// NotifyAppSelectorDisplayed calls notifyAppSelectorDisplayed on the remote Binder endpoint.
+//
+// Example: call NotifyAppSelectorDisplayed on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	ctx context.Context,
 	hostProcessUid int32,
@@ -1313,7 +1460,10 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, "request", _cleanupErr)
 		}
@@ -1339,7 +1489,10 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, "reply", _cleanupErr)
 			}
@@ -1348,6 +1501,9 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	return _err
 }
 
+// NotifyWindowingModeChanged calls notifyWindowingModeChanged on the remote Binder endpoint.
+//
+// Example: call NotifyWindowingModeChanged on the IMediaProjectionManager service using the caller's context.
 func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	ctx context.Context,
 	contentToRecord int32,
@@ -1370,7 +1526,10 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, "request", _cleanupErr)
 		}
@@ -1402,7 +1561,10 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, "reply", _cleanupErr)
 			}

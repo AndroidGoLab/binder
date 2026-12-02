@@ -131,6 +131,9 @@ func (p *ImsMmTelFeatureProxy) AsBinder() binder.IBinder {
 
 var _ IImsMmTelFeature = (*ImsMmTelFeatureProxy)(nil)
 
+// SetListener calls setListener on the remote Binder endpoint.
+//
+// Example: call SetListener on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SetListener(
 	ctx context.Context,
 	l IImsMmTelListener,
@@ -150,7 +153,10 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, "request", _cleanupErr)
 		}
@@ -181,7 +187,10 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, "reply", _cleanupErr)
 			}
@@ -209,6 +218,9 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 	return nil
 }
 
+// GetFeatureState calls getFeatureState on the remote Binder endpoint.
+//
+// Example: call GetFeatureState on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -228,7 +240,10 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetFeatureState, "request", _cleanupErr)
 		}
@@ -251,7 +266,10 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetFeatureState, "reply", _cleanupErr)
 			}
@@ -276,6 +294,9 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	return _result, nil
 }
 
+// CreateCallProfile calls createCallProfile on the remote Binder endpoint.
+//
+// Example: call CreateCallProfile on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	ctx context.Context,
 	callSessionType int32,
@@ -297,7 +318,10 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, "request", _cleanupErr)
 		}
@@ -326,7 +350,10 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, "reply", _cleanupErr)
 			}
@@ -356,6 +383,9 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	return _result, nil
 }
 
+// ChangeOfferedRtpHeaderExtensionTypes calls changeOfferedRtpHeaderExtensionTypes on the remote Binder endpoint.
+//
+// Example: call ChangeOfferedRtpHeaderExtensionTypes on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	ctx context.Context,
 	types []ims.RtpHeaderExtensionType,
@@ -375,7 +405,10 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, "request", _cleanupErr)
 		}
@@ -422,7 +455,10 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, "reply", _cleanupErr)
 			}
@@ -450,6 +486,9 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	return nil
 }
 
+// CreateCallSession calls createCallSession on the remote Binder endpoint.
+//
+// Example: call CreateCallSession on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -469,7 +508,10 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, "request", _cleanupErr)
 		}
@@ -502,7 +544,10 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, "reply", _cleanupErr)
 			}
@@ -538,6 +583,9 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	return _result, nil
 }
 
+// ShouldProcessCall calls shouldProcessCall on the remote Binder endpoint.
+//
+// Example: call ShouldProcessCall on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	ctx context.Context,
 	uris []string,
@@ -558,7 +606,10 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureShouldProcessCall, "request", _cleanupErr)
 		}
@@ -598,7 +649,10 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureShouldProcessCall, "reply", _cleanupErr)
 			}
@@ -623,6 +677,9 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	return _result, nil
 }
 
+// GetUtInterface calls getUtInterface on the remote Binder endpoint.
+//
+// Example: call GetUtInterface on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
 ) (_result internal.IImsUt, _err error) {
@@ -641,7 +698,10 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, "request", _cleanupErr)
 		}
@@ -665,7 +725,10 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, "reply", _cleanupErr)
 			}
@@ -701,6 +764,9 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	return _result, nil
 }
 
+// GetEcbmInterface calls getEcbmInterface on the remote Binder endpoint.
+//
+// Example: call GetEcbmInterface on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
 ) (_result internal.IImsEcbm, _err error) {
@@ -719,7 +785,10 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, "request", _cleanupErr)
 		}
@@ -743,7 +812,10 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, "reply", _cleanupErr)
 			}
@@ -779,6 +851,9 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	return _result, nil
 }
 
+// SetUiTtyMode calls setUiTtyMode on the remote Binder endpoint.
+//
+// Example: call SetUiTtyMode on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	ctx context.Context,
 	uiTtyMode int32,
@@ -800,7 +875,10 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetUiTtyMode, "request", _cleanupErr)
 		}
@@ -835,7 +913,10 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetUiTtyMode, "reply", _cleanupErr)
 			}
@@ -855,6 +936,9 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	return nil
 }
 
+// GetMultiEndpointInterface calls getMultiEndpointInterface on the remote Binder endpoint.
+//
+// Example: call GetMultiEndpointInterface on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
 ) (_result internal.IImsMultiEndpoint, _err error) {
@@ -873,7 +957,10 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, "request", _cleanupErr)
 		}
@@ -897,7 +984,10 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, "reply", _cleanupErr)
 			}
@@ -933,6 +1023,9 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	return _result, nil
 }
 
+// QueryCapabilityStatus calls queryCapabilityStatus on the remote Binder endpoint.
+//
+// Example: call QueryCapabilityStatus on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -952,7 +1045,10 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityStatus, "request", _cleanupErr)
 		}
@@ -975,7 +1071,10 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityStatus, "reply", _cleanupErr)
 			}
@@ -1000,6 +1099,9 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	return _result, nil
 }
 
+// SetTerminalBasedCallWaitingStatus calls setTerminalBasedCallWaitingStatus on the remote Binder endpoint.
+//
+// Example: call SetTerminalBasedCallWaitingStatus on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	ctx context.Context,
 	enabled bool,
@@ -1020,7 +1122,10 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, "request", _cleanupErr)
 		}
@@ -1046,7 +1151,10 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, "reply", _cleanupErr)
 			}
@@ -1066,6 +1174,9 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	return nil
 }
 
+// AddCapabilityCallback calls addCapabilityCallback on the remote Binder endpoint.
+//
+// Example: call AddCapabilityCallback on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -1085,7 +1196,10 @@ func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, "request", _cleanupErr)
 		}
@@ -1116,7 +1230,10 @@ func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, "reply", _cleanupErr)
 			}
@@ -1125,6 +1242,9 @@ func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 	return _err
 }
 
+// RemoveCapabilityCallback calls removeCapabilityCallback on the remote Binder endpoint.
+//
+// Example: call RemoveCapabilityCallback on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -1144,7 +1264,10 @@ func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, "request", _cleanupErr)
 		}
@@ -1175,7 +1298,10 @@ func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, "reply", _cleanupErr)
 			}
@@ -1184,6 +1310,9 @@ func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 	return _err
 }
 
+// ChangeCapabilitiesConfiguration calls changeCapabilitiesConfiguration on the remote Binder endpoint.
+//
+// Example: call ChangeCapabilitiesConfiguration on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 	ctx context.Context,
 	request feature.CapabilityChangeRequest,
@@ -1204,7 +1333,10 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, "request", _cleanupErr)
 		}
@@ -1244,7 +1376,10 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, "reply", _cleanupErr)
 			}
@@ -1253,6 +1388,9 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 	return _err
 }
 
+// QueryCapabilityConfiguration calls queryCapabilityConfiguration on the remote Binder endpoint.
+//
+// Example: call QueryCapabilityConfiguration on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 	ctx context.Context,
 	capability int32,
@@ -1274,7 +1412,10 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, "request", _cleanupErr)
 		}
@@ -1311,7 +1452,10 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, "reply", _cleanupErr)
 			}
@@ -1320,6 +1464,9 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 	return _err
 }
 
+// NotifySrvccStarted calls notifySrvccStarted on the remote Binder endpoint.
+//
+// Example: call NotifySrvccStarted on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 	ctx context.Context,
 	cb ISrvccStartedCallback,
@@ -1339,7 +1486,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, "request", _cleanupErr)
 		}
@@ -1370,7 +1520,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, "reply", _cleanupErr)
 			}
@@ -1379,6 +1532,9 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 	return _err
 }
 
+// NotifySrvccCompleted calls notifySrvccCompleted on the remote Binder endpoint.
+//
+// Example: call NotifySrvccCompleted on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -1398,7 +1554,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCompleted, "request", _cleanupErr)
 		}
@@ -1421,7 +1580,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCompleted, "reply", _cleanupErr)
 			}
@@ -1430,6 +1592,9 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 	return _err
 }
 
+// NotifySrvccFailed calls notifySrvccFailed on the remote Binder endpoint.
+//
+// Example: call NotifySrvccFailed on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -1449,7 +1614,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccFailed, "request", _cleanupErr)
 		}
@@ -1472,7 +1640,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccFailed, "reply", _cleanupErr)
 			}
@@ -1481,6 +1652,9 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 	return _err
 }
 
+// NotifySrvccCanceled calls notifySrvccCanceled on the remote Binder endpoint.
+//
+// Example: call NotifySrvccCanceled on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 	ctx context.Context,
 ) (_err error) {
@@ -1500,7 +1674,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCanceled, "request", _cleanupErr)
 		}
@@ -1523,7 +1700,10 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCanceled, "reply", _cleanupErr)
 			}
@@ -1532,6 +1712,9 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 	return _err
 }
 
+// SetMediaQualityThreshold calls setMediaQualityThreshold on the remote Binder endpoint.
+//
+// Example: call SetMediaQualityThreshold on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 	ctx context.Context,
 	mediaSessionType int32,
@@ -1553,7 +1736,10 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetMediaQualityThreshold, "request", _cleanupErr)
 		}
@@ -1588,7 +1774,10 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetMediaQualityThreshold, "reply", _cleanupErr)
 			}
@@ -1597,6 +1786,9 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 	return _err
 }
 
+// QueryMediaQualityStatus calls queryMediaQualityStatus on the remote Binder endpoint.
+//
+// Example: call QueryMediaQualityStatus on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	ctx context.Context,
 	mediaSessionType int32,
@@ -1617,7 +1809,10 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, "request", _cleanupErr)
 		}
@@ -1643,7 +1838,10 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, "reply", _cleanupErr)
 			}
@@ -1673,6 +1871,9 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	return _result, nil
 }
 
+// SetSmsListener calls setSmsListener on the remote Binder endpoint.
+//
+// Example: call SetSmsListener on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	ctx context.Context,
 	l IImsSmsListener,
@@ -1692,7 +1893,10 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, "request", _cleanupErr)
 		}
@@ -1723,7 +1927,10 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, "reply", _cleanupErr)
 			}
@@ -1751,6 +1958,9 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	return nil
 }
 
+// SendSms calls sendSms on the remote Binder endpoint.
+//
+// Example: call SendSms on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) SendSms(
 	ctx context.Context,
 	token int32,
@@ -1776,7 +1986,10 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSendSms, "request", _cleanupErr)
 		}
@@ -1817,7 +2030,10 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSendSms, "reply", _cleanupErr)
 			}
@@ -1826,6 +2042,9 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 	return _err
 }
 
+// OnMemoryAvailable calls onMemoryAvailable on the remote Binder endpoint.
+//
+// Example: call OnMemoryAvailable on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 	ctx context.Context,
 	token int32,
@@ -1846,7 +2065,10 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnMemoryAvailable, "request", _cleanupErr)
 		}
@@ -1872,7 +2094,10 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnMemoryAvailable, "reply", _cleanupErr)
 			}
@@ -1881,6 +2106,9 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 	return _err
 }
 
+// AcknowledgeSms calls acknowledgeSms on the remote Binder endpoint.
+//
+// Example: call AcknowledgeSms on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 	ctx context.Context,
 	token int32,
@@ -1903,7 +2131,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSms, "request", _cleanupErr)
 		}
@@ -1935,7 +2166,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSms, "reply", _cleanupErr)
 			}
@@ -1944,6 +2178,9 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 	return _err
 }
 
+// AcknowledgeSmsWithPdu calls acknowledgeSmsWithPdu on the remote Binder endpoint.
+//
+// Example: call AcknowledgeSmsWithPdu on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 	ctx context.Context,
 	token int32,
@@ -1967,7 +2204,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, "request", _cleanupErr)
 		}
@@ -2002,7 +2242,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, "reply", _cleanupErr)
 			}
@@ -2011,6 +2254,9 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 	return _err
 }
 
+// AcknowledgeSmsReport calls acknowledgeSmsReport on the remote Binder endpoint.
+//
+// Example: call AcknowledgeSmsReport on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 	ctx context.Context,
 	token int32,
@@ -2033,7 +2279,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsReport, "request", _cleanupErr)
 		}
@@ -2065,7 +2314,10 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsReport, "reply", _cleanupErr)
 			}
@@ -2074,6 +2326,9 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 	return _err
 }
 
+// GetSmsFormat calls getSmsFormat on the remote Binder endpoint.
+//
+// Example: call GetSmsFormat on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2093,7 +2348,10 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetSmsFormat, "request", _cleanupErr)
 		}
@@ -2116,7 +2374,10 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetSmsFormat, "reply", _cleanupErr)
 			}
@@ -2141,6 +2402,9 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	return _result, nil
 }
 
+// OnSmsReady calls onSmsReady on the remote Binder endpoint.
+//
+// Example: call OnSmsReady on the IImsMmTelFeature service using the caller's context.
 func (p *ImsMmTelFeatureProxy) OnSmsReady(
 	ctx context.Context,
 ) (_err error) {
@@ -2160,7 +2424,10 @@ func (p *ImsMmTelFeatureProxy) OnSmsReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnSmsReady, "request", _cleanupErr)
 		}
@@ -2183,7 +2450,10 @@ func (p *ImsMmTelFeatureProxy) OnSmsReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnSmsReady, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *NearbyMediaDevicesProviderProxy) AsBinder() binder.IBinder {
 
 var _ INearbyMediaDevicesProvider = (*NearbyMediaDevicesProviderProxy)(nil)
 
+// RegisterNearbyDevicesCallback calls registerNearbyDevicesCallback on the remote Binder endpoint.
+//
+// Example: call RegisterNearbyDevicesCallback on the INearbyMediaDevicesProvider service using the caller's context.
 func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	ctx context.Context,
 	callback INearbyMediaDevicesUpdateCallback,
@@ -62,7 +65,10 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	return _err
 }
 
+// UnregisterNearbyDevicesCallback calls unregisterNearbyDevicesCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterNearbyDevicesCallback on the INearbyMediaDevicesProvider service using the caller's context.
 func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 	ctx context.Context,
 	callback INearbyMediaDevicesUpdateCallback,
@@ -121,7 +133,10 @@ func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, "reply", _cleanupErr)
 			}

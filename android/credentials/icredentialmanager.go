@@ -75,6 +75,9 @@ func (p *CredentialManagerProxy) AsBinder() binder.IBinder {
 
 var _ ICredentialManager = (*CredentialManagerProxy)(nil)
 
+// ExecuteGetCredential calls executeGetCredential on the remote Binder endpoint.
+//
+// Example: call ExecuteGetCredential on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) ExecuteGetCredential(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -96,7 +99,10 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecuteGetCredential, "request", _cleanupErr)
 		}
@@ -139,7 +145,10 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecuteGetCredential, "reply", _cleanupErr)
 			}
@@ -175,6 +184,9 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	return _result, nil
 }
 
+// ExecutePrepareGetCredential calls executePrepareGetCredential on the remote Binder endpoint.
+//
+// Example: call ExecutePrepareGetCredential on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -197,7 +209,10 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecutePrepareGetCredential, "request", _cleanupErr)
 		}
@@ -247,7 +262,10 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecutePrepareGetCredential, "reply", _cleanupErr)
 			}
@@ -283,6 +301,9 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	return _result, nil
 }
 
+// ExecuteCreateCredential calls executeCreateCredential on the remote Binder endpoint.
+//
+// Example: call ExecuteCreateCredential on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	ctx context.Context,
 	request CreateCredentialRequest,
@@ -304,7 +325,10 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecuteCreateCredential, "request", _cleanupErr)
 		}
@@ -347,7 +371,10 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerExecuteCreateCredential, "reply", _cleanupErr)
 			}
@@ -383,6 +410,9 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	return _result, nil
 }
 
+// GetCandidateCredentials calls getCandidateCredentials on the remote Binder endpoint.
+//
+// Example: call GetCandidateCredentials on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) GetCandidateCredentials(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -405,7 +435,10 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCandidateCredentials, "request", _cleanupErr)
 		}
@@ -455,7 +488,10 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCandidateCredentials, "reply", _cleanupErr)
 			}
@@ -491,6 +527,9 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	return _result, nil
 }
 
+// ClearCredentialState calls clearCredentialState on the remote Binder endpoint.
+//
+// Example: call ClearCredentialState on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) ClearCredentialState(
 	ctx context.Context,
 	request ClearCredentialStateRequest,
@@ -512,7 +551,10 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerClearCredentialState, "request", _cleanupErr)
 		}
@@ -555,7 +597,10 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerClearCredentialState, "reply", _cleanupErr)
 			}
@@ -591,6 +636,9 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	return _result, nil
 }
 
+// SetEnabledProviders calls setEnabledProviders on the remote Binder endpoint.
+//
+// Example: call SetEnabledProviders on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) SetEnabledProviders(
 	ctx context.Context,
 	primaryProviders []string,
@@ -613,7 +661,10 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerSetEnabledProviders, "request", _cleanupErr)
 		}
@@ -681,7 +732,10 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerSetEnabledProviders, "reply", _cleanupErr)
 			}
@@ -709,6 +763,9 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 	return nil
 }
 
+// RegisterCredentialDescription calls registerCredentialDescription on the remote Binder endpoint.
+//
+// Example: call RegisterCredentialDescription on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	ctx context.Context,
 	request RegisterCredentialDescriptionRequest,
@@ -730,7 +787,10 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerRegisterCredentialDescription, "request", _cleanupErr)
 		}
@@ -765,7 +825,10 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerRegisterCredentialDescription, "reply", _cleanupErr)
 			}
@@ -785,6 +848,9 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	return nil
 }
 
+// UnregisterCredentialDescription calls unregisterCredentialDescription on the remote Binder endpoint.
+//
+// Example: call UnregisterCredentialDescription on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	ctx context.Context,
 	request UnregisterCredentialDescriptionRequest,
@@ -806,7 +872,10 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerUnregisterCredentialDescription, "request", _cleanupErr)
 		}
@@ -841,7 +910,10 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerUnregisterCredentialDescription, "reply", _cleanupErr)
 			}
@@ -861,6 +933,9 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	return nil
 }
 
+// IsEnabledCredentialProviderService calls isEnabledCredentialProviderService on the remote Binder endpoint.
+//
+// Example: call IsEnabledCredentialProviderService on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -882,7 +957,10 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerIsEnabledCredentialProviderService, "request", _cleanupErr)
 		}
@@ -917,7 +995,10 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerIsEnabledCredentialProviderService, "reply", _cleanupErr)
 			}
@@ -942,6 +1023,9 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	return _result, nil
 }
 
+// GetCredentialProviderServices calls getCredentialProviderServices on the remote Binder endpoint.
+//
+// Example: call GetCredentialProviderServices on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	ctx context.Context,
 	providerFilter int32,
@@ -962,7 +1046,10 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCredentialProviderServices, "request", _cleanupErr)
 		}
@@ -992,7 +1079,10 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCredentialProviderServices, "reply", _cleanupErr)
 			}
@@ -1043,6 +1133,9 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	return _result, nil
 }
 
+// GetCredentialProviderServicesForTesting calls getCredentialProviderServicesForTesting on the remote Binder endpoint.
+//
+// Example: call GetCredentialProviderServicesForTesting on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	ctx context.Context,
 	providerFilter int32,
@@ -1062,7 +1155,10 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCredentialProviderServicesForTesting, "request", _cleanupErr)
 		}
@@ -1089,7 +1185,10 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerGetCredentialProviderServicesForTesting, "reply", _cleanupErr)
 			}
@@ -1140,6 +1239,9 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	return _result, nil
 }
 
+// IsServiceEnabled calls isServiceEnabled on the remote Binder endpoint.
+//
+// Example: call IsServiceEnabled on the ICredentialManager service using the caller's context.
 func (p *CredentialManagerProxy) IsServiceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1159,7 +1261,10 @@ func (p *CredentialManagerProxy) IsServiceEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerIsServiceEnabled, "request", _cleanupErr)
 		}
@@ -1182,7 +1287,10 @@ func (p *CredentialManagerProxy) IsServiceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialManager+"."+MethodICredentialManagerIsServiceEnabled, "reply", _cleanupErr)
 			}

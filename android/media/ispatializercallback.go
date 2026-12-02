@@ -43,6 +43,9 @@ func (p *SpatializerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializerCallback = (*SpatializerCallbackProxy)(nil)
 
+// DispatchSpatializerEnabledChanged calls dispatchSpatializerEnabledChanged on the remote Binder endpoint.
+//
+// Example: call DispatchSpatializerEnabledChanged on the ISpatializerCallback service using the caller's context.
 func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	ctx context.Context,
 	enabled bool,
@@ -63,7 +66,10 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	return _err
 }
 
+// DispatchSpatializerAvailableChanged calls dispatchSpatializerAvailableChanged on the remote Binder endpoint.
+//
+// Example: call DispatchSpatializerAvailableChanged on the ISpatializerCallback service using the caller's context.
 func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 	ctx context.Context,
 	available bool,
@@ -118,7 +130,10 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, "reply", _cleanupErr)
 			}

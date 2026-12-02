@@ -43,6 +43,9 @@ func (p *TransientNotificationProxy) AsBinder() binder.IBinder {
 
 var _ ITransientNotification = (*TransientNotificationProxy)(nil)
 
+// Show calls show on the remote Binder endpoint.
+//
+// Example: call Show on the ITransientNotification service using the caller's context.
 func (p *TransientNotificationProxy) Show(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -62,7 +65,10 @@ func (p *TransientNotificationProxy) Show(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationShow, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *TransientNotificationProxy) Show(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationShow, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *TransientNotificationProxy) Show(
 	return _err
 }
 
+// Hide calls hide on the remote Binder endpoint.
+//
+// Example: call Hide on the ITransientNotification service using the caller's context.
 func (p *TransientNotificationProxy) Hide(
 	ctx context.Context,
 ) (_err error) {
@@ -121,7 +133,10 @@ func (p *TransientNotificationProxy) Hide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationHide, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *TransientNotificationProxy) Hide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationHide, "reply", _cleanupErr)
 			}

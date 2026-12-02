@@ -64,6 +64,9 @@ func (p *PowerHintSessionProxy) AsBinder() binder.IBinder {
 
 var _ IPowerHintSession = (*PowerHintSessionProxy)(nil)
 
+// UpdateTargetWorkDuration calls updateTargetWorkDuration on the remote Binder endpoint.
+//
+// Example: call UpdateTargetWorkDuration on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
@@ -84,7 +87,10 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	return _err
 }
 
+// ReportActualWorkDuration calls reportActualWorkDuration on the remote Binder endpoint.
+//
+// Example: call ReportActualWorkDuration on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	ctx context.Context,
 	durations []WorkDuration,
@@ -139,7 +151,10 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, "reply", _cleanupErr)
 			}
@@ -190,6 +208,9 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	return _err
 }
 
+// Pause calls pause on the remote Binder endpoint.
+//
+// Example: call Pause on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
@@ -209,7 +230,10 @@ func (p *PowerHintSessionProxy) Pause(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, "request", _cleanupErr)
 		}
@@ -232,7 +256,10 @@ func (p *PowerHintSessionProxy) Pause(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, "reply", _cleanupErr)
 			}
@@ -241,6 +268,9 @@ func (p *PowerHintSessionProxy) Pause(
 	return _err
 }
 
+// Resume calls resume on the remote Binder endpoint.
+//
+// Example: call Resume on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) Resume(
 	ctx context.Context,
 ) (_err error) {
@@ -260,7 +290,10 @@ func (p *PowerHintSessionProxy) Resume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, "request", _cleanupErr)
 		}
@@ -283,7 +316,10 @@ func (p *PowerHintSessionProxy) Resume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, "reply", _cleanupErr)
 			}
@@ -292,6 +328,9 @@ func (p *PowerHintSessionProxy) Resume(
 	return _err
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -311,7 +350,10 @@ func (p *PowerHintSessionProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, "request", _cleanupErr)
 		}
@@ -334,7 +376,10 @@ func (p *PowerHintSessionProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, "reply", _cleanupErr)
 			}
@@ -343,6 +388,9 @@ func (p *PowerHintSessionProxy) Close(
 	return _err
 }
 
+// SendHint calls sendHint on the remote Binder endpoint.
+//
+// Example: call SendHint on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) SendHint(
 	ctx context.Context,
 	hint SessionHint,
@@ -363,7 +411,10 @@ func (p *PowerHintSessionProxy) SendHint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, "request", _cleanupErr)
 		}
@@ -389,7 +440,10 @@ func (p *PowerHintSessionProxy) SendHint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, "reply", _cleanupErr)
 			}
@@ -398,6 +452,9 @@ func (p *PowerHintSessionProxy) SendHint(
 	return _err
 }
 
+// SetThreads calls setThreads on the remote Binder endpoint.
+//
+// Example: call SetThreads on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) SetThreads(
 	ctx context.Context,
 	threadIds []int32,
@@ -418,7 +475,10 @@ func (p *PowerHintSessionProxy) SetThreads(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, "request", _cleanupErr)
 		}
@@ -454,7 +514,10 @@ func (p *PowerHintSessionProxy) SetThreads(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, "reply", _cleanupErr)
 			}
@@ -474,6 +537,9 @@ func (p *PowerHintSessionProxy) SetThreads(
 	return nil
 }
 
+// SetMode calls setMode on the remote Binder endpoint.
+//
+// Example: call SetMode on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) SetMode(
 	ctx context.Context,
 	type_ SessionMode,
@@ -495,7 +561,10 @@ func (p *PowerHintSessionProxy) SetMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, "request", _cleanupErr)
 		}
@@ -524,7 +593,10 @@ func (p *PowerHintSessionProxy) SetMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, "reply", _cleanupErr)
 			}
@@ -533,6 +605,9 @@ func (p *PowerHintSessionProxy) SetMode(
 	return _err
 }
 
+// GetSessionConfig calls getSessionConfig on the remote Binder endpoint.
+//
+// Example: call GetSessionConfig on the IPowerHintSession service using the caller's context.
 func (p *PowerHintSessionProxy) GetSessionConfig(
 	ctx context.Context,
 ) (_result SessionConfig, _err error) {
@@ -552,7 +627,10 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, "request", _cleanupErr)
 		}
@@ -575,7 +653,10 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, "reply", _cleanupErr)
 			}

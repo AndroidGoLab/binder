@@ -91,6 +91,9 @@ func (p *AuthServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAuthService = (*AuthServiceProxy)(nil)
 
+// CreateTestSession calls createTestSession on the remote Binder endpoint.
+//
+// Example: call CreateTestSession on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -112,7 +115,10 @@ func (p *AuthServiceProxy) CreateTestSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, "request", _cleanupErr)
 		}
@@ -149,7 +155,10 @@ func (p *AuthServiceProxy) CreateTestSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, "reply", _cleanupErr)
 			}
@@ -185,6 +194,9 @@ func (p *AuthServiceProxy) CreateTestSession(
 	return _result, nil
 }
 
+// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+//
+// Example: call GetSensorProperties on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetSensorProperties(
 	ctx context.Context,
 ) (_result []SensorPropertiesInternal, _err error) {
@@ -205,7 +217,10 @@ func (p *AuthServiceProxy) GetSensorProperties(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, "request", _cleanupErr)
 		}
@@ -231,7 +246,10 @@ func (p *AuthServiceProxy) GetSensorProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, "reply", _cleanupErr)
 			}
@@ -274,6 +292,9 @@ func (p *AuthServiceProxy) GetSensorProperties(
 	return _result, nil
 }
 
+// GetUiPackage calls getUiPackage on the remote Binder endpoint.
+//
+// Example: call GetUiPackage on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetUiPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -293,7 +314,10 @@ func (p *AuthServiceProxy) GetUiPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetUiPackage, "request", _cleanupErr)
 		}
@@ -316,7 +340,10 @@ func (p *AuthServiceProxy) GetUiPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetUiPackage, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *AuthServiceProxy) GetUiPackage(
 	return _result, nil
 }
 
+// Authenticate calls authenticate on the remote Binder endpoint.
+//
+// Example: call Authenticate on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -364,7 +394,10 @@ func (p *AuthServiceProxy) Authenticate(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceAuthenticate, "request", _cleanupErr)
 		}
@@ -420,7 +453,10 @@ func (p *AuthServiceProxy) Authenticate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceAuthenticate, "reply", _cleanupErr)
 			}
@@ -453,6 +489,9 @@ func (p *AuthServiceProxy) Authenticate(
 	return _result, nil
 }
 
+// CancelAuthentication calls cancelAuthentication on the remote Binder endpoint.
+//
+// Example: call CancelAuthentication on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -474,7 +513,10 @@ func (p *AuthServiceProxy) CancelAuthentication(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCancelAuthentication, "request", _cleanupErr)
 		}
@@ -511,7 +553,10 @@ func (p *AuthServiceProxy) CancelAuthentication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCancelAuthentication, "reply", _cleanupErr)
 			}
@@ -539,6 +584,9 @@ func (p *AuthServiceProxy) CancelAuthentication(
 	return nil
 }
 
+// CanAuthenticate calls canAuthenticate on the remote Binder endpoint.
+//
+// Example: call CanAuthenticate on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) CanAuthenticate(
 	ctx context.Context,
 	authenticators int32,
@@ -560,7 +608,10 @@ func (p *AuthServiceProxy) CanAuthenticate(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCanAuthenticate, "request", _cleanupErr)
 		}
@@ -592,7 +643,10 @@ func (p *AuthServiceProxy) CanAuthenticate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCanAuthenticate, "reply", _cleanupErr)
 			}
@@ -617,6 +671,9 @@ func (p *AuthServiceProxy) CanAuthenticate(
 	return _result, nil
 }
 
+// GetLastAuthenticationTime calls getLastAuthenticationTime on the remote Binder endpoint.
+//
+// Example: call GetLastAuthenticationTime on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	ctx context.Context,
 	authenticators int32,
@@ -638,7 +695,10 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetLastAuthenticationTime, "request", _cleanupErr)
 		}
@@ -667,7 +727,10 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetLastAuthenticationTime, "reply", _cleanupErr)
 			}
@@ -692,6 +755,9 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	return _result, nil
 }
 
+// HasEnrolledBiometrics calls hasEnrolledBiometrics on the remote Binder endpoint.
+//
+// Example: call HasEnrolledBiometrics on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -712,7 +778,10 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceHasEnrolledBiometrics, "request", _cleanupErr)
 		}
@@ -741,7 +810,10 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceHasEnrolledBiometrics, "reply", _cleanupErr)
 			}
@@ -766,6 +838,9 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	return _result, nil
 }
 
+// RegisterEnabledOnKeyguardCallback calls registerEnabledOnKeyguardCallback on the remote Binder endpoint.
+//
+// Example: call RegisterEnabledOnKeyguardCallback on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	ctx context.Context,
 	callback IBiometricEnabledOnKeyguardCallback,
@@ -785,7 +860,10 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceRegisterEnabledOnKeyguardCallback, "request", _cleanupErr)
 		}
@@ -816,7 +894,10 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceRegisterEnabledOnKeyguardCallback, "reply", _cleanupErr)
 			}
@@ -844,6 +925,9 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	return nil
 }
 
+// RegisterAuthenticationStateListener calls registerAuthenticationStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterAuthenticationStateListener on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener AuthenticationStateListener,
@@ -863,7 +947,10 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceRegisterAuthenticationStateListener, "request", _cleanupErr)
 		}
@@ -894,7 +981,10 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceRegisterAuthenticationStateListener, "reply", _cleanupErr)
 			}
@@ -922,6 +1012,9 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	return nil
 }
 
+// UnregisterAuthenticationStateListener calls unregisterAuthenticationStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterAuthenticationStateListener on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener AuthenticationStateListener,
@@ -941,7 +1034,10 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceUnregisterAuthenticationStateListener, "request", _cleanupErr)
 		}
@@ -972,7 +1068,10 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceUnregisterAuthenticationStateListener, "reply", _cleanupErr)
 			}
@@ -1000,6 +1099,9 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	return nil
 }
 
+// InvalidateAuthenticatorIds calls invalidateAuthenticatorIds on the remote Binder endpoint.
+//
+// Example: call InvalidateAuthenticatorIds on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	ctx context.Context,
 	fromSensorId int32,
@@ -1021,7 +1123,10 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceInvalidateAuthenticatorIds, "request", _cleanupErr)
 		}
@@ -1058,7 +1163,10 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceInvalidateAuthenticatorIds, "reply", _cleanupErr)
 			}
@@ -1086,6 +1194,9 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	return nil
 }
 
+// GetAuthenticatorIds calls getAuthenticatorIds on the remote Binder endpoint.
+//
+// Example: call GetAuthenticatorIds on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetAuthenticatorIds(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -1106,7 +1217,10 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, "request", _cleanupErr)
 		}
@@ -1132,7 +1246,10 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, "reply", _cleanupErr)
 			}
@@ -1170,6 +1287,9 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 	return _result, nil
 }
 
+// ResetLockoutTimeBound calls resetLockoutTimeBound on the remote Binder endpoint.
+//
+// Example: call ResetLockoutTimeBound on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1192,7 +1312,10 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceResetLockoutTimeBound, "request", _cleanupErr)
 		}
@@ -1235,7 +1358,10 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceResetLockoutTimeBound, "reply", _cleanupErr)
 			}
@@ -1263,6 +1389,9 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	return nil
 }
 
+// ResetLockout calls resetLockout on the remote Binder endpoint.
+//
+// Example: call ResetLockout on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) ResetLockout(
 	ctx context.Context,
 	hardwareAuthToken []byte,
@@ -1284,7 +1413,10 @@ func (p *AuthServiceProxy) ResetLockout(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceResetLockout, "request", _cleanupErr)
 		}
@@ -1313,7 +1445,10 @@ func (p *AuthServiceProxy) ResetLockout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceResetLockout, "reply", _cleanupErr)
 			}
@@ -1333,6 +1468,9 @@ func (p *AuthServiceProxy) ResetLockout(
 	return nil
 }
 
+// GetButtonLabel calls getButtonLabel on the remote Binder endpoint.
+//
+// Example: call GetButtonLabel on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetButtonLabel(
 	ctx context.Context,
 	authenticators int32,
@@ -1353,7 +1491,10 @@ func (p *AuthServiceProxy) GetButtonLabel(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetButtonLabel, "request", _cleanupErr)
 		}
@@ -1386,7 +1527,10 @@ func (p *AuthServiceProxy) GetButtonLabel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetButtonLabel, "reply", _cleanupErr)
 			}
@@ -1419,6 +1563,9 @@ func (p *AuthServiceProxy) GetButtonLabel(
 	return _result, nil
 }
 
+// GetPromptMessage calls getPromptMessage on the remote Binder endpoint.
+//
+// Example: call GetPromptMessage on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetPromptMessage(
 	ctx context.Context,
 	authenticators int32,
@@ -1439,7 +1586,10 @@ func (p *AuthServiceProxy) GetPromptMessage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetPromptMessage, "request", _cleanupErr)
 		}
@@ -1472,7 +1622,10 @@ func (p *AuthServiceProxy) GetPromptMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetPromptMessage, "reply", _cleanupErr)
 			}
@@ -1505,6 +1658,9 @@ func (p *AuthServiceProxy) GetPromptMessage(
 	return _result, nil
 }
 
+// GetSettingName calls getSettingName on the remote Binder endpoint.
+//
+// Example: call GetSettingName on the IAuthService service using the caller's context.
 func (p *AuthServiceProxy) GetSettingName(
 	ctx context.Context,
 	authenticators int32,
@@ -1525,7 +1681,10 @@ func (p *AuthServiceProxy) GetSettingName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetSettingName, "request", _cleanupErr)
 		}
@@ -1558,7 +1717,10 @@ func (p *AuthServiceProxy) GetSettingName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetSettingName, "reply", _cleanupErr)
 			}

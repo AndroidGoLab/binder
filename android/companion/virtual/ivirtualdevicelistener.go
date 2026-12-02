@@ -43,6 +43,9 @@ func (p *VirtualDeviceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceListener = (*VirtualDeviceListenerProxy)(nil)
 
+// OnVirtualDeviceCreated calls onVirtualDeviceCreated on the remote Binder endpoint.
+//
+// Example: call OnVirtualDeviceCreated on the IVirtualDeviceListener service using the caller's context.
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	ctx context.Context,
 	deviceId int32,
@@ -63,7 +66,10 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	return _err
 }
 
+// OnVirtualDeviceClosed calls onVirtualDeviceClosed on the remote Binder endpoint.
+//
+// Example: call OnVirtualDeviceClosed on the IVirtualDeviceListener service using the caller's context.
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 	ctx context.Context,
 	deviceId int32,
@@ -118,7 +130,10 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, "reply", _cleanupErr)
 			}

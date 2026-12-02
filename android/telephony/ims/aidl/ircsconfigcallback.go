@@ -52,6 +52,9 @@ func (p *RcsConfigCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRcsConfigCallback = (*RcsConfigCallbackProxy)(nil)
 
+// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call OnConfigurationChanged on the IRcsConfigCallback service using the caller's context.
 func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	config []byte,
@@ -72,7 +75,10 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
+// OnAutoConfigurationErrorReceived calls onAutoConfigurationErrorReceived on the remote Binder endpoint.
+//
+// Example: call OnAutoConfigurationErrorReceived on the IRcsConfigCallback service using the caller's context.
 func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	ctx context.Context,
 	errorCode int32,
@@ -128,7 +140,10 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, "reply", _cleanupErr)
 			}
@@ -166,6 +184,9 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	return _err
 }
 
+// OnConfigurationReset calls onConfigurationReset on the remote Binder endpoint.
+//
+// Example: call OnConfigurationReset on the IRcsConfigCallback service using the caller's context.
 func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	ctx context.Context,
 ) (_err error) {
@@ -185,7 +206,10 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, "request", _cleanupErr)
 		}
@@ -208,7 +232,10 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, "reply", _cleanupErr)
 			}
@@ -217,6 +244,9 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	return _err
 }
 
+// OnRemoved calls onRemoved on the remote Binder endpoint.
+//
+// Example: call OnRemoved on the IRcsConfigCallback service using the caller's context.
 func (p *RcsConfigCallbackProxy) OnRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -236,7 +266,10 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, "request", _cleanupErr)
 		}
@@ -259,7 +292,10 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, "reply", _cleanupErr)
 			}
@@ -268,6 +304,9 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 	return _err
 }
 
+// OnPreProvisioningReceived calls onPreProvisioningReceived on the remote Binder endpoint.
+//
+// Example: call OnPreProvisioningReceived on the IRcsConfigCallback service using the caller's context.
 func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	ctx context.Context,
 	config []byte,
@@ -288,7 +327,10 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, "request", _cleanupErr)
 		}
@@ -314,7 +356,10 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, "reply", _cleanupErr)
 			}

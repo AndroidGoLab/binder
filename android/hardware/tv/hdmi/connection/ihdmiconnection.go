@@ -52,6 +52,9 @@ func (p *HdmiConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiConnection = (*HdmiConnectionProxy)(nil)
 
+// GetPortInfo calls getPortInfo on the remote Binder endpoint.
+//
+// Example: call GetPortInfo on the IHdmiConnection service using the caller's context.
 func (p *HdmiConnectionProxy) GetPortInfo(
 	ctx context.Context,
 ) (_result []HdmiPortInfo, _err error) {
@@ -71,7 +74,10 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 	return _result, nil
 }
 
+// IsConnected calls isConnected on the remote Binder endpoint.
+//
+// Example: call IsConnected on the IHdmiConnection service using the caller's context.
 func (p *HdmiConnectionProxy) IsConnected(
 	ctx context.Context,
 	portId int32,
@@ -157,7 +169,10 @@ func (p *HdmiConnectionProxy) IsConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *HdmiConnectionProxy) IsConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *HdmiConnectionProxy) IsConnected(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IHdmiConnection service using the caller's context.
 func (p *HdmiConnectionProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiConnectionCallback,
@@ -227,7 +248,10 @@ func (p *HdmiConnectionProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, "request", _cleanupErr)
 		}
@@ -258,7 +282,10 @@ func (p *HdmiConnectionProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, "reply", _cleanupErr)
 			}
@@ -286,6 +313,9 @@ func (p *HdmiConnectionProxy) SetCallback(
 	return nil
 }
 
+// SetHpdSignal calls setHpdSignal on the remote Binder endpoint.
+//
+// Example: call SetHpdSignal on the IHdmiConnection service using the caller's context.
 func (p *HdmiConnectionProxy) SetHpdSignal(
 	ctx context.Context,
 	signal HpdSignal,
@@ -307,7 +337,10 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, "request", _cleanupErr)
 		}
@@ -336,7 +369,10 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, "reply", _cleanupErr)
 			}
@@ -356,6 +392,9 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 	return nil
 }
 
+// GetHpdSignal calls getHpdSignal on the remote Binder endpoint.
+//
+// Example: call GetHpdSignal on the IHdmiConnection service using the caller's context.
 func (p *HdmiConnectionProxy) GetHpdSignal(
 	ctx context.Context,
 	portId int32,
@@ -376,7 +415,10 @@ func (p *HdmiConnectionProxy) GetHpdSignal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, "request", _cleanupErr)
 		}
@@ -402,7 +444,10 @@ func (p *HdmiConnectionProxy) GetHpdSignal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, "reply", _cleanupErr)
 			}

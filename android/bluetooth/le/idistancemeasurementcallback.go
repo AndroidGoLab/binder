@@ -50,6 +50,9 @@ func (p *DistanceMeasurementCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDistanceMeasurementCallback = (*DistanceMeasurementCallbackProxy)(nil)
 
+// OnStarted calls onStarted on the remote Binder endpoint.
+//
+// Example: call OnStarted on the IDistanceMeasurementCallback service using the caller's context.
 func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -70,7 +73,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	return _err
 }
 
+// OnStartFail calls onStartFail on the remote Binder endpoint.
+//
+// Example: call OnStartFail on the IDistanceMeasurementCallback service using the caller's context.
 func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -132,7 +144,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, "reply", _cleanupErr)
 			}
@@ -176,6 +194,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	return _err
 }
 
+// OnStopped calls onStopped on the remote Binder endpoint.
+//
+// Example: call OnStopped on the IDistanceMeasurementCallback service using the caller's context.
 func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -197,7 +218,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, "request", _cleanupErr)
 		}
@@ -232,7 +256,10 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, "reply", _cleanupErr)
 			}
@@ -241,6 +268,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	return _err
 }
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the IDistanceMeasurementCallback service using the caller's context.
 func (p *DistanceMeasurementCallbackProxy) OnResult(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -262,7 +292,10 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, "request", _cleanupErr)
 		}
@@ -303,7 +336,10 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, "reply", _cleanupErr)
 			}

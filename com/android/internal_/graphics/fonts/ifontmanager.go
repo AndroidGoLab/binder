@@ -45,6 +45,9 @@ func (p *FontManagerProxy) AsBinder() binder.IBinder {
 
 var _ IFontManager = (*FontManagerProxy)(nil)
 
+// GetFontConfig calls getFontConfig on the remote Binder endpoint.
+//
+// Example: call GetFontConfig on the IFontManager service using the caller's context.
 func (p *FontManagerProxy) GetFontConfig(
 	ctx context.Context,
 ) (_result text.FontConfig, _err error) {
@@ -64,7 +67,10 @@ func (p *FontManagerProxy) GetFontConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, "request", _cleanupErr)
 		}
@@ -87,7 +93,10 @@ func (p *FontManagerProxy) GetFontConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *FontManagerProxy) GetFontConfig(
 	return _result, nil
 }
 
+// UpdateFontFamily calls updateFontFamily on the remote Binder endpoint.
+//
+// Example: call UpdateFontFamily on the IFontManager service using the caller's context.
 func (p *FontManagerProxy) UpdateFontFamily(
 	ctx context.Context,
 	request []graphicsFonts.FontUpdateRequest,
@@ -138,7 +150,10 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *FontManagerProxy) UpdateFontFamily(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, "reply", _cleanupErr)
 			}

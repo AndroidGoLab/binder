@@ -86,6 +86,9 @@ func (p *DynamicSystemServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDynamicSystemService = (*DynamicSystemServiceProxy)(nil)
 
+// StartInstallation calls startInstallation on the remote Binder endpoint.
+//
+// Example: call StartInstallation on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) StartInstallation(
 	ctx context.Context,
 	dsuSlot string,
@@ -106,7 +109,10 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	return _result, nil
 }
 
+// CreatePartition calls createPartition on the remote Binder endpoint.
+//
+// Example: call CreatePartition on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) CreatePartition(
 	ctx context.Context,
 	name string,
@@ -179,7 +191,10 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, "request", _cleanupErr)
 		}
@@ -211,7 +226,10 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, "reply", _cleanupErr)
 			}
@@ -236,6 +254,9 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	return _result, nil
 }
 
+// ClosePartition calls closePartition on the remote Binder endpoint.
+//
+// Example: call ClosePartition on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -255,7 +276,10 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, "request", _cleanupErr)
 		}
@@ -278,7 +302,10 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, "reply", _cleanupErr)
 			}
@@ -303,6 +330,9 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	return _result, nil
 }
 
+// FinishInstallation calls finishInstallation on the remote Binder endpoint.
+//
+// Example: call FinishInstallation on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) FinishInstallation(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -322,7 +352,10 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, "reply", _cleanupErr)
 			}
@@ -370,6 +406,9 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	return _result, nil
 }
 
+// GetInstallationProgress calls getInstallationProgress on the remote Binder endpoint.
+//
+// Example: call GetInstallationProgress on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	ctx context.Context,
 ) (_result gsi.GsiProgress, _err error) {
@@ -389,7 +428,10 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, "request", _cleanupErr)
 		}
@@ -412,7 +454,10 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, "reply", _cleanupErr)
 			}
@@ -442,6 +487,9 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	return _result, nil
 }
 
+// Abort calls abort on the remote Binder endpoint.
+//
+// Example: call Abort on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) Abort(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -461,7 +509,10 @@ func (p *DynamicSystemServiceProxy) Abort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *DynamicSystemServiceProxy) Abort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, "reply", _cleanupErr)
 			}
@@ -509,6 +563,9 @@ func (p *DynamicSystemServiceProxy) Abort(
 	return _result, nil
 }
 
+// IsInUse calls isInUse on the remote Binder endpoint.
+//
+// Example: call IsInUse on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) IsInUse(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -528,7 +585,10 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, "request", _cleanupErr)
 		}
@@ -551,7 +611,10 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, "reply", _cleanupErr)
 			}
@@ -576,6 +639,9 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	return _result, nil
 }
 
+// IsInstalled calls isInstalled on the remote Binder endpoint.
+//
+// Example: call IsInstalled on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) IsInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -595,7 +661,10 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, "request", _cleanupErr)
 		}
@@ -618,7 +687,10 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, "reply", _cleanupErr)
 			}
@@ -643,6 +715,9 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	return _result, nil
 }
 
+// IsEnabled calls isEnabled on the remote Binder endpoint.
+//
+// Example: call IsEnabled on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -662,7 +737,10 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, "request", _cleanupErr)
 		}
@@ -685,7 +763,10 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, "reply", _cleanupErr)
 			}
@@ -710,6 +791,9 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	return _result, nil
 }
 
+// Remove calls remove on the remote Binder endpoint.
+//
+// Example: call Remove on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) Remove(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -729,7 +813,10 @@ func (p *DynamicSystemServiceProxy) Remove(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, "request", _cleanupErr)
 		}
@@ -752,7 +839,10 @@ func (p *DynamicSystemServiceProxy) Remove(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, "reply", _cleanupErr)
 			}
@@ -777,6 +867,9 @@ func (p *DynamicSystemServiceProxy) Remove(
 	return _result, nil
 }
 
+// SetEnable calls setEnable on the remote Binder endpoint.
+//
+// Example: call SetEnable on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
@@ -798,7 +891,10 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, "request", _cleanupErr)
 		}
@@ -827,7 +923,10 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, "reply", _cleanupErr)
 			}
@@ -852,6 +951,9 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	return _result, nil
 }
 
+// SetAshmem calls setAshmem on the remote Binder endpoint.
+//
+// Example: call SetAshmem on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) SetAshmem(
 	ctx context.Context,
 	fd int32,
@@ -873,7 +975,10 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, "request", _cleanupErr)
 		}
@@ -902,7 +1007,10 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, "reply", _cleanupErr)
 			}
@@ -927,6 +1035,9 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	return _result, nil
 }
 
+// SubmitFromAshmem calls submitFromAshmem on the remote Binder endpoint.
+//
+// Example: call SubmitFromAshmem on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	ctx context.Context,
 	bytes int64,
@@ -947,7 +1058,10 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, "request", _cleanupErr)
 		}
@@ -973,7 +1087,10 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, "reply", _cleanupErr)
 			}
@@ -998,6 +1115,9 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	return _result, nil
 }
 
+// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+//
+// Example: call GetAvbPublicKey on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result bool, _outDst gsi.AvbPublicKey, _err error) {
@@ -1017,7 +1137,10 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
@@ -1041,7 +1164,10 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, "reply", _cleanupErr)
 			}
@@ -1096,6 +1222,9 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
+// SuggestScratchSize calls suggestScratchSize on the remote Binder endpoint.
+//
+// Example: call SuggestScratchSize on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1115,7 +1244,10 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, "request", _cleanupErr)
 		}
@@ -1138,7 +1270,10 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, "reply", _cleanupErr)
 			}
@@ -1163,6 +1298,9 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	return _result, nil
 }
 
+// GetActiveDsuSlot calls getActiveDsuSlot on the remote Binder endpoint.
+//
+// Example: call GetActiveDsuSlot on the IDynamicSystemService service using the caller's context.
 func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1182,7 +1320,10 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, "request", _cleanupErr)
 		}
@@ -1205,7 +1346,10 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, "reply", _cleanupErr)
 			}

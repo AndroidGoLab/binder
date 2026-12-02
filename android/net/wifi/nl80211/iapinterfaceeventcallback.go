@@ -54,6 +54,9 @@ func (p *ApInterfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IApInterfaceEventCallback = (*ApInterfaceEventCallbackProxy)(nil)
 
+// OnConnectedClientsChanged calls onConnectedClientsChanged on the remote Binder endpoint.
+//
+// Example: call OnConnectedClientsChanged on the IApInterfaceEventCallback service using the caller's context.
 func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	client *NativeWifiClient,
@@ -78,7 +81,10 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	return _err
 }
 
+// OnSoftApChannelSwitched calls onSoftApChannelSwitched on the remote Binder endpoint.
+//
+// Example: call OnSoftApChannelSwitched on the IApInterfaceEventCallback service using the caller's context.
 func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	ctx context.Context,
 	frequency int32,
@@ -137,7 +149,10 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, "reply", _cleanupErr)
 			}

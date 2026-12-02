@@ -46,6 +46,9 @@ func (p *MediaExtractorServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaExtractorService = (*MediaExtractorServiceProxy)(nil)
 
+// MakeExtractor calls makeExtractor on the remote Binder endpoint.
+//
+// Example: call MakeExtractor on the IMediaExtractorService service using the caller's context.
 func (p *MediaExtractorServiceProxy) MakeExtractor(
 	ctx context.Context,
 	source IDataSource,
@@ -66,7 +69,10 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	return _result, nil
 }
 
+// MakeIDataSource calls makeIDataSource on the remote Binder endpoint.
+//
+// Example: call MakeIDataSource on the IMediaExtractorService service using the caller's context.
 func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	ctx context.Context,
 	fd int32,
@@ -157,7 +169,10 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, "reply", _cleanupErr)
 			}
@@ -226,6 +244,9 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	return _result, nil
 }
 
+// GetSupportedTypes calls getSupportedTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedTypes on the IMediaExtractorService service using the caller's context.
 func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -245,7 +266,10 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, "request", _cleanupErr)
 		}
@@ -268,7 +292,10 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, "reply", _cleanupErr)
 			}

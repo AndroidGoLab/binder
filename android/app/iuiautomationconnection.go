@@ -101,6 +101,9 @@ func (p *UiAutomationConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IUiAutomationConnection = (*UiAutomationConnectionProxy)(nil)
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) Connect(
 	ctx context.Context,
 	client types.IAccessibilityServiceClient,
@@ -121,7 +124,10 @@ func (p *UiAutomationConnectionProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, "request", _cleanupErr)
 		}
@@ -155,7 +161,10 @@ func (p *UiAutomationConnectionProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, "reply", _cleanupErr)
 			}
@@ -183,6 +192,9 @@ func (p *UiAutomationConnectionProxy) Connect(
 	return nil
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -202,7 +214,10 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, "request", _cleanupErr)
 		}
@@ -225,7 +240,10 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, "reply", _cleanupErr)
 			}
@@ -245,6 +263,9 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	return nil
 }
 
+// InjectInputEvent calls injectInputEvent on the remote Binder endpoint.
+//
+// Example: call InjectInputEvent on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	ctx context.Context,
 	event view.InputEvent,
@@ -267,7 +288,10 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, "request", _cleanupErr)
 		}
@@ -305,7 +329,10 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, "reply", _cleanupErr)
 			}
@@ -330,6 +357,9 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	return _result, nil
 }
 
+// InjectInputEventToInputFilter calls injectInputEventToInputFilter on the remote Binder endpoint.
+//
+// Example: call InjectInputEventToInputFilter on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
@@ -350,7 +380,10 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, "request", _cleanupErr)
 		}
@@ -382,7 +415,10 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, "reply", _cleanupErr)
 			}
@@ -402,6 +438,9 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	return nil
 }
 
+// SyncInputTransactions calls syncInputTransactions on the remote Binder endpoint.
+//
+// Example: call SyncInputTransactions on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
@@ -422,7 +461,10 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, "request", _cleanupErr)
 		}
@@ -448,7 +490,10 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, "reply", _cleanupErr)
 			}
@@ -468,6 +513,9 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	return nil
 }
 
+// SetRotation calls setRotation on the remote Binder endpoint.
+//
+// Example: call SetRotation on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) SetRotation(
 	ctx context.Context,
 	rotation int32,
@@ -488,7 +536,10 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, "request", _cleanupErr)
 		}
@@ -514,7 +565,10 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, "reply", _cleanupErr)
 			}
@@ -539,6 +593,9 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	return _result, nil
 }
 
+// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+//
+// Example: call TakeScreenshot on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	ctx context.Context,
 	crop graphics.Rect,
@@ -560,7 +617,10 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, "request", _cleanupErr)
 		}
@@ -601,7 +661,10 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, "reply", _cleanupErr)
 			}
@@ -626,6 +689,9 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	return _result, nil
 }
 
+// TakeSurfaceControlScreenshot calls takeSurfaceControlScreenshot on the remote Binder endpoint.
+//
+// Example: call TakeSurfaceControlScreenshot on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	ctx context.Context,
 	surfaceControl view.SurfaceControl,
@@ -647,7 +713,10 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, "request", _cleanupErr)
 		}
@@ -688,7 +757,10 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, "reply", _cleanupErr)
 			}
@@ -713,6 +785,9 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	return _result, nil
 }
 
+// ClearWindowContentFrameStats calls clearWindowContentFrameStats on the remote Binder endpoint.
+//
+// Example: call ClearWindowContentFrameStats on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -733,7 +808,10 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, "request", _cleanupErr)
 		}
@@ -759,7 +837,10 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, "reply", _cleanupErr)
 			}
@@ -784,6 +865,9 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	return _result, nil
 }
 
+// GetWindowContentFrameStats calls getWindowContentFrameStats on the remote Binder endpoint.
+//
+// Example: call GetWindowContentFrameStats on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -804,7 +888,10 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, "request", _cleanupErr)
 		}
@@ -830,7 +917,10 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, "reply", _cleanupErr)
 			}
@@ -860,6 +950,9 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	return _result, nil
 }
 
+// ClearWindowAnimationFrameStats calls clearWindowAnimationFrameStats on the remote Binder endpoint.
+//
+// Example: call ClearWindowAnimationFrameStats on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_err error) {
@@ -879,7 +972,10 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, "request", _cleanupErr)
 		}
@@ -902,7 +998,10 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, "reply", _cleanupErr)
 			}
@@ -922,6 +1021,9 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	return nil
 }
 
+// GetWindowAnimationFrameStats calls getWindowAnimationFrameStats on the remote Binder endpoint.
+//
+// Example: call GetWindowAnimationFrameStats on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_result view.WindowAnimationFrameStats, _err error) {
@@ -941,7 +1043,10 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, "request", _cleanupErr)
 		}
@@ -964,7 +1069,10 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, "reply", _cleanupErr)
 			}
@@ -994,6 +1102,9 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	return _result, nil
 }
 
+// ExecuteShellCommand calls executeShellCommand on the remote Binder endpoint.
+//
+// Example: call ExecuteShellCommand on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	ctx context.Context,
 	command string,
@@ -1016,7 +1127,10 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, "request", _cleanupErr)
 		}
@@ -1048,7 +1162,10 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, "reply", _cleanupErr)
 			}
@@ -1068,6 +1185,9 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	return nil
 }
 
+// GrantRuntimePermission calls grantRuntimePermission on the remote Binder endpoint.
+//
+// Example: call GrantRuntimePermission on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1090,7 +1210,10 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, "request", _cleanupErr)
 		}
@@ -1122,7 +1245,10 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, "reply", _cleanupErr)
 			}
@@ -1142,6 +1268,9 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	return nil
 }
 
+// RevokeRuntimePermission calls revokeRuntimePermission on the remote Binder endpoint.
+//
+// Example: call RevokeRuntimePermission on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1164,7 +1293,10 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, "request", _cleanupErr)
 		}
@@ -1196,7 +1328,10 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, "reply", _cleanupErr)
 			}
@@ -1216,6 +1351,9 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	return nil
 }
 
+// AdoptShellPermissionIdentity calls adoptShellPermissionIdentity on the remote Binder endpoint.
+//
+// Example: call AdoptShellPermissionIdentity on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	ctx context.Context,
 	uid int32,
@@ -1237,7 +1375,10 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, "request", _cleanupErr)
 		}
@@ -1280,7 +1421,10 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, "reply", _cleanupErr)
 			}
@@ -1300,6 +1444,9 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	return nil
 }
 
+// DropShellPermissionIdentity calls dropShellPermissionIdentity on the remote Binder endpoint.
+//
+// Example: call DropShellPermissionIdentity on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	ctx context.Context,
 ) (_err error) {
@@ -1319,7 +1466,10 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, "request", _cleanupErr)
 		}
@@ -1342,7 +1492,10 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, "reply", _cleanupErr)
 			}
@@ -1362,6 +1515,9 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	return nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -1381,7 +1537,10 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, "request", _cleanupErr)
 		}
@@ -1404,7 +1563,10 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, "reply", _cleanupErr)
 			}
@@ -1413,6 +1575,9 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 	return _err
 }
 
+// ExecuteShellCommandWithStderr calls executeShellCommandWithStderr on the remote Binder endpoint.
+//
+// Example: call ExecuteShellCommandWithStderr on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	ctx context.Context,
 	command string,
@@ -1436,7 +1601,10 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, "request", _cleanupErr)
 		}
@@ -1471,7 +1639,10 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, "reply", _cleanupErr)
 			}
@@ -1491,6 +1662,9 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	return nil
 }
 
+// GetAdoptedShellPermissions calls getAdoptedShellPermissions on the remote Binder endpoint.
+//
+// Example: call GetAdoptedShellPermissions on the IUiAutomationConnection service using the caller's context.
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1510,7 +1684,10 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, "request", _cleanupErr)
 		}
@@ -1533,7 +1710,10 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, "reply", _cleanupErr)
 			}

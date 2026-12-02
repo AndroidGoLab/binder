@@ -1370,6 +1370,9 @@ func writeProxyMethod(
 	// Out and inout values are named results; an inout result starts as its
 	// input, so the request and the reply use the same variable.
 	params, resultList := methodGoShape(m, typeRef, opts)
+	f.P("// %s calls %s on the remote Binder endpoint.", goName, m.MethodName)
+	f.P("//")
+	f.P("// Example: call %s on the %s service using the caller's context.", goName, interfaceName)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range params {
@@ -1605,7 +1608,10 @@ func writeProxyParcelCleanup(
 	operation string,
 	role string,
 ) {
-	f.P("%sdefer func() {", indent)
+	f.P("%sdefer // Recycle the owned %s parcel when the transaction returns.", indent, role)
+	f.P("%s//", indent)
+	f.P("%s// Example: preserve a %s cleanup error even if the transaction fails.", indent, role)
+	f.P("%sfunc() {", indent)
 	f.P("%s\tif _cleanupErr := %s.Recycle(); _cleanupErr != nil {", indent, parcelVar)
 	f.P("%s\t\tbinder.ReportParcelRecycleError(ctx, &_err, %s, %q, _cleanupErr)", indent, operation, role)
 	f.P("%s\t}", indent)

@@ -54,6 +54,9 @@ func (p *ShellTransitionsProxy) AsBinder() binder.IBinder {
 
 var _ IShellTransitions = (*ShellTransitionsProxy)(nil)
 
+// RegisterRemote calls registerRemote on the remote Binder endpoint.
+//
+// Example: call RegisterRemote on the IShellTransitions service using the caller's context.
 func (p *ShellTransitionsProxy) RegisterRemote(
 	ctx context.Context,
 	filter window.TransitionFilter,
@@ -75,7 +78,10 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 	return _err
 }
 
+// UnregisterRemote calls unregisterRemote on the remote Binder endpoint.
+//
+// Example: call UnregisterRemote on the IShellTransitions service using the caller's context.
 func (p *ShellTransitionsProxy) UnregisterRemote(
 	ctx context.Context,
 	remoteTransition window.RemoteTransition,
@@ -145,7 +157,10 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 	return _err
 }
 
+// GetShellApplyToken calls getShellApplyToken on the remote Binder endpoint.
+//
+// Example: call GetShellApplyToken on the IShellTransitions service using the caller's context.
 func (p *ShellTransitionsProxy) GetShellApplyToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -204,7 +225,10 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 	return _result, nil
 }
 
+// SetHomeTransitionListener calls setHomeTransitionListener on the remote Binder endpoint.
+//
+// Example: call SetHomeTransitionListener on the IShellTransitions service using the caller's context.
 func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	ctx context.Context,
 	listener IHomeTransitionListener,
@@ -281,7 +311,10 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, "request", _cleanupErr)
 		}
@@ -312,7 +345,10 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, "reply", _cleanupErr)
 			}
@@ -321,6 +357,9 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	return _err
 }
 
+// GetHomeTaskOverlayContainer calls getHomeTaskOverlayContainer on the remote Binder endpoint.
+//
+// Example: call GetHomeTaskOverlayContainer on the IShellTransitions service using the caller's context.
 func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {
@@ -340,7 +379,10 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, "request", _cleanupErr)
 		}
@@ -363,7 +405,10 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, "reply", _cleanupErr)
 			}

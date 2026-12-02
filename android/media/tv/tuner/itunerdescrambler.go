@@ -53,6 +53,9 @@ func (p *TunerDescramblerProxy) AsBinder() binder.IBinder {
 
 var _ ITunerDescrambler = (*TunerDescramblerProxy)(nil)
 
+// SetDemuxSource calls setDemuxSource on the remote Binder endpoint.
+//
+// Example: call SetDemuxSource on the ITunerDescrambler service using the caller's context.
 func (p *TunerDescramblerProxy) SetDemuxSource(
 	ctx context.Context,
 	tunerDemux ITunerDemux,
@@ -72,7 +75,10 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerSetDemuxSource, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerSetDemuxSource, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	return nil
 }
 
+// SetKeyToken calls setKeyToken on the remote Binder endpoint.
+//
+// Example: call SetKeyToken on the ITunerDescrambler service using the caller's context.
 func (p *TunerDescramblerProxy) SetKeyToken(
 	ctx context.Context,
 	keyToken []byte,
@@ -151,7 +163,10 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerSetKeyToken, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerSetKeyToken, "reply", _cleanupErr)
 			}
@@ -205,6 +223,9 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 	return nil
 }
 
+// AddPid calls addPid on the remote Binder endpoint.
+//
+// Example: call AddPid on the ITunerDescrambler service using the caller's context.
 func (p *TunerDescramblerProxy) AddPid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -225,7 +246,10 @@ func (p *TunerDescramblerProxy) AddPid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerAddPid, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *TunerDescramblerProxy) AddPid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerAddPid, "reply", _cleanupErr)
 			}
@@ -293,6 +320,9 @@ func (p *TunerDescramblerProxy) AddPid(
 	return nil
 }
 
+// RemovePid calls removePid on the remote Binder endpoint.
+//
+// Example: call RemovePid on the ITunerDescrambler service using the caller's context.
 func (p *TunerDescramblerProxy) RemovePid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -313,7 +343,10 @@ func (p *TunerDescramblerProxy) RemovePid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerRemovePid, "request", _cleanupErr)
 		}
@@ -353,7 +386,10 @@ func (p *TunerDescramblerProxy) RemovePid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerRemovePid, "reply", _cleanupErr)
 			}
@@ -381,6 +417,9 @@ func (p *TunerDescramblerProxy) RemovePid(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the ITunerDescrambler service using the caller's context.
 func (p *TunerDescramblerProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -400,7 +439,10 @@ func (p *TunerDescramblerProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerClose, "request", _cleanupErr)
 		}
@@ -423,7 +465,10 @@ func (p *TunerDescramblerProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDescrambler+"."+MethodITunerDescramblerClose, "reply", _cleanupErr)
 			}

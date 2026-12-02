@@ -59,6 +59,9 @@ func (p *FastbootProxy) AsBinder() binder.IBinder {
 
 var _ IFastboot = (*FastbootProxy)(nil)
 
+// DoOemCommand calls doOemCommand on the remote Binder endpoint.
+//
+// Example: call DoOemCommand on the IFastboot service using the caller's context.
 func (p *FastbootProxy) DoOemCommand(
 	ctx context.Context,
 	oemCmd string,
@@ -79,7 +82,10 @@ func (p *FastbootProxy) DoOemCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *FastbootProxy) DoOemCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *FastbootProxy) DoOemCommand(
 	return _result, nil
 }
 
+// DoOemSpecificErase calls doOemSpecificErase on the remote Binder endpoint.
+//
+// Example: call DoOemSpecificErase on the IFastboot service using the caller's context.
 func (p *FastbootProxy) DoOemSpecificErase(
 	ctx context.Context,
 ) (_err error) {
@@ -149,7 +161,10 @@ func (p *FastbootProxy) DoOemSpecificErase(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, "reply", _cleanupErr)
 			}
@@ -192,6 +210,9 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	return nil
 }
 
+// GetBatteryVoltageFlashingThreshold calls getBatteryVoltageFlashingThreshold on the remote Binder endpoint.
+//
+// Example: call GetBatteryVoltageFlashingThreshold on the IFastboot service using the caller's context.
 func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -211,7 +232,10 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, "reply", _cleanupErr)
 			}
@@ -259,6 +286,9 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	return _result, nil
 }
 
+// GetOffModeChargeState calls getOffModeChargeState on the remote Binder endpoint.
+//
+// Example: call GetOffModeChargeState on the IFastboot service using the caller's context.
 func (p *FastbootProxy) GetOffModeChargeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -278,7 +308,10 @@ func (p *FastbootProxy) GetOffModeChargeState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, "request", _cleanupErr)
 		}
@@ -301,7 +334,10 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, "reply", _cleanupErr)
 			}
@@ -326,6 +362,9 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	return _result, nil
 }
 
+// GetPartitionType calls getPartitionType on the remote Binder endpoint.
+//
+// Example: call GetPartitionType on the IFastboot service using the caller's context.
 func (p *FastbootProxy) GetPartitionType(
 	ctx context.Context,
 	partitionName string,
@@ -346,7 +385,10 @@ func (p *FastbootProxy) GetPartitionType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, "request", _cleanupErr)
 		}
@@ -372,7 +414,10 @@ func (p *FastbootProxy) GetPartitionType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, "reply", _cleanupErr)
 			}
@@ -398,6 +443,9 @@ func (p *FastbootProxy) GetPartitionType(
 	return _result, nil
 }
 
+// GetVariant calls getVariant on the remote Binder endpoint.
+//
+// Example: call GetVariant on the IFastboot service using the caller's context.
 func (p *FastbootProxy) GetVariant(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -417,7 +465,10 @@ func (p *FastbootProxy) GetVariant(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetVariant, "request", _cleanupErr)
 		}
@@ -440,7 +491,10 @@ func (p *FastbootProxy) GetVariant(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetVariant, "reply", _cleanupErr)
 			}

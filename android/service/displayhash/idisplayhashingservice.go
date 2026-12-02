@@ -53,6 +53,9 @@ func (p *DisplayHashingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayHashingService = (*DisplayHashingServiceProxy)(nil)
 
+// GenerateDisplayHash calls generateDisplayHash on the remote Binder endpoint.
+//
+// Example: call GenerateDisplayHash on the IDisplayHashingService service using the caller's context.
 func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	ctx context.Context,
 	salt []byte,
@@ -76,7 +79,10 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, "request", _cleanupErr)
 		}
@@ -133,7 +139,10 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	return _err
 }
 
+// VerifyDisplayHash calls verifyDisplayHash on the remote Binder endpoint.
+//
+// Example: call VerifyDisplayHash on the IDisplayHashingService service using the caller's context.
 func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	ctx context.Context,
 	salt []byte,
@@ -163,7 +175,10 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, "request", _cleanupErr)
 		}
@@ -208,7 +223,10 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	return _err
 }
 
+// GetDisplayHashAlgorithms calls getDisplayHashAlgorithms on the remote Binder endpoint.
+//
+// Example: call GetDisplayHashAlgorithms on the IDisplayHashingService service using the caller's context.
 func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -236,7 +257,10 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, "request", _cleanupErr)
 		}
@@ -269,7 +293,10 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, "reply", _cleanupErr)
 			}
@@ -278,6 +305,9 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	return _err
 }
 
+// GetIntervalBetweenRequestsMillis calls getIntervalBetweenRequestsMillis on the remote Binder endpoint.
+//
+// Example: call GetIntervalBetweenRequestsMillis on the IDisplayHashingService service using the caller's context.
 func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -297,7 +327,10 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, "request", _cleanupErr)
 		}
@@ -330,7 +363,10 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, "reply", _cleanupErr)
 			}

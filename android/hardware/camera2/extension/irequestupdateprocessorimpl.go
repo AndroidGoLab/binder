@@ -51,6 +51,9 @@ func (p *RequestUpdateProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ IRequestUpdateProcessorImpl = (*RequestUpdateProcessorImplProxy)(nil)
 
+// OnOutputSurface calls onOutputSurface on the remote Binder endpoint.
+//
+// Example: call OnOutputSurface on the IRequestUpdateProcessorImpl service using the caller's context.
 func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -72,7 +75,10 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	return nil
 }
 
+// OnResolutionUpdate calls onResolutionUpdate on the remote Binder endpoint.
+//
+// Example: call OnResolutionUpdate on the IRequestUpdateProcessorImpl service using the caller's context.
 func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -147,7 +159,10 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, "reply", _cleanupErr)
 			}
@@ -199,6 +217,9 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	return nil
 }
 
+// OnImageFormatUpdate calls onImageFormatUpdate on the remote Binder endpoint.
+//
+// Example: call OnImageFormatUpdate on the IRequestUpdateProcessorImpl service using the caller's context.
 func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -219,7 +240,10 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	return nil
 }
 
+// Process calls process on the remote Binder endpoint.
+//
+// Example: call Process on the IRequestUpdateProcessorImpl service using the caller's context.
 func (p *RequestUpdateProcessorImplProxy) Process(
 	ctx context.Context,
 	result impl.CameraMetadataNative,
@@ -286,7 +316,10 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, "request", _cleanupErr)
 		}
@@ -321,7 +354,10 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, "reply", _cleanupErr)
 			}

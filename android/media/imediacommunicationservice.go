@@ -56,6 +56,9 @@ func (p *MediaCommunicationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaCommunicationService = (*MediaCommunicationServiceProxy)(nil)
 
+// NotifySession2Created calls notifySession2Created on the remote Binder endpoint.
+//
+// Example: call NotifySession2Created on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 	ctx context.Context,
 	sessionToken *Session2Token,
@@ -79,7 +82,10 @@ func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceNotifySession2Created, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceNotifySession2Created, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 	return nil
 }
 
+// IsTrusted calls isTrusted on the remote Binder endpoint.
+//
+// Example: call IsTrusted on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) IsTrusted(
 	ctx context.Context,
 	controllerPackageName string,
@@ -147,7 +159,10 @@ func (p *MediaCommunicationServiceProxy) IsTrusted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceIsTrusted, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *MediaCommunicationServiceProxy) IsTrusted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceIsTrusted, "reply", _cleanupErr)
 			}
@@ -204,6 +222,9 @@ func (p *MediaCommunicationServiceProxy) IsTrusted(
 	return _result, nil
 }
 
+// GetSession2Tokens calls getSession2Tokens on the remote Binder endpoint.
+//
+// Example: call GetSession2Tokens on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 	ctx context.Context,
 ) (_result MediaParceledListSlice, _err error) {
@@ -224,7 +245,10 @@ func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceGetSession2Tokens, "request", _cleanupErr)
 		}
@@ -250,7 +274,10 @@ func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceGetSession2Tokens, "reply", _cleanupErr)
 			}
@@ -280,6 +307,9 @@ func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 	return _result, nil
 }
 
+// DispatchMediaKeyEvent calls dispatchMediaKeyEvent on the remote Binder endpoint.
+//
+// Example: call DispatchMediaKeyEvent on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 	ctx context.Context,
 	packageName string,
@@ -302,7 +332,10 @@ func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceDispatchMediaKeyEvent, "request", _cleanupErr)
 		}
@@ -340,7 +373,10 @@ func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceDispatchMediaKeyEvent, "reply", _cleanupErr)
 			}
@@ -360,6 +396,9 @@ func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 	return nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback IMediaCommunicationServiceCallback,
@@ -380,7 +419,10 @@ func (p *MediaCommunicationServiceProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceRegisterCallback, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *MediaCommunicationServiceProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceRegisterCallback, "reply", _cleanupErr)
 			}
@@ -442,6 +487,9 @@ func (p *MediaCommunicationServiceProxy) RegisterCallback(
 	return nil
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IMediaCommunicationService service using the caller's context.
 func (p *MediaCommunicationServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IMediaCommunicationServiceCallback,
@@ -461,7 +509,10 @@ func (p *MediaCommunicationServiceProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceUnregisterCallback, "request", _cleanupErr)
 		}
@@ -492,7 +543,10 @@ func (p *MediaCommunicationServiceProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationService+"."+MethodIMediaCommunicationServiceUnregisterCallback, "reply", _cleanupErr)
 			}

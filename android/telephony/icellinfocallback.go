@@ -43,6 +43,9 @@ func (p *CellInfoCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICellInfoCallback = (*CellInfoCallbackProxy)(nil)
 
+// OnCellInfo calls onCellInfo on the remote Binder endpoint.
+//
+// Example: call OnCellInfo on the ICellInfoCallback service using the caller's context.
 func (p *CellInfoCallbackProxy) OnCellInfo(
 	ctx context.Context,
 	state []CellInfo,
@@ -63,7 +66,10 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ICellInfoCallback service using the caller's context.
 func (p *CellInfoCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -140,7 +152,10 @@ func (p *CellInfoCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *CellInfoCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, "reply", _cleanupErr)
 			}

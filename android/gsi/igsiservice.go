@@ -125,6 +125,9 @@ func (p *GsiServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGsiService = (*GsiServiceProxy)(nil)
 
+// CommitGsiChunkFromStream calls commitGsiChunkFromStream on the remote Binder endpoint.
+//
+// Example: call CommitGsiChunkFromStream on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	ctx context.Context,
 	stream int32,
@@ -146,7 +149,10 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, "request", _cleanupErr)
 		}
@@ -175,7 +181,10 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, "reply", _cleanupErr)
 			}
@@ -200,6 +209,9 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	return _result, nil
 }
 
+// GetInstallProgress calls getInstallProgress on the remote Binder endpoint.
+//
+// Example: call GetInstallProgress on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) GetInstallProgress(
 	ctx context.Context,
 ) (_result GsiProgress, _err error) {
@@ -219,7 +231,10 @@ func (p *GsiServiceProxy) GetInstallProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, "request", _cleanupErr)
 		}
@@ -242,7 +257,10 @@ func (p *GsiServiceProxy) GetInstallProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, "reply", _cleanupErr)
 			}
@@ -272,6 +290,9 @@ func (p *GsiServiceProxy) GetInstallProgress(
 	return _result, nil
 }
 
+// SetGsiAshmem calls setGsiAshmem on the remote Binder endpoint.
+//
+// Example: call SetGsiAshmem on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) SetGsiAshmem(
 	ctx context.Context,
 	stream int32,
@@ -293,7 +314,10 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, "request", _cleanupErr)
 		}
@@ -322,7 +346,10 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, "reply", _cleanupErr)
 			}
@@ -347,6 +374,9 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	return _result, nil
 }
 
+// CommitGsiChunkFromAshmem calls commitGsiChunkFromAshmem on the remote Binder endpoint.
+//
+// Example: call CommitGsiChunkFromAshmem on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	ctx context.Context,
 	bytes int64,
@@ -367,7 +397,10 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, "request", _cleanupErr)
 		}
@@ -393,7 +426,10 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, "reply", _cleanupErr)
 			}
@@ -418,6 +454,9 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	return _result, nil
 }
 
+// EnableGsi calls enableGsi on the remote Binder endpoint.
+//
+// Example: call EnableGsi on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) EnableGsi(
 	ctx context.Context,
 	oneShot bool,
@@ -439,7 +478,10 @@ func (p *GsiServiceProxy) EnableGsi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, "request", _cleanupErr)
 		}
@@ -468,7 +510,10 @@ func (p *GsiServiceProxy) EnableGsi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, "reply", _cleanupErr)
 			}
@@ -493,6 +538,9 @@ func (p *GsiServiceProxy) EnableGsi(
 	return _result, nil
 }
 
+// EnableGsiAsync calls enableGsiAsync on the remote Binder endpoint.
+//
+// Example: call EnableGsiAsync on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) EnableGsiAsync(
 	ctx context.Context,
 	oneShot bool,
@@ -514,7 +562,10 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, "request", _cleanupErr)
 		}
@@ -551,7 +602,10 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, "reply", _cleanupErr)
 			}
@@ -560,6 +614,9 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	return _err
 }
 
+// IsGsiEnabled calls isGsiEnabled on the remote Binder endpoint.
+//
+// Example: call IsGsiEnabled on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) IsGsiEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -579,7 +636,10 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, "request", _cleanupErr)
 		}
@@ -602,7 +662,10 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, "reply", _cleanupErr)
 			}
@@ -627,6 +690,9 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	return _result, nil
 }
 
+// CancelGsiInstall calls cancelGsiInstall on the remote Binder endpoint.
+//
+// Example: call CancelGsiInstall on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) CancelGsiInstall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -646,7 +712,10 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, "request", _cleanupErr)
 		}
@@ -669,7 +738,10 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, "reply", _cleanupErr)
 			}
@@ -694,6 +766,9 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	return _result, nil
 }
 
+// IsGsiInstallInProgress calls isGsiInstallInProgress on the remote Binder endpoint.
+//
+// Example: call IsGsiInstallInProgress on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -713,7 +788,10 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, "request", _cleanupErr)
 		}
@@ -736,7 +814,10 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, "reply", _cleanupErr)
 			}
@@ -761,6 +842,9 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	return _result, nil
 }
 
+// RemoveGsi calls removeGsi on the remote Binder endpoint.
+//
+// Example: call RemoveGsi on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) RemoveGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -780,7 +864,10 @@ func (p *GsiServiceProxy) RemoveGsi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, "request", _cleanupErr)
 		}
@@ -803,7 +890,10 @@ func (p *GsiServiceProxy) RemoveGsi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, "reply", _cleanupErr)
 			}
@@ -828,6 +918,9 @@ func (p *GsiServiceProxy) RemoveGsi(
 	return _result, nil
 }
 
+// RemoveGsiAsync calls removeGsiAsync on the remote Binder endpoint.
+//
+// Example: call RemoveGsiAsync on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) RemoveGsiAsync(
 	ctx context.Context,
 	result IGsiServiceCallback,
@@ -847,7 +940,10 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, "request", _cleanupErr)
 		}
@@ -878,7 +974,10 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, "reply", _cleanupErr)
 			}
@@ -887,6 +986,9 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	return _err
 }
 
+// DisableGsi calls disableGsi on the remote Binder endpoint.
+//
+// Example: call DisableGsi on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) DisableGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -906,7 +1008,10 @@ func (p *GsiServiceProxy) DisableGsi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, "request", _cleanupErr)
 		}
@@ -929,7 +1034,10 @@ func (p *GsiServiceProxy) DisableGsi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, "reply", _cleanupErr)
 			}
@@ -954,6 +1062,9 @@ func (p *GsiServiceProxy) DisableGsi(
 	return _result, nil
 }
 
+// IsGsiInstalled calls isGsiInstalled on the remote Binder endpoint.
+//
+// Example: call IsGsiInstalled on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) IsGsiInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -973,7 +1084,10 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, "request", _cleanupErr)
 		}
@@ -996,7 +1110,10 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, "reply", _cleanupErr)
 			}
@@ -1021,6 +1138,9 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	return _result, nil
 }
 
+// IsGsiRunning calls isGsiRunning on the remote Binder endpoint.
+//
+// Example: call IsGsiRunning on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) IsGsiRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1040,7 +1160,10 @@ func (p *GsiServiceProxy) IsGsiRunning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, "request", _cleanupErr)
 		}
@@ -1063,7 +1186,10 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, "reply", _cleanupErr)
 			}
@@ -1088,6 +1214,9 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	return _result, nil
 }
 
+// GetActiveDsuSlot calls getActiveDsuSlot on the remote Binder endpoint.
+//
+// Example: call GetActiveDsuSlot on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1107,7 +1236,10 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, "request", _cleanupErr)
 		}
@@ -1130,7 +1262,10 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, "reply", _cleanupErr)
 			}
@@ -1155,6 +1290,9 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	return _result, nil
 }
 
+// GetInstalledGsiImageDir calls getInstalledGsiImageDir on the remote Binder endpoint.
+//
+// Example: call GetInstalledGsiImageDir on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1174,7 +1312,10 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, "request", _cleanupErr)
 		}
@@ -1197,7 +1338,10 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, "reply", _cleanupErr)
 			}
@@ -1222,6 +1366,9 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	return _result, nil
 }
 
+// GetInstalledDsuSlots calls getInstalledDsuSlots on the remote Binder endpoint.
+//
+// Example: call GetInstalledDsuSlots on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1241,7 +1388,10 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, "request", _cleanupErr)
 		}
@@ -1264,7 +1414,10 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, "reply", _cleanupErr)
 			}
@@ -1302,6 +1455,9 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	return _result, nil
 }
 
+// OpenInstall calls openInstall on the remote Binder endpoint.
+//
+// Example: call OpenInstall on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) OpenInstall(
 	ctx context.Context,
 	installDir string,
@@ -1322,7 +1478,10 @@ func (p *GsiServiceProxy) OpenInstall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, "request", _cleanupErr)
 		}
@@ -1348,7 +1507,10 @@ func (p *GsiServiceProxy) OpenInstall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, "reply", _cleanupErr)
 			}
@@ -1373,6 +1535,9 @@ func (p *GsiServiceProxy) OpenInstall(
 	return _result, nil
 }
 
+// CloseInstall calls closeInstall on the remote Binder endpoint.
+//
+// Example: call CloseInstall on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) CloseInstall(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1392,7 +1557,10 @@ func (p *GsiServiceProxy) CloseInstall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, "request", _cleanupErr)
 		}
@@ -1415,7 +1583,10 @@ func (p *GsiServiceProxy) CloseInstall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, "reply", _cleanupErr)
 			}
@@ -1440,6 +1611,9 @@ func (p *GsiServiceProxy) CloseInstall(
 	return _result, nil
 }
 
+// CreatePartition calls createPartition on the remote Binder endpoint.
+//
+// Example: call CreatePartition on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) CreatePartition(
 	ctx context.Context,
 	name string,
@@ -1462,7 +1636,10 @@ func (p *GsiServiceProxy) CreatePartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, "request", _cleanupErr)
 		}
@@ -1494,7 +1671,10 @@ func (p *GsiServiceProxy) CreatePartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, "reply", _cleanupErr)
 			}
@@ -1519,6 +1699,9 @@ func (p *GsiServiceProxy) CreatePartition(
 	return _result, nil
 }
 
+// ClosePartition calls closePartition on the remote Binder endpoint.
+//
+// Example: call ClosePartition on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1538,7 +1721,10 @@ func (p *GsiServiceProxy) ClosePartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, "request", _cleanupErr)
 		}
@@ -1561,7 +1747,10 @@ func (p *GsiServiceProxy) ClosePartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, "reply", _cleanupErr)
 			}
@@ -1586,6 +1775,9 @@ func (p *GsiServiceProxy) ClosePartition(
 	return _result, nil
 }
 
+// ZeroPartition calls zeroPartition on the remote Binder endpoint.
+//
+// Example: call ZeroPartition on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) ZeroPartition(
 	ctx context.Context,
 	name string,
@@ -1606,7 +1798,10 @@ func (p *GsiServiceProxy) ZeroPartition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, "request", _cleanupErr)
 		}
@@ -1632,7 +1827,10 @@ func (p *GsiServiceProxy) ZeroPartition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, "reply", _cleanupErr)
 			}
@@ -1657,6 +1855,9 @@ func (p *GsiServiceProxy) ZeroPartition(
 	return _result, nil
 }
 
+// OpenImageService calls openImageService on the remote Binder endpoint.
+//
+// Example: call OpenImageService on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) OpenImageService(
 	ctx context.Context,
 	prefix string,
@@ -1676,7 +1877,10 @@ func (p *GsiServiceProxy) OpenImageService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, "request", _cleanupErr)
 		}
@@ -1703,7 +1907,10 @@ func (p *GsiServiceProxy) OpenImageService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, "reply", _cleanupErr)
 			}
@@ -1739,6 +1946,9 @@ func (p *GsiServiceProxy) OpenImageService(
 	return _result, nil
 }
 
+// DumpDeviceMapperDevices calls dumpDeviceMapperDevices on the remote Binder endpoint.
+//
+// Example: call DumpDeviceMapperDevices on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1758,7 +1968,10 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, "request", _cleanupErr)
 		}
@@ -1781,7 +1994,10 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, "reply", _cleanupErr)
 			}
@@ -1806,6 +2022,9 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	return _result, nil
 }
 
+// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+//
+// Example: call GetAvbPublicKey on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result int32, _outDst AvbPublicKey, _err error) {
@@ -1825,7 +2044,10 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
@@ -1849,7 +2071,10 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, "reply", _cleanupErr)
 			}
@@ -1904,6 +2129,9 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
+// SuggestScratchSize calls suggestScratchSize on the remote Binder endpoint.
+//
+// Example: call SuggestScratchSize on the IGsiService service using the caller's context.
 func (p *GsiServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1923,7 +2151,10 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, "request", _cleanupErr)
 		}
@@ -1946,7 +2177,10 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, "reply", _cleanupErr)
 			}

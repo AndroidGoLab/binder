@@ -239,6 +239,9 @@ func (p *SupplicantStaIfaceProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantStaIface = (*SupplicantStaIfaceProxy)(nil)
 
+// AddDppPeerUri calls addDppPeerUri on the remote Binder endpoint.
+//
+// Example: call AddDppPeerUri on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 	ctx context.Context,
 	uri string,
@@ -259,7 +262,10 @@ func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddDppPeerUri, "request", _cleanupErr)
 		}
@@ -285,7 +291,10 @@ func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddDppPeerUri, "reply", _cleanupErr)
 			}
@@ -310,6 +319,9 @@ func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 	return _result, nil
 }
 
+// AddExtRadioWork calls addExtRadioWork on the remote Binder endpoint.
+//
+// Example: call AddExtRadioWork on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 	ctx context.Context,
 	name string,
@@ -332,7 +344,10 @@ func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddExtRadioWork, "request", _cleanupErr)
 		}
@@ -364,7 +379,10 @@ func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddExtRadioWork, "reply", _cleanupErr)
 			}
@@ -389,6 +407,9 @@ func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 	return _result, nil
 }
 
+// AddNetwork calls addNetwork on the remote Binder endpoint.
+//
+// Example: call AddNetwork on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) AddNetwork(
 	ctx context.Context,
 ) (_result ISupplicantStaNetwork, _err error) {
@@ -407,7 +428,10 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddNetwork, "request", _cleanupErr)
 		}
@@ -431,7 +455,10 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddNetwork, "reply", _cleanupErr)
 			}
@@ -467,6 +494,9 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 	return _result, nil
 }
 
+// AddRxFilter calls addRxFilter on the remote Binder endpoint.
+//
+// Example: call AddRxFilter on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) AddRxFilter(
 	ctx context.Context,
 	type_ RxFilterType,
@@ -487,7 +517,10 @@ func (p *SupplicantStaIfaceProxy) AddRxFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddRxFilter, "request", _cleanupErr)
 		}
@@ -513,7 +546,10 @@ func (p *SupplicantStaIfaceProxy) AddRxFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddRxFilter, "reply", _cleanupErr)
 			}
@@ -533,6 +569,9 @@ func (p *SupplicantStaIfaceProxy) AddRxFilter(
 	return nil
 }
 
+// CancelWps calls cancelWps on the remote Binder endpoint.
+//
+// Example: call CancelWps on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) CancelWps(
 	ctx context.Context,
 ) (_err error) {
@@ -552,7 +591,10 @@ func (p *SupplicantStaIfaceProxy) CancelWps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceCancelWps, "request", _cleanupErr)
 		}
@@ -575,7 +617,10 @@ func (p *SupplicantStaIfaceProxy) CancelWps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceCancelWps, "reply", _cleanupErr)
 			}
@@ -595,6 +640,9 @@ func (p *SupplicantStaIfaceProxy) CancelWps(
 	return nil
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -614,7 +662,10 @@ func (p *SupplicantStaIfaceProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceDisconnect, "request", _cleanupErr)
 		}
@@ -637,7 +688,10 @@ func (p *SupplicantStaIfaceProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceDisconnect, "reply", _cleanupErr)
 			}
@@ -657,6 +711,9 @@ func (p *SupplicantStaIfaceProxy) Disconnect(
 	return nil
 }
 
+// EnableAutoReconnect calls enableAutoReconnect on the remote Binder endpoint.
+//
+// Example: call EnableAutoReconnect on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 	ctx context.Context,
 	enable bool,
@@ -677,7 +734,10 @@ func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceEnableAutoReconnect, "request", _cleanupErr)
 		}
@@ -703,7 +763,10 @@ func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceEnableAutoReconnect, "reply", _cleanupErr)
 			}
@@ -723,6 +786,9 @@ func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 	return nil
 }
 
+// FilsHlpAddRequest calls filsHlpAddRequest on the remote Binder endpoint.
+//
+// Example: call FilsHlpAddRequest on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 	ctx context.Context,
 	dst_mac []byte,
@@ -744,7 +810,10 @@ func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceFilsHlpAddRequest, "request", _cleanupErr)
 		}
@@ -789,7 +858,10 @@ func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceFilsHlpAddRequest, "reply", _cleanupErr)
 			}
@@ -809,6 +881,9 @@ func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 	return nil
 }
 
+// FilsHlpFlushRequest calls filsHlpFlushRequest on the remote Binder endpoint.
+//
+// Example: call FilsHlpFlushRequest on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -828,7 +903,10 @@ func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceFilsHlpFlushRequest, "request", _cleanupErr)
 		}
@@ -851,7 +929,10 @@ func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceFilsHlpFlushRequest, "reply", _cleanupErr)
 			}
@@ -871,6 +952,9 @@ func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 	return nil
 }
 
+// GenerateDppBootstrapInfoForResponder calls generateDppBootstrapInfoForResponder on the remote Binder endpoint.
+//
+// Example: call GenerateDppBootstrapInfoForResponder on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 	ctx context.Context,
 	macAddress []byte,
@@ -893,7 +977,10 @@ func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGenerateDppBootstrapInfoForResponder, "request", _cleanupErr)
 		}
@@ -933,7 +1020,10 @@ func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGenerateDppBootstrapInfoForResponder, "reply", _cleanupErr)
 			}
@@ -963,6 +1053,9 @@ func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 	return _result, nil
 }
 
+// GenerateSelfDppConfiguration calls generateSelfDppConfiguration on the remote Binder endpoint.
+//
+// Example: call GenerateSelfDppConfiguration on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 	ctx context.Context,
 	ssid string,
@@ -984,7 +1077,10 @@ func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGenerateSelfDppConfiguration, "request", _cleanupErr)
 		}
@@ -1021,7 +1117,10 @@ func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGenerateSelfDppConfiguration, "reply", _cleanupErr)
 			}
@@ -1041,6 +1140,9 @@ func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 	return nil
 }
 
+// GetConnectionCapabilities calls getConnectionCapabilities on the remote Binder endpoint.
+//
+// Example: call GetConnectionCapabilities on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 	ctx context.Context,
 ) (_result ConnectionCapabilities, _err error) {
@@ -1060,7 +1162,10 @@ func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetConnectionCapabilities, "request", _cleanupErr)
 		}
@@ -1083,7 +1188,10 @@ func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetConnectionCapabilities, "reply", _cleanupErr)
 			}
@@ -1113,6 +1221,9 @@ func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 	return _result, nil
 }
 
+// GetConnectionMloLinksInfo calls getConnectionMloLinksInfo on the remote Binder endpoint.
+//
+// Example: call GetConnectionMloLinksInfo on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 	ctx context.Context,
 ) (_result MloLinksInfo, _err error) {
@@ -1132,7 +1243,10 @@ func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetConnectionMloLinksInfo, "request", _cleanupErr)
 		}
@@ -1155,7 +1269,10 @@ func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetConnectionMloLinksInfo, "reply", _cleanupErr)
 			}
@@ -1185,6 +1302,9 @@ func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 	return _result, nil
 }
 
+// GetKeyMgmtCapabilities calls getKeyMgmtCapabilities on the remote Binder endpoint.
+//
+// Example: call GetKeyMgmtCapabilities on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 	ctx context.Context,
 ) (_result KeyMgmtMask, _err error) {
@@ -1204,7 +1324,10 @@ func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetKeyMgmtCapabilities, "request", _cleanupErr)
 		}
@@ -1227,7 +1350,10 @@ func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetKeyMgmtCapabilities, "reply", _cleanupErr)
 			}
@@ -1253,6 +1379,9 @@ func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 	return _result, nil
 }
 
+// GetMacAddress calls getMacAddress on the remote Binder endpoint.
+//
+// Example: call GetMacAddress on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1272,7 +1401,10 @@ func (p *SupplicantStaIfaceProxy) GetMacAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetMacAddress, "request", _cleanupErr)
 		}
@@ -1295,7 +1427,10 @@ func (p *SupplicantStaIfaceProxy) GetMacAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetMacAddress, "reply", _cleanupErr)
 			}
@@ -1320,6 +1455,9 @@ func (p *SupplicantStaIfaceProxy) GetMacAddress(
 	return _result, nil
 }
 
+// GetName calls getName on the remote Binder endpoint.
+//
+// Example: call GetName on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1339,7 +1477,10 @@ func (p *SupplicantStaIfaceProxy) GetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetName, "request", _cleanupErr)
 		}
@@ -1362,7 +1503,10 @@ func (p *SupplicantStaIfaceProxy) GetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetName, "reply", _cleanupErr)
 			}
@@ -1387,6 +1531,9 @@ func (p *SupplicantStaIfaceProxy) GetName(
 	return _result, nil
 }
 
+// GetNetwork calls getNetwork on the remote Binder endpoint.
+//
+// Example: call GetNetwork on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetNetwork(
 	ctx context.Context,
 	id int32,
@@ -1406,7 +1553,10 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetNetwork, "request", _cleanupErr)
 		}
@@ -1433,7 +1583,10 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetNetwork, "reply", _cleanupErr)
 			}
@@ -1469,6 +1622,9 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 	return _result, nil
 }
 
+// GetType calls getType on the remote Binder endpoint.
+//
+// Example: call GetType on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -1488,7 +1644,10 @@ func (p *SupplicantStaIfaceProxy) GetType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetType, "request", _cleanupErr)
 		}
@@ -1511,7 +1670,10 @@ func (p *SupplicantStaIfaceProxy) GetType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetType, "reply", _cleanupErr)
 			}
@@ -1537,6 +1699,9 @@ func (p *SupplicantStaIfaceProxy) GetType(
 	return _result, nil
 }
 
+// GetWpaDriverCapabilities calls getWpaDriverCapabilities on the remote Binder endpoint.
+//
+// Example: call GetWpaDriverCapabilities on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 	ctx context.Context,
 ) (_result WpaDriverCapabilitiesMask, _err error) {
@@ -1556,7 +1721,10 @@ func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetWpaDriverCapabilities, "request", _cleanupErr)
 		}
@@ -1579,7 +1747,10 @@ func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetWpaDriverCapabilities, "reply", _cleanupErr)
 			}
@@ -1605,6 +1776,9 @@ func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 	return _result, nil
 }
 
+// InitiateAnqpQuery calls initiateAnqpQuery on the remote Binder endpoint.
+//
+// Example: call InitiateAnqpQuery on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -1627,7 +1801,10 @@ func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateAnqpQuery, "request", _cleanupErr)
 		}
@@ -1687,7 +1864,10 @@ func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateAnqpQuery, "reply", _cleanupErr)
 			}
@@ -1707,6 +1887,9 @@ func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 	return nil
 }
 
+// InitiateHs20IconQuery calls initiateHs20IconQuery on the remote Binder endpoint.
+//
+// Example: call InitiateHs20IconQuery on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -1728,7 +1911,10 @@ func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateHs20IconQuery, "request", _cleanupErr)
 		}
@@ -1765,7 +1951,10 @@ func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateHs20IconQuery, "reply", _cleanupErr)
 			}
@@ -1785,6 +1974,9 @@ func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 	return nil
 }
 
+// InitiateTdlsDiscover calls initiateTdlsDiscover on the remote Binder endpoint.
+//
+// Example: call InitiateTdlsDiscover on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 	ctx context.Context,
 	macAddress []byte,
@@ -1805,7 +1997,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsDiscover, "request", _cleanupErr)
 		}
@@ -1839,7 +2034,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsDiscover, "reply", _cleanupErr)
 			}
@@ -1859,6 +2057,9 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 	return nil
 }
 
+// InitiateTdlsSetup calls initiateTdlsSetup on the remote Binder endpoint.
+//
+// Example: call InitiateTdlsSetup on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 	ctx context.Context,
 	macAddress []byte,
@@ -1879,7 +2080,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsSetup, "request", _cleanupErr)
 		}
@@ -1913,7 +2117,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsSetup, "reply", _cleanupErr)
 			}
@@ -1933,6 +2140,9 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 	return nil
 }
 
+// InitiateTdlsTeardown calls initiateTdlsTeardown on the remote Binder endpoint.
+//
+// Example: call InitiateTdlsTeardown on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 	ctx context.Context,
 	macAddress []byte,
@@ -1953,7 +2163,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsTeardown, "request", _cleanupErr)
 		}
@@ -1987,7 +2200,10 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateTdlsTeardown, "reply", _cleanupErr)
 			}
@@ -2007,6 +2223,9 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 	return nil
 }
 
+// InitiateVenueUrlAnqpQuery calls initiateVenueUrlAnqpQuery on the remote Binder endpoint.
+//
+// Example: call InitiateVenueUrlAnqpQuery on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -2027,7 +2246,10 @@ func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateVenueUrlAnqpQuery, "request", _cleanupErr)
 		}
@@ -2061,7 +2283,10 @@ func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceInitiateVenueUrlAnqpQuery, "reply", _cleanupErr)
 			}
@@ -2081,6 +2306,9 @@ func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 	return nil
 }
 
+// ListNetworks calls listNetworks on the remote Binder endpoint.
+//
+// Example: call ListNetworks on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) ListNetworks(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -2100,7 +2328,10 @@ func (p *SupplicantStaIfaceProxy) ListNetworks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceListNetworks, "request", _cleanupErr)
 		}
@@ -2123,7 +2354,10 @@ func (p *SupplicantStaIfaceProxy) ListNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceListNetworks, "reply", _cleanupErr)
 			}
@@ -2161,6 +2395,9 @@ func (p *SupplicantStaIfaceProxy) ListNetworks(
 	return _result, nil
 }
 
+// Reassociate calls reassociate on the remote Binder endpoint.
+//
+// Example: call Reassociate on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) Reassociate(
 	ctx context.Context,
 ) (_err error) {
@@ -2180,7 +2417,10 @@ func (p *SupplicantStaIfaceProxy) Reassociate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceReassociate, "request", _cleanupErr)
 		}
@@ -2203,7 +2443,10 @@ func (p *SupplicantStaIfaceProxy) Reassociate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceReassociate, "reply", _cleanupErr)
 			}
@@ -2223,6 +2466,9 @@ func (p *SupplicantStaIfaceProxy) Reassociate(
 	return nil
 }
 
+// Reconnect calls reconnect on the remote Binder endpoint.
+//
+// Example: call Reconnect on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) Reconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -2242,7 +2488,10 @@ func (p *SupplicantStaIfaceProxy) Reconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceReconnect, "request", _cleanupErr)
 		}
@@ -2265,7 +2514,10 @@ func (p *SupplicantStaIfaceProxy) Reconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceReconnect, "reply", _cleanupErr)
 			}
@@ -2285,6 +2537,9 @@ func (p *SupplicantStaIfaceProxy) Reconnect(
 	return nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantStaIfaceCallback,
@@ -2304,7 +2559,10 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRegisterCallback, "request", _cleanupErr)
 		}
@@ -2335,7 +2593,10 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRegisterCallback, "reply", _cleanupErr)
 			}
@@ -2363,6 +2624,9 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 	return nil
 }
 
+// SetQosPolicyFeatureEnabled calls setQosPolicyFeatureEnabled on the remote Binder endpoint.
+//
+// Example: call SetQosPolicyFeatureEnabled on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 	ctx context.Context,
 	enable bool,
@@ -2383,7 +2647,10 @@ func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetQosPolicyFeatureEnabled, "request", _cleanupErr)
 		}
@@ -2409,7 +2676,10 @@ func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetQosPolicyFeatureEnabled, "reply", _cleanupErr)
 			}
@@ -2429,6 +2699,9 @@ func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 	return nil
 }
 
+// SendQosPolicyResponse calls sendQosPolicyResponse on the remote Binder endpoint.
+//
+// Example: call SendQosPolicyResponse on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 	ctx context.Context,
 	qosPolicyRequestId int32,
@@ -2451,7 +2724,10 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSendQosPolicyResponse, "request", _cleanupErr)
 		}
@@ -2499,7 +2775,10 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSendQosPolicyResponse, "reply", _cleanupErr)
 			}
@@ -2519,6 +2798,9 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 	return nil
 }
 
+// RemoveAllQosPolicies calls removeAllQosPolicies on the remote Binder endpoint.
+//
+// Example: call RemoveAllQosPolicies on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 	ctx context.Context,
 ) (_err error) {
@@ -2538,7 +2820,10 @@ func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveAllQosPolicies, "request", _cleanupErr)
 		}
@@ -2561,7 +2846,10 @@ func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveAllQosPolicies, "reply", _cleanupErr)
 			}
@@ -2581,6 +2869,9 @@ func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 	return nil
 }
 
+// RemoveDppUri calls removeDppUri on the remote Binder endpoint.
+//
+// Example: call RemoveDppUri on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 	ctx context.Context,
 	id int32,
@@ -2601,7 +2892,10 @@ func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveDppUri, "request", _cleanupErr)
 		}
@@ -2627,7 +2921,10 @@ func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveDppUri, "reply", _cleanupErr)
 			}
@@ -2647,6 +2944,9 @@ func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 	return nil
 }
 
+// RemoveExtRadioWork calls removeExtRadioWork on the remote Binder endpoint.
+//
+// Example: call RemoveExtRadioWork on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 	ctx context.Context,
 	id int32,
@@ -2667,7 +2967,10 @@ func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveExtRadioWork, "request", _cleanupErr)
 		}
@@ -2693,7 +2996,10 @@ func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveExtRadioWork, "reply", _cleanupErr)
 			}
@@ -2713,6 +3019,9 @@ func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 	return nil
 }
 
+// RemoveNetwork calls removeNetwork on the remote Binder endpoint.
+//
+// Example: call RemoveNetwork on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 	ctx context.Context,
 	id int32,
@@ -2733,7 +3042,10 @@ func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveNetwork, "request", _cleanupErr)
 		}
@@ -2759,7 +3071,10 @@ func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveNetwork, "reply", _cleanupErr)
 			}
@@ -2779,6 +3094,9 @@ func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 	return nil
 }
 
+// RemoveRxFilter calls removeRxFilter on the remote Binder endpoint.
+//
+// Example: call RemoveRxFilter on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 	ctx context.Context,
 	type_ RxFilterType,
@@ -2799,7 +3117,10 @@ func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveRxFilter, "request", _cleanupErr)
 		}
@@ -2825,7 +3146,10 @@ func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveRxFilter, "reply", _cleanupErr)
 			}
@@ -2845,6 +3169,9 @@ func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 	return nil
 }
 
+// SetBtCoexistenceMode calls setBtCoexistenceMode on the remote Binder endpoint.
+//
+// Example: call SetBtCoexistenceMode on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 	ctx context.Context,
 	mode BtCoexistenceMode,
@@ -2865,7 +3192,10 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetBtCoexistenceMode, "request", _cleanupErr)
 		}
@@ -2891,7 +3221,10 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetBtCoexistenceMode, "reply", _cleanupErr)
 			}
@@ -2911,6 +3244,9 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 	return nil
 }
 
+// SetBtCoexistenceScanModeEnabled calls setBtCoexistenceScanModeEnabled on the remote Binder endpoint.
+//
+// Example: call SetBtCoexistenceScanModeEnabled on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 	ctx context.Context,
 	enable bool,
@@ -2931,7 +3267,10 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetBtCoexistenceScanModeEnabled, "request", _cleanupErr)
 		}
@@ -2957,7 +3296,10 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetBtCoexistenceScanModeEnabled, "reply", _cleanupErr)
 			}
@@ -2977,6 +3319,9 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 	return nil
 }
 
+// SetCountryCode calls setCountryCode on the remote Binder endpoint.
+//
+// Example: call SetCountryCode on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetCountryCode(
 	ctx context.Context,
 	code []byte,
@@ -2997,7 +3342,10 @@ func (p *SupplicantStaIfaceProxy) SetCountryCode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetCountryCode, "request", _cleanupErr)
 		}
@@ -3031,7 +3379,10 @@ func (p *SupplicantStaIfaceProxy) SetCountryCode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetCountryCode, "reply", _cleanupErr)
 			}
@@ -3051,6 +3402,9 @@ func (p *SupplicantStaIfaceProxy) SetCountryCode(
 	return nil
 }
 
+// SetExternalSim calls setExternalSim on the remote Binder endpoint.
+//
+// Example: call SetExternalSim on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetExternalSim(
 	ctx context.Context,
 	useExternalSim bool,
@@ -3071,7 +3425,10 @@ func (p *SupplicantStaIfaceProxy) SetExternalSim(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetExternalSim, "request", _cleanupErr)
 		}
@@ -3097,7 +3454,10 @@ func (p *SupplicantStaIfaceProxy) SetExternalSim(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetExternalSim, "reply", _cleanupErr)
 			}
@@ -3117,6 +3477,9 @@ func (p *SupplicantStaIfaceProxy) SetExternalSim(
 	return nil
 }
 
+// SetMboCellularDataStatus calls setMboCellularDataStatus on the remote Binder endpoint.
+//
+// Example: call SetMboCellularDataStatus on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 	ctx context.Context,
 	available bool,
@@ -3137,7 +3500,10 @@ func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetMboCellularDataStatus, "request", _cleanupErr)
 		}
@@ -3163,7 +3529,10 @@ func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetMboCellularDataStatus, "reply", _cleanupErr)
 			}
@@ -3183,6 +3552,9 @@ func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 	return nil
 }
 
+// SetPowerSave calls setPowerSave on the remote Binder endpoint.
+//
+// Example: call SetPowerSave on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetPowerSave(
 	ctx context.Context,
 	enable bool,
@@ -3203,7 +3575,10 @@ func (p *SupplicantStaIfaceProxy) SetPowerSave(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetPowerSave, "request", _cleanupErr)
 		}
@@ -3229,7 +3604,10 @@ func (p *SupplicantStaIfaceProxy) SetPowerSave(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetPowerSave, "reply", _cleanupErr)
 			}
@@ -3249,6 +3627,9 @@ func (p *SupplicantStaIfaceProxy) SetPowerSave(
 	return nil
 }
 
+// SetSuspendModeEnabled calls setSuspendModeEnabled on the remote Binder endpoint.
+//
+// Example: call SetSuspendModeEnabled on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 	ctx context.Context,
 	enable bool,
@@ -3269,7 +3650,10 @@ func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetSuspendModeEnabled, "request", _cleanupErr)
 		}
@@ -3295,7 +3679,10 @@ func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetSuspendModeEnabled, "reply", _cleanupErr)
 			}
@@ -3315,6 +3702,9 @@ func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 	return nil
 }
 
+// SetWpsConfigMethods calls setWpsConfigMethods on the remote Binder endpoint.
+//
+// Example: call SetWpsConfigMethods on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 	ctx context.Context,
 	configMethods WpsConfigMethods,
@@ -3335,7 +3725,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsConfigMethods, "request", _cleanupErr)
 		}
@@ -3361,7 +3754,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsConfigMethods, "reply", _cleanupErr)
 			}
@@ -3381,6 +3777,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 	return nil
 }
 
+// SetWpsDeviceName calls setWpsDeviceName on the remote Binder endpoint.
+//
+// Example: call SetWpsDeviceName on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 	ctx context.Context,
 	name string,
@@ -3401,7 +3800,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsDeviceName, "request", _cleanupErr)
 		}
@@ -3427,7 +3829,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsDeviceName, "reply", _cleanupErr)
 			}
@@ -3447,6 +3852,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 	return nil
 }
 
+// SetWpsDeviceType calls setWpsDeviceType on the remote Binder endpoint.
+//
+// Example: call SetWpsDeviceType on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 	ctx context.Context,
 	type_ []byte,
@@ -3467,7 +3875,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsDeviceType, "request", _cleanupErr)
 		}
@@ -3501,7 +3912,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsDeviceType, "reply", _cleanupErr)
 			}
@@ -3521,6 +3935,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 	return nil
 }
 
+// SetWpsManufacturer calls setWpsManufacturer on the remote Binder endpoint.
+//
+// Example: call SetWpsManufacturer on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 	ctx context.Context,
 	manufacturer string,
@@ -3541,7 +3958,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsManufacturer, "request", _cleanupErr)
 		}
@@ -3567,7 +3987,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsManufacturer, "reply", _cleanupErr)
 			}
@@ -3587,6 +4010,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 	return nil
 }
 
+// SetWpsModelName calls setWpsModelName on the remote Binder endpoint.
+//
+// Example: call SetWpsModelName on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 	ctx context.Context,
 	modelName string,
@@ -3607,7 +4033,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsModelName, "request", _cleanupErr)
 		}
@@ -3633,7 +4062,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsModelName, "reply", _cleanupErr)
 			}
@@ -3653,6 +4085,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 	return nil
 }
 
+// SetWpsModelNumber calls setWpsModelNumber on the remote Binder endpoint.
+//
+// Example: call SetWpsModelNumber on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 	ctx context.Context,
 	modelNumber string,
@@ -3673,7 +4108,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsModelNumber, "request", _cleanupErr)
 		}
@@ -3699,7 +4137,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsModelNumber, "reply", _cleanupErr)
 			}
@@ -3719,6 +4160,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 	return nil
 }
 
+// SetWpsSerialNumber calls setWpsSerialNumber on the remote Binder endpoint.
+//
+// Example: call SetWpsSerialNumber on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 	ctx context.Context,
 	serialNumber string,
@@ -3739,7 +4183,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsSerialNumber, "request", _cleanupErr)
 		}
@@ -3765,7 +4212,10 @@ func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceSetWpsSerialNumber, "reply", _cleanupErr)
 			}
@@ -3785,6 +4235,9 @@ func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 	return nil
 }
 
+// StartDppConfiguratorInitiator calls startDppConfiguratorInitiator on the remote Binder endpoint.
+//
+// Example: call StartDppConfiguratorInitiator on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 	ctx context.Context,
 	peerBootstrapId int32,
@@ -3812,7 +4265,10 @@ func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppConfiguratorInitiator, "request", _cleanupErr)
 		}
@@ -3867,7 +4323,10 @@ func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppConfiguratorInitiator, "reply", _cleanupErr)
 			}
@@ -3892,6 +4351,9 @@ func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 	return _result, nil
 }
 
+// StartDppEnrolleeInitiator calls startDppEnrolleeInitiator on the remote Binder endpoint.
+//
+// Example: call StartDppEnrolleeInitiator on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 	ctx context.Context,
 	peerBootstrapId int32,
@@ -3913,7 +4375,10 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppEnrolleeInitiator, "request", _cleanupErr)
 		}
@@ -3942,7 +4407,10 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppEnrolleeInitiator, "reply", _cleanupErr)
 			}
@@ -3962,6 +4430,9 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 	return nil
 }
 
+// StartDppEnrolleeResponder calls startDppEnrolleeResponder on the remote Binder endpoint.
+//
+// Example: call StartDppEnrolleeResponder on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 	ctx context.Context,
 	listenChannel int32,
@@ -3982,7 +4453,10 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppEnrolleeResponder, "request", _cleanupErr)
 		}
@@ -4008,7 +4482,10 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartDppEnrolleeResponder, "reply", _cleanupErr)
 			}
@@ -4028,6 +4505,9 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 	return nil
 }
 
+// StartRxFilter calls startRxFilter on the remote Binder endpoint.
+//
+// Example: call StartRxFilter on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartRxFilter(
 	ctx context.Context,
 ) (_err error) {
@@ -4047,7 +4527,10 @@ func (p *SupplicantStaIfaceProxy) StartRxFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartRxFilter, "request", _cleanupErr)
 		}
@@ -4070,7 +4553,10 @@ func (p *SupplicantStaIfaceProxy) StartRxFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartRxFilter, "reply", _cleanupErr)
 			}
@@ -4090,6 +4576,9 @@ func (p *SupplicantStaIfaceProxy) StartRxFilter(
 	return nil
 }
 
+// StartWpsPbc calls startWpsPbc on the remote Binder endpoint.
+//
+// Example: call StartWpsPbc on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 	ctx context.Context,
 	bssid []byte,
@@ -4110,7 +4599,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPbc, "request", _cleanupErr)
 		}
@@ -4144,7 +4636,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPbc, "reply", _cleanupErr)
 			}
@@ -4164,6 +4659,9 @@ func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 	return nil
 }
 
+// StartWpsPinDisplay calls startWpsPinDisplay on the remote Binder endpoint.
+//
+// Example: call StartWpsPinDisplay on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 	ctx context.Context,
 	bssid []byte,
@@ -4184,7 +4682,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPinDisplay, "request", _cleanupErr)
 		}
@@ -4218,7 +4719,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPinDisplay, "reply", _cleanupErr)
 			}
@@ -4243,6 +4747,9 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 	return _result, nil
 }
 
+// StartWpsPinKeypad calls startWpsPinKeypad on the remote Binder endpoint.
+//
+// Example: call StartWpsPinKeypad on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 	ctx context.Context,
 	pin string,
@@ -4263,7 +4770,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPinKeypad, "request", _cleanupErr)
 		}
@@ -4289,7 +4799,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsPinKeypad, "reply", _cleanupErr)
 			}
@@ -4309,6 +4822,9 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 	return nil
 }
 
+// StartWpsRegistrar calls startWpsRegistrar on the remote Binder endpoint.
+//
+// Example: call StartWpsRegistrar on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 	ctx context.Context,
 	bssid []byte,
@@ -4330,7 +4846,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsRegistrar, "request", _cleanupErr)
 		}
@@ -4367,7 +4886,10 @@ func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStartWpsRegistrar, "reply", _cleanupErr)
 			}
@@ -4387,6 +4909,9 @@ func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 	return nil
 }
 
+// StopDppInitiator calls stopDppInitiator on the remote Binder endpoint.
+//
+// Example: call StopDppInitiator on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 	ctx context.Context,
 ) (_err error) {
@@ -4406,7 +4931,10 @@ func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopDppInitiator, "request", _cleanupErr)
 		}
@@ -4429,7 +4957,10 @@ func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopDppInitiator, "reply", _cleanupErr)
 			}
@@ -4449,6 +4980,9 @@ func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 	return nil
 }
 
+// StopDppResponder calls stopDppResponder on the remote Binder endpoint.
+//
+// Example: call StopDppResponder on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StopDppResponder(
 	ctx context.Context,
 	ownBootstrapId int32,
@@ -4469,7 +5003,10 @@ func (p *SupplicantStaIfaceProxy) StopDppResponder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopDppResponder, "request", _cleanupErr)
 		}
@@ -4495,7 +5032,10 @@ func (p *SupplicantStaIfaceProxy) StopDppResponder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopDppResponder, "reply", _cleanupErr)
 			}
@@ -4515,6 +5055,9 @@ func (p *SupplicantStaIfaceProxy) StopDppResponder(
 	return nil
 }
 
+// StopRxFilter calls stopRxFilter on the remote Binder endpoint.
+//
+// Example: call StopRxFilter on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) StopRxFilter(
 	ctx context.Context,
 ) (_err error) {
@@ -4534,7 +5077,10 @@ func (p *SupplicantStaIfaceProxy) StopRxFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopRxFilter, "request", _cleanupErr)
 		}
@@ -4557,7 +5103,10 @@ func (p *SupplicantStaIfaceProxy) StopRxFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceStopRxFilter, "reply", _cleanupErr)
 			}
@@ -4577,6 +5126,9 @@ func (p *SupplicantStaIfaceProxy) StopRxFilter(
 	return nil
 }
 
+// GetSignalPollResults calls getSignalPollResults on the remote Binder endpoint.
+//
+// Example: call GetSignalPollResults on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 	ctx context.Context,
 ) (_result []SignalPollResult, _err error) {
@@ -4596,7 +5148,10 @@ func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetSignalPollResults, "request", _cleanupErr)
 		}
@@ -4619,7 +5174,10 @@ func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceGetSignalPollResults, "reply", _cleanupErr)
 			}
@@ -4662,6 +5220,9 @@ func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 	return _result, nil
 }
 
+// AddQosPolicyRequestForScs calls addQosPolicyRequestForScs on the remote Binder endpoint.
+//
+// Example: call AddQosPolicyRequestForScs on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 	ctx context.Context,
 	qosPolicyData []QosPolicyScsData,
@@ -4682,7 +5243,10 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddQosPolicyRequestForScs, "request", _cleanupErr)
 		}
@@ -4724,7 +5288,10 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceAddQosPolicyRequestForScs, "reply", _cleanupErr)
 			}
@@ -4767,6 +5334,9 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 	return _result, nil
 }
 
+// RemoveQosPolicyForScs calls removeQosPolicyForScs on the remote Binder endpoint.
+//
+// Example: call RemoveQosPolicyForScs on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 	ctx context.Context,
 	scsPolicyIds []byte,
@@ -4787,7 +5357,10 @@ func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveQosPolicyForScs, "request", _cleanupErr)
 		}
@@ -4821,7 +5394,10 @@ func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceRemoveQosPolicyForScs, "reply", _cleanupErr)
 			}
@@ -4864,6 +5440,9 @@ func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 	return _result, nil
 }
 
+// ConfigureMscs calls configureMscs on the remote Binder endpoint.
+//
+// Example: call ConfigureMscs on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 	ctx context.Context,
 	params MscsParams,
@@ -4884,7 +5463,10 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceConfigureMscs, "request", _cleanupErr)
 		}
@@ -4916,7 +5498,10 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceConfigureMscs, "reply", _cleanupErr)
 			}
@@ -4936,6 +5521,9 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 	return nil
 }
 
+// DisableMscs calls disableMscs on the remote Binder endpoint.
+//
+// Example: call DisableMscs on the ISupplicantStaIface service using the caller's context.
 func (p *SupplicantStaIfaceProxy) DisableMscs(
 	ctx context.Context,
 ) (_err error) {
@@ -4955,7 +5543,10 @@ func (p *SupplicantStaIfaceProxy) DisableMscs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceDisableMscs, "request", _cleanupErr)
 		}
@@ -4978,7 +5569,10 @@ func (p *SupplicantStaIfaceProxy) DisableMscs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIface+"."+MethodISupplicantStaIfaceDisableMscs, "reply", _cleanupErr)
 			}

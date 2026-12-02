@@ -113,6 +113,9 @@ func (p *VpnManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVpnManager = (*VpnManagerProxy)(nil)
 
+// PrepareVpn calls prepareVpn on the remote Binder endpoint.
+//
+// Example: call PrepareVpn on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) PrepareVpn(
 	ctx context.Context,
 	oldPackage string,
@@ -135,7 +138,10 @@ func (p *VpnManagerProxy) PrepareVpn(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, "request", _cleanupErr)
 		}
@@ -167,7 +173,10 @@ func (p *VpnManagerProxy) PrepareVpn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, "reply", _cleanupErr)
 			}
@@ -192,6 +201,9 @@ func (p *VpnManagerProxy) PrepareVpn(
 	return _result, nil
 }
 
+// SetVpnPackageAuthorization calls setVpnPackageAuthorization on the remote Binder endpoint.
+//
+// Example: call SetVpnPackageAuthorization on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	ctx context.Context,
 	packageName string,
@@ -214,7 +226,10 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, "request", _cleanupErr)
 		}
@@ -246,7 +261,10 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, "reply", _cleanupErr)
 			}
@@ -266,6 +284,9 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	return nil
 }
 
+// EstablishVpn calls establishVpn on the remote Binder endpoint.
+//
+// Example: call EstablishVpn on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) EstablishVpn(
 	ctx context.Context,
 	config internalNet.VpnConfig,
@@ -285,7 +306,10 @@ func (p *VpnManagerProxy) EstablishVpn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, "request", _cleanupErr)
 		}
@@ -318,7 +342,10 @@ func (p *VpnManagerProxy) EstablishVpn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, "reply", _cleanupErr)
 			}
@@ -351,6 +378,9 @@ func (p *VpnManagerProxy) EstablishVpn(
 	return _result, nil
 }
 
+// AddVpnAddress calls addVpnAddress on the remote Binder endpoint.
+//
+// Example: call AddVpnAddress on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) AddVpnAddress(
 	ctx context.Context,
 	address string,
@@ -372,7 +402,10 @@ func (p *VpnManagerProxy) AddVpnAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, "request", _cleanupErr)
 		}
@@ -401,7 +434,10 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, "reply", _cleanupErr)
 			}
@@ -426,6 +462,9 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	return _result, nil
 }
 
+// RemoveVpnAddress calls removeVpnAddress on the remote Binder endpoint.
+//
+// Example: call RemoveVpnAddress on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) RemoveVpnAddress(
 	ctx context.Context,
 	address string,
@@ -447,7 +486,10 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, "request", _cleanupErr)
 		}
@@ -476,7 +518,10 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, "reply", _cleanupErr)
 			}
@@ -501,6 +546,9 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	return _result, nil
 }
 
+// SetUnderlyingNetworksForVpn calls setUnderlyingNetworksForVpn on the remote Binder endpoint.
+//
+// Example: call SetUnderlyingNetworksForVpn on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
 	networks []Network,
@@ -521,7 +569,10 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, "request", _cleanupErr)
 		}
@@ -567,7 +618,10 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, "reply", _cleanupErr)
 			}
@@ -592,6 +646,9 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	return _result, nil
 }
 
+// ProvisionVpnProfile calls provisionVpnProfile on the remote Binder endpoint.
+//
+// Example: call ProvisionVpnProfile on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) ProvisionVpnProfile(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
@@ -613,7 +670,10 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, "request", _cleanupErr)
 		}
@@ -648,7 +708,10 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, "reply", _cleanupErr)
 			}
@@ -673,6 +736,9 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	return _result, nil
 }
 
+// DeleteVpnProfile calls deleteVpnProfile on the remote Binder endpoint.
+//
+// Example: call DeleteVpnProfile on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) DeleteVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -693,7 +759,10 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, "request", _cleanupErr)
 		}
@@ -719,7 +788,10 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, "reply", _cleanupErr)
 			}
@@ -739,6 +811,9 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	return nil
 }
 
+// StartVpnProfile calls startVpnProfile on the remote Binder endpoint.
+//
+// Example: call StartVpnProfile on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) StartVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -759,7 +834,10 @@ func (p *VpnManagerProxy) StartVpnProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, "request", _cleanupErr)
 		}
@@ -785,7 +863,10 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, "reply", _cleanupErr)
 			}
@@ -810,6 +891,9 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	return _result, nil
 }
 
+// StopVpnProfile calls stopVpnProfile on the remote Binder endpoint.
+//
+// Example: call StopVpnProfile on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) StopVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -830,7 +914,10 @@ func (p *VpnManagerProxy) StopVpnProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, "request", _cleanupErr)
 		}
@@ -856,7 +943,10 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, "reply", _cleanupErr)
 			}
@@ -876,6 +966,9 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	return nil
 }
 
+// GetProvisionedVpnProfileState calls getProvisionedVpnProfileState on the remote Binder endpoint.
+//
+// Example: call GetProvisionedVpnProfileState on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	ctx context.Context,
 	packageName string,
@@ -896,7 +989,10 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, "request", _cleanupErr)
 		}
@@ -922,7 +1018,10 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, "reply", _cleanupErr)
 			}
@@ -952,6 +1051,9 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	return _result, nil
 }
 
+// SetAppExclusionList calls setAppExclusionList on the remote Binder endpoint.
+//
+// Example: call SetAppExclusionList on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) SetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
@@ -974,7 +1076,10 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, "request", _cleanupErr)
 		}
@@ -1020,7 +1125,10 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, "reply", _cleanupErr)
 			}
@@ -1045,6 +1153,9 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	return _result, nil
 }
 
+// GetAppExclusionList calls getAppExclusionList on the remote Binder endpoint.
+//
+// Example: call GetAppExclusionList on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
@@ -1066,7 +1177,10 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, "request", _cleanupErr)
 		}
@@ -1095,7 +1209,10 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, "reply", _cleanupErr)
 			}
@@ -1133,6 +1250,9 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	return _result, nil
 }
 
+// IsAlwaysOnVpnPackageSupported calls isAlwaysOnVpnPackageSupported on the remote Binder endpoint.
+//
+// Example: call IsAlwaysOnVpnPackageSupported on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	ctx context.Context,
 	packageName string,
@@ -1154,7 +1274,10 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, "request", _cleanupErr)
 		}
@@ -1183,7 +1306,10 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, "reply", _cleanupErr)
 			}
@@ -1208,6 +1334,9 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	return _result, nil
 }
 
+// SetAlwaysOnVpnPackage calls setAlwaysOnVpnPackage on the remote Binder endpoint.
+//
+// Example: call SetAlwaysOnVpnPackage on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	ctx context.Context,
 	packageName string,
@@ -1231,7 +1360,10 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
@@ -1280,7 +1412,10 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, "reply", _cleanupErr)
 			}
@@ -1305,6 +1440,9 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
+// GetAlwaysOnVpnPackage calls getAlwaysOnVpnPackage on the remote Binder endpoint.
+//
+// Example: call GetAlwaysOnVpnPackage on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1325,7 +1463,10 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
@@ -1351,7 +1492,10 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, "reply", _cleanupErr)
 			}
@@ -1376,6 +1520,9 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
+// IsVpnLockdownEnabled calls isVpnLockdownEnabled on the remote Binder endpoint.
+//
+// Example: call IsVpnLockdownEnabled on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1396,7 +1543,10 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, "request", _cleanupErr)
 		}
@@ -1422,7 +1572,10 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, "reply", _cleanupErr)
 			}
@@ -1447,6 +1600,9 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	return _result, nil
 }
 
+// GetVpnLockdownAllowlist calls getVpnLockdownAllowlist on the remote Binder endpoint.
+//
+// Example: call GetVpnLockdownAllowlist on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1467,7 +1623,10 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, "request", _cleanupErr)
 		}
@@ -1493,7 +1652,10 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, "reply", _cleanupErr)
 			}
@@ -1531,6 +1693,9 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	return _result, nil
 }
 
+// IsCallerCurrentAlwaysOnVpnApp calls isCallerCurrentAlwaysOnVpnApp on the remote Binder endpoint.
+//
+// Example: call IsCallerCurrentAlwaysOnVpnApp on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1550,7 +1715,10 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, "request", _cleanupErr)
 		}
@@ -1573,7 +1741,10 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, "reply", _cleanupErr)
 			}
@@ -1598,6 +1769,9 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	return _result, nil
 }
 
+// IsCallerCurrentAlwaysOnVpnLockdownApp calls isCallerCurrentAlwaysOnVpnLockdownApp on the remote Binder endpoint.
+//
+// Example: call IsCallerCurrentAlwaysOnVpnLockdownApp on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1617,7 +1791,10 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, "request", _cleanupErr)
 		}
@@ -1640,7 +1817,10 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, "reply", _cleanupErr)
 			}
@@ -1665,6 +1845,9 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	return _result, nil
 }
 
+// StartLegacyVpn calls startLegacyVpn on the remote Binder endpoint.
+//
+// Example: call StartLegacyVpn on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) StartLegacyVpn(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
@@ -1685,7 +1868,10 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, "request", _cleanupErr)
 		}
@@ -1717,7 +1903,10 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, "reply", _cleanupErr)
 			}
@@ -1737,6 +1926,9 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	return nil
 }
 
+// GetLegacyVpnInfo calls getLegacyVpnInfo on the remote Binder endpoint.
+//
+// Example: call GetLegacyVpnInfo on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	ctx context.Context,
 ) (_result internalNet.LegacyVpnInfo, _err error) {
@@ -1756,7 +1948,10 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, "request", _cleanupErr)
 		}
@@ -1783,7 +1978,10 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, "reply", _cleanupErr)
 			}
@@ -1821,6 +2019,9 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	return _result, nil
 }
 
+// UpdateLockdownVpn calls updateLockdownVpn on the remote Binder endpoint.
+//
+// Example: call UpdateLockdownVpn on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) UpdateLockdownVpn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1840,7 +2041,10 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, "request", _cleanupErr)
 		}
@@ -1863,7 +2067,10 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, "reply", _cleanupErr)
 			}
@@ -1888,6 +2095,9 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	return _result, nil
 }
 
+// GetVpnConfig calls getVpnConfig on the remote Binder endpoint.
+//
+// Example: call GetVpnConfig on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) GetVpnConfig(
 	ctx context.Context,
 ) (_result internalNet.VpnConfig, _err error) {
@@ -1907,7 +2117,10 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, "request", _cleanupErr)
 		}
@@ -1934,7 +2147,10 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, "reply", _cleanupErr)
 			}
@@ -1972,6 +2188,9 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	return _result, nil
 }
 
+// FactoryReset calls factoryReset on the remote Binder endpoint.
+//
+// Example: call FactoryReset on the IVpnManager service using the caller's context.
 func (p *VpnManagerProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
@@ -1991,7 +2210,10 @@ func (p *VpnManagerProxy) FactoryReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, "request", _cleanupErr)
 		}
@@ -2014,7 +2236,10 @@ func (p *VpnManagerProxy) FactoryReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, "reply", _cleanupErr)
 			}

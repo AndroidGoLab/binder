@@ -85,6 +85,9 @@ func (p *TunerProxy) AsBinder() binder.IBinder {
 
 var _ ITuner = (*TunerProxy)(nil)
 
+// GetFrontendIds calls getFrontendIds on the remote Binder endpoint.
+//
+// Example: call GetFrontendIds on the ITuner service using the caller's context.
 func (p *TunerProxy) GetFrontendIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -104,7 +107,10 @@ func (p *TunerProxy) GetFrontendIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetFrontendIds, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *TunerProxy) GetFrontendIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetFrontendIds, "reply", _cleanupErr)
 			}
@@ -165,6 +174,9 @@ func (p *TunerProxy) GetFrontendIds(
 	return _result, nil
 }
 
+// OpenFrontendById calls openFrontendById on the remote Binder endpoint.
+//
+// Example: call OpenFrontendById on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenFrontendById(
 	ctx context.Context,
 	frontendId int32,
@@ -184,7 +196,10 @@ func (p *TunerProxy) OpenFrontendById(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenFrontendById, "request", _cleanupErr)
 		}
@@ -211,7 +226,10 @@ func (p *TunerProxy) OpenFrontendById(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenFrontendById, "reply", _cleanupErr)
 			}
@@ -247,6 +265,9 @@ func (p *TunerProxy) OpenFrontendById(
 	return _result, nil
 }
 
+// OpenDemux calls openDemux on the remote Binder endpoint.
+//
+// Example: call OpenDemux on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenDemux(
 	ctx context.Context,
 	demuxIdLen int,
@@ -266,7 +287,10 @@ func (p *TunerProxy) OpenDemux(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDemux, "request", _cleanupErr)
 		}
@@ -293,7 +317,10 @@ func (p *TunerProxy) OpenDemux(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDemux, "reply", _cleanupErr)
 			}
@@ -373,6 +400,9 @@ func (p *TunerProxy) OpenDemux(
 	return _result, _outDemuxId, nil
 }
 
+// GetDemuxCaps calls getDemuxCaps on the remote Binder endpoint.
+//
+// Example: call GetDemuxCaps on the ITuner service using the caller's context.
 func (p *TunerProxy) GetDemuxCaps(
 	ctx context.Context,
 ) (_result DemuxCapabilities, _err error) {
@@ -392,7 +422,10 @@ func (p *TunerProxy) GetDemuxCaps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxCaps, "request", _cleanupErr)
 		}
@@ -415,7 +448,10 @@ func (p *TunerProxy) GetDemuxCaps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxCaps, "reply", _cleanupErr)
 			}
@@ -445,6 +481,9 @@ func (p *TunerProxy) GetDemuxCaps(
 	return _result, nil
 }
 
+// OpenDescrambler calls openDescrambler on the remote Binder endpoint.
+//
+// Example: call OpenDescrambler on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenDescrambler(
 	ctx context.Context,
 ) (_result IDescrambler, _err error) {
@@ -463,7 +502,10 @@ func (p *TunerProxy) OpenDescrambler(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDescrambler, "request", _cleanupErr)
 		}
@@ -487,7 +529,10 @@ func (p *TunerProxy) OpenDescrambler(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDescrambler, "reply", _cleanupErr)
 			}
@@ -523,6 +568,9 @@ func (p *TunerProxy) OpenDescrambler(
 	return _result, nil
 }
 
+// GetFrontendInfo calls getFrontendInfo on the remote Binder endpoint.
+//
+// Example: call GetFrontendInfo on the ITuner service using the caller's context.
 func (p *TunerProxy) GetFrontendInfo(
 	ctx context.Context,
 	frontendId int32,
@@ -543,7 +591,10 @@ func (p *TunerProxy) GetFrontendInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetFrontendInfo, "request", _cleanupErr)
 		}
@@ -569,7 +620,10 @@ func (p *TunerProxy) GetFrontendInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetFrontendInfo, "reply", _cleanupErr)
 			}
@@ -599,6 +653,9 @@ func (p *TunerProxy) GetFrontendInfo(
 	return _result, nil
 }
 
+// GetLnbIds calls getLnbIds on the remote Binder endpoint.
+//
+// Example: call GetLnbIds on the ITuner service using the caller's context.
 func (p *TunerProxy) GetLnbIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -618,7 +675,10 @@ func (p *TunerProxy) GetLnbIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetLnbIds, "request", _cleanupErr)
 		}
@@ -641,7 +701,10 @@ func (p *TunerProxy) GetLnbIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetLnbIds, "reply", _cleanupErr)
 			}
@@ -679,6 +742,9 @@ func (p *TunerProxy) GetLnbIds(
 	return _result, nil
 }
 
+// OpenLnbById calls openLnbById on the remote Binder endpoint.
+//
+// Example: call OpenLnbById on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenLnbById(
 	ctx context.Context,
 	lnbId int32,
@@ -698,7 +764,10 @@ func (p *TunerProxy) OpenLnbById(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenLnbById, "request", _cleanupErr)
 		}
@@ -725,7 +794,10 @@ func (p *TunerProxy) OpenLnbById(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenLnbById, "reply", _cleanupErr)
 			}
@@ -761,6 +833,9 @@ func (p *TunerProxy) OpenLnbById(
 	return _result, nil
 }
 
+// OpenLnbByName calls openLnbByName on the remote Binder endpoint.
+//
+// Example: call OpenLnbByName on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenLnbByName(
 	ctx context.Context,
 	lnbName string,
@@ -781,7 +856,10 @@ func (p *TunerProxy) OpenLnbByName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenLnbByName, "request", _cleanupErr)
 		}
@@ -811,7 +889,10 @@ func (p *TunerProxy) OpenLnbByName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenLnbByName, "reply", _cleanupErr)
 			}
@@ -891,6 +972,9 @@ func (p *TunerProxy) OpenLnbByName(
 	return _result, _outLnbId, nil
 }
 
+// SetLna calls setLna on the remote Binder endpoint.
+//
+// Example: call SetLna on the ITuner service using the caller's context.
 func (p *TunerProxy) SetLna(
 	ctx context.Context,
 	bEnable bool,
@@ -911,7 +995,10 @@ func (p *TunerProxy) SetLna(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerSetLna, "request", _cleanupErr)
 		}
@@ -937,7 +1024,10 @@ func (p *TunerProxy) SetLna(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerSetLna, "reply", _cleanupErr)
 			}
@@ -957,6 +1047,9 @@ func (p *TunerProxy) SetLna(
 	return nil
 }
 
+// SetMaxNumberOfFrontends calls setMaxNumberOfFrontends on the remote Binder endpoint.
+//
+// Example: call SetMaxNumberOfFrontends on the ITuner service using the caller's context.
 func (p *TunerProxy) SetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType FrontendType,
@@ -978,7 +1071,10 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerSetMaxNumberOfFrontends, "request", _cleanupErr)
 		}
@@ -1007,7 +1103,10 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerSetMaxNumberOfFrontends, "reply", _cleanupErr)
 			}
@@ -1027,6 +1126,9 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 	return nil
 }
 
+// GetMaxNumberOfFrontends calls getMaxNumberOfFrontends on the remote Binder endpoint.
+//
+// Example: call GetMaxNumberOfFrontends on the ITuner service using the caller's context.
 func (p *TunerProxy) GetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType FrontendType,
@@ -1047,7 +1149,10 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetMaxNumberOfFrontends, "request", _cleanupErr)
 		}
@@ -1073,7 +1178,10 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetMaxNumberOfFrontends, "reply", _cleanupErr)
 			}
@@ -1098,6 +1206,9 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 	return _result, nil
 }
 
+// IsLnaSupported calls isLnaSupported on the remote Binder endpoint.
+//
+// Example: call IsLnaSupported on the ITuner service using the caller's context.
 func (p *TunerProxy) IsLnaSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1117,7 +1228,10 @@ func (p *TunerProxy) IsLnaSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerIsLnaSupported, "request", _cleanupErr)
 		}
@@ -1140,7 +1254,10 @@ func (p *TunerProxy) IsLnaSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerIsLnaSupported, "reply", _cleanupErr)
 			}
@@ -1165,6 +1282,9 @@ func (p *TunerProxy) IsLnaSupported(
 	return _result, nil
 }
 
+// GetDemuxIds calls getDemuxIds on the remote Binder endpoint.
+//
+// Example: call GetDemuxIds on the ITuner service using the caller's context.
 func (p *TunerProxy) GetDemuxIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1184,7 +1304,10 @@ func (p *TunerProxy) GetDemuxIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxIds, "request", _cleanupErr)
 		}
@@ -1207,7 +1330,10 @@ func (p *TunerProxy) GetDemuxIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxIds, "reply", _cleanupErr)
 			}
@@ -1245,6 +1371,9 @@ func (p *TunerProxy) GetDemuxIds(
 	return _result, nil
 }
 
+// OpenDemuxById calls openDemuxById on the remote Binder endpoint.
+//
+// Example: call OpenDemuxById on the ITuner service using the caller's context.
 func (p *TunerProxy) OpenDemuxById(
 	ctx context.Context,
 	demuxId int32,
@@ -1264,7 +1393,10 @@ func (p *TunerProxy) OpenDemuxById(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDemuxById, "request", _cleanupErr)
 		}
@@ -1291,7 +1423,10 @@ func (p *TunerProxy) OpenDemuxById(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerOpenDemuxById, "reply", _cleanupErr)
 			}
@@ -1327,6 +1462,9 @@ func (p *TunerProxy) OpenDemuxById(
 	return _result, nil
 }
 
+// GetDemuxInfo calls getDemuxInfo on the remote Binder endpoint.
+//
+// Example: call GetDemuxInfo on the ITuner service using the caller's context.
 func (p *TunerProxy) GetDemuxInfo(
 	ctx context.Context,
 	demuxId int32,
@@ -1347,7 +1485,10 @@ func (p *TunerProxy) GetDemuxInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxInfo, "request", _cleanupErr)
 		}
@@ -1373,7 +1514,10 @@ func (p *TunerProxy) GetDemuxInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITuner+"."+MethodITunerGetDemuxInfo, "reply", _cleanupErr)
 			}

@@ -63,6 +63,9 @@ func (p *RollbackManagerProxy) AsBinder() binder.IBinder {
 
 var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 
+// GetAvailableRollbacks calls getAvailableRollbacks on the remote Binder endpoint.
+//
+// Example: call GetAvailableRollbacks on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -82,7 +85,10 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	return _result, nil
 }
 
+// GetRecentlyCommittedRollbacks calls getRecentlyCommittedRollbacks on the remote Binder endpoint.
+//
+// Example: call GetRecentlyCommittedRollbacks on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -154,7 +166,10 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	return _result, nil
 }
 
+// CommitRollback calls commitRollback on the remote Binder endpoint.
+//
+// Example: call CommitRollback on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) CommitRollback(
 	ctx context.Context,
 	rollbackId int32,
@@ -229,7 +250,10 @@ func (p *RollbackManagerProxy) CommitRollback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, "request", _cleanupErr)
 		}
@@ -277,7 +301,10 @@ func (p *RollbackManagerProxy) CommitRollback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, "reply", _cleanupErr)
 			}
@@ -305,6 +332,9 @@ func (p *RollbackManagerProxy) CommitRollback(
 	return nil
 }
 
+// SnapshotAndRestoreUserData calls snapshotAndRestoreUserData on the remote Binder endpoint.
+//
+// Example: call SnapshotAndRestoreUserData on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	ctx context.Context,
 	packageName string,
@@ -330,7 +360,10 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, "request", _cleanupErr)
 		}
@@ -385,7 +418,10 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, "reply", _cleanupErr)
 			}
@@ -405,6 +441,9 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	return nil
 }
 
+// ReloadPersistedData calls reloadPersistedData on the remote Binder endpoint.
+//
+// Example: call ReloadPersistedData on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) ReloadPersistedData(
 	ctx context.Context,
 ) (_err error) {
@@ -424,7 +463,10 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, "request", _cleanupErr)
 		}
@@ -447,7 +489,10 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, "reply", _cleanupErr)
 			}
@@ -467,6 +512,9 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	return nil
 }
 
+// ExpireRollbackForPackage calls expireRollbackForPackage on the remote Binder endpoint.
+//
+// Example: call ExpireRollbackForPackage on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	ctx context.Context,
 	packageName string,
@@ -487,7 +535,10 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, "request", _cleanupErr)
 		}
@@ -513,7 +564,10 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, "reply", _cleanupErr)
 			}
@@ -533,6 +587,9 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	return nil
 }
 
+// NotifyStagedSession calls notifyStagedSession on the remote Binder endpoint.
+//
+// Example: call NotifyStagedSession on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) NotifyStagedSession(
 	ctx context.Context,
 	sessionId int32,
@@ -553,7 +610,10 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, "request", _cleanupErr)
 		}
@@ -579,7 +639,10 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, "reply", _cleanupErr)
 			}
@@ -604,6 +667,9 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	return _result, nil
 }
 
+// BlockRollbackManager calls blockRollbackManager on the remote Binder endpoint.
+//
+// Example: call BlockRollbackManager on the IRollbackManager service using the caller's context.
 func (p *RollbackManagerProxy) BlockRollbackManager(
 	ctx context.Context,
 	millis int64,
@@ -624,7 +690,10 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, "request", _cleanupErr)
 		}
@@ -650,7 +719,10 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, "reply", _cleanupErr)
 			}

@@ -47,6 +47,9 @@ func (p *InputProcessorProxy) AsBinder() binder.IBinder {
 
 var _ IInputProcessor = (*InputProcessorProxy)(nil)
 
+// Classify calls classify on the remote Binder endpoint.
+//
+// Example: call Classify on the IInputProcessor service using the caller's context.
 func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
@@ -67,7 +70,10 @@ func (p *InputProcessorProxy) Classify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *InputProcessorProxy) Classify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *InputProcessorProxy) Classify(
 	return _result, nil
 }
 
+// Reset calls reset on the remote Binder endpoint.
+//
+// Example: call Reset on the IInputProcessor service using the caller's context.
 func (p *InputProcessorProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -144,7 +156,10 @@ func (p *InputProcessorProxy) Reset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorReset, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *InputProcessorProxy) Reset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorReset, "reply", _cleanupErr)
 			}
@@ -187,6 +205,9 @@ func (p *InputProcessorProxy) Reset(
 	return nil
 }
 
+// ResetDevice calls resetDevice on the remote Binder endpoint.
+//
+// Example: call ResetDevice on the IInputProcessor service using the caller's context.
 func (p *InputProcessorProxy) ResetDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -207,7 +228,10 @@ func (p *InputProcessorProxy) ResetDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *InputProcessorProxy) ResetDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, "reply", _cleanupErr)
 			}

@@ -62,6 +62,9 @@ func (p *PresenceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPresenceService = (*PresenceServiceProxy)(nil)
 
+// GetVersion calls getVersion on the remote Binder endpoint.
+//
+// Example: call GetVersion on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) GetVersion(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -82,7 +85,10 @@ func (p *PresenceServiceProxy) GetVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *PresenceServiceProxy) GetVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *PresenceServiceProxy) GetVersion(
 	return _result, nil
 }
 
+// AddListener calls addListener on the remote Binder endpoint.
+//
+// Example: call AddListener on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) AddListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -160,7 +172,10 @@ func (p *PresenceServiceProxy) AddListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *PresenceServiceProxy) AddListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, "reply", _cleanupErr)
 			}
@@ -271,6 +289,9 @@ func (p *PresenceServiceProxy) AddListener(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
+// RemoveListener calls removeListener on the remote Binder endpoint.
+//
+// Example: call RemoveListener on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) RemoveListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -292,7 +313,10 @@ func (p *PresenceServiceProxy) RemoveListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, "request", _cleanupErr)
 		}
@@ -327,7 +351,10 @@ func (p *PresenceServiceProxy) RemoveListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, "reply", _cleanupErr)
 			}
@@ -357,6 +384,9 @@ func (p *PresenceServiceProxy) RemoveListener(
 	return _result, nil
 }
 
+// ReenableService calls reenableService on the remote Binder endpoint.
+//
+// Example: call ReenableService on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) ReenableService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -378,7 +408,10 @@ func (p *PresenceServiceProxy) ReenableService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, "request", _cleanupErr)
 		}
@@ -407,7 +440,10 @@ func (p *PresenceServiceProxy) ReenableService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, "reply", _cleanupErr)
 			}
@@ -437,6 +473,9 @@ func (p *PresenceServiceProxy) ReenableService(
 	return _result, nil
 }
 
+// PublishMyCap calls publishMyCap on the remote Binder endpoint.
+//
+// Example: call PublishMyCap on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) PublishMyCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -459,7 +498,10 @@ func (p *PresenceServiceProxy) PublishMyCap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, "request", _cleanupErr)
 		}
@@ -497,7 +539,10 @@ func (p *PresenceServiceProxy) PublishMyCap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, "reply", _cleanupErr)
 			}
@@ -527,6 +572,9 @@ func (p *PresenceServiceProxy) PublishMyCap(
 	return _result, nil
 }
 
+// GetContactCap calls getContactCap on the remote Binder endpoint.
+//
+// Example: call GetContactCap on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) GetContactCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -549,7 +597,10 @@ func (p *PresenceServiceProxy) GetContactCap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, "request", _cleanupErr)
 		}
@@ -581,7 +632,10 @@ func (p *PresenceServiceProxy) GetContactCap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, "reply", _cleanupErr)
 			}
@@ -611,6 +665,9 @@ func (p *PresenceServiceProxy) GetContactCap(
 	return _result, nil
 }
 
+// GetContactListCap calls getContactListCap on the remote Binder endpoint.
+//
+// Example: call GetContactListCap on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) GetContactListCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -633,7 +690,10 @@ func (p *PresenceServiceProxy) GetContactListCap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, "request", _cleanupErr)
 		}
@@ -679,7 +739,10 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, "reply", _cleanupErr)
 			}
@@ -709,6 +772,9 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	return _result, nil
 }
 
+// SetNewFeatureTag calls setNewFeatureTag on the remote Binder endpoint.
+//
+// Example: call SetNewFeatureTag on the IPresenceService service using the caller's context.
 func (p *PresenceServiceProxy) SetNewFeatureTag(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -732,7 +798,10 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, "request", _cleanupErr)
 		}
@@ -773,7 +842,10 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, "reply", _cleanupErr)
 			}

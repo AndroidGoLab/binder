@@ -52,6 +52,9 @@ func (p *DisplayEventConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 
+// StealReceiveChannel calls stealReceiveChannel on the remote Binder endpoint.
+//
+// Example: call StealReceiveChannel on the IDisplayEventConnection service using the caller's context.
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
 ) (_outOutChannel BitTube, _err error) {
@@ -71,7 +74,10 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	return _outOutChannel, nil
 }
 
+// SetVsyncRate calls setVsyncRate on the remote Binder endpoint.
+//
+// Example: call SetVsyncRate on the IDisplayEventConnection service using the caller's context.
 func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	ctx context.Context,
 	count int32,
@@ -165,7 +177,10 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, "reply", _cleanupErr)
 			}
@@ -211,6 +229,9 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	return nil
 }
 
+// RequestNextVsync calls requestNextVsync on the remote Binder endpoint.
+//
+// Example: call RequestNextVsync on the IDisplayEventConnection service using the caller's context.
 func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	ctx context.Context,
 ) (_err error) {
@@ -230,7 +251,10 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, "request", _cleanupErr)
 		}
@@ -253,7 +277,10 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	return _err
 }
 
+// GetLatestVsyncEventData calls getLatestVsyncEventData on the remote Binder endpoint.
+//
+// Example: call GetLatestVsyncEventData on the IDisplayEventConnection service using the caller's context.
 func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	ctx context.Context,
 ) (_result ParcelableVsyncEventData, _err error) {
@@ -281,7 +311,10 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, "request", _cleanupErr)
 		}
@@ -304,7 +337,10 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, "reply", _cleanupErr)
 			}
@@ -334,6 +370,9 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	return _result, nil
 }
 
+// GetSchedulingPolicy calls getSchedulingPolicy on the remote Binder endpoint.
+//
+// Example: call GetSchedulingPolicy on the IDisplayEventConnection service using the caller's context.
 func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {
@@ -353,7 +392,10 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, "request", _cleanupErr)
 		}
@@ -376,7 +418,10 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, "reply", _cleanupErr)
 			}

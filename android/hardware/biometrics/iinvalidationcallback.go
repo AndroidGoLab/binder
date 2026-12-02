@@ -40,6 +40,9 @@ func (p *InvalidationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInvalidationCallback = (*InvalidationCallbackProxy)(nil)
 
+// OnCompleted calls onCompleted on the remote Binder endpoint.
+//
+// Example: call OnCompleted on the IInvalidationCallback service using the caller's context.
 func (p *InvalidationCallbackProxy) OnCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -59,7 +62,10 @@ func (p *InvalidationCallbackProxy) OnCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInvalidationCallback+"."+MethodIInvalidationCallbackOnCompleted, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *InvalidationCallbackProxy) OnCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInvalidationCallback+"."+MethodIInvalidationCallbackOnCompleted, "reply", _cleanupErr)
 			}

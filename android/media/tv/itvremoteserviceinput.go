@@ -76,6 +76,9 @@ func (p *TvRemoteServiceInputProxy) AsBinder() binder.IBinder {
 
 var _ ITvRemoteServiceInput = (*TvRemoteServiceInputProxy)(nil)
 
+// OpenInputBridge calls openInputBridge on the remote Binder endpoint.
+//
+// Example: call OpenInputBridge on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -99,7 +102,10 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, "request", _cleanupErr)
 		}
@@ -142,7 +148,10 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, "reply", _cleanupErr)
 			}
@@ -151,6 +160,9 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	return _err
 }
 
+// CloseInputBridge calls closeInputBridge on the remote Binder endpoint.
+//
+// Example: call CloseInputBridge on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -170,7 +182,10 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, "request", _cleanupErr)
 		}
@@ -201,7 +216,10 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	return _err
 }
 
+// ClearInputBridge calls clearInputBridge on the remote Binder endpoint.
+//
+// Example: call ClearInputBridge on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -229,7 +250,10 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, "request", _cleanupErr)
 		}
@@ -260,7 +284,10 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	return _err
 }
 
+// SendTimestamp calls sendTimestamp on the remote Binder endpoint.
+//
+// Example: call SendTimestamp on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -289,7 +319,10 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, "request", _cleanupErr)
 		}
@@ -323,7 +356,10 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, "reply", _cleanupErr)
 			}
@@ -332,6 +368,9 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	return _err
 }
 
+// SendKeyDown calls sendKeyDown on the remote Binder endpoint.
+//
+// Example: call SendKeyDown on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -352,7 +391,10 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, "request", _cleanupErr)
 		}
@@ -386,7 +428,10 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, "reply", _cleanupErr)
 			}
@@ -395,6 +440,9 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	return _err
 }
 
+// SendKeyUp calls sendKeyUp on the remote Binder endpoint.
+//
+// Example: call SendKeyUp on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -415,7 +463,10 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, "request", _cleanupErr)
 		}
@@ -449,7 +500,10 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, "reply", _cleanupErr)
 			}
@@ -458,6 +512,9 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	return _err
 }
 
+// SendPointerDown calls sendPointerDown on the remote Binder endpoint.
+//
+// Example: call SendPointerDown on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -480,7 +537,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, "request", _cleanupErr)
 		}
@@ -520,7 +580,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, "reply", _cleanupErr)
 			}
@@ -529,6 +592,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	return _err
 }
 
+// SendPointerUp calls sendPointerUp on the remote Binder endpoint.
+//
+// Example: call SendPointerUp on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -549,7 +615,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, "request", _cleanupErr)
 		}
@@ -583,7 +652,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, "reply", _cleanupErr)
 			}
@@ -592,6 +664,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	return _err
 }
 
+// SendPointerSync calls sendPointerSync on the remote Binder endpoint.
+//
+// Example: call SendPointerSync on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	ctx context.Context,
 	token binder.IBinder,
@@ -611,7 +686,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, "request", _cleanupErr)
 		}
@@ -642,7 +720,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, "reply", _cleanupErr)
 			}
@@ -651,6 +732,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	return _err
 }
 
+// OpenGamepadBridge calls openGamepadBridge on the remote Binder endpoint.
+//
+// Example: call OpenGamepadBridge on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -671,7 +755,10 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, "request", _cleanupErr)
 		}
@@ -705,7 +792,10 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, "reply", _cleanupErr)
 			}
@@ -714,6 +804,9 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	return _err
 }
 
+// SendGamepadKeyDown calls sendGamepadKeyDown on the remote Binder endpoint.
+//
+// Example: call SendGamepadKeyDown on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -734,7 +827,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, "request", _cleanupErr)
 		}
@@ -768,7 +864,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, "reply", _cleanupErr)
 			}
@@ -777,6 +876,9 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	return _err
 }
 
+// SendGamepadKeyUp calls sendGamepadKeyUp on the remote Binder endpoint.
+//
+// Example: call SendGamepadKeyUp on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -797,7 +899,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, "request", _cleanupErr)
 		}
@@ -831,7 +936,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, "reply", _cleanupErr)
 			}
@@ -840,6 +948,9 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	return _err
 }
 
+// SendGamepadAxisValue calls sendGamepadAxisValue on the remote Binder endpoint.
+//
+// Example: call SendGamepadAxisValue on the ITvRemoteServiceInput service using the caller's context.
 func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	ctx context.Context,
 	token binder.IBinder,
@@ -861,7 +972,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, "request", _cleanupErr)
 		}
@@ -898,7 +1012,10 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, "reply", _cleanupErr)
 			}

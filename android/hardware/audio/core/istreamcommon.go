@@ -59,6 +59,9 @@ func (p *StreamCommonProxy) AsBinder() binder.IBinder {
 
 var _ IStreamCommon = (*StreamCommonProxy)(nil)
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -78,7 +81,10 @@ func (p *StreamCommonProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonClose, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *StreamCommonProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonClose, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *StreamCommonProxy) Close(
 	return nil
 }
 
+// PrepareToClose calls prepareToClose on the remote Binder endpoint.
+//
+// Example: call PrepareToClose on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) PrepareToClose(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +152,10 @@ func (p *StreamCommonProxy) PrepareToClose(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *StreamCommonProxy) PrepareToClose(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *StreamCommonProxy) PrepareToClose(
 	return nil
 }
 
+// UpdateHwAvSyncId calls updateHwAvSyncId on the remote Binder endpoint.
+//
+// Example: call UpdateHwAvSyncId on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	ctx context.Context,
 	hwAvSyncId int32,
@@ -203,7 +224,10 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, "request", _cleanupErr)
 		}
@@ -229,7 +253,10 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, "reply", _cleanupErr)
 			}
@@ -249,6 +276,9 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	return nil
 }
 
+// GetVendorParameters calls getVendorParameters on the remote Binder endpoint.
+//
+// Example: call GetVendorParameters on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
@@ -269,7 +299,10 @@ func (p *StreamCommonProxy) GetVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, "request", _cleanupErr)
 		}
@@ -305,7 +338,10 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	return _result, nil
 }
 
+// SetVendorParameters calls setVendorParameters on the remote Binder endpoint.
+//
+// Example: call SetVendorParameters on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) SetVendorParameters(
 	ctx context.Context,
 	parameters []VendorParameter,
@@ -369,7 +408,10 @@ func (p *StreamCommonProxy) SetVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, "reply", _cleanupErr)
 			}
@@ -434,6 +479,9 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	return nil
 }
 
+// AddEffect calls addEffect on the remote Binder endpoint.
+//
+// Example: call AddEffect on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) AddEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
@@ -453,7 +501,10 @@ func (p *StreamCommonProxy) AddEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *StreamCommonProxy) AddEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, "reply", _cleanupErr)
 			}
@@ -512,6 +566,9 @@ func (p *StreamCommonProxy) AddEffect(
 	return nil
 }
 
+// RemoveEffect calls removeEffect on the remote Binder endpoint.
+//
+// Example: call RemoveEffect on the IStreamCommon service using the caller's context.
 func (p *StreamCommonProxy) RemoveEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
@@ -531,7 +588,10 @@ func (p *StreamCommonProxy) RemoveEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, "request", _cleanupErr)
 		}
@@ -562,7 +622,10 @@ func (p *StreamCommonProxy) RemoveEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, "reply", _cleanupErr)
 			}

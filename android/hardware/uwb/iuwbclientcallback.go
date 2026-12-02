@@ -43,6 +43,9 @@ func (p *UwbClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUwbClientCallback = (*UwbClientCallbackProxy)(nil)
 
+// OnUciMessage calls onUciMessage on the remote Binder endpoint.
+//
+// Example: call OnUciMessage on the IUwbClientCallback service using the caller's context.
 func (p *UwbClientCallbackProxy) OnUciMessage(
 	ctx context.Context,
 	data []byte,
@@ -63,7 +66,10 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 	return _err
 }
 
+// OnHalEvent calls onHalEvent on the remote Binder endpoint.
+//
+// Example: call OnHalEvent on the IUwbClientCallback service using the caller's context.
 func (p *UwbClientCallbackProxy) OnHalEvent(
 	ctx context.Context,
 	event UwbEvent,
@@ -127,7 +139,10 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, "reply", _cleanupErr)
 			}

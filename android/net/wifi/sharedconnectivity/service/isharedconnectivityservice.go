@@ -71,6 +71,9 @@ func (p *SharedConnectivityServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISharedConnectivityService = (*SharedConnectivityServiceProxy)(nil)
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISharedConnectivityCallback,
@@ -90,7 +93,10 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceRegisterCallback, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceRegisterCallback, "reply", _cleanupErr)
 			}
@@ -149,6 +158,9 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	return nil
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ISharedConnectivityCallback,
@@ -168,7 +180,10 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceUnregisterCallback, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceUnregisterCallback, "reply", _cleanupErr)
 			}
@@ -227,6 +245,9 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	return nil
 }
 
+// ConnectHotspotNetwork calls connectHotspotNetwork on the remote Binder endpoint.
+//
+// Example: call ConnectHotspotNetwork on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	ctx context.Context,
 	network *app.HotspotNetwork,
@@ -250,7 +271,10 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceConnectHotspotNetwork, "request", _cleanupErr)
 		}
@@ -276,7 +300,10 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceConnectHotspotNetwork, "reply", _cleanupErr)
 			}
@@ -296,6 +323,9 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	return nil
 }
 
+// DisconnectHotspotNetwork calls disconnectHotspotNetwork on the remote Binder endpoint.
+//
+// Example: call DisconnectHotspotNetwork on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	ctx context.Context,
 	network *app.HotspotNetwork,
@@ -319,7 +349,10 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceDisconnectHotspotNetwork, "request", _cleanupErr)
 		}
@@ -345,7 +378,10 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceDisconnectHotspotNetwork, "reply", _cleanupErr)
 			}
@@ -365,6 +401,9 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	return nil
 }
 
+// ConnectKnownNetwork calls connectKnownNetwork on the remote Binder endpoint.
+//
+// Example: call ConnectKnownNetwork on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	ctx context.Context,
 	network *app.KnownNetwork,
@@ -388,7 +427,10 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceConnectKnownNetwork, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceConnectKnownNetwork, "reply", _cleanupErr)
 			}
@@ -434,6 +479,9 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	return nil
 }
 
+// ForgetKnownNetwork calls forgetKnownNetwork on the remote Binder endpoint.
+//
+// Example: call ForgetKnownNetwork on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	ctx context.Context,
 	network *app.KnownNetwork,
@@ -457,7 +505,10 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceForgetKnownNetwork, "request", _cleanupErr)
 		}
@@ -483,7 +534,10 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceForgetKnownNetwork, "reply", _cleanupErr)
 			}
@@ -503,6 +557,9 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	return nil
 }
 
+// GetHotspotNetworks calls getHotspotNetworks on the remote Binder endpoint.
+//
+// Example: call GetHotspotNetworks on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	ctx context.Context,
 ) (_result []app.HotspotNetwork, _err error) {
@@ -522,7 +579,10 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, "request", _cleanupErr)
 		}
@@ -545,7 +605,10 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, "reply", _cleanupErr)
 			}
@@ -578,6 +641,9 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	return _result, nil
 }
 
+// GetKnownNetworks calls getKnownNetworks on the remote Binder endpoint.
+//
+// Example: call GetKnownNetworks on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	ctx context.Context,
 ) (_result []app.KnownNetwork, _err error) {
@@ -597,7 +663,10 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, "request", _cleanupErr)
 		}
@@ -620,7 +689,10 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, "reply", _cleanupErr)
 			}
@@ -653,6 +725,9 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	return _result, nil
 }
 
+// GetSettingsState calls getSettingsState on the remote Binder endpoint.
+//
+// Example: call GetSettingsState on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	ctx context.Context,
 ) (_result *app.SharedConnectivitySettingsState, _err error) {
@@ -672,7 +747,10 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, "request", _cleanupErr)
 		}
@@ -695,7 +773,10 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, "reply", _cleanupErr)
 			}
@@ -725,6 +806,9 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	return _result, nil
 }
 
+// GetHotspotNetworkConnectionStatus calls getHotspotNetworkConnectionStatus on the remote Binder endpoint.
+//
+// Example: call GetHotspotNetworkConnectionStatus on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	ctx context.Context,
 ) (_result *app.HotspotNetworkConnectionStatus, _err error) {
@@ -744,7 +828,10 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, "request", _cleanupErr)
 		}
@@ -767,7 +854,10 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, "reply", _cleanupErr)
 			}
@@ -797,6 +887,9 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	return _result, nil
 }
 
+// GetKnownNetworkConnectionStatus calls getKnownNetworkConnectionStatus on the remote Binder endpoint.
+//
+// Example: call GetKnownNetworkConnectionStatus on the ISharedConnectivityService service using the caller's context.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	ctx context.Context,
 ) (_result *app.KnownNetworkConnectionStatus, _err error) {
@@ -816,7 +909,10 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, "request", _cleanupErr)
 		}
@@ -839,7 +935,10 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, "reply", _cleanupErr)
 			}

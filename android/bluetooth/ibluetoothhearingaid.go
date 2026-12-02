@@ -87,6 +87,9 @@ func (p *BluetoothHearingAidProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHearingAid = (*BluetoothHearingAidProxy)(nil)
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -107,7 +110,10 @@ func (p *BluetoothHearingAidProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidConnect, "request", _cleanupErr)
 		}
@@ -149,7 +155,10 @@ func (p *BluetoothHearingAidProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidConnect, "reply", _cleanupErr)
 			}
@@ -182,6 +191,9 @@ func (p *BluetoothHearingAidProxy) Connect(
 	return _result, nil
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -202,7 +214,10 @@ func (p *BluetoothHearingAidProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidDisconnect, "request", _cleanupErr)
 		}
@@ -244,7 +259,10 @@ func (p *BluetoothHearingAidProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidDisconnect, "reply", _cleanupErr)
 			}
@@ -277,6 +295,9 @@ func (p *BluetoothHearingAidProxy) Disconnect(
 	return _result, nil
 }
 
+// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+//
+// Example: call GetConnectedDevices on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -296,7 +317,10 @@ func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectedDevices, "request", _cleanupErr)
 		}
@@ -329,7 +353,10 @@ func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectedDevices, "reply", _cleanupErr)
 			}
@@ -380,6 +407,9 @@ func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 	return _result, nil
 }
 
+// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+//
+// Example: call GetDevicesMatchingConnectionStates on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -400,7 +430,10 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
@@ -450,7 +483,10 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
 			}
@@ -501,6 +537,9 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
+// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+//
+// Example: call GetConnectionState on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -521,7 +560,10 @@ func (p *BluetoothHearingAidProxy) GetConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectionState, "request", _cleanupErr)
 		}
@@ -563,7 +605,10 @@ func (p *BluetoothHearingAidProxy) GetConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectionState, "reply", _cleanupErr)
 			}
@@ -596,6 +641,9 @@ func (p *BluetoothHearingAidProxy) GetConnectionState(
 	return _result, nil
 }
 
+// SetActiveDevice calls setActiveDevice on the remote Binder endpoint.
+//
+// Example: call SetActiveDevice on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -616,7 +664,10 @@ func (p *BluetoothHearingAidProxy) SetActiveDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetActiveDevice, "request", _cleanupErr)
 		}
@@ -658,7 +709,10 @@ func (p *BluetoothHearingAidProxy) SetActiveDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetActiveDevice, "reply", _cleanupErr)
 			}
@@ -691,6 +745,9 @@ func (p *BluetoothHearingAidProxy) SetActiveDevice(
 	return _result, nil
 }
 
+// GetActiveDevices calls getActiveDevices on the remote Binder endpoint.
+//
+// Example: call GetActiveDevices on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetActiveDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -710,7 +767,10 @@ func (p *BluetoothHearingAidProxy) GetActiveDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetActiveDevices, "request", _cleanupErr)
 		}
@@ -743,7 +803,10 @@ func (p *BluetoothHearingAidProxy) GetActiveDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetActiveDevices, "reply", _cleanupErr)
 			}
@@ -794,6 +857,9 @@ func (p *BluetoothHearingAidProxy) GetActiveDevices(
 	return _result, nil
 }
 
+// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call SetConnectionPolicy on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -815,7 +881,10 @@ func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -860,7 +929,10 @@ func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -893,6 +965,9 @@ func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
+// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call GetConnectionPolicy on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -913,7 +988,10 @@ func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -955,7 +1033,10 @@ func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -988,6 +1069,9 @@ func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
+// SetVolume calls setVolume on the remote Binder endpoint.
+//
+// Example: call SetVolume on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) SetVolume(
 	ctx context.Context,
 	volume int32,
@@ -1008,7 +1092,10 @@ func (p *BluetoothHearingAidProxy) SetVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetVolume, "request", _cleanupErr)
 		}
@@ -1044,7 +1131,10 @@ func (p *BluetoothHearingAidProxy) SetVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidSetVolume, "reply", _cleanupErr)
 			}
@@ -1072,6 +1162,9 @@ func (p *BluetoothHearingAidProxy) SetVolume(
 	return nil
 }
 
+// GetHiSyncId calls getHiSyncId on the remote Binder endpoint.
+//
+// Example: call GetHiSyncId on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetHiSyncId(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1092,7 +1185,10 @@ func (p *BluetoothHearingAidProxy) GetHiSyncId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetHiSyncId, "request", _cleanupErr)
 		}
@@ -1134,7 +1230,10 @@ func (p *BluetoothHearingAidProxy) GetHiSyncId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetHiSyncId, "reply", _cleanupErr)
 			}
@@ -1167,6 +1266,9 @@ func (p *BluetoothHearingAidProxy) GetHiSyncId(
 	return _result, nil
 }
 
+// GetDeviceSide calls getDeviceSide on the remote Binder endpoint.
+//
+// Example: call GetDeviceSide on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetDeviceSide(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1187,7 +1289,10 @@ func (p *BluetoothHearingAidProxy) GetDeviceSide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDeviceSide, "request", _cleanupErr)
 		}
@@ -1229,7 +1334,10 @@ func (p *BluetoothHearingAidProxy) GetDeviceSide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDeviceSide, "reply", _cleanupErr)
 			}
@@ -1262,6 +1370,9 @@ func (p *BluetoothHearingAidProxy) GetDeviceSide(
 	return _result, nil
 }
 
+// GetDeviceMode calls getDeviceMode on the remote Binder endpoint.
+//
+// Example: call GetDeviceMode on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetDeviceMode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1282,7 +1393,10 @@ func (p *BluetoothHearingAidProxy) GetDeviceMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDeviceMode, "request", _cleanupErr)
 		}
@@ -1324,7 +1438,10 @@ func (p *BluetoothHearingAidProxy) GetDeviceMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetDeviceMode, "reply", _cleanupErr)
 			}
@@ -1357,6 +1474,9 @@ func (p *BluetoothHearingAidProxy) GetDeviceMode(
 	return _result, nil
 }
 
+// GetAdvertisementServiceData calls getAdvertisementServiceData on the remote Binder endpoint.
+//
+// Example: call GetAdvertisementServiceData on the IBluetoothHearingAid service using the caller's context.
 func (p *BluetoothHearingAidProxy) GetAdvertisementServiceData(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1377,7 +1497,10 @@ func (p *BluetoothHearingAidProxy) GetAdvertisementServiceData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetAdvertisementServiceData, "request", _cleanupErr)
 		}
@@ -1419,7 +1542,10 @@ func (p *BluetoothHearingAidProxy) GetAdvertisementServiceData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHearingAid+"."+MethodIBluetoothHearingAidGetAdvertisementServiceData, "reply", _cleanupErr)
 			}

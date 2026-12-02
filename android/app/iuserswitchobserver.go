@@ -53,6 +53,9 @@ func (p *UserSwitchObserverProxy) AsBinder() binder.IBinder {
 
 var _ IUserSwitchObserver = (*UserSwitchObserverProxy)(nil)
 
+// OnBeforeUserSwitching calls onBeforeUserSwitching on the remote Binder endpoint.
+//
+// Example: call OnBeforeUserSwitching on the IUserSwitchObserver service using the caller's context.
 func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	ctx context.Context,
 	newUserId int32,
@@ -73,7 +76,10 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	return _err
 }
 
+// OnUserSwitching calls onUserSwitching on the remote Binder endpoint.
+//
+// Example: call OnUserSwitching on the IUserSwitchObserver service using the caller's context.
 func (p *UserSwitchObserverProxy) OnUserSwitching(
 	ctx context.Context,
 	newUserId int32,
@@ -128,7 +140,10 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, "reply", _cleanupErr)
 			}
@@ -171,6 +189,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	return _err
 }
 
+// OnUserSwitchComplete calls onUserSwitchComplete on the remote Binder endpoint.
+//
+// Example: call OnUserSwitchComplete on the IUserSwitchObserver service using the caller's context.
 func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	ctx context.Context,
 	newUserId int32,
@@ -191,7 +212,10 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, "reply", _cleanupErr)
 			}
@@ -226,6 +253,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	return _err
 }
 
+// OnForegroundProfileSwitch calls onForegroundProfileSwitch on the remote Binder endpoint.
+//
+// Example: call OnForegroundProfileSwitch on the IUserSwitchObserver service using the caller's context.
 func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	ctx context.Context,
 	newProfileId int32,
@@ -246,7 +276,10 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, "request", _cleanupErr)
 		}
@@ -272,7 +305,10 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, "reply", _cleanupErr)
 			}
@@ -281,6 +317,9 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	return _err
 }
 
+// OnLockedBootComplete calls onLockedBootComplete on the remote Binder endpoint.
+//
+// Example: call OnLockedBootComplete on the IUserSwitchObserver service using the caller's context.
 func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	ctx context.Context,
 	newUserId int32,
@@ -301,7 +340,10 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, "request", _cleanupErr)
 		}
@@ -327,7 +369,10 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, "reply", _cleanupErr)
 			}

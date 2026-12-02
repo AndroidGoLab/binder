@@ -56,6 +56,9 @@ func (p *SecretkeeperProxy) AsBinder() binder.IBinder {
 
 var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 
+// GetAuthGraphKe calls getAuthGraphKe on the remote Binder endpoint.
+//
+// Example: call GetAuthGraphKe on the ISecretkeeper service using the caller's context.
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
 ) (_result authgraph.IAuthGraphKeyExchange, _err error) {
@@ -74,7 +77,10 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	return _result, nil
 }
 
+// ProcessSecretManagementRequest calls processSecretManagementRequest on the remote Binder endpoint.
+//
+// Example: call ProcessSecretManagementRequest on the ISecretkeeper service using the caller's context.
 func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
@@ -154,7 +166,10 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, "reply", _cleanupErr)
 			}
@@ -213,6 +231,9 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	return _result, nil
 }
 
+// DeleteIds calls deleteIds on the remote Binder endpoint.
+//
+// Example: call DeleteIds on the ISecretkeeper service using the caller's context.
 func (p *SecretkeeperProxy) DeleteIds(
 	ctx context.Context,
 	ids []SecretId,
@@ -233,7 +254,10 @@ func (p *SecretkeeperProxy) DeleteIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, "request", _cleanupErr)
 		}
@@ -275,7 +299,10 @@ func (p *SecretkeeperProxy) DeleteIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, "reply", _cleanupErr)
 			}
@@ -295,6 +322,9 @@ func (p *SecretkeeperProxy) DeleteIds(
 	return nil
 }
 
+// DeleteAll calls deleteAll on the remote Binder endpoint.
+//
+// Example: call DeleteAll on the ISecretkeeper service using the caller's context.
 func (p *SecretkeeperProxy) DeleteAll(
 	ctx context.Context,
 ) (_err error) {
@@ -314,7 +344,10 @@ func (p *SecretkeeperProxy) DeleteAll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, "request", _cleanupErr)
 		}
@@ -337,7 +370,10 @@ func (p *SecretkeeperProxy) DeleteAll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, "reply", _cleanupErr)
 			}

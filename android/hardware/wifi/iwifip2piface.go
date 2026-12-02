@@ -40,6 +40,9 @@ func (p *WifiP2pIfaceProxy) AsBinder() binder.IBinder {
 
 var _ IWifiP2pIface = (*WifiP2pIfaceProxy)(nil)
 
+// GetName calls getName on the remote Binder endpoint.
+//
+// Example: call GetName on the IWifiP2pIface service using the caller's context.
 func (p *WifiP2pIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -59,7 +62,10 @@ func (p *WifiP2pIfaceProxy) GetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiP2pIface+"."+MethodIWifiP2pIfaceGetName, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *WifiP2pIfaceProxy) GetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiP2pIface+"."+MethodIWifiP2pIfaceGetName, "reply", _cleanupErr)
 			}

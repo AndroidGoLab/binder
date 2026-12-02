@@ -85,6 +85,9 @@ func (p *AidlTestProxy) AsBinder() binder.IBinder {
 
 var _ IAidlTest = (*AidlTestProxy)(nil)
 
+// IntMethod calls intMethod on the remote Binder endpoint.
+//
+// Example: call IntMethod on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) IntMethod(
 	ctx context.Context,
 	a int32,
@@ -105,7 +108,10 @@ func (p *AidlTestProxy) IntMethod(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, "request", _cleanupErr)
 		}
@@ -131,7 +137,10 @@ func (p *AidlTestProxy) IntMethod(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, "reply", _cleanupErr)
 			}
@@ -156,6 +165,9 @@ func (p *AidlTestProxy) IntMethod(
 	return _result, nil
 }
 
+// ParcelableIn calls parcelableIn on the remote Binder endpoint.
+//
+// Example: call ParcelableIn on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ParcelableIn(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
@@ -176,7 +188,10 @@ func (p *AidlTestProxy) ParcelableIn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, "request", _cleanupErr)
 		}
@@ -208,7 +223,10 @@ func (p *AidlTestProxy) ParcelableIn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *AidlTestProxy) ParcelableIn(
 	return _result, nil
 }
 
+// ParcelableOut calls parcelableOut on the remote Binder endpoint.
+//
+// Example: call ParcelableOut on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ParcelableOut(
 	ctx context.Context,
 ) (_result AidlTestTestParcelable, _outP_ AidlTestTestParcelable, _err error) {
@@ -257,7 +278,10 @@ func (p *AidlTestProxy) ParcelableOut(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, "request", _cleanupErr)
 		}
@@ -281,7 +305,10 @@ func (p *AidlTestProxy) ParcelableOut(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *AidlTestProxy) ParcelableOut(
 	return _result, _outP_, nil
 }
 
+// ParcelableInOut calls parcelableInOut on the remote Binder endpoint.
+//
+// Example: call ParcelableInOut on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ParcelableInOut(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
@@ -362,7 +392,10 @@ func (p *AidlTestProxy) ParcelableInOut(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, "request", _cleanupErr)
 		}
@@ -394,7 +427,10 @@ func (p *AidlTestProxy) ParcelableInOut(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, "reply", _cleanupErr)
 			}
@@ -454,6 +490,9 @@ func (p *AidlTestProxy) ParcelableInOut(
 	return _result, _outP_, nil
 }
 
+// ListParcelableLonger calls listParcelableLonger on the remote Binder endpoint.
+//
+// Example: call ListParcelableLonger on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ListParcelableLonger(
 	ctx context.Context,
 	list []AidlTestTestParcelable,
@@ -476,7 +515,10 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, "request", _cleanupErr)
 		}
@@ -525,7 +567,10 @@ func (p *AidlTestProxy) ListParcelableLonger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, "reply", _cleanupErr)
 			}
@@ -603,6 +648,9 @@ func (p *AidlTestProxy) ListParcelableLonger(
 	return _result, _outList, nil
 }
 
+// ListParcelableShorter calls listParcelableShorter on the remote Binder endpoint.
+//
+// Example: call ListParcelableShorter on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ListParcelableShorter(
 	ctx context.Context,
 	list []AidlTestTestParcelable,
@@ -625,7 +673,10 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, "request", _cleanupErr)
 		}
@@ -674,7 +725,10 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, "reply", _cleanupErr)
 			}
@@ -747,6 +801,9 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	return _result, _outList, nil
 }
 
+// BooleanArray calls booleanArray on the remote Binder endpoint.
+//
+// Example: call BooleanArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) BooleanArray(
 	ctx context.Context,
 	a0 []bool,
@@ -770,7 +827,10 @@ func (p *AidlTestProxy) BooleanArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, "request", _cleanupErr)
 		}
@@ -830,7 +890,10 @@ func (p *AidlTestProxy) BooleanArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, "reply", _cleanupErr)
 			}
@@ -949,6 +1012,9 @@ func (p *AidlTestProxy) BooleanArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// CharArray calls charArray on the remote Binder endpoint.
+//
+// Example: call CharArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) CharArray(
 	ctx context.Context,
 	a0 []uint16,
@@ -972,7 +1038,10 @@ func (p *AidlTestProxy) CharArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestCharArray, "request", _cleanupErr)
 		}
@@ -1032,7 +1101,10 @@ func (p *AidlTestProxy) CharArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestCharArray, "reply", _cleanupErr)
 			}
@@ -1156,6 +1228,9 @@ func (p *AidlTestProxy) CharArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// IntArray calls intArray on the remote Binder endpoint.
+//
+// Example: call IntArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) IntArray(
 	ctx context.Context,
 	a0 []int32,
@@ -1179,7 +1254,10 @@ func (p *AidlTestProxy) IntArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntArray, "request", _cleanupErr)
 		}
@@ -1239,7 +1317,10 @@ func (p *AidlTestProxy) IntArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntArray, "reply", _cleanupErr)
 			}
@@ -1358,6 +1439,9 @@ func (p *AidlTestProxy) IntArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// LongArray calls longArray on the remote Binder endpoint.
+//
+// Example: call LongArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) LongArray(
 	ctx context.Context,
 	a0 []int64,
@@ -1381,7 +1465,10 @@ func (p *AidlTestProxy) LongArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestLongArray, "request", _cleanupErr)
 		}
@@ -1441,7 +1528,10 @@ func (p *AidlTestProxy) LongArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestLongArray, "reply", _cleanupErr)
 			}
@@ -1560,6 +1650,9 @@ func (p *AidlTestProxy) LongArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// FloatArray calls floatArray on the remote Binder endpoint.
+//
+// Example: call FloatArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) FloatArray(
 	ctx context.Context,
 	a0 []float32,
@@ -1583,7 +1676,10 @@ func (p *AidlTestProxy) FloatArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, "request", _cleanupErr)
 		}
@@ -1643,7 +1739,10 @@ func (p *AidlTestProxy) FloatArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, "reply", _cleanupErr)
 			}
@@ -1762,6 +1861,9 @@ func (p *AidlTestProxy) FloatArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// DoubleArray calls doubleArray on the remote Binder endpoint.
+//
+// Example: call DoubleArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) DoubleArray(
 	ctx context.Context,
 	a0 []float64,
@@ -1785,7 +1887,10 @@ func (p *AidlTestProxy) DoubleArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, "request", _cleanupErr)
 		}
@@ -1845,7 +1950,10 @@ func (p *AidlTestProxy) DoubleArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, "reply", _cleanupErr)
 			}
@@ -1964,6 +2072,9 @@ func (p *AidlTestProxy) DoubleArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// StringArray calls stringArray on the remote Binder endpoint.
+//
+// Example: call StringArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) StringArray(
 	ctx context.Context,
 	a0 []string,
@@ -1987,7 +2098,10 @@ func (p *AidlTestProxy) StringArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestStringArray, "request", _cleanupErr)
 		}
@@ -2047,7 +2161,10 @@ func (p *AidlTestProxy) StringArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestStringArray, "reply", _cleanupErr)
 			}
@@ -2166,6 +2283,9 @@ func (p *AidlTestProxy) StringArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// ParcelableArray calls parcelableArray on the remote Binder endpoint.
+//
+// Example: call ParcelableArray on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) ParcelableArray(
 	ctx context.Context,
 	a0 []AidlTestTestParcelable,
@@ -2189,7 +2309,10 @@ func (p *AidlTestProxy) ParcelableArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, "request", _cleanupErr)
 		}
@@ -2261,7 +2384,10 @@ func (p *AidlTestProxy) ParcelableArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, "reply", _cleanupErr)
 			}
@@ -2393,6 +2519,9 @@ func (p *AidlTestProxy) ParcelableArray(
 	return _result, _outA1, _outA2, nil
 }
 
+// VoidSecurityException calls voidSecurityException on the remote Binder endpoint.
+//
+// Example: call VoidSecurityException on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) VoidSecurityException(
 	ctx context.Context,
 ) (_err error) {
@@ -2412,7 +2541,10 @@ func (p *AidlTestProxy) VoidSecurityException(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, "request", _cleanupErr)
 		}
@@ -2435,7 +2567,10 @@ func (p *AidlTestProxy) VoidSecurityException(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, "reply", _cleanupErr)
 			}
@@ -2455,6 +2590,9 @@ func (p *AidlTestProxy) VoidSecurityException(
 	return nil
 }
 
+// IntSecurityException calls intSecurityException on the remote Binder endpoint.
+//
+// Example: call IntSecurityException on the IAidlTest service using the caller's context.
 func (p *AidlTestProxy) IntSecurityException(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2474,7 +2612,10 @@ func (p *AidlTestProxy) IntSecurityException(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, "request", _cleanupErr)
 		}
@@ -2497,7 +2638,10 @@ func (p *AidlTestProxy) IntSecurityException(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, "reply", _cleanupErr)
 			}

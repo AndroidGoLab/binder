@@ -40,6 +40,9 @@ func (p *PrintServicesChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintServicesChangeListener = (*PrintServicesChangeListenerProxy)(nil)
 
+// OnPrintServicesChanged calls onPrintServicesChanged on the remote Binder endpoint.
+//
+// Example: call OnPrintServicesChanged on the IPrintServicesChangeListener service using the caller's context.
 func (p *PrintServicesChangeListenerProxy) OnPrintServicesChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -59,7 +62,10 @@ func (p *PrintServicesChangeListenerProxy) OnPrintServicesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintServicesChangeListener+"."+MethodIPrintServicesChangeListenerOnPrintServicesChanged, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *PrintServicesChangeListenerProxy) OnPrintServicesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintServicesChangeListener+"."+MethodIPrintServicesChangeListenerOnPrintServicesChanged, "reply", _cleanupErr)
 			}

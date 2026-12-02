@@ -43,6 +43,9 @@ func (p *TvInputCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputCallback = (*TvInputCallbackProxy)(nil)
 
+// Notify calls notify on the remote Binder endpoint.
+//
+// Example: call Notify on the ITvInputCallback service using the caller's context.
 func (p *TvInputCallbackProxy) Notify(
 	ctx context.Context,
 	event TvInputEvent,
@@ -63,7 +66,10 @@ func (p *TvInputCallbackProxy) Notify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *TvInputCallbackProxy) Notify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, "reply", _cleanupErr)
 			}
@@ -115,6 +124,9 @@ func (p *TvInputCallbackProxy) Notify(
 	return nil
 }
 
+// NotifyTvMessageEvent calls notifyTvMessageEvent on the remote Binder endpoint.
+//
+// Example: call NotifyTvMessageEvent on the ITvInputCallback service using the caller's context.
 func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	ctx context.Context,
 	event TvMessageEvent,
@@ -135,7 +147,10 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, "reply", _cleanupErr)
 			}

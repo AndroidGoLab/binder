@@ -58,6 +58,9 @@ func (p *RequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRequestCallback = (*RequestCallbackProxy)(nil)
 
+// OnCaptureStarted calls onCaptureStarted on the remote Binder endpoint.
+//
+// Example: call OnCaptureStarted on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureStarted(
 	ctx context.Context,
 	requestId int32,
@@ -80,7 +83,10 @@ func (p *RequestCallbackProxy) OnCaptureStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureStarted, "request", _cleanupErr)
 		}
@@ -112,7 +118,10 @@ func (p *RequestCallbackProxy) OnCaptureStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureStarted, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *RequestCallbackProxy) OnCaptureStarted(
 	return nil
 }
 
+// OnCaptureProgressed calls onCaptureProgressed on the remote Binder endpoint.
+//
+// Example: call OnCaptureProgressed on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureProgressed(
 	ctx context.Context,
 	requestId int32,
@@ -153,7 +165,10 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureProgressed, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureProgressed, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 	return nil
 }
 
+// OnCaptureCompleted calls onCaptureCompleted on the remote Binder endpoint.
+//
+// Example: call OnCaptureCompleted on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureCompleted(
 	ctx context.Context,
 	requestId int32,
@@ -229,7 +250,10 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureCompleted, "request", _cleanupErr)
 		}
@@ -264,7 +288,10 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureCompleted, "reply", _cleanupErr)
 			}
@@ -284,6 +311,9 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 	return nil
 }
 
+// OnCaptureFailed calls onCaptureFailed on the remote Binder endpoint.
+//
+// Example: call OnCaptureFailed on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureFailed(
 	ctx context.Context,
 	requestId int32,
@@ -305,7 +335,10 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureFailed, "request", _cleanupErr)
 		}
@@ -340,7 +373,10 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureFailed, "reply", _cleanupErr)
 			}
@@ -360,6 +396,9 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 	return nil
 }
 
+// OnCaptureBufferLost calls onCaptureBufferLost on the remote Binder endpoint.
+//
+// Example: call OnCaptureBufferLost on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureBufferLost(
 	ctx context.Context,
 	requestId int32,
@@ -382,7 +421,10 @@ func (p *RequestCallbackProxy) OnCaptureBufferLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureBufferLost, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *RequestCallbackProxy) OnCaptureBufferLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureBufferLost, "reply", _cleanupErr)
 			}
@@ -434,6 +479,9 @@ func (p *RequestCallbackProxy) OnCaptureBufferLost(
 	return nil
 }
 
+// OnCaptureSequenceCompleted calls onCaptureSequenceCompleted on the remote Binder endpoint.
+//
+// Example: call OnCaptureSequenceCompleted on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 	ctx context.Context,
 	sequenceId int32,
@@ -455,7 +503,10 @@ func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureSequenceCompleted, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureSequenceCompleted, "reply", _cleanupErr)
 			}
@@ -504,6 +558,9 @@ func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 	return nil
 }
 
+// OnCaptureSequenceAborted calls onCaptureSequenceAborted on the remote Binder endpoint.
+//
+// Example: call OnCaptureSequenceAborted on the IRequestCallback service using the caller's context.
 func (p *RequestCallbackProxy) OnCaptureSequenceAborted(
 	ctx context.Context,
 	sequenceId int32,
@@ -524,7 +581,10 @@ func (p *RequestCallbackProxy) OnCaptureSequenceAborted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureSequenceAborted, "request", _cleanupErr)
 		}
@@ -550,7 +610,10 @@ func (p *RequestCallbackProxy) OnCaptureSequenceAborted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnCaptureSequenceAborted, "reply", _cleanupErr)
 			}

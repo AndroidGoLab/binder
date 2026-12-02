@@ -44,6 +44,9 @@ func (p *MusicRecognitionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionService = (*MusicRecognitionServiceProxy)(nil)
 
+// OnAudioStreamStarted calls onAudioStreamStarted on the remote Binder endpoint.
+//
+// Example: call OnAudioStreamStarted on the IMusicRecognitionService service using the caller's context.
 func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	ctx context.Context,
 	fd int32,
@@ -65,7 +68,10 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	return _err
 }
 
+// GetAttributionTag calls getAttributionTag on the remote Binder endpoint.
+//
+// Example: call GetAttributionTag on the IMusicRecognitionService service using the caller's context.
 func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	ctx context.Context,
 	callback IMusicRecognitionAttributionTagCallback,
@@ -136,7 +148,10 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, "reply", _cleanupErr)
 			}

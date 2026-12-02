@@ -43,6 +43,9 @@ func (p *SystemUpdateManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISystemUpdateManager = (*SystemUpdateManagerProxy)(nil)
 
+// RetrieveSystemUpdateInfo calls retrieveSystemUpdateInfo on the remote Binder endpoint.
+//
+// Example: call RetrieveSystemUpdateInfo on the ISystemUpdateManager service using the caller's context.
 func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -61,7 +64,10 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	return _result, nil
 }
 
+// UpdateSystemUpdateInfo calls updateSystemUpdateInfo on the remote Binder endpoint.
+//
+// Example: call UpdateSystemUpdateInfo on the ISystemUpdateManager service using the caller's context.
 func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	ctx context.Context,
 	data PersistableBundle,
@@ -143,7 +155,10 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, "reply", _cleanupErr)
 			}

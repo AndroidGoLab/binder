@@ -47,6 +47,9 @@ func (p *DomainSelectionServiceControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDomainSelectionServiceController = (*DomainSelectionServiceControllerProxy)(nil)
 
+// SelectDomain calls selectDomain on the remote Binder endpoint.
+//
+// Example: call SelectDomain on the IDomainSelectionServiceController service using the caller's context.
 func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
@@ -67,7 +70,10 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerSelectDomain, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerSelectDomain, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	return _err
 }
 
+// UpdateServiceState calls updateServiceState on the remote Binder endpoint.
+//
+// Example: call UpdateServiceState on the IDomainSelectionServiceController service using the caller's context.
 func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	ctx context.Context,
 	slotId int32,
@@ -138,7 +150,10 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateServiceState, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateServiceState, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	return _err
 }
 
+// UpdateBarringInfo calls updateBarringInfo on the remote Binder endpoint.
+//
+// Example: call UpdateBarringInfo on the IDomainSelectionServiceController service using the caller's context.
 func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 	ctx context.Context,
 	slotId int32,
@@ -207,7 +228,10 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateBarringInfo, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateBarringInfo, "reply", _cleanupErr)
 			}

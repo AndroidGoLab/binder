@@ -47,6 +47,9 @@ func (p *InputFlingerProxy) AsBinder() binder.IBinder {
 
 var _ IInputFlinger = (*InputFlingerProxy)(nil)
 
+// CreateInputChannel calls createInputChannel on the remote Binder endpoint.
+//
+// Example: call CreateInputChannel on the IInputFlinger service using the caller's context.
 func (p *InputFlingerProxy) CreateInputChannel(
 	ctx context.Context,
 	name string,
@@ -66,7 +69,10 @@ func (p *InputFlingerProxy) CreateInputChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *InputFlingerProxy) CreateInputChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *InputFlingerProxy) CreateInputChannel(
 	return _result, nil
 }
 
+// RemoveInputChannel calls removeInputChannel on the remote Binder endpoint.
+//
+// Example: call RemoveInputChannel on the IInputFlinger service using the caller's context.
 func (p *InputFlingerProxy) RemoveInputChannel(
 	ctx context.Context,
 	connectionToken binder.IBinder,
@@ -150,7 +162,10 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	return nil
 }
 
+// SetFocusedWindow calls setFocusedWindow on the remote Binder endpoint.
+//
+// Example: call SetFocusedWindow on the IInputFlinger service using the caller's context.
 func (p *InputFlingerProxy) SetFocusedWindow(
 	ctx context.Context,
 	request gui.FocusRequest,
@@ -228,7 +249,10 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, "request", _cleanupErr)
 		}
@@ -261,7 +285,10 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, "reply", _cleanupErr)
 			}

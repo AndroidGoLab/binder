@@ -69,6 +69,9 @@ func (p *TaskOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskOrganizerController = (*TaskOrganizerControllerProxy)(nil)
 
+// RegisterTaskOrganizer calls registerTaskOrganizer on the remote Binder endpoint.
+//
+// Example: call RegisterTaskOrganizer on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -88,7 +91,10 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, "request", _cleanupErr)
 		}
@@ -119,7 +125,10 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	return _result, nil
 }
 
+// UnregisterTaskOrganizer calls unregisterTaskOrganizer on the remote Binder endpoint.
+//
+// Example: call UnregisterTaskOrganizer on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -176,7 +188,10 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, "request", _cleanupErr)
 		}
@@ -207,7 +222,10 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, "reply", _cleanupErr)
 			}
@@ -235,6 +253,9 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	return nil
 }
 
+// CreateRootTask calls createRootTask on the remote Binder endpoint.
+//
+// Example: call CreateRootTask on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	ctx context.Context,
 	displayId int32,
@@ -257,7 +278,10 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, "request", _cleanupErr)
 		}
@@ -297,7 +321,10 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, "reply", _cleanupErr)
 			}
@@ -325,6 +352,9 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	return nil
 }
 
+// DeleteRootTask calls deleteRootTask on the remote Binder endpoint.
+//
+// Example: call DeleteRootTask on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -344,7 +374,10 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, "request", _cleanupErr)
 		}
@@ -377,7 +410,10 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, "reply", _cleanupErr)
 			}
@@ -410,6 +446,9 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	return _result, nil
 }
 
+// GetChildTasks calls getChildTasks on the remote Binder endpoint.
+//
+// Example: call GetChildTasks on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	ctx context.Context,
 	parent WindowContainerToken,
@@ -430,7 +469,10 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, "request", _cleanupErr)
 		}
@@ -480,7 +522,10 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, "reply", _cleanupErr)
 			}
@@ -531,6 +576,9 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	return _result, nil
 }
 
+// GetRootTasks calls getRootTasks on the remote Binder endpoint.
+//
+// Example: call GetRootTasks on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	ctx context.Context,
 	displayId int32,
@@ -552,7 +600,10 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, "request", _cleanupErr)
 		}
@@ -595,7 +646,10 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, "reply", _cleanupErr)
 			}
@@ -638,6 +692,9 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	return _result, nil
 }
 
+// GetImeTarget calls getImeTarget on the remote Binder endpoint.
+//
+// Example: call GetImeTarget on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	ctx context.Context,
 	display int32,
@@ -657,7 +714,10 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, "request", _cleanupErr)
 		}
@@ -684,7 +744,10 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, "reply", _cleanupErr)
 			}
@@ -722,6 +785,9 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	return _result, nil
 }
 
+// SetInterceptBackPressedOnTaskRoot calls setInterceptBackPressedOnTaskRoot on the remote Binder endpoint.
+//
+// Example: call SetInterceptBackPressedOnTaskRoot on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -742,7 +808,10 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, "request", _cleanupErr)
 		}
@@ -778,7 +847,10 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, "reply", _cleanupErr)
 			}
@@ -806,6 +878,9 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	return nil
 }
 
+// RestartTaskTopActivityProcessIfVisible calls restartTaskTopActivityProcessIfVisible on the remote Binder endpoint.
+//
+// Example: call RestartTaskTopActivityProcessIfVisible on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -825,7 +900,10 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, "request", _cleanupErr)
 		}
@@ -858,7 +936,10 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, "reply", _cleanupErr)
 			}
@@ -886,6 +967,9 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	return nil
 }
 
+// UpdateCameraCompatControlState calls updateCameraCompatControlState on the remote Binder endpoint.
+//
+// Example: call UpdateCameraCompatControlState on the ITaskOrganizerController service using the caller's context.
 func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -906,7 +990,10 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, "request", _cleanupErr)
 		}
@@ -942,7 +1029,10 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, "reply", _cleanupErr)
 			}

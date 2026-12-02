@@ -55,6 +55,9 @@ func (p *QuickAccessWalletServiceProxy) AsBinder() binder.IBinder {
 
 var _ IQuickAccessWalletService = (*QuickAccessWalletServiceProxy)(nil)
 
+// OnWalletCardsRequested calls onWalletCardsRequested on the remote Binder endpoint.
+//
+// Example: call OnWalletCardsRequested on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 	ctx context.Context,
 	request GetWalletCardsRequest,
@@ -75,7 +78,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, "request", _cleanupErr)
 		}
@@ -115,7 +121,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 	return _err
 }
 
+// OnWalletCardSelected calls onWalletCardSelected on the remote Binder endpoint.
+//
+// Example: call OnWalletCardSelected on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 	ctx context.Context,
 	request SelectWalletCardRequest,
@@ -144,7 +156,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardSelected, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardSelected, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 	return _err
 }
 
+// OnWalletDismissed calls onWalletDismissed on the remote Binder endpoint.
+//
+// Example: call OnWalletDismissed on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 	ctx context.Context,
 ) (_err error) {
@@ -204,7 +225,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletDismissed, "request", _cleanupErr)
 		}
@@ -227,7 +251,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletDismissed, "reply", _cleanupErr)
 			}
@@ -236,6 +263,9 @@ func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 	return _err
 }
 
+// RegisterWalletServiceEventListener calls registerWalletServiceEventListener on the remote Binder endpoint.
+//
+// Example: call RegisterWalletServiceEventListener on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 	ctx context.Context,
 	request WalletServiceEventListenerRequest,
@@ -256,7 +286,10 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, "request", _cleanupErr)
 		}
@@ -296,7 +329,10 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, "reply", _cleanupErr)
 			}
@@ -305,6 +341,9 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 	return _err
 }
 
+// UnregisterWalletServiceEventListener calls unregisterWalletServiceEventListener on the remote Binder endpoint.
+//
+// Example: call UnregisterWalletServiceEventListener on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 	ctx context.Context,
 	request WalletServiceEventListenerRequest,
@@ -325,7 +364,10 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, "request", _cleanupErr)
 		}
@@ -357,7 +399,10 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, "reply", _cleanupErr)
 			}
@@ -366,6 +411,9 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 	return _err
 }
 
+// OnTargetActivityIntentRequested calls onTargetActivityIntentRequested on the remote Binder endpoint.
+//
+// Example: call OnTargetActivityIntentRequested on the IQuickAccessWalletService service using the caller's context.
 func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 	ctx context.Context,
 	callbacks IQuickAccessWalletServiceCallbacks,
@@ -385,7 +433,10 @@ func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, "request", _cleanupErr)
 		}
@@ -416,7 +467,10 @@ func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, "reply", _cleanupErr)
 			}

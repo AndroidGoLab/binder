@@ -40,6 +40,9 @@ func (p *AppOpsNotedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsNotedCallback = (*AppOpsNotedCallbackProxy)(nil)
 
+// OpNoted calls opNoted on the remote Binder endpoint.
+//
+// Example: call OpNoted on the IAppOpsNotedCallback service using the caller's context.
 func (p *AppOpsNotedCallbackProxy) OpNoted(
 	ctx context.Context,
 	op int32,
@@ -66,7 +69,10 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, "reply", _cleanupErr)
 			}

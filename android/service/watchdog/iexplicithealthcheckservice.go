@@ -53,6 +53,9 @@ func (p *ExplicitHealthCheckServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExplicitHealthCheckService = (*ExplicitHealthCheckServiceProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IExplicitHealthCheckService service using the caller's context.
 func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	ctx context.Context,
 	callback *os.RemoteCallback,
@@ -72,7 +75,10 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	return _err
 }
 
+// Request calls request on the remote Binder endpoint.
+//
+// Example: call Request on the IExplicitHealthCheckService service using the caller's context.
 func (p *ExplicitHealthCheckServiceProxy) Request(
 	ctx context.Context,
 	packageName string,
@@ -142,7 +154,10 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, "reply", _cleanupErr)
 			}
@@ -177,6 +195,9 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 	return _err
 }
 
+// Cancel calls cancel on the remote Binder endpoint.
+//
+// Example: call Cancel on the IExplicitHealthCheckService service using the caller's context.
 func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	ctx context.Context,
 	packageName string,
@@ -197,7 +218,10 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	return _err
 }
 
+// GetSupportedPackages calls getSupportedPackages on the remote Binder endpoint.
+//
+// Example: call GetSupportedPackages on the IExplicitHealthCheckService service using the caller's context.
 func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -251,7 +281,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, "request", _cleanupErr)
 		}
@@ -284,7 +317,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, "reply", _cleanupErr)
 			}
@@ -293,6 +329,9 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	return _err
 }
 
+// GetRequestedPackages calls getRequestedPackages on the remote Binder endpoint.
+//
+// Example: call GetRequestedPackages on the IExplicitHealthCheckService service using the caller's context.
 func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -312,7 +351,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, "request", _cleanupErr)
 		}
@@ -345,7 +387,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, "reply", _cleanupErr)
 			}

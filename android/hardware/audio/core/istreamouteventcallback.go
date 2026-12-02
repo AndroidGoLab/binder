@@ -44,6 +44,9 @@ func (p *StreamOutEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IStreamOutEventCallback = (*StreamOutEventCallbackProxy)(nil)
 
+// OnCodecFormatChanged calls onCodecFormatChanged on the remote Binder endpoint.
+//
+// Example: call OnCodecFormatChanged on the IStreamOutEventCallback service using the caller's context.
 func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
@@ -64,7 +67,10 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	return _err
 }
 
+// OnRecommendedLatencyModeChanged calls onRecommendedLatencyModeChanged on the remote Binder endpoint.
+//
+// Example: call OnRecommendedLatencyModeChanged on the IStreamOutEventCallback service using the caller's context.
 func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	ctx context.Context,
 	modes []common.AudioLatencyMode,
@@ -127,7 +139,10 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, "reply", _cleanupErr)
 			}

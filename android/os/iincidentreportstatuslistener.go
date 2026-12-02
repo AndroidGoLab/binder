@@ -54,6 +54,9 @@ func (p *IncidentReportStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentReportStatusListener = (*IncidentReportStatusListenerProxy)(nil)
 
+// OnReportStarted calls onReportStarted on the remote Binder endpoint.
+//
+// Example: call OnReportStarted on the IIncidentReportStatusListener service using the caller's context.
 func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -73,7 +76,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	return _err
 }
 
+// OnReportSectionStatus calls onReportSectionStatus on the remote Binder endpoint.
+//
+// Example: call OnReportSectionStatus on the IIncidentReportStatusListener service using the caller's context.
 func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	ctx context.Context,
 	section int32,
@@ -126,7 +138,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, "reply", _cleanupErr)
 			}
@@ -164,6 +182,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	return _err
 }
 
+// OnReportFinished calls onReportFinished on the remote Binder endpoint.
+//
+// Example: call OnReportFinished on the IIncidentReportStatusListener service using the caller's context.
 func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -183,7 +204,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, "request", _cleanupErr)
 		}
@@ -206,7 +230,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, "reply", _cleanupErr)
 			}
@@ -215,6 +242,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	return _err
 }
 
+// OnReportFailed calls onReportFailed on the remote Binder endpoint.
+//
+// Example: call OnReportFailed on the IIncidentReportStatusListener service using the caller's context.
 func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -234,7 +264,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, "request", _cleanupErr)
 		}
@@ -257,7 +290,10 @@ func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, "reply", _cleanupErr)
 			}

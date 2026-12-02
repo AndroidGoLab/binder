@@ -45,6 +45,9 @@ func (p *AttestationVerificationManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAttestationVerificationManagerService = (*AttestationVerificationManagerServiceProxy)(nil)
 
+// VerifyAttestation calls verifyAttestation on the remote Binder endpoint.
+//
+// Example: call VerifyAttestation on the IAttestationVerificationManagerService service using the caller's context.
 func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	ctx context.Context,
 	profile AttestationProfile,
@@ -68,7 +71,10 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyAttestation, "request", _cleanupErr)
 		}
@@ -125,7 +131,10 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyAttestation, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	return _err
 }
 
+// VerifyToken calls verifyToken on the remote Binder endpoint.
+//
+// Example: call VerifyToken on the IAttestationVerificationManagerService service using the caller's context.
 func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 	ctx context.Context,
 	token VerificationToken,
@@ -156,7 +168,10 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyToken, "request", _cleanupErr)
 		}
@@ -206,7 +221,10 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyToken, "reply", _cleanupErr)
 			}

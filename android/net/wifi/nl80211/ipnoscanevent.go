@@ -43,6 +43,9 @@ func (p *PnoScanEventProxy) AsBinder() binder.IBinder {
 
 var _ IPnoScanEvent = (*PnoScanEventProxy)(nil)
 
+// OnPnoNetworkFound calls OnPnoNetworkFound on the remote Binder endpoint.
+//
+// Example: call OnPnoNetworkFound on the IPnoScanEvent service using the caller's context.
 func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *PnoScanEventProxy) OnPnoNetworkFound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoNetworkFound, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoNetworkFound, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	return _err
 }
 
+// OnPnoScanFailed calls OnPnoScanFailed on the remote Binder endpoint.
+//
+// Example: call OnPnoScanFailed on the IPnoScanEvent service using the caller's context.
 func (p *PnoScanEventProxy) OnPnoScanFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *PnoScanEventProxy) OnPnoScanFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoScanFailed, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *PnoScanEventProxy) OnPnoScanFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoScanFailed, "reply", _cleanupErr)
 			}

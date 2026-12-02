@@ -73,6 +73,9 @@ func (p *ClipboardProxy) AsBinder() binder.IBinder {
 
 var _ IClipboard = (*ClipboardProxy)(nil)
 
+// SetPrimaryClip calls setPrimaryClip on the remote Binder endpoint.
+//
+// Example: call SetPrimaryClip on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) SetPrimaryClip(
 	ctx context.Context,
 	clip ClipData,
@@ -94,7 +97,10 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, "request", _cleanupErr)
 		}
@@ -139,7 +145,10 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, "reply", _cleanupErr)
 			}
@@ -167,6 +176,9 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	return nil
 }
 
+// SetPrimaryClipAsPackage calls setPrimaryClipAsPackage on the remote Binder endpoint.
+//
+// Example: call SetPrimaryClipAsPackage on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	ctx context.Context,
 	clip ClipData,
@@ -189,7 +201,10 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, "request", _cleanupErr)
 		}
@@ -237,7 +252,10 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, "reply", _cleanupErr)
 			}
@@ -265,6 +283,9 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	return nil
 }
 
+// ClearPrimaryClip calls clearPrimaryClip on the remote Binder endpoint.
+//
+// Example: call ClearPrimaryClip on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) ClearPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
@@ -286,7 +307,10 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, "request", _cleanupErr)
 		}
@@ -321,7 +345,10 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	return nil
 }
 
+// GetPrimaryClip calls getPrimaryClip on the remote Binder endpoint.
+//
+// Example: call GetPrimaryClip on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) GetPrimaryClip(
 	ctx context.Context,
 	pkg string,
@@ -362,7 +392,10 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, "request", _cleanupErr)
 		}
@@ -398,7 +431,10 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, "reply", _cleanupErr)
 			}
@@ -436,6 +472,9 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	return _result, nil
 }
 
+// GetPrimaryClipDescription calls getPrimaryClipDescription on the remote Binder endpoint.
+//
+// Example: call GetPrimaryClipDescription on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) GetPrimaryClipDescription(
 	ctx context.Context,
 	deviceId int32,
@@ -456,7 +495,10 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, "request", _cleanupErr)
 		}
@@ -492,7 +534,10 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, "reply", _cleanupErr)
 			}
@@ -530,6 +575,9 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	return _result, nil
 }
 
+// HasPrimaryClip calls hasPrimaryClip on the remote Binder endpoint.
+//
+// Example: call HasPrimaryClip on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) HasPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
@@ -551,7 +599,10 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, "request", _cleanupErr)
 		}
@@ -586,7 +637,10 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, "reply", _cleanupErr)
 			}
@@ -611,6 +665,9 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	return _result, nil
 }
 
+// AddPrimaryClipChangedListener calls addPrimaryClipChangedListener on the remote Binder endpoint.
+//
+// Example: call AddPrimaryClipChangedListener on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
@@ -632,7 +689,10 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, "request", _cleanupErr)
 		}
@@ -675,7 +735,10 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, "reply", _cleanupErr)
 			}
@@ -703,6 +766,9 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	return nil
 }
 
+// RemovePrimaryClipChangedListener calls removePrimaryClipChangedListener on the remote Binder endpoint.
+//
+// Example: call RemovePrimaryClipChangedListener on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
@@ -724,7 +790,10 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, "request", _cleanupErr)
 		}
@@ -767,7 +836,10 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, "reply", _cleanupErr)
 			}
@@ -795,6 +867,9 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	return nil
 }
 
+// HasClipboardText calls hasClipboardText on the remote Binder endpoint.
+//
+// Example: call HasClipboardText on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) HasClipboardText(
 	ctx context.Context,
 	deviceId int32,
@@ -816,7 +891,10 @@ func (p *ClipboardProxy) HasClipboardText(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, "request", _cleanupErr)
 		}
@@ -851,7 +929,10 @@ func (p *ClipboardProxy) HasClipboardText(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, "reply", _cleanupErr)
 			}
@@ -876,6 +957,9 @@ func (p *ClipboardProxy) HasClipboardText(
 	return _result, nil
 }
 
+// GetPrimaryClipSource calls getPrimaryClipSource on the remote Binder endpoint.
+//
+// Example: call GetPrimaryClipSource on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) GetPrimaryClipSource(
 	ctx context.Context,
 	deviceId int32,
@@ -897,7 +981,10 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, "request", _cleanupErr)
 		}
@@ -932,7 +1019,10 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, "reply", _cleanupErr)
 			}
@@ -957,6 +1047,9 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	return _result, nil
 }
 
+// AreClipboardAccessNotificationsEnabledForUser calls areClipboardAccessNotificationsEnabledForUser on the remote Binder endpoint.
+//
+// Example: call AreClipboardAccessNotificationsEnabledForUser on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -977,7 +1070,10 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
 		}
@@ -1003,7 +1099,10 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, "reply", _cleanupErr)
 			}
@@ -1028,6 +1127,9 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	return _result, nil
 }
 
+// SetClipboardAccessNotificationsEnabledForUser calls setClipboardAccessNotificationsEnabledForUser on the remote Binder endpoint.
+//
+// Example: call SetClipboardAccessNotificationsEnabledForUser on the IClipboard service using the caller's context.
 func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 	enable bool,
@@ -1049,7 +1151,10 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
 		}
@@ -1078,7 +1183,10 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, "reply", _cleanupErr)
 			}

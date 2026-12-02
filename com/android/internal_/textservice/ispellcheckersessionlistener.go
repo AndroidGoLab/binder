@@ -44,6 +44,9 @@ func (p *SpellCheckerSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerSessionListener = (*SpellCheckerSessionListenerProxy)(nil)
 
+// OnGetSuggestions calls onGetSuggestions on the remote Binder endpoint.
+//
+// Example: call OnGetSuggestions on the ISpellCheckerSessionListener service using the caller's context.
 func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	ctx context.Context,
 	results []viewTextservice.SuggestionsInfo,
@@ -64,7 +67,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	return _err
 }
 
+// OnGetSentenceSuggestions calls onGetSentenceSuggestions on the remote Binder endpoint.
+//
+// Example: call OnGetSentenceSuggestions on the ISpellCheckerSessionListener service using the caller's context.
 func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	ctx context.Context,
 	result []viewTextservice.SentenceSuggestionsInfo,
@@ -139,7 +151,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, "reply", _cleanupErr)
 			}

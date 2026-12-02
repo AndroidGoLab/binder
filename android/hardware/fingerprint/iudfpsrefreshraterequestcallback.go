@@ -46,6 +46,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUdfpsRefreshRateRequestCallback = (*UdfpsRefreshRateRequestCallbackProxy)(nil)
 
+// OnRequestEnabled calls onRequestEnabled on the remote Binder endpoint.
+//
+// Example: call OnRequestEnabled on the IUdfpsRefreshRateRequestCallback service using the caller's context.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	ctx context.Context,
 	displayId int32,
@@ -66,7 +69,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, "reply", _cleanupErr)
 			}
@@ -101,6 +110,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	return _err
 }
 
+// OnRequestDisabled calls onRequestDisabled on the remote Binder endpoint.
+//
+// Example: call OnRequestDisabled on the IUdfpsRefreshRateRequestCallback service using the caller's context.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	ctx context.Context,
 	displayId int32,
@@ -121,7 +133,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	return _err
 }
 
+// OnAuthenticationPossible calls onAuthenticationPossible on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationPossible on the IUdfpsRefreshRateRequestCallback service using the caller's context.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	ctx context.Context,
 	displayId int32,
@@ -177,7 +198,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, "request", _cleanupErr)
 		}
@@ -206,7 +230,10 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, "reply", _cleanupErr)
 			}

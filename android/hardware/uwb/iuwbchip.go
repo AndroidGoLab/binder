@@ -58,6 +58,9 @@ func (p *UwbChipProxy) AsBinder() binder.IBinder {
 
 var _ IUwbChip = (*UwbChipProxy)(nil)
 
+// GetName calls getName on the remote Binder endpoint.
+//
+// Example: call GetName on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -77,7 +80,10 @@ func (p *UwbChipProxy) GetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetName, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *UwbChipProxy) GetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetName, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *UwbChipProxy) GetName(
 	return _result, nil
 }
 
+// Open calls open on the remote Binder endpoint.
+//
+// Example: call Open on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) Open(
 	ctx context.Context,
 	clientCallback IUwbClientCallback,
@@ -144,7 +156,10 @@ func (p *UwbChipProxy) Open(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipOpen, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *UwbChipProxy) Open(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipOpen, "reply", _cleanupErr)
 			}
@@ -203,6 +221,9 @@ func (p *UwbChipProxy) Open(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -222,7 +243,10 @@ func (p *UwbChipProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipClose, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *UwbChipProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipClose, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *UwbChipProxy) Close(
 	return nil
 }
 
+// CoreInit calls coreInit on the remote Binder endpoint.
+//
+// Example: call CoreInit on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) CoreInit(
 	ctx context.Context,
 ) (_err error) {
@@ -284,7 +314,10 @@ func (p *UwbChipProxy) CoreInit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, "request", _cleanupErr)
 		}
@@ -307,7 +340,10 @@ func (p *UwbChipProxy) CoreInit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, "reply", _cleanupErr)
 			}
@@ -327,6 +363,9 @@ func (p *UwbChipProxy) CoreInit(
 	return nil
 }
 
+// SessionInit calls sessionInit on the remote Binder endpoint.
+//
+// Example: call SessionInit on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) SessionInit(
 	ctx context.Context,
 	sessionId int32,
@@ -347,7 +386,10 @@ func (p *UwbChipProxy) SessionInit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, "request", _cleanupErr)
 		}
@@ -373,7 +415,10 @@ func (p *UwbChipProxy) SessionInit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, "reply", _cleanupErr)
 			}
@@ -393,6 +438,9 @@ func (p *UwbChipProxy) SessionInit(
 	return nil
 }
 
+// GetSupportedAndroidUciVersion calls getSupportedAndroidUciVersion on the remote Binder endpoint.
+//
+// Example: call GetSupportedAndroidUciVersion on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -412,7 +460,10 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, "request", _cleanupErr)
 		}
@@ -435,7 +486,10 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, "reply", _cleanupErr)
 			}
@@ -460,6 +514,9 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	return _result, nil
 }
 
+// SendUciMessage calls sendUciMessage on the remote Binder endpoint.
+//
+// Example: call SendUciMessage on the IUwbChip service using the caller's context.
 func (p *UwbChipProxy) SendUciMessage(
 	ctx context.Context,
 	data []byte,
@@ -480,7 +537,10 @@ func (p *UwbChipProxy) SendUciMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, "request", _cleanupErr)
 		}
@@ -514,7 +574,10 @@ func (p *UwbChipProxy) SendUciMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, "reply", _cleanupErr)
 			}

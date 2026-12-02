@@ -50,6 +50,9 @@ func (p *FileIntegrityServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFileIntegrityService = (*FileIntegrityServiceProxy)(nil)
 
+// IsApkVeritySupported calls isApkVeritySupported on the remote Binder endpoint.
+//
+// Example: call IsApkVeritySupported on the IFileIntegrityService service using the caller's context.
 func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -69,7 +72,10 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	return _result, nil
 }
 
+// IsAppSourceCertificateTrusted calls isAppSourceCertificateTrusted on the remote Binder endpoint.
+//
+// Example: call IsAppSourceCertificateTrusted on the IFileIntegrityService service using the caller's context.
 func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	ctx context.Context,
 	certificateBytes []byte,
@@ -138,7 +150,10 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, "reply", _cleanupErr)
 			}
@@ -192,6 +210,9 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	return _result, nil
 }
 
+// CreateAuthToken calls createAuthToken on the remote Binder endpoint.
+//
+// Example: call CreateAuthToken on the IFileIntegrityService service using the caller's context.
 func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	ctx context.Context,
 	authFd int32,
@@ -211,7 +232,10 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, "reply", _cleanupErr)
 			}
@@ -274,6 +301,9 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	return _result, nil
 }
 
+// SetupFsverity calls setupFsverity on the remote Binder endpoint.
+//
+// Example: call SetupFsverity on the IFileIntegrityService service using the caller's context.
 func (p *FileIntegrityServiceProxy) SetupFsverity(
 	ctx context.Context,
 	authToken os.IInstalldIFsveritySetupAuthToken,
@@ -295,7 +325,10 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, "request", _cleanupErr)
 		}
@@ -332,7 +365,10 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, "reply", _cleanupErr)
 			}

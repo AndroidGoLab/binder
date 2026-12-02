@@ -55,6 +55,9 @@ func (p *BluetoothHciProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHci = (*BluetoothHciProxy)(nil)
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *BluetoothHciProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciClose, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *BluetoothHciProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciClose, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *BluetoothHciProxy) Close(
 	return nil
 }
 
+// Initialize calls initialize on the remote Binder endpoint.
+//
+// Example: call Initialize on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) Initialize(
 	ctx context.Context,
 	callback IBluetoothHciCallbacks,
@@ -136,7 +148,10 @@ func (p *BluetoothHciProxy) Initialize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciInitialize, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *BluetoothHciProxy) Initialize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciInitialize, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *BluetoothHciProxy) Initialize(
 	return nil
 }
 
+// SendAclData calls sendAclData on the remote Binder endpoint.
+//
+// Example: call SendAclData on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) SendAclData(
 	ctx context.Context,
 	data []byte,
@@ -215,7 +236,10 @@ func (p *BluetoothHciProxy) SendAclData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendAclData, "request", _cleanupErr)
 		}
@@ -249,7 +273,10 @@ func (p *BluetoothHciProxy) SendAclData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendAclData, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *BluetoothHciProxy) SendAclData(
 	return nil
 }
 
+// SendHciCommand calls sendHciCommand on the remote Binder endpoint.
+//
+// Example: call SendHciCommand on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) SendHciCommand(
 	ctx context.Context,
 	command []byte,
@@ -289,7 +319,10 @@ func (p *BluetoothHciProxy) SendHciCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendHciCommand, "request", _cleanupErr)
 		}
@@ -323,7 +356,10 @@ func (p *BluetoothHciProxy) SendHciCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendHciCommand, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *BluetoothHciProxy) SendHciCommand(
 	return nil
 }
 
+// SendIsoData calls sendIsoData on the remote Binder endpoint.
+//
+// Example: call SendIsoData on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) SendIsoData(
 	ctx context.Context,
 	data []byte,
@@ -363,7 +402,10 @@ func (p *BluetoothHciProxy) SendIsoData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendIsoData, "request", _cleanupErr)
 		}
@@ -397,7 +439,10 @@ func (p *BluetoothHciProxy) SendIsoData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendIsoData, "reply", _cleanupErr)
 			}
@@ -417,6 +462,9 @@ func (p *BluetoothHciProxy) SendIsoData(
 	return nil
 }
 
+// SendScoData calls sendScoData on the remote Binder endpoint.
+//
+// Example: call SendScoData on the IBluetoothHci service using the caller's context.
 func (p *BluetoothHciProxy) SendScoData(
 	ctx context.Context,
 	data []byte,
@@ -437,7 +485,10 @@ func (p *BluetoothHciProxy) SendScoData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendScoData, "request", _cleanupErr)
 		}
@@ -471,7 +522,10 @@ func (p *BluetoothHciProxy) SendScoData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHci+"."+MethodIBluetoothHciSendScoData, "reply", _cleanupErr)
 			}

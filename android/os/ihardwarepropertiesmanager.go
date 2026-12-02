@@ -46,6 +46,9 @@ func (p *HardwarePropertiesManagerProxy) AsBinder() binder.IBinder {
 
 var _ IHardwarePropertiesManager = (*HardwarePropertiesManagerProxy)(nil)
 
+// GetDeviceTemperatures calls getDeviceTemperatures on the remote Binder endpoint.
+//
+// Example: call GetDeviceTemperatures on the IHardwarePropertiesManager service using the caller's context.
 func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	ctx context.Context,
 	type_ int32,
@@ -68,7 +71,10 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	return _result, nil
 }
 
+// GetCpuUsages calls getCpuUsages on the remote Binder endpoint.
+//
+// Example: call GetCpuUsages on the IHardwarePropertiesManager service using the caller's context.
 func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	ctx context.Context,
 ) (_result []CpuUsageInfo, _err error) {
@@ -158,7 +170,10 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, "reply", _cleanupErr)
 			}
@@ -227,6 +245,9 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	return _result, nil
 }
 
+// GetFanSpeeds calls getFanSpeeds on the remote Binder endpoint.
+//
+// Example: call GetFanSpeeds on the IHardwarePropertiesManager service using the caller's context.
 func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -247,7 +268,10 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, "request", _cleanupErr)
 		}
@@ -273,7 +297,10 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, "reply", _cleanupErr)
 			}

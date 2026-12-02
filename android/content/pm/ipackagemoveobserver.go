@@ -44,6 +44,9 @@ func (p *PackageMoveObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageMoveObserver = (*PackageMoveObserverProxy)(nil)
 
+// OnCreated calls onCreated on the remote Binder endpoint.
+//
+// Example: call OnCreated on the IPackageMoveObserver service using the caller's context.
 func (p *PackageMoveObserverProxy) OnCreated(
 	ctx context.Context,
 	moveId int32,
@@ -64,7 +67,10 @@ func (p *PackageMoveObserverProxy) OnCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnCreated, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *PackageMoveObserverProxy) OnCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnCreated, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *PackageMoveObserverProxy) OnCreated(
 	return _err
 }
 
+// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnStatusChanged on the IPackageMoveObserver service using the caller's context.
 func (p *PackageMoveObserverProxy) OnStatusChanged(
 	ctx context.Context,
 	moveId int32,
@@ -131,7 +143,10 @@ func (p *PackageMoveObserverProxy) OnStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnStatusChanged, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *PackageMoveObserverProxy) OnStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnStatusChanged, "reply", _cleanupErr)
 			}

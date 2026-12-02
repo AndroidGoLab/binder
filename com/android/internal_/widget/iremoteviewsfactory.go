@@ -72,6 +72,9 @@ func (p *RemoteViewsFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteViewsFactory = (*RemoteViewsFactoryProxy)(nil)
 
+// OnDataSetChanged calls onDataSetChanged on the remote Binder endpoint.
+//
+// Example: call OnDataSetChanged on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -91,7 +94,10 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	return nil
 }
 
+// OnDataSetChangedAsync calls onDataSetChangedAsync on the remote Binder endpoint.
+//
+// Example: call OnDataSetChangedAsync on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -153,7 +165,10 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	return _err
 }
 
+// OnDestroy calls onDestroy on the remote Binder endpoint.
+//
+// Example: call OnDestroy on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) OnDestroy(
 	ctx context.Context,
 	intent content.Intent,
@@ -204,7 +225,10 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, "reply", _cleanupErr)
 			}
@@ -246,6 +273,9 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	return _err
 }
 
+// GetCount calls getCount on the remote Binder endpoint.
+//
+// Example: call GetCount on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -265,7 +295,10 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, "request", _cleanupErr)
 		}
@@ -288,7 +321,10 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, "reply", _cleanupErr)
 			}
@@ -313,6 +349,9 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	return _result, nil
 }
 
+// GetViewAt calls getViewAt on the remote Binder endpoint.
+//
+// Example: call GetViewAt on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
@@ -333,7 +372,10 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, "request", _cleanupErr)
 		}
@@ -359,7 +401,10 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, "reply", _cleanupErr)
 			}
@@ -389,6 +434,9 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 	return _result, nil
 }
 
+// GetLoadingView calls getLoadingView on the remote Binder endpoint.
+//
+// Example: call GetLoadingView on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViews, _err error) {
@@ -408,7 +456,10 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, "request", _cleanupErr)
 		}
@@ -431,7 +482,10 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, "reply", _cleanupErr)
 			}
@@ -461,6 +515,9 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	return _result, nil
 }
 
+// GetViewTypeCount calls getViewTypeCount on the remote Binder endpoint.
+//
+// Example: call GetViewTypeCount on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -480,7 +537,10 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, "request", _cleanupErr)
 		}
@@ -503,7 +563,10 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, "reply", _cleanupErr)
 			}
@@ -528,6 +591,9 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	return _result, nil
 }
 
+// GetItemId calls getItemId on the remote Binder endpoint.
+//
+// Example: call GetItemId on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetItemId(
 	ctx context.Context,
 	position int32,
@@ -548,7 +614,10 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, "request", _cleanupErr)
 		}
@@ -574,7 +643,10 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, "reply", _cleanupErr)
 			}
@@ -599,6 +671,9 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	return _result, nil
 }
 
+// HasStableIds calls hasStableIds on the remote Binder endpoint.
+//
+// Example: call HasStableIds on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) HasStableIds(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -618,7 +693,10 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, "request", _cleanupErr)
 		}
@@ -641,7 +719,10 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, "reply", _cleanupErr)
 			}
@@ -666,6 +747,9 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	return _result, nil
 }
 
+// IsCreated calls isCreated on the remote Binder endpoint.
+//
+// Example: call IsCreated on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) IsCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -685,7 +769,10 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, "request", _cleanupErr)
 		}
@@ -708,7 +795,10 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, "reply", _cleanupErr)
 			}
@@ -733,6 +823,9 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	return _result, nil
 }
 
+// GetRemoteCollectionItems calls getRemoteCollectionItems on the remote Binder endpoint.
+//
+// Example: call GetRemoteCollectionItems on the IRemoteViewsFactory service using the caller's context.
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {
@@ -752,7 +845,10 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, "request", _cleanupErr)
 		}
@@ -775,7 +871,10 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, "reply", _cleanupErr)
 			}

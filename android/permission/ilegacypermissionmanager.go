@@ -64,6 +64,9 @@ func (p *LegacyPermissionManagerProxy) AsBinder() binder.IBinder {
 
 var _ ILegacyPermissionManager = (*LegacyPermissionManagerProxy)(nil)
 
+// CheckDeviceIdentifierAccess calls checkDeviceIdentifierAccess on the remote Binder endpoint.
+//
+// Example: call CheckDeviceIdentifierAccess on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	ctx context.Context,
 	packageName string,
@@ -88,7 +91,10 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, "reply", _cleanupErr)
 			}
@@ -151,6 +160,9 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	return _result, nil
 }
 
+// CheckPhoneNumberAccess calls checkPhoneNumberAccess on the remote Binder endpoint.
+//
+// Example: call CheckPhoneNumberAccess on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	ctx context.Context,
 	packageName string,
@@ -175,7 +187,10 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, "request", _cleanupErr)
 		}
@@ -213,7 +228,10 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	return _result, nil
 }
 
+// GrantDefaultPermissionsToEnabledCarrierApps calls grantDefaultPermissionsToEnabledCarrierApps on the remote Binder endpoint.
+//
+// Example: call GrantDefaultPermissionsToEnabledCarrierApps on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierApps(
 	ctx context.Context,
 	packageNames []string,
@@ -259,7 +280,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, "request", _cleanupErr)
 		}
@@ -302,7 +326,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, "reply", _cleanupErr)
 			}
@@ -322,6 +349,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 	return nil
 }
 
+// GrantDefaultPermissionsToEnabledImsServices calls grantDefaultPermissionsToEnabledImsServices on the remote Binder endpoint.
+//
+// Example: call GrantDefaultPermissionsToEnabledImsServices on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServices(
 	ctx context.Context,
 	packageNames []string,
@@ -343,7 +373,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, "reply", _cleanupErr)
 			}
@@ -406,6 +442,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 	return nil
 }
 
+// GrantDefaultPermissionsToEnabledTelephonyDataServices calls grantDefaultPermissionsToEnabledTelephonyDataServices on the remote Binder endpoint.
+//
+// Example: call GrantDefaultPermissionsToEnabledTelephonyDataServices on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
@@ -427,7 +466,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, "request", _cleanupErr)
 		}
@@ -470,7 +512,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, "reply", _cleanupErr)
 			}
@@ -490,6 +535,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 	return nil
 }
 
+// RevokeDefaultPermissionsFromDisabledTelephonyDataServices calls revokeDefaultPermissionsFromDisabledTelephonyDataServices on the remote Binder endpoint.
+//
+// Example: call RevokeDefaultPermissionsFromDisabledTelephonyDataServices on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
@@ -511,7 +559,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, "request", _cleanupErr)
 		}
@@ -554,7 +605,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, "reply", _cleanupErr)
 			}
@@ -574,6 +628,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 	return nil
 }
 
+// GrantDefaultPermissionsToActiveLuiApp calls grantDefaultPermissionsToActiveLuiApp on the remote Binder endpoint.
+//
+// Example: call GrantDefaultPermissionsToActiveLuiApp on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	ctx context.Context,
 	packageName string,
@@ -595,7 +652,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, "request", _cleanupErr)
 		}
@@ -624,7 +684,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, "reply", _cleanupErr)
 			}
@@ -644,6 +707,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	return nil
 }
 
+// RevokeDefaultPermissionsFromLuiApps calls revokeDefaultPermissionsFromLuiApps on the remote Binder endpoint.
+//
+// Example: call RevokeDefaultPermissionsFromLuiApps on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	ctx context.Context,
 	packageNames []string,
@@ -665,7 +731,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, "request", _cleanupErr)
 		}
@@ -708,7 +777,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, "reply", _cleanupErr)
 			}
@@ -728,6 +800,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	return nil
 }
 
+// GrantDefaultPermissionsToCarrierServiceApp calls grantDefaultPermissionsToCarrierServiceApp on the remote Binder endpoint.
+//
+// Example: call GrantDefaultPermissionsToCarrierServiceApp on the ILegacyPermissionManager service using the caller's context.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceApp(
 	ctx context.Context,
 	packageName string,
@@ -749,7 +824,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, "request", _cleanupErr)
 		}
@@ -778,7 +856,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, "reply", _cleanupErr)
 			}

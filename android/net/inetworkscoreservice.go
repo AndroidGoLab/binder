@@ -70,6 +70,9 @@ func (p *NetworkScoreServiceProxy) AsBinder() binder.IBinder {
 
 var _ INetworkScoreService = (*NetworkScoreServiceProxy)(nil)
 
+// UpdateScores calls updateScores on the remote Binder endpoint.
+//
+// Example: call UpdateScores on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
@@ -90,7 +93,10 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, "request", _cleanupErr)
 		}
@@ -136,7 +142,10 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, "reply", _cleanupErr)
 			}
@@ -161,6 +170,9 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	return _result, nil
 }
 
+// ClearScores calls clearScores on the remote Binder endpoint.
+//
+// Example: call ClearScores on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) ClearScores(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -180,7 +192,10 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, "reply", _cleanupErr)
 			}
@@ -228,6 +246,9 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	return _result, nil
 }
 
+// SetActiveScorer calls setActiveScorer on the remote Binder endpoint.
+//
+// Example: call SetActiveScorer on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	ctx context.Context,
 	packageName string,
@@ -248,7 +269,10 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, "request", _cleanupErr)
 		}
@@ -274,7 +298,10 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	return _result, nil
 }
 
+// DisableScoring calls disableScoring on the remote Binder endpoint.
+//
+// Example: call DisableScoring on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) DisableScoring(
 	ctx context.Context,
 ) (_err error) {
@@ -318,7 +348,10 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, "reply", _cleanupErr)
 			}
@@ -361,6 +397,9 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	return nil
 }
 
+// RegisterNetworkScoreCache calls registerNetworkScoreCache on the remote Binder endpoint.
+//
+// Example: call RegisterNetworkScoreCache on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -382,7 +421,10 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, "request", _cleanupErr)
 		}
@@ -419,7 +461,10 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, "reply", _cleanupErr)
 			}
@@ -447,6 +492,9 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	return nil
 }
 
+// UnregisterNetworkScoreCache calls unregisterNetworkScoreCache on the remote Binder endpoint.
+//
+// Example: call UnregisterNetworkScoreCache on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -467,7 +515,10 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, "request", _cleanupErr)
 		}
@@ -501,7 +552,10 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, "reply", _cleanupErr)
 			}
@@ -529,6 +583,9 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	return nil
 }
 
+// RequestScores calls requestScores on the remote Binder endpoint.
+//
+// Example: call RequestScores on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) RequestScores(
 	ctx context.Context,
 	networks []NetworkKey,
@@ -549,7 +606,10 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, "request", _cleanupErr)
 		}
@@ -595,7 +655,10 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, "reply", _cleanupErr)
 			}
@@ -620,6 +683,9 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	return _result, nil
 }
 
+// IsCallerActiveScorer calls isCallerActiveScorer on the remote Binder endpoint.
+//
+// Example: call IsCallerActiveScorer on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -640,7 +706,10 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, "request", _cleanupErr)
 		}
@@ -666,7 +735,10 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, "reply", _cleanupErr)
 			}
@@ -691,6 +763,9 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	return _result, nil
 }
 
+// GetActiveScorerPackage calls getActiveScorerPackage on the remote Binder endpoint.
+//
+// Example: call GetActiveScorerPackage on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -710,7 +785,10 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, "request", _cleanupErr)
 		}
@@ -733,7 +811,10 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, "reply", _cleanupErr)
 			}
@@ -758,6 +839,9 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	return _result, nil
 }
 
+// GetActiveScorer calls getActiveScorer on the remote Binder endpoint.
+//
+// Example: call GetActiveScorer on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	ctx context.Context,
 ) (_result NetworkScorerAppData, _err error) {
@@ -777,7 +861,10 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, "request", _cleanupErr)
 		}
@@ -800,7 +887,10 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, "reply", _cleanupErr)
 			}
@@ -830,6 +920,9 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	return _result, nil
 }
 
+// GetAllValidScorers calls getAllValidScorers on the remote Binder endpoint.
+//
+// Example: call GetAllValidScorers on the INetworkScoreService service using the caller's context.
 func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	ctx context.Context,
 ) (_result []NetworkScorerAppData, _err error) {
@@ -849,7 +942,10 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, "request", _cleanupErr)
 		}
@@ -872,7 +968,10 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, "reply", _cleanupErr)
 			}

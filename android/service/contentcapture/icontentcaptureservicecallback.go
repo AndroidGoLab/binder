@@ -51,6 +51,9 @@ func (p *ContentCaptureServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureServiceCallback = (*ContentCaptureServiceCallbackProxy)(nil)
 
+// SetContentCaptureWhitelist calls setContentCaptureWhitelist on the remote Binder endpoint.
+//
+// Example: call SetContentCaptureWhitelist on the IContentCaptureServiceCallback service using the caller's context.
 func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	ctx context.Context,
 	packages []string,
@@ -72,7 +75,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, "request", _cleanupErr)
 		}
@@ -135,7 +141,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, "reply", _cleanupErr)
 			}
@@ -144,6 +153,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	return _err
 }
 
+// SetContentCaptureConditions calls setContentCaptureConditions on the remote Binder endpoint.
+//
+// Example: call SetContentCaptureConditions on the IContentCaptureServiceCallback service using the caller's context.
 func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	ctx context.Context,
 	packageName string,
@@ -165,7 +177,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, "request", _cleanupErr)
 		}
@@ -214,7 +229,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	return _err
 }
 
+// DisableSelf calls disableSelf on the remote Binder endpoint.
+//
+// Example: call DisableSelf on the IContentCaptureServiceCallback service using the caller's context.
 func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	ctx context.Context,
 ) (_err error) {
@@ -242,7 +263,10 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, "reply", _cleanupErr)
 			}
@@ -274,6 +301,9 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	return _err
 }
 
+// WriteSessionFlush calls writeSessionFlush on the remote Binder endpoint.
+//
+// Example: call WriteSessionFlush on the IContentCaptureServiceCallback service using the caller's context.
 func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	ctx context.Context,
 	sessionId int32,
@@ -298,7 +328,10 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, "request", _cleanupErr)
 		}
@@ -354,7 +387,10 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, "reply", _cleanupErr)
 			}

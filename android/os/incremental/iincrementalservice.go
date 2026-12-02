@@ -135,6 +135,9 @@ func (p *IncrementalServiceProxy) AsBinder() binder.IBinder {
 
 var _ IIncrementalService = (*IncrementalServiceProxy)(nil)
 
+// OpenStorage calls openStorage on the remote Binder endpoint.
+//
+// Example: call OpenStorage on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) OpenStorage(
 	ctx context.Context,
 	path string,
@@ -155,7 +158,10 @@ func (p *IncrementalServiceProxy) OpenStorage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, "request", _cleanupErr)
 		}
@@ -181,7 +187,10 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, "reply", _cleanupErr)
 			}
@@ -206,6 +215,9 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	return _result, nil
 }
 
+// CreateStorage calls createStorage on the remote Binder endpoint.
+//
+// Example: call CreateStorage on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) CreateStorage(
 	ctx context.Context,
 	path string,
@@ -228,7 +240,10 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, "request", _cleanupErr)
 		}
@@ -266,7 +281,10 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, "reply", _cleanupErr)
 			}
@@ -291,6 +309,9 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	return _result, nil
 }
 
+// CreateLinkedStorage calls createLinkedStorage on the remote Binder endpoint.
+//
+// Example: call CreateLinkedStorage on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	ctx context.Context,
 	path string,
@@ -313,7 +334,10 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, "request", _cleanupErr)
 		}
@@ -345,7 +369,10 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, "reply", _cleanupErr)
 			}
@@ -370,6 +397,9 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	return _result, nil
 }
 
+// StartLoading calls startLoading on the remote Binder endpoint.
+//
+// Example: call StartLoading on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) StartLoading(
 	ctx context.Context,
 	storageId int32,
@@ -394,7 +424,10 @@ func (p *IncrementalServiceProxy) StartLoading(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, "request", _cleanupErr)
 		}
@@ -476,7 +509,10 @@ func (p *IncrementalServiceProxy) StartLoading(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, "reply", _cleanupErr)
 			}
@@ -509,6 +545,9 @@ func (p *IncrementalServiceProxy) StartLoading(
 	return _result, nil
 }
 
+// OnInstallationComplete calls onInstallationComplete on the remote Binder endpoint.
+//
+// Example: call OnInstallationComplete on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) OnInstallationComplete(
 	ctx context.Context,
 	storageId int32,
@@ -529,7 +568,10 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, "request", _cleanupErr)
 		}
@@ -555,7 +597,10 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, "reply", _cleanupErr)
 			}
@@ -575,6 +620,9 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	return nil
 }
 
+// MakeBindMount calls makeBindMount on the remote Binder endpoint.
+//
+// Example: call MakeBindMount on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -598,7 +646,10 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, "request", _cleanupErr)
 		}
@@ -633,7 +684,10 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, "reply", _cleanupErr)
 			}
@@ -658,6 +712,9 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	return _result, nil
 }
 
+// DeleteBindMount calls deleteBindMount on the remote Binder endpoint.
+//
+// Example: call DeleteBindMount on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) DeleteBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -679,7 +736,10 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, "request", _cleanupErr)
 		}
@@ -708,7 +768,10 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, "reply", _cleanupErr)
 			}
@@ -733,6 +796,9 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	return _result, nil
 }
 
+// MakeDirectory calls makeDirectory on the remote Binder endpoint.
+//
+// Example: call MakeDirectory on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeDirectory(
 	ctx context.Context,
 	storageId int32,
@@ -754,7 +820,10 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, "request", _cleanupErr)
 		}
@@ -783,7 +852,10 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, "reply", _cleanupErr)
 			}
@@ -808,6 +880,9 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	return _result, nil
 }
 
+// MakeDirectories calls makeDirectories on the remote Binder endpoint.
+//
+// Example: call MakeDirectories on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeDirectories(
 	ctx context.Context,
 	storageId int32,
@@ -829,7 +904,10 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, "request", _cleanupErr)
 		}
@@ -858,7 +936,10 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, "reply", _cleanupErr)
 			}
@@ -883,6 +964,9 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	return _result, nil
 }
 
+// MakeFile calls makeFile on the remote Binder endpoint.
+//
+// Example: call MakeFile on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeFile(
 	ctx context.Context,
 	storageId int32,
@@ -907,7 +991,10 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, "request", _cleanupErr)
 		}
@@ -951,7 +1038,10 @@ func (p *IncrementalServiceProxy) MakeFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, "reply", _cleanupErr)
 			}
@@ -976,6 +1066,9 @@ func (p *IncrementalServiceProxy) MakeFile(
 	return _result, nil
 }
 
+// MakeFileFromRange calls makeFileFromRange on the remote Binder endpoint.
+//
+// Example: call MakeFileFromRange on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeFileFromRange(
 	ctx context.Context,
 	storageId int32,
@@ -1000,7 +1093,10 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, "request", _cleanupErr)
 		}
@@ -1038,7 +1134,10 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, "reply", _cleanupErr)
 			}
@@ -1063,6 +1162,9 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	return _result, nil
 }
 
+// MakeLink calls makeLink on the remote Binder endpoint.
+//
+// Example: call MakeLink on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) MakeLink(
 	ctx context.Context,
 	sourceStorageId int32,
@@ -1086,7 +1188,10 @@ func (p *IncrementalServiceProxy) MakeLink(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, "request", _cleanupErr)
 		}
@@ -1121,7 +1226,10 @@ func (p *IncrementalServiceProxy) MakeLink(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, "reply", _cleanupErr)
 			}
@@ -1146,6 +1254,9 @@ func (p *IncrementalServiceProxy) MakeLink(
 	return _result, nil
 }
 
+// Unlink calls unlink on the remote Binder endpoint.
+//
+// Example: call Unlink on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) Unlink(
 	ctx context.Context,
 	storageId int32,
@@ -1167,7 +1278,10 @@ func (p *IncrementalServiceProxy) Unlink(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, "request", _cleanupErr)
 		}
@@ -1196,7 +1310,10 @@ func (p *IncrementalServiceProxy) Unlink(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, "reply", _cleanupErr)
 			}
@@ -1221,6 +1338,9 @@ func (p *IncrementalServiceProxy) Unlink(
 	return _result, nil
 }
 
+// IsFileFullyLoaded calls isFileFullyLoaded on the remote Binder endpoint.
+//
+// Example: call IsFileFullyLoaded on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1242,7 +1362,10 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, "request", _cleanupErr)
 		}
@@ -1271,7 +1394,10 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, "reply", _cleanupErr)
 			}
@@ -1296,6 +1422,9 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	return _result, nil
 }
 
+// IsFullyLoaded calls isFullyLoaded on the remote Binder endpoint.
+//
+// Example: call IsFullyLoaded on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) IsFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1316,7 +1445,10 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, "request", _cleanupErr)
 		}
@@ -1342,7 +1474,10 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, "reply", _cleanupErr)
 			}
@@ -1367,6 +1502,9 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	return _result, nil
 }
 
+// GetLoadingProgress calls getLoadingProgress on the remote Binder endpoint.
+//
+// Example: call GetLoadingProgress on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) GetLoadingProgress(
 	ctx context.Context,
 	storageId int32,
@@ -1387,7 +1525,10 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, "request", _cleanupErr)
 		}
@@ -1413,7 +1554,10 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, "reply", _cleanupErr)
 			}
@@ -1438,6 +1582,9 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	return _result, nil
 }
 
+// GetMetadataByPath calls getMetadataByPath on the remote Binder endpoint.
+//
+// Example: call GetMetadataByPath on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) GetMetadataByPath(
 	ctx context.Context,
 	storageId int32,
@@ -1459,7 +1606,10 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, "request", _cleanupErr)
 		}
@@ -1488,7 +1638,10 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, "reply", _cleanupErr)
 			}
@@ -1513,6 +1666,9 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	return _result, nil
 }
 
+// GetMetadataById calls getMetadataById on the remote Binder endpoint.
+//
+// Example: call GetMetadataById on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) GetMetadataById(
 	ctx context.Context,
 	storageId int32,
@@ -1534,7 +1690,10 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, "request", _cleanupErr)
 		}
@@ -1563,7 +1722,10 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, "reply", _cleanupErr)
 			}
@@ -1588,6 +1750,9 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	return _result, nil
 }
 
+// DeleteStorage calls deleteStorage on the remote Binder endpoint.
+//
+// Example: call DeleteStorage on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) DeleteStorage(
 	ctx context.Context,
 	storageId int32,
@@ -1608,7 +1773,10 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, "request", _cleanupErr)
 		}
@@ -1634,7 +1802,10 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, "reply", _cleanupErr)
 			}
@@ -1654,6 +1825,9 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	return nil
 }
 
+// DisallowReadLogs calls disallowReadLogs on the remote Binder endpoint.
+//
+// Example: call DisallowReadLogs on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) DisallowReadLogs(
 	ctx context.Context,
 	storageId int32,
@@ -1674,7 +1848,10 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, "request", _cleanupErr)
 		}
@@ -1700,7 +1877,10 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, "reply", _cleanupErr)
 			}
@@ -1720,6 +1900,9 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	return nil
 }
 
+// ConfigureNativeBinaries calls configureNativeBinaries on the remote Binder endpoint.
+//
+// Example: call ConfigureNativeBinaries on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	ctx context.Context,
 	storageId int32,
@@ -1744,7 +1927,10 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, "request", _cleanupErr)
 		}
@@ -1782,7 +1968,10 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, "reply", _cleanupErr)
 			}
@@ -1807,6 +1996,9 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	return _result, nil
 }
 
+// WaitForNativeBinariesExtraction calls waitForNativeBinariesExtraction on the remote Binder endpoint.
+//
+// Example: call WaitForNativeBinariesExtraction on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	ctx context.Context,
 	storageId int32,
@@ -1827,7 +2019,10 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, "request", _cleanupErr)
 		}
@@ -1853,7 +2048,10 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, "reply", _cleanupErr)
 			}
@@ -1878,6 +2076,9 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	return _result, nil
 }
 
+// RegisterLoadingProgressListener calls registerLoadingProgressListener on the remote Binder endpoint.
+//
+// Example: call RegisterLoadingProgressListener on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -1898,7 +2099,10 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, "request", _cleanupErr)
 		}
@@ -1932,7 +2136,10 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, "reply", _cleanupErr)
 			}
@@ -1965,6 +2172,9 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	return _result, nil
 }
 
+// UnregisterLoadingProgressListener calls unregisterLoadingProgressListener on the remote Binder endpoint.
+//
+// Example: call UnregisterLoadingProgressListener on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -1985,7 +2195,10 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, "request", _cleanupErr)
 		}
@@ -2011,7 +2224,10 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, "reply", _cleanupErr)
 			}
@@ -2036,6 +2252,9 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	return _result, nil
 }
 
+// GetMetrics calls getMetrics on the remote Binder endpoint.
+//
+// Example: call GetMetrics on the IIncrementalService service using the caller's context.
 func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,
@@ -2056,7 +2275,10 @@ func (p *IncrementalServiceProxy) GetMetrics(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, "request", _cleanupErr)
 		}
@@ -2082,7 +2304,10 @@ func (p *IncrementalServiceProxy) GetMetrics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, "reply", _cleanupErr)
 			}

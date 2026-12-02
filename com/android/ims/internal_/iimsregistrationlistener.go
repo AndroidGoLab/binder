@@ -75,6 +75,9 @@ func (p *ImsRegistrationListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsRegistrationListener = (*ImsRegistrationListenerProxy)(nil)
 
+// RegistrationConnected calls registrationConnected on the remote Binder endpoint.
+//
+// Example: call RegistrationConnected on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	ctx context.Context,
 ) (_err error) {
@@ -94,7 +97,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	return _err
 }
 
+// RegistrationProgressing calls registrationProgressing on the remote Binder endpoint.
+//
+// Example: call RegistrationProgressing on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	ctx context.Context,
 ) (_err error) {
@@ -145,7 +157,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, "reply", _cleanupErr)
 			}
@@ -177,6 +195,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	return _err
 }
 
+// RegistrationConnectedWithRadioTech calls registrationConnectedWithRadioTech on the remote Binder endpoint.
+//
+// Example: call RegistrationConnectedWithRadioTech on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
@@ -197,7 +218,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	return _err
 }
 
+// RegistrationProgressingWithRadioTech calls registrationProgressingWithRadioTech on the remote Binder endpoint.
+//
+// Example: call RegistrationProgressingWithRadioTech on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
@@ -252,7 +282,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, "request", _cleanupErr)
 		}
@@ -278,7 +311,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, "reply", _cleanupErr)
 			}
@@ -287,6 +323,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	return _err
 }
 
+// RegistrationDisconnected calls registrationDisconnected on the remote Binder endpoint.
+//
+// Example: call RegistrationDisconnected on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
@@ -307,7 +346,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, "request", _cleanupErr)
 		}
@@ -339,7 +381,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, "reply", _cleanupErr)
 			}
@@ -348,6 +393,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	return _err
 }
 
+// RegistrationResumed calls registrationResumed on the remote Binder endpoint.
+//
+// Example: call RegistrationResumed on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -367,7 +415,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, "request", _cleanupErr)
 		}
@@ -390,7 +441,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, "reply", _cleanupErr)
 			}
@@ -399,6 +453,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	return _err
 }
 
+// RegistrationSuspended calls registrationSuspended on the remote Binder endpoint.
+//
+// Example: call RegistrationSuspended on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	ctx context.Context,
 ) (_err error) {
@@ -418,7 +475,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, "request", _cleanupErr)
 		}
@@ -441,7 +501,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, "reply", _cleanupErr)
 			}
@@ -450,6 +513,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	return _err
 }
 
+// RegistrationServiceCapabilityChanged calls registrationServiceCapabilityChanged on the remote Binder endpoint.
+//
+// Example: call RegistrationServiceCapabilityChanged on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	ctx context.Context,
 	serviceClass int32,
@@ -471,7 +537,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, "request", _cleanupErr)
 		}
@@ -500,7 +569,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, "reply", _cleanupErr)
 			}
@@ -509,6 +581,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	return _err
 }
 
+// RegistrationFeatureCapabilityChanged calls registrationFeatureCapabilityChanged on the remote Binder endpoint.
+//
+// Example: call RegistrationFeatureCapabilityChanged on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	ctx context.Context,
 	serviceClass int32,
@@ -531,7 +606,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, "request", _cleanupErr)
 		}
@@ -591,7 +669,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, "reply", _cleanupErr)
 			}
@@ -600,6 +681,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	return _err
 }
 
+// VoiceMessageCountUpdate calls voiceMessageCountUpdate on the remote Binder endpoint.
+//
+// Example: call VoiceMessageCountUpdate on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	ctx context.Context,
 	count int32,
@@ -620,7 +704,10 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, "request", _cleanupErr)
 		}
@@ -646,7 +733,10 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, "reply", _cleanupErr)
 			}
@@ -655,6 +745,9 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	return _err
 }
 
+// RegistrationAssociatedUriChanged calls registrationAssociatedUriChanged on the remote Binder endpoint.
+//
+// Example: call RegistrationAssociatedUriChanged on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,
@@ -674,7 +767,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, "request", _cleanupErr)
 		}
@@ -721,7 +817,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, "reply", _cleanupErr)
 			}
@@ -730,6 +829,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	return _err
 }
 
+// RegistrationChangeFailed calls registrationChangeFailed on the remote Binder endpoint.
+//
+// Example: call RegistrationChangeFailed on the IImsRegistrationListener service using the caller's context.
 func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	ctx context.Context,
 	targetAccessTech int32,
@@ -751,7 +853,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, "request", _cleanupErr)
 		}
@@ -786,7 +891,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, "reply", _cleanupErr)
 			}

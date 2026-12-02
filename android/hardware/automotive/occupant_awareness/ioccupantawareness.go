@@ -62,6 +62,9 @@ func (p *OccupantAwarenessProxy) AsBinder() binder.IBinder {
 
 var _ IOccupantAwareness = (*OccupantAwarenessProxy)(nil)
 
+// StartDetection calls startDetection on the remote Binder endpoint.
+//
+// Example: call StartDetection on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) StartDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
@@ -81,7 +84,10 @@ func (p *OccupantAwarenessProxy) StartDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *OccupantAwarenessProxy) StartDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *OccupantAwarenessProxy) StartDetection(
 	return _result, nil
 }
 
+// StopDetection calls stopDetection on the remote Binder endpoint.
+//
+// Example: call StopDetection on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) StopDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
@@ -149,7 +161,10 @@ func (p *OccupantAwarenessProxy) StopDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *OccupantAwarenessProxy) StopDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, "reply", _cleanupErr)
 			}
@@ -198,6 +216,9 @@ func (p *OccupantAwarenessProxy) StopDetection(
 	return _result, nil
 }
 
+// GetCapabilityForRole calls getCapabilityForRole on the remote Binder endpoint.
+//
+// Example: call GetCapabilityForRole on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	ctx context.Context,
 	occupantRole Role,
@@ -218,7 +239,10 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	return _result, nil
 }
 
+// GetState calls getState on the remote Binder endpoint.
+//
+// Example: call GetState on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) GetState(
 	ctx context.Context,
 	occupantRole Role,
@@ -290,7 +320,10 @@ func (p *OccupantAwarenessProxy) GetState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, "request", _cleanupErr)
 		}
@@ -319,7 +352,10 @@ func (p *OccupantAwarenessProxy) GetState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, "reply", _cleanupErr)
 			}
@@ -345,6 +381,9 @@ func (p *OccupantAwarenessProxy) GetState(
 	return _result, nil
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) SetCallback(
 	ctx context.Context,
 	callback IOccupantAwarenessClientCallback,
@@ -364,7 +403,10 @@ func (p *OccupantAwarenessProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, "request", _cleanupErr)
 		}
@@ -395,7 +437,10 @@ func (p *OccupantAwarenessProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, "reply", _cleanupErr)
 			}
@@ -423,6 +468,9 @@ func (p *OccupantAwarenessProxy) SetCallback(
 	return nil
 }
 
+// GetLatestDetection calls getLatestDetection on the remote Binder endpoint.
+//
+// Example: call GetLatestDetection on the IOccupantAwareness service using the caller's context.
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
 ) (_outDetections OccupantDetections, _err error) {
@@ -442,7 +490,10 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, "request", _cleanupErr)
 		}
@@ -466,7 +517,10 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, "reply", _cleanupErr)
 			}

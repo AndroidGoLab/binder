@@ -104,6 +104,9 @@ func (p *BluetoothA2dpProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothA2dp = (*BluetoothA2dpProxy)(nil)
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -124,7 +127,10 @@ func (p *BluetoothA2dpProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpConnect, "request", _cleanupErr)
 		}
@@ -166,7 +172,10 @@ func (p *BluetoothA2dpProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpConnect, "reply", _cleanupErr)
 			}
@@ -199,6 +208,9 @@ func (p *BluetoothA2dpProxy) Connect(
 	return _result, nil
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -219,7 +231,10 @@ func (p *BluetoothA2dpProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpDisconnect, "request", _cleanupErr)
 		}
@@ -261,7 +276,10 @@ func (p *BluetoothA2dpProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpDisconnect, "reply", _cleanupErr)
 			}
@@ -294,6 +312,9 @@ func (p *BluetoothA2dpProxy) Disconnect(
 	return _result, nil
 }
 
+// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+//
+// Example: call GetConnectedDevices on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -313,7 +334,10 @@ func (p *BluetoothA2dpProxy) GetConnectedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectedDevices, "request", _cleanupErr)
 		}
@@ -346,7 +370,10 @@ func (p *BluetoothA2dpProxy) GetConnectedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectedDevices, "reply", _cleanupErr)
 			}
@@ -397,6 +424,9 @@ func (p *BluetoothA2dpProxy) GetConnectedDevices(
 	return _result, nil
 }
 
+// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+//
+// Example: call GetDevicesMatchingConnectionStates on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -417,7 +447,10 @@ func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
@@ -467,7 +500,10 @@ func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
 			}
@@ -518,6 +554,9 @@ func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
+// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+//
+// Example: call GetConnectionState on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -538,7 +577,10 @@ func (p *BluetoothA2dpProxy) GetConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectionState, "request", _cleanupErr)
 		}
@@ -580,7 +622,10 @@ func (p *BluetoothA2dpProxy) GetConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectionState, "reply", _cleanupErr)
 			}
@@ -613,6 +658,9 @@ func (p *BluetoothA2dpProxy) GetConnectionState(
 	return _result, nil
 }
 
+// SetActiveDevice calls setActiveDevice on the remote Binder endpoint.
+//
+// Example: call SetActiveDevice on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -633,7 +681,10 @@ func (p *BluetoothA2dpProxy) SetActiveDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetActiveDevice, "request", _cleanupErr)
 		}
@@ -675,7 +726,10 @@ func (p *BluetoothA2dpProxy) SetActiveDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetActiveDevice, "reply", _cleanupErr)
 			}
@@ -708,6 +762,9 @@ func (p *BluetoothA2dpProxy) SetActiveDevice(
 	return _result, nil
 }
 
+// GetActiveDevice calls getActiveDevice on the remote Binder endpoint.
+//
+// Example: call GetActiveDevice on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetActiveDevice(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -727,7 +784,10 @@ func (p *BluetoothA2dpProxy) GetActiveDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetActiveDevice, "request", _cleanupErr)
 		}
@@ -760,7 +820,10 @@ func (p *BluetoothA2dpProxy) GetActiveDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetActiveDevice, "reply", _cleanupErr)
 			}
@@ -798,6 +861,9 @@ func (p *BluetoothA2dpProxy) GetActiveDevice(
 	return _result, nil
 }
 
+// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call SetConnectionPolicy on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -819,7 +885,10 @@ func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -864,7 +933,10 @@ func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -897,6 +969,9 @@ func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
+// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call GetConnectionPolicy on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -917,7 +992,10 @@ func (p *BluetoothA2dpProxy) GetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -959,7 +1037,10 @@ func (p *BluetoothA2dpProxy) GetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -992,6 +1073,9 @@ func (p *BluetoothA2dpProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
+// SetAvrcpAbsoluteVolume calls setAvrcpAbsoluteVolume on the remote Binder endpoint.
+//
+// Example: call SetAvrcpAbsoluteVolume on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetAvrcpAbsoluteVolume(
 	ctx context.Context,
 	volume int32,
@@ -1012,7 +1096,10 @@ func (p *BluetoothA2dpProxy) SetAvrcpAbsoluteVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetAvrcpAbsoluteVolume, "request", _cleanupErr)
 		}
@@ -1048,7 +1135,10 @@ func (p *BluetoothA2dpProxy) SetAvrcpAbsoluteVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetAvrcpAbsoluteVolume, "reply", _cleanupErr)
 			}
@@ -1057,6 +1147,9 @@ func (p *BluetoothA2dpProxy) SetAvrcpAbsoluteVolume(
 	return _err
 }
 
+// IsA2dpPlaying calls isA2dpPlaying on the remote Binder endpoint.
+//
+// Example: call IsA2dpPlaying on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1077,7 +1170,10 @@ func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsA2dpPlaying, "request", _cleanupErr)
 		}
@@ -1119,7 +1215,10 @@ func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsA2dpPlaying, "reply", _cleanupErr)
 			}
@@ -1152,6 +1251,9 @@ func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 	return _result, nil
 }
 
+// GetSupportedCodecTypes calls getSupportedCodecTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedCodecTypes on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1171,7 +1273,10 @@ func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetSupportedCodecTypes, "request", _cleanupErr)
 		}
@@ -1204,7 +1309,10 @@ func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetSupportedCodecTypes, "reply", _cleanupErr)
 			}
@@ -1255,6 +1363,9 @@ func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 	return _result, nil
 }
 
+// GetCodecStatus calls getCodecStatus on the remote Binder endpoint.
+//
+// Example: call GetCodecStatus on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetCodecStatus(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1275,7 +1386,10 @@ func (p *BluetoothA2dpProxy) GetCodecStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetCodecStatus, "request", _cleanupErr)
 		}
@@ -1317,7 +1431,10 @@ func (p *BluetoothA2dpProxy) GetCodecStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetCodecStatus, "reply", _cleanupErr)
 			}
@@ -1355,6 +1472,9 @@ func (p *BluetoothA2dpProxy) GetCodecStatus(
 	return _result, nil
 }
 
+// SetCodecConfigPreference calls setCodecConfigPreference on the remote Binder endpoint.
+//
+// Example: call SetCodecConfigPreference on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetCodecConfigPreference(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1376,7 +1496,10 @@ func (p *BluetoothA2dpProxy) SetCodecConfigPreference(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetCodecConfigPreference, "request", _cleanupErr)
 		}
@@ -1427,7 +1550,10 @@ func (p *BluetoothA2dpProxy) SetCodecConfigPreference(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetCodecConfigPreference, "reply", _cleanupErr)
 			}
@@ -1436,6 +1562,9 @@ func (p *BluetoothA2dpProxy) SetCodecConfigPreference(
 	return _err
 }
 
+// EnableOptionalCodecs calls enableOptionalCodecs on the remote Binder endpoint.
+//
+// Example: call EnableOptionalCodecs on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) EnableOptionalCodecs(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1456,7 +1585,10 @@ func (p *BluetoothA2dpProxy) EnableOptionalCodecs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpEnableOptionalCodecs, "request", _cleanupErr)
 		}
@@ -1498,7 +1630,10 @@ func (p *BluetoothA2dpProxy) EnableOptionalCodecs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpEnableOptionalCodecs, "reply", _cleanupErr)
 			}
@@ -1507,6 +1642,9 @@ func (p *BluetoothA2dpProxy) EnableOptionalCodecs(
 	return _err
 }
 
+// DisableOptionalCodecs calls disableOptionalCodecs on the remote Binder endpoint.
+//
+// Example: call DisableOptionalCodecs on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) DisableOptionalCodecs(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1527,7 +1665,10 @@ func (p *BluetoothA2dpProxy) DisableOptionalCodecs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpDisableOptionalCodecs, "request", _cleanupErr)
 		}
@@ -1569,7 +1710,10 @@ func (p *BluetoothA2dpProxy) DisableOptionalCodecs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpDisableOptionalCodecs, "reply", _cleanupErr)
 			}
@@ -1578,6 +1722,9 @@ func (p *BluetoothA2dpProxy) DisableOptionalCodecs(
 	return _err
 }
 
+// IsOptionalCodecsSupported calls isOptionalCodecsSupported on the remote Binder endpoint.
+//
+// Example: call IsOptionalCodecsSupported on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1598,7 +1745,10 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsOptionalCodecsSupported, "request", _cleanupErr)
 		}
@@ -1640,7 +1790,10 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsOptionalCodecsSupported, "reply", _cleanupErr)
 			}
@@ -1673,6 +1826,9 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 	return _result, nil
 }
 
+// IsOptionalCodecsEnabled calls isOptionalCodecsEnabled on the remote Binder endpoint.
+//
+// Example: call IsOptionalCodecsEnabled on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) IsOptionalCodecsEnabled(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1693,7 +1849,10 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsOptionalCodecsEnabled, "request", _cleanupErr)
 		}
@@ -1735,7 +1894,10 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsOptionalCodecsEnabled, "reply", _cleanupErr)
 			}
@@ -1768,6 +1930,9 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsEnabled(
 	return _result, nil
 }
 
+// SetOptionalCodecsEnabled calls setOptionalCodecsEnabled on the remote Binder endpoint.
+//
+// Example: call SetOptionalCodecsEnabled on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetOptionalCodecsEnabled(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1789,7 +1954,10 @@ func (p *BluetoothA2dpProxy) SetOptionalCodecsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetOptionalCodecsEnabled, "request", _cleanupErr)
 		}
@@ -1834,7 +2002,10 @@ func (p *BluetoothA2dpProxy) SetOptionalCodecsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetOptionalCodecsEnabled, "reply", _cleanupErr)
 			}
@@ -1843,6 +2014,9 @@ func (p *BluetoothA2dpProxy) SetOptionalCodecsEnabled(
 	return _err
 }
 
+// GetDynamicBufferSupport calls getDynamicBufferSupport on the remote Binder endpoint.
+//
+// Example: call GetDynamicBufferSupport on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1862,7 +2036,10 @@ func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetDynamicBufferSupport, "request", _cleanupErr)
 		}
@@ -1895,7 +2072,10 @@ func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetDynamicBufferSupport, "reply", _cleanupErr)
 			}
@@ -1928,6 +2108,9 @@ func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 	return _result, nil
 }
 
+// GetBufferConstraints calls getBufferConstraints on the remote Binder endpoint.
+//
+// Example: call GetBufferConstraints on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) GetBufferConstraints(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1947,7 +2130,10 @@ func (p *BluetoothA2dpProxy) GetBufferConstraints(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetBufferConstraints, "request", _cleanupErr)
 		}
@@ -1980,7 +2166,10 @@ func (p *BluetoothA2dpProxy) GetBufferConstraints(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpGetBufferConstraints, "reply", _cleanupErr)
 			}
@@ -2018,6 +2207,9 @@ func (p *BluetoothA2dpProxy) GetBufferConstraints(
 	return _result, nil
 }
 
+// SetBufferLengthMillis calls setBufferLengthMillis on the remote Binder endpoint.
+//
+// Example: call SetBufferLengthMillis on the IBluetoothA2dp service using the caller's context.
 func (p *BluetoothA2dpProxy) SetBufferLengthMillis(
 	ctx context.Context,
 	codec int32,
@@ -2039,7 +2231,10 @@ func (p *BluetoothA2dpProxy) SetBufferLengthMillis(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetBufferLengthMillis, "request", _cleanupErr)
 		}
@@ -2078,7 +2273,10 @@ func (p *BluetoothA2dpProxy) SetBufferLengthMillis(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetBufferLengthMillis, "reply", _cleanupErr)
 			}

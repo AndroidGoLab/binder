@@ -68,6 +68,9 @@ func (p *AlarmManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAlarmManager = (*AlarmManagerProxy)(nil)
 
+// Set calls set on the remote Binder endpoint.
+//
+// Example: call Set on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) Set(
 	ctx context.Context,
 	type_ int32,
@@ -97,7 +100,10 @@ func (p *AlarmManagerProxy) Set(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, "request", _cleanupErr)
 		}
@@ -176,7 +182,10 @@ func (p *AlarmManagerProxy) Set(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, "reply", _cleanupErr)
 			}
@@ -204,6 +213,9 @@ func (p *AlarmManagerProxy) Set(
 	return nil
 }
 
+// SetTime calls setTime on the remote Binder endpoint.
+//
+// Example: call SetTime on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) SetTime(
 	ctx context.Context,
 	millis int64,
@@ -224,7 +236,10 @@ func (p *AlarmManagerProxy) SetTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, "request", _cleanupErr)
 		}
@@ -250,7 +265,10 @@ func (p *AlarmManagerProxy) SetTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, "reply", _cleanupErr)
 			}
@@ -275,6 +293,9 @@ func (p *AlarmManagerProxy) SetTime(
 	return _result, nil
 }
 
+// SetTimeZone calls setTimeZone on the remote Binder endpoint.
+//
+// Example: call SetTimeZone on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) SetTimeZone(
 	ctx context.Context,
 	zone string,
@@ -295,7 +316,10 @@ func (p *AlarmManagerProxy) SetTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, "request", _cleanupErr)
 		}
@@ -321,7 +345,10 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, "reply", _cleanupErr)
 			}
@@ -341,6 +368,9 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	return nil
 }
 
+// Remove calls remove on the remote Binder endpoint.
+//
+// Example: call Remove on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) Remove(
 	ctx context.Context,
 	operation PendingIntent,
@@ -361,7 +391,10 @@ func (p *AlarmManagerProxy) Remove(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, "request", _cleanupErr)
 		}
@@ -401,7 +434,10 @@ func (p *AlarmManagerProxy) Remove(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, "reply", _cleanupErr)
 			}
@@ -429,6 +465,9 @@ func (p *AlarmManagerProxy) Remove(
 	return nil
 }
 
+// RemoveAll calls removeAll on the remote Binder endpoint.
+//
+// Example: call RemoveAll on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) RemoveAll(
 	ctx context.Context,
 	packageName string,
@@ -449,7 +488,10 @@ func (p *AlarmManagerProxy) RemoveAll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, "request", _cleanupErr)
 		}
@@ -475,7 +517,10 @@ func (p *AlarmManagerProxy) RemoveAll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, "reply", _cleanupErr)
 			}
@@ -495,6 +540,9 @@ func (p *AlarmManagerProxy) RemoveAll(
 	return nil
 }
 
+// GetNextWakeFromIdleTime calls getNextWakeFromIdleTime on the remote Binder endpoint.
+//
+// Example: call GetNextWakeFromIdleTime on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -514,7 +562,10 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, "request", _cleanupErr)
 		}
@@ -537,7 +588,10 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, "reply", _cleanupErr)
 			}
@@ -562,6 +616,9 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	return _result, nil
 }
 
+// GetNextAlarmClock calls getNextAlarmClock on the remote Binder endpoint.
+//
+// Example: call GetNextAlarmClock on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) GetNextAlarmClock(
 	ctx context.Context,
 ) (_result AlarmManagerAlarmClockInfo, _err error) {
@@ -582,7 +639,10 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, "request", _cleanupErr)
 		}
@@ -608,7 +668,10 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, "reply", _cleanupErr)
 			}
@@ -638,6 +701,9 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	return _result, nil
 }
 
+// CanScheduleExactAlarms calls canScheduleExactAlarms on the remote Binder endpoint.
+//
+// Example: call CanScheduleExactAlarms on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	ctx context.Context,
 	packageName string,
@@ -658,7 +724,10 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, "request", _cleanupErr)
 		}
@@ -684,7 +753,10 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, "reply", _cleanupErr)
 			}
@@ -709,6 +781,9 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	return _result, nil
 }
 
+// HasScheduleExactAlarm calls hasScheduleExactAlarm on the remote Binder endpoint.
+//
+// Example: call HasScheduleExactAlarm on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	ctx context.Context,
 	packageName string,
@@ -730,7 +805,10 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, "request", _cleanupErr)
 		}
@@ -759,7 +837,10 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, "reply", _cleanupErr)
 			}
@@ -784,6 +865,9 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	return _result, nil
 }
 
+// GetConfigVersion calls getConfigVersion on the remote Binder endpoint.
+//
+// Example: call GetConfigVersion on the IAlarmManager service using the caller's context.
 func (p *AlarmManagerProxy) GetConfigVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -803,7 +887,10 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, "request", _cleanupErr)
 		}
@@ -826,7 +913,10 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, "reply", _cleanupErr)
 			}

@@ -61,6 +61,9 @@ func (p *RecognitionStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionStatusCallback = (*RecognitionStatusCallbackProxy)(nil)
 
+// OnKeyphraseDetected calls onKeyphraseDetected on the remote Binder endpoint.
+//
+// Example: call OnKeyphraseDetected on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerKeyphraseRecognitionEvent,
@@ -81,7 +84,10 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnKeyphraseDetected, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnKeyphraseDetected, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	return _err
 }
 
+// OnGenericSoundTriggerDetected calls onGenericSoundTriggerDetected on the remote Binder endpoint.
+//
+// Example: call OnGenericSoundTriggerDetected on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerGenericRecognitionEvent,
@@ -142,7 +154,10 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	return _err
 }
 
+// OnRecognitionPaused calls onRecognitionPaused on the remote Binder endpoint.
+//
+// Example: call OnRecognitionPaused on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -202,7 +223,10 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionPaused, "request", _cleanupErr)
 		}
@@ -225,7 +249,10 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionPaused, "reply", _cleanupErr)
 			}
@@ -234,6 +261,9 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	return _err
 }
 
+// OnRecognitionResumed calls onRecognitionResumed on the remote Binder endpoint.
+//
+// Example: call OnRecognitionResumed on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -253,7 +283,10 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionResumed, "request", _cleanupErr)
 		}
@@ -276,7 +309,10 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionResumed, "reply", _cleanupErr)
 			}
@@ -285,6 +321,9 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	return _err
 }
 
+// OnPreempted calls onPreempted on the remote Binder endpoint.
+//
+// Example: call OnPreempted on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	ctx context.Context,
 ) (_err error) {
@@ -304,7 +343,10 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPreempted, "request", _cleanupErr)
 		}
@@ -327,7 +369,10 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPreempted, "reply", _cleanupErr)
 			}
@@ -336,6 +381,9 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	return _err
 }
 
+// OnModuleDied calls onModuleDied on the remote Binder endpoint.
+//
+// Example: call OnModuleDied on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	ctx context.Context,
 ) (_err error) {
@@ -355,7 +403,10 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnModuleDied, "request", _cleanupErr)
 		}
@@ -378,7 +429,10 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnModuleDied, "reply", _cleanupErr)
 			}
@@ -387,6 +441,9 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	return _err
 }
 
+// OnResumeFailed calls onResumeFailed on the remote Binder endpoint.
+//
+// Example: call OnResumeFailed on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	ctx context.Context,
 	status int32,
@@ -407,7 +464,10 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnResumeFailed, "request", _cleanupErr)
 		}
@@ -433,7 +493,10 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnResumeFailed, "reply", _cleanupErr)
 			}
@@ -442,6 +505,9 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	return _err
 }
 
+// OnPauseFailed calls onPauseFailed on the remote Binder endpoint.
+//
+// Example: call OnPauseFailed on the IRecognitionStatusCallback service using the caller's context.
 func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 	ctx context.Context,
 	status int32,
@@ -462,7 +528,10 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPauseFailed, "request", _cleanupErr)
 		}
@@ -488,7 +557,10 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPauseFailed, "reply", _cleanupErr)
 			}

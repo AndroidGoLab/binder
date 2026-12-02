@@ -48,6 +48,9 @@ func (p *SyncAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ISyncAdapter = (*SyncAdapterProxy)(nil)
 
+// OnUnsyncableAccount calls onUnsyncableAccount on the remote Binder endpoint.
+//
+// Example: call OnUnsyncableAccount on the ISyncAdapter service using the caller's context.
 func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	ctx context.Context,
 	cb ISyncAdapterUnsyncableAccountCallback,
@@ -67,7 +70,10 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterOnUnsyncableAccount, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterOnUnsyncableAccount, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	return _err
 }
 
+// StartSync calls startSync on the remote Binder endpoint.
+//
+// Example: call StartSync on the ISyncAdapter service using the caller's context.
 func (p *SyncAdapterProxy) StartSync(
 	ctx context.Context,
 	syncContext ISyncContext,
@@ -129,7 +141,10 @@ func (p *SyncAdapterProxy) StartSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterStartSync, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *SyncAdapterProxy) StartSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterStartSync, "reply", _cleanupErr)
 			}
@@ -190,6 +208,9 @@ func (p *SyncAdapterProxy) StartSync(
 	return _err
 }
 
+// CancelSync calls cancelSync on the remote Binder endpoint.
+//
+// Example: call CancelSync on the ISyncAdapter service using the caller's context.
 func (p *SyncAdapterProxy) CancelSync(
 	ctx context.Context,
 	syncContext ISyncContext,
@@ -209,7 +230,10 @@ func (p *SyncAdapterProxy) CancelSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterCancelSync, "request", _cleanupErr)
 		}
@@ -240,7 +264,10 @@ func (p *SyncAdapterProxy) CancelSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncAdapter+"."+MethodISyncAdapterCancelSync, "reply", _cleanupErr)
 			}

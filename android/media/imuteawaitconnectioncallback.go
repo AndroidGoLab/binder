@@ -43,6 +43,9 @@ func (p *MuteAwaitConnectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMuteAwaitConnectionCallback = (*MuteAwaitConnectionCallbackProxy)(nil)
 
+// DispatchOnMutedUntilConnection calls dispatchOnMutedUntilConnection on the remote Binder endpoint.
+//
+// Example: call DispatchOnMutedUntilConnection on the IMuteAwaitConnectionCallback service using the caller's context.
 func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -64,7 +67,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	return _err
 }
 
+// DispatchOnUnmutedEvent calls dispatchOnUnmutedEvent on the remote Binder endpoint.
+//
+// Example: call DispatchOnUnmutedEvent on the IMuteAwaitConnectionCallback service using the caller's context.
 func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 	ctx context.Context,
 	event int32,
@@ -144,7 +156,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, "request", _cleanupErr)
 		}
@@ -196,7 +211,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, "reply", _cleanupErr)
 			}

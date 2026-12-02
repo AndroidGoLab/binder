@@ -87,6 +87,9 @@ func (p *SensorsProxy) AsBinder() binder.IBinder {
 
 var _ ISensors = (*SensorsProxy)(nil)
 
+// Activate calls activate on the remote Binder endpoint.
+//
+// Example: call Activate on the ISensors service using the caller's context.
 func (p *SensorsProxy) Activate(
 	ctx context.Context,
 	sensorHandle int32,
@@ -108,7 +111,10 @@ func (p *SensorsProxy) Activate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsActivate, "request", _cleanupErr)
 		}
@@ -137,7 +143,10 @@ func (p *SensorsProxy) Activate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsActivate, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *SensorsProxy) Activate(
 	return nil
 }
 
+// Batch calls batch on the remote Binder endpoint.
+//
+// Example: call Batch on the ISensors service using the caller's context.
 func (p *SensorsProxy) Batch(
 	ctx context.Context,
 	sensorHandle int32,
@@ -179,7 +191,10 @@ func (p *SensorsProxy) Batch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsBatch, "request", _cleanupErr)
 		}
@@ -211,7 +226,10 @@ func (p *SensorsProxy) Batch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsBatch, "reply", _cleanupErr)
 			}
@@ -231,6 +249,9 @@ func (p *SensorsProxy) Batch(
 	return nil
 }
 
+// ConfigDirectReport calls configDirectReport on the remote Binder endpoint.
+//
+// Example: call ConfigDirectReport on the ISensors service using the caller's context.
 func (p *SensorsProxy) ConfigDirectReport(
 	ctx context.Context,
 	sensorHandle int32,
@@ -253,7 +274,10 @@ func (p *SensorsProxy) ConfigDirectReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsConfigDirectReport, "request", _cleanupErr)
 		}
@@ -285,7 +309,10 @@ func (p *SensorsProxy) ConfigDirectReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsConfigDirectReport, "reply", _cleanupErr)
 			}
@@ -310,6 +337,9 @@ func (p *SensorsProxy) ConfigDirectReport(
 	return _result, nil
 }
 
+// Flush calls flush on the remote Binder endpoint.
+//
+// Example: call Flush on the ISensors service using the caller's context.
 func (p *SensorsProxy) Flush(
 	ctx context.Context,
 	sensorHandle int32,
@@ -330,7 +360,10 @@ func (p *SensorsProxy) Flush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsFlush, "request", _cleanupErr)
 		}
@@ -356,7 +389,10 @@ func (p *SensorsProxy) Flush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsFlush, "reply", _cleanupErr)
 			}
@@ -376,6 +412,9 @@ func (p *SensorsProxy) Flush(
 	return nil
 }
 
+// GetSensorsList calls getSensorsList on the remote Binder endpoint.
+//
+// Example: call GetSensorsList on the ISensors service using the caller's context.
 func (p *SensorsProxy) GetSensorsList(
 	ctx context.Context,
 ) (_result []SensorInfo, _err error) {
@@ -395,7 +434,10 @@ func (p *SensorsProxy) GetSensorsList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsGetSensorsList, "request", _cleanupErr)
 		}
@@ -418,7 +460,10 @@ func (p *SensorsProxy) GetSensorsList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsGetSensorsList, "reply", _cleanupErr)
 			}
@@ -461,6 +506,9 @@ func (p *SensorsProxy) GetSensorsList(
 	return _result, nil
 }
 
+// Initialize calls initialize on the remote Binder endpoint.
+//
+// Example: call Initialize on the ISensors service using the caller's context.
 func (p *SensorsProxy) Initialize(
 	ctx context.Context,
 	eventQueueDescriptor fmq.MQDescriptor,
@@ -482,7 +530,10 @@ func (p *SensorsProxy) Initialize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsInitialize, "request", _cleanupErr)
 		}
@@ -531,7 +582,10 @@ func (p *SensorsProxy) Initialize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsInitialize, "reply", _cleanupErr)
 			}
@@ -559,6 +613,9 @@ func (p *SensorsProxy) Initialize(
 	return nil
 }
 
+// InjectSensorData calls injectSensorData on the remote Binder endpoint.
+//
+// Example: call InjectSensorData on the ISensors service using the caller's context.
 func (p *SensorsProxy) InjectSensorData(
 	ctx context.Context,
 	event Event,
@@ -579,7 +636,10 @@ func (p *SensorsProxy) InjectSensorData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsInjectSensorData, "request", _cleanupErr)
 		}
@@ -611,7 +671,10 @@ func (p *SensorsProxy) InjectSensorData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsInjectSensorData, "reply", _cleanupErr)
 			}
@@ -631,6 +694,9 @@ func (p *SensorsProxy) InjectSensorData(
 	return nil
 }
 
+// RegisterDirectChannel calls registerDirectChannel on the remote Binder endpoint.
+//
+// Example: call RegisterDirectChannel on the ISensors service using the caller's context.
 func (p *SensorsProxy) RegisterDirectChannel(
 	ctx context.Context,
 	mem ISensorsSharedMemInfo,
@@ -651,7 +717,10 @@ func (p *SensorsProxy) RegisterDirectChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, "request", _cleanupErr)
 		}
@@ -683,7 +752,10 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, "reply", _cleanupErr)
 			}
@@ -708,6 +780,9 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	return _result, nil
 }
 
+// SetOperationMode calls setOperationMode on the remote Binder endpoint.
+//
+// Example: call SetOperationMode on the ISensors service using the caller's context.
 func (p *SensorsProxy) SetOperationMode(
 	ctx context.Context,
 	mode ISensorsOperationMode,
@@ -728,7 +803,10 @@ func (p *SensorsProxy) SetOperationMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsSetOperationMode, "request", _cleanupErr)
 		}
@@ -754,7 +832,10 @@ func (p *SensorsProxy) SetOperationMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsSetOperationMode, "reply", _cleanupErr)
 			}
@@ -774,6 +855,9 @@ func (p *SensorsProxy) SetOperationMode(
 	return nil
 }
 
+// UnregisterDirectChannel calls unregisterDirectChannel on the remote Binder endpoint.
+//
+// Example: call UnregisterDirectChannel on the ISensors service using the caller's context.
 func (p *SensorsProxy) UnregisterDirectChannel(
 	ctx context.Context,
 	channelHandle int32,
@@ -794,7 +878,10 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, "request", _cleanupErr)
 		}
@@ -820,7 +907,10 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, "reply", _cleanupErr)
 			}

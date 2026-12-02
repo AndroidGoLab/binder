@@ -76,6 +76,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLeBroadcastAssistantCallback = (*BluetoothLeBroadcastAssistantCallbackProxy)(nil)
 
+// OnSearchStarted calls onSearchStarted on the remote Binder endpoint.
+//
+// Example: call OnSearchStarted on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	ctx context.Context,
 	reason int32,
@@ -96,7 +99,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	return nil
 }
 
+// OnSearchStartFailed calls onSearchStartFailed on the remote Binder endpoint.
+//
+// Example: call OnSearchStartFailed on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	ctx context.Context,
 	reason int32,
@@ -162,7 +174,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	return nil
 }
 
+// OnSearchStopped calls onSearchStopped on the remote Binder endpoint.
+//
+// Example: call OnSearchStopped on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	ctx context.Context,
 	reason int32,
@@ -228,7 +249,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, "request", _cleanupErr)
 		}
@@ -254,7 +278,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, "reply", _cleanupErr)
 			}
@@ -274,6 +301,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	return nil
 }
 
+// OnSearchStopFailed calls onSearchStopFailed on the remote Binder endpoint.
+//
+// Example: call OnSearchStopFailed on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	ctx context.Context,
 	reason int32,
@@ -294,7 +324,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, "request", _cleanupErr)
 		}
@@ -320,7 +353,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, "reply", _cleanupErr)
 			}
@@ -340,6 +376,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	return nil
 }
 
+// OnSourceFound calls onSourceFound on the remote Binder endpoint.
+//
+// Example: call OnSourceFound on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	ctx context.Context,
 	source BluetoothLeBroadcastMetadata,
@@ -360,7 +399,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, "request", _cleanupErr)
 		}
@@ -392,7 +434,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, "reply", _cleanupErr)
 			}
@@ -412,6 +457,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	return nil
 }
 
+// OnSourceAdded calls onSourceAdded on the remote Binder endpoint.
+//
+// Example: call OnSourceAdded on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -434,7 +482,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, "request", _cleanupErr)
 		}
@@ -472,7 +523,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, "reply", _cleanupErr)
 			}
@@ -492,6 +546,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	return nil
 }
 
+// OnSourceAddFailed calls onSourceAddFailed on the remote Binder endpoint.
+//
+// Example: call OnSourceAddFailed on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -514,7 +571,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, "request", _cleanupErr)
 		}
@@ -558,7 +618,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, "reply", _cleanupErr)
 			}
@@ -578,6 +641,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	return nil
 }
 
+// OnSourceModified calls onSourceModified on the remote Binder endpoint.
+//
+// Example: call OnSourceModified on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -600,7 +666,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, "request", _cleanupErr)
 		}
@@ -638,7 +707,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, "reply", _cleanupErr)
 			}
@@ -658,6 +730,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	return nil
 }
 
+// OnSourceModifyFailed calls onSourceModifyFailed on the remote Binder endpoint.
+//
+// Example: call OnSourceModifyFailed on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -680,7 +755,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, "request", _cleanupErr)
 		}
@@ -718,7 +796,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, "reply", _cleanupErr)
 			}
@@ -738,6 +819,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	return nil
 }
 
+// OnSourceRemoved calls onSourceRemoved on the remote Binder endpoint.
+//
+// Example: call OnSourceRemoved on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -760,7 +844,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, "request", _cleanupErr)
 		}
@@ -798,7 +885,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, "reply", _cleanupErr)
 			}
@@ -818,6 +908,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	return nil
 }
 
+// OnSourceRemoveFailed calls onSourceRemoveFailed on the remote Binder endpoint.
+//
+// Example: call OnSourceRemoveFailed on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -840,7 +933,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, "request", _cleanupErr)
 		}
@@ -878,7 +974,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, "reply", _cleanupErr)
 			}
@@ -898,6 +997,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	return nil
 }
 
+// OnReceiveStateChanged calls onReceiveStateChanged on the remote Binder endpoint.
+//
+// Example: call OnReceiveStateChanged on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -920,7 +1022,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, "request", _cleanupErr)
 		}
@@ -964,7 +1069,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, "reply", _cleanupErr)
 			}
@@ -984,6 +1092,9 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	return nil
 }
 
+// OnSourceLost calls onSourceLost on the remote Binder endpoint.
+//
+// Example: call OnSourceLost on the IBluetoothLeBroadcastAssistantCallback service using the caller's context.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	ctx context.Context,
 	broadcastId int32,
@@ -1004,7 +1115,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, "request", _cleanupErr)
 		}
@@ -1030,7 +1144,10 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, "reply", _cleanupErr)
 			}

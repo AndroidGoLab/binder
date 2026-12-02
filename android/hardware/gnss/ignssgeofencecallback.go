@@ -69,6 +69,9 @@ func (p *GnssGeofenceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssGeofenceCallback = (*GnssGeofenceCallbackProxy)(nil)
 
+// GnssGeofenceTransitionCb calls gnssGeofenceTransitionCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofenceTransitionCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -92,7 +95,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, "request", _cleanupErr)
 		}
@@ -133,7 +139,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	return nil
 }
 
+// GnssGeofenceStatusCb calls gnssGeofenceStatusCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofenceStatusCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	ctx context.Context,
 	availability int32,
@@ -174,7 +186,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, "request", _cleanupErr)
 		}
@@ -209,7 +224,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, "reply", _cleanupErr)
 			}
@@ -229,6 +247,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	return nil
 }
 
+// GnssGeofenceAddCb calls gnssGeofenceAddCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofenceAddCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -250,7 +271,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, "request", _cleanupErr)
 		}
@@ -279,7 +303,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	return nil
 }
 
+// GnssGeofenceRemoveCb calls gnssGeofenceRemoveCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofenceRemoveCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -320,7 +350,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, "request", _cleanupErr)
 		}
@@ -349,7 +382,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, "reply", _cleanupErr)
 			}
@@ -369,6 +405,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	return nil
 }
 
+// GnssGeofencePauseCb calls gnssGeofencePauseCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofencePauseCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -390,7 +429,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, "request", _cleanupErr)
 		}
@@ -419,7 +461,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, "reply", _cleanupErr)
 			}
@@ -439,6 +484,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	return nil
 }
 
+// GnssGeofenceResumeCb calls gnssGeofenceResumeCb on the remote Binder endpoint.
+//
+// Example: call GnssGeofenceResumeCb on the IGnssGeofenceCallback service using the caller's context.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -460,7 +508,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, "request", _cleanupErr)
 		}
@@ -489,7 +540,10 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, "reply", _cleanupErr)
 			}

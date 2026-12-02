@@ -46,6 +46,9 @@ func (p *ProgressListenerProxy) AsBinder() binder.IBinder {
 
 var _ IProgressListener = (*ProgressListenerProxy)(nil)
 
+// OnStarted calls onStarted on the remote Binder endpoint.
+//
+// Example: call OnStarted on the IProgressListener service using the caller's context.
 func (p *ProgressListenerProxy) OnStarted(
 	ctx context.Context,
 	id int32,
@@ -66,7 +69,10 @@ func (p *ProgressListenerProxy) OnStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *ProgressListenerProxy) OnStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *ProgressListenerProxy) OnStarted(
 	return _err
 }
 
+// OnProgress calls onProgress on the remote Binder endpoint.
+//
+// Example: call OnProgress on the IProgressListener service using the caller's context.
 func (p *ProgressListenerProxy) OnProgress(
 	ctx context.Context,
 	id int32,
@@ -132,7 +144,10 @@ func (p *ProgressListenerProxy) OnProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *ProgressListenerProxy) OnProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *ProgressListenerProxy) OnProgress(
 	return _err
 }
 
+// OnFinished calls onFinished on the remote Binder endpoint.
+//
+// Example: call OnFinished on the IProgressListener service using the caller's context.
 func (p *ProgressListenerProxy) OnFinished(
 	ctx context.Context,
 	id int32,
@@ -200,7 +221,10 @@ func (p *ProgressListenerProxy) OnFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *ProgressListenerProxy) OnFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, "reply", _cleanupErr)
 			}

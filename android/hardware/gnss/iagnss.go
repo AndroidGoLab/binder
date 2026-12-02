@@ -52,6 +52,9 @@ func (p *AGnssProxy) AsBinder() binder.IBinder {
 
 var _ IAGnss = (*AGnssProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IAGnss service using the caller's context.
 func (p *AGnssProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssCallback,
@@ -71,7 +74,10 @@ func (p *AGnssProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetCallback, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *AGnssProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetCallback, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *AGnssProxy) SetCallback(
 	return nil
 }
 
+// DataConnClosed calls dataConnClosed on the remote Binder endpoint.
+//
+// Example: call DataConnClosed on the IAGnss service using the caller's context.
 func (p *AGnssProxy) DataConnClosed(
 	ctx context.Context,
 ) (_err error) {
@@ -149,7 +161,10 @@ func (p *AGnssProxy) DataConnClosed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnClosed, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *AGnssProxy) DataConnClosed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnClosed, "reply", _cleanupErr)
 			}
@@ -192,6 +210,9 @@ func (p *AGnssProxy) DataConnClosed(
 	return nil
 }
 
+// DataConnFailed calls dataConnFailed on the remote Binder endpoint.
+//
+// Example: call DataConnFailed on the IAGnss service using the caller's context.
 func (p *AGnssProxy) DataConnFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -211,7 +232,10 @@ func (p *AGnssProxy) DataConnFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnFailed, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *AGnssProxy) DataConnFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnFailed, "reply", _cleanupErr)
 			}
@@ -254,6 +281,9 @@ func (p *AGnssProxy) DataConnFailed(
 	return nil
 }
 
+// SetServer calls setServer on the remote Binder endpoint.
+//
+// Example: call SetServer on the IAGnss service using the caller's context.
 func (p *AGnssProxy) SetServer(
 	ctx context.Context,
 	type_ IAGnssCallbackAGnssType,
@@ -276,7 +306,10 @@ func (p *AGnssProxy) SetServer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetServer, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *AGnssProxy) SetServer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetServer, "reply", _cleanupErr)
 			}
@@ -328,6 +364,9 @@ func (p *AGnssProxy) SetServer(
 	return nil
 }
 
+// DataConnOpen calls dataConnOpen on the remote Binder endpoint.
+//
+// Example: call DataConnOpen on the IAGnss service using the caller's context.
 func (p *AGnssProxy) DataConnOpen(
 	ctx context.Context,
 	networkHandle int64,
@@ -350,7 +389,10 @@ func (p *AGnssProxy) DataConnOpen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnOpen, "request", _cleanupErr)
 		}
@@ -382,7 +424,10 @@ func (p *AGnssProxy) DataConnOpen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnOpen, "reply", _cleanupErr)
 			}

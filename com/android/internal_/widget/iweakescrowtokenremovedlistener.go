@@ -40,6 +40,9 @@ func (p *WeakEscrowTokenRemovedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IWeakEscrowTokenRemovedListener = (*WeakEscrowTokenRemovedListenerProxy)(nil)
 
+// OnWeakEscrowTokenRemoved calls onWeakEscrowTokenRemoved on the remote Binder endpoint.
+//
+// Example: call OnWeakEscrowTokenRemoved on the IWeakEscrowTokenRemovedListener service using the caller's context.
 func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,
@@ -61,7 +64,10 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, "reply", _cleanupErr)
 			}

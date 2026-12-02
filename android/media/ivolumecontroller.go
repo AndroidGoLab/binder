@@ -58,6 +58,9 @@ func (p *VolumeControllerProxy) AsBinder() binder.IBinder {
 
 var _ IVolumeController = (*VolumeControllerProxy)(nil)
 
+// DisplaySafeVolumeWarning calls displaySafeVolumeWarning on the remote Binder endpoint.
+//
+// Example: call DisplaySafeVolumeWarning on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	ctx context.Context,
 	flags int32,
@@ -78,7 +81,10 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	return _err
 }
 
+// VolumeChanged calls volumeChanged on the remote Binder endpoint.
+//
+// Example: call VolumeChanged on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) VolumeChanged(
 	ctx context.Context,
 	streamType int32,
@@ -134,7 +146,10 @@ func (p *VolumeControllerProxy) VolumeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *VolumeControllerProxy) VolumeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, "reply", _cleanupErr)
 			}
@@ -172,6 +190,9 @@ func (p *VolumeControllerProxy) VolumeChanged(
 	return _err
 }
 
+// MasterMuteChanged calls masterMuteChanged on the remote Binder endpoint.
+//
+// Example: call MasterMuteChanged on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) MasterMuteChanged(
 	ctx context.Context,
 	flags int32,
@@ -192,7 +213,10 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, "request", _cleanupErr)
 		}
@@ -218,7 +242,10 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, "reply", _cleanupErr)
 			}
@@ -227,6 +254,9 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 	return _err
 }
 
+// SetLayoutDirection calls setLayoutDirection on the remote Binder endpoint.
+//
+// Example: call SetLayoutDirection on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) SetLayoutDirection(
 	ctx context.Context,
 	layoutDirection int32,
@@ -247,7 +277,10 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, "request", _cleanupErr)
 		}
@@ -273,7 +306,10 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, "reply", _cleanupErr)
 			}
@@ -282,6 +318,9 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 	return _err
 }
 
+// Dismiss calls dismiss on the remote Binder endpoint.
+//
+// Example: call Dismiss on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) Dismiss(
 	ctx context.Context,
 ) (_err error) {
@@ -301,7 +340,10 @@ func (p *VolumeControllerProxy) Dismiss(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, "request", _cleanupErr)
 		}
@@ -324,7 +366,10 @@ func (p *VolumeControllerProxy) Dismiss(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, "reply", _cleanupErr)
 			}
@@ -333,6 +378,9 @@ func (p *VolumeControllerProxy) Dismiss(
 	return _err
 }
 
+// SetA11yMode calls setA11yMode on the remote Binder endpoint.
+//
+// Example: call SetA11yMode on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) SetA11yMode(
 	ctx context.Context,
 	mode int32,
@@ -353,7 +401,10 @@ func (p *VolumeControllerProxy) SetA11yMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, "request", _cleanupErr)
 		}
@@ -379,7 +430,10 @@ func (p *VolumeControllerProxy) SetA11yMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, "reply", _cleanupErr)
 			}
@@ -388,6 +442,9 @@ func (p *VolumeControllerProxy) SetA11yMode(
 	return _err
 }
 
+// DisplayCsdWarning calls displayCsdWarning on the remote Binder endpoint.
+//
+// Example: call DisplayCsdWarning on the IVolumeController service using the caller's context.
 func (p *VolumeControllerProxy) DisplayCsdWarning(
 	ctx context.Context,
 	warning int32,
@@ -409,7 +466,10 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, "request", _cleanupErr)
 		}
@@ -438,7 +498,10 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, "reply", _cleanupErr)
 			}

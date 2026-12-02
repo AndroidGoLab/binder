@@ -82,6 +82,9 @@ func (p *AdbManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAdbManager = (*AdbManagerProxy)(nil)
 
+// AllowDebugging calls allowDebugging on the remote Binder endpoint.
+//
+// Example: call AllowDebugging on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) AllowDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
@@ -103,7 +106,10 @@ func (p *AdbManagerProxy) AllowDebugging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *AdbManagerProxy) AllowDebugging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *AdbManagerProxy) AllowDebugging(
 	return nil
 }
 
+// DenyDebugging calls denyDebugging on the remote Binder endpoint.
+//
+// Example: call DenyDebugging on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) DenyDebugging(
 	ctx context.Context,
 ) (_err error) {
@@ -171,7 +183,10 @@ func (p *AdbManagerProxy) DenyDebugging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, "request", _cleanupErr)
 		}
@@ -194,7 +209,10 @@ func (p *AdbManagerProxy) DenyDebugging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, "reply", _cleanupErr)
 			}
@@ -214,6 +232,9 @@ func (p *AdbManagerProxy) DenyDebugging(
 	return nil
 }
 
+// ClearDebuggingKeys calls clearDebuggingKeys on the remote Binder endpoint.
+//
+// Example: call ClearDebuggingKeys on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) ClearDebuggingKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -233,7 +254,10 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	return nil
 }
 
+// AllowWirelessDebugging calls allowWirelessDebugging on the remote Binder endpoint.
+//
+// Example: call AllowWirelessDebugging on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) AllowWirelessDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
@@ -297,7 +327,10 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, "request", _cleanupErr)
 		}
@@ -326,7 +359,10 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, "reply", _cleanupErr)
 			}
@@ -346,6 +382,9 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	return nil
 }
 
+// DenyWirelessDebugging calls denyWirelessDebugging on the remote Binder endpoint.
+//
+// Example: call DenyWirelessDebugging on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) DenyWirelessDebugging(
 	ctx context.Context,
 ) (_err error) {
@@ -365,7 +404,10 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, "request", _cleanupErr)
 		}
@@ -388,7 +430,10 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, "reply", _cleanupErr)
 			}
@@ -408,6 +453,9 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	return nil
 }
 
+// GetPairedDevices calls getPairedDevices on the remote Binder endpoint.
+//
+// Example: call GetPairedDevices on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) GetPairedDevices(
 	ctx context.Context,
 ) (_result []FingerprintAndPairDevice, _err error) {
@@ -427,7 +475,10 @@ func (p *AdbManagerProxy) GetPairedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, "request", _cleanupErr)
 		}
@@ -450,7 +501,10 @@ func (p *AdbManagerProxy) GetPairedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, "reply", _cleanupErr)
 			}
@@ -493,6 +547,9 @@ func (p *AdbManagerProxy) GetPairedDevices(
 	return _result, nil
 }
 
+// UnpairDevice calls unpairDevice on the remote Binder endpoint.
+//
+// Example: call UnpairDevice on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) UnpairDevice(
 	ctx context.Context,
 	fingerprint string,
@@ -513,7 +570,10 @@ func (p *AdbManagerProxy) UnpairDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, "request", _cleanupErr)
 		}
@@ -539,7 +599,10 @@ func (p *AdbManagerProxy) UnpairDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, "reply", _cleanupErr)
 			}
@@ -559,6 +622,9 @@ func (p *AdbManagerProxy) UnpairDevice(
 	return nil
 }
 
+// EnablePairingByPairingCode calls enablePairingByPairingCode on the remote Binder endpoint.
+//
+// Example: call EnablePairingByPairingCode on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	ctx context.Context,
 ) (_err error) {
@@ -578,7 +644,10 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, "request", _cleanupErr)
 		}
@@ -601,7 +670,10 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, "reply", _cleanupErr)
 			}
@@ -621,6 +693,9 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	return nil
 }
 
+// EnablePairingByQrCode calls enablePairingByQrCode on the remote Binder endpoint.
+//
+// Example: call EnablePairingByQrCode on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) EnablePairingByQrCode(
 	ctx context.Context,
 	serviceName string,
@@ -642,7 +717,10 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, "request", _cleanupErr)
 		}
@@ -671,7 +749,10 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, "reply", _cleanupErr)
 			}
@@ -691,6 +772,9 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	return nil
 }
 
+// GetAdbWirelessPort calls getAdbWirelessPort on the remote Binder endpoint.
+//
+// Example: call GetAdbWirelessPort on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) GetAdbWirelessPort(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -710,7 +794,10 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, "request", _cleanupErr)
 		}
@@ -733,7 +820,10 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, "reply", _cleanupErr)
 			}
@@ -758,6 +848,9 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	return _result, nil
 }
 
+// DisablePairing calls disablePairing on the remote Binder endpoint.
+//
+// Example: call DisablePairing on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) DisablePairing(
 	ctx context.Context,
 ) (_err error) {
@@ -777,7 +870,10 @@ func (p *AdbManagerProxy) DisablePairing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, "request", _cleanupErr)
 		}
@@ -800,7 +896,10 @@ func (p *AdbManagerProxy) DisablePairing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, "reply", _cleanupErr)
 			}
@@ -820,6 +919,9 @@ func (p *AdbManagerProxy) DisablePairing(
 	return nil
 }
 
+// IsAdbWifiSupported calls isAdbWifiSupported on the remote Binder endpoint.
+//
+// Example: call IsAdbWifiSupported on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) IsAdbWifiSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -839,7 +941,10 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, "request", _cleanupErr)
 		}
@@ -862,7 +967,10 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, "reply", _cleanupErr)
 			}
@@ -887,6 +995,9 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	return _result, nil
 }
 
+// IsAdbWifiQrSupported calls isAdbWifiQrSupported on the remote Binder endpoint.
+//
+// Example: call IsAdbWifiQrSupported on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -906,7 +1017,10 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, "request", _cleanupErr)
 		}
@@ -929,7 +1043,10 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, "reply", _cleanupErr)
 			}
@@ -954,6 +1071,9 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	return _result, nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
@@ -973,7 +1093,10 @@ func (p *AdbManagerProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, "request", _cleanupErr)
 		}
@@ -1004,7 +1127,10 @@ func (p *AdbManagerProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, "reply", _cleanupErr)
 			}
@@ -1032,6 +1158,9 @@ func (p *AdbManagerProxy) RegisterCallback(
 	return nil
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IAdbManager service using the caller's context.
 func (p *AdbManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
@@ -1051,7 +1180,10 @@ func (p *AdbManagerProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, "request", _cleanupErr)
 		}
@@ -1082,7 +1214,10 @@ func (p *AdbManagerProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, "reply", _cleanupErr)
 			}

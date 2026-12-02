@@ -46,6 +46,9 @@ func (p *HostapdCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHostapdCallback = (*HostapdCallbackProxy)(nil)
 
+// OnApInstanceInfoChanged calls onApInstanceInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnApInstanceInfoChanged on the IHostapdCallback service using the caller's context.
 func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	ctx context.Context,
 	apInfo ApInfo,
@@ -66,7 +69,10 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	return _err
 }
 
+// OnConnectedClientsChanged calls onConnectedClientsChanged on the remote Binder endpoint.
+//
+// Example: call OnConnectedClientsChanged on the IHostapdCallback service using the caller's context.
 func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	clientInfo ClientInfo,
@@ -127,7 +139,10 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, "reply", _cleanupErr)
 			}
@@ -168,6 +186,9 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	return _err
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IHostapdCallback service using the caller's context.
 func (p *HostapdCallbackProxy) OnFailure(
 	ctx context.Context,
 	ifaceName string,
@@ -189,7 +210,10 @@ func (p *HostapdCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -218,7 +242,10 @@ func (p *HostapdCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, "reply", _cleanupErr)
 			}

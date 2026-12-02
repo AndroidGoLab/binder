@@ -73,6 +73,9 @@ func (p *BlobStoreSessionProxy) AsBinder() binder.IBinder {
 
 var _ IBlobStoreSession = (*BlobStoreSessionProxy)(nil)
 
+// OpenWrite calls openWrite on the remote Binder endpoint.
+//
+// Example: call OpenWrite on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) OpenWrite(
 	ctx context.Context,
 	offsetBytes int64,
@@ -94,7 +97,10 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, "reply", _cleanupErr)
 			}
@@ -148,6 +157,9 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 	return _result, nil
 }
 
+// OpenRead calls openRead on the remote Binder endpoint.
+//
+// Example: call OpenRead on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) OpenRead(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -167,7 +179,10 @@ func (p *BlobStoreSessionProxy) OpenRead(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, "request", _cleanupErr)
 		}
@@ -190,7 +205,10 @@ func (p *BlobStoreSessionProxy) OpenRead(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, "reply", _cleanupErr)
 			}
@@ -215,6 +233,9 @@ func (p *BlobStoreSessionProxy) OpenRead(
 	return _result, nil
 }
 
+// AllowPackageAccess calls allowPackageAccess on the remote Binder endpoint.
+//
+// Example: call AllowPackageAccess on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	ctx context.Context,
 	packageName string,
@@ -236,7 +257,10 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPackageAccess, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPackageAccess, "reply", _cleanupErr)
 			}
@@ -285,6 +312,9 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	return nil
 }
 
+// AllowSameSignatureAccess calls allowSameSignatureAccess on the remote Binder endpoint.
+//
+// Example: call AllowSameSignatureAccess on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -304,7 +334,10 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowSameSignatureAccess, "request", _cleanupErr)
 		}
@@ -327,7 +360,10 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowSameSignatureAccess, "reply", _cleanupErr)
 			}
@@ -347,6 +383,9 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	return nil
 }
 
+// AllowPublicAccess calls allowPublicAccess on the remote Binder endpoint.
+//
+// Example: call AllowPublicAccess on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -366,7 +405,10 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPublicAccess, "request", _cleanupErr)
 		}
@@ -389,7 +431,10 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPublicAccess, "reply", _cleanupErr)
 			}
@@ -409,6 +454,9 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	return nil
 }
 
+// IsPackageAccessAllowed calls isPackageAccessAllowed on the remote Binder endpoint.
+//
+// Example: call IsPackageAccessAllowed on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	ctx context.Context,
 	packageName string,
@@ -430,7 +478,10 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPackageAccessAllowed, "request", _cleanupErr)
 		}
@@ -459,7 +510,10 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPackageAccessAllowed, "reply", _cleanupErr)
 			}
@@ -484,6 +538,9 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	return _result, nil
 }
 
+// IsSameSignatureAccessAllowed calls isSameSignatureAccessAllowed on the remote Binder endpoint.
+//
+// Example: call IsSameSignatureAccessAllowed on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -503,7 +560,10 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsSameSignatureAccessAllowed, "request", _cleanupErr)
 		}
@@ -526,7 +586,10 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsSameSignatureAccessAllowed, "reply", _cleanupErr)
 			}
@@ -551,6 +614,9 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	return _result, nil
 }
 
+// IsPublicAccessAllowed calls isPublicAccessAllowed on the remote Binder endpoint.
+//
+// Example: call IsPublicAccessAllowed on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -570,7 +636,10 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPublicAccessAllowed, "request", _cleanupErr)
 		}
@@ -593,7 +662,10 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPublicAccessAllowed, "reply", _cleanupErr)
 			}
@@ -618,6 +690,9 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	return _result, nil
 }
 
+// GetSize calls getSize on the remote Binder endpoint.
+//
+// Example: call GetSize on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -637,7 +712,10 @@ func (p *BlobStoreSessionProxy) GetSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionGetSize, "request", _cleanupErr)
 		}
@@ -660,7 +738,10 @@ func (p *BlobStoreSessionProxy) GetSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionGetSize, "reply", _cleanupErr)
 			}
@@ -685,6 +766,9 @@ func (p *BlobStoreSessionProxy) GetSize(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -704,7 +788,10 @@ func (p *BlobStoreSessionProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionClose, "request", _cleanupErr)
 		}
@@ -727,7 +814,10 @@ func (p *BlobStoreSessionProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionClose, "reply", _cleanupErr)
 			}
@@ -747,6 +837,9 @@ func (p *BlobStoreSessionProxy) Close(
 	return nil
 }
 
+// Abandon calls abandon on the remote Binder endpoint.
+//
+// Example: call Abandon on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
@@ -766,7 +859,10 @@ func (p *BlobStoreSessionProxy) Abandon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAbandon, "request", _cleanupErr)
 		}
@@ -789,7 +885,10 @@ func (p *BlobStoreSessionProxy) Abandon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAbandon, "reply", _cleanupErr)
 			}
@@ -809,6 +908,9 @@ func (p *BlobStoreSessionProxy) Abandon(
 	return nil
 }
 
+// Commit calls commit on the remote Binder endpoint.
+//
+// Example: call Commit on the IBlobStoreSession service using the caller's context.
 func (p *BlobStoreSessionProxy) Commit(
 	ctx context.Context,
 	callback IBlobCommitCallback,
@@ -828,7 +930,10 @@ func (p *BlobStoreSessionProxy) Commit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionCommit, "request", _cleanupErr)
 		}
@@ -859,7 +964,10 @@ func (p *BlobStoreSessionProxy) Commit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionCommit, "reply", _cleanupErr)
 			}

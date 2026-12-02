@@ -235,6 +235,9 @@ func (p *ApplicationThreadProxy) AsBinder() binder.IBinder {
 
 var _ IApplicationThread = (*ApplicationThreadProxy)(nil)
 
+// ScheduleReceiver calls scheduleReceiver on the remote Binder endpoint.
+//
+// Example: call ScheduleReceiver on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleReceiver(
 	ctx context.Context,
 	intent content.Intent,
@@ -265,7 +268,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiver, "request", _cleanupErr)
 		}
@@ -349,7 +355,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiver, "reply", _cleanupErr)
 			}
@@ -358,6 +367,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 	return _err
 }
 
+// ScheduleReceiverList calls scheduleReceiverList on the remote Binder endpoint.
+//
+// Example: call ScheduleReceiverList on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	ctx context.Context,
 	info []ReceiverInfo,
@@ -377,7 +389,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiverList, "request", _cleanupErr)
 		}
@@ -424,7 +439,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiverList, "reply", _cleanupErr)
 			}
@@ -433,6 +451,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	return _err
 }
 
+// ScheduleCreateService calls scheduleCreateService on the remote Binder endpoint.
+//
+// Example: call ScheduleCreateService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleCreateService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -455,7 +476,10 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateService, "request", _cleanupErr)
 		}
@@ -507,7 +531,10 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateService, "reply", _cleanupErr)
 			}
@@ -516,6 +543,9 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 	return _err
 }
 
+// ScheduleStopService calls scheduleStopService on the remote Binder endpoint.
+//
+// Example: call ScheduleStopService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleStopService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -535,7 +565,10 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleStopService, "request", _cleanupErr)
 		}
@@ -566,7 +599,10 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleStopService, "reply", _cleanupErr)
 			}
@@ -575,6 +611,9 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 	return _err
 }
 
+// BindApplication calls bindApplication on the remote Binder endpoint.
+//
+// Example: call BindApplication on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) BindApplication(
 	ctx context.Context,
 	packageName string,
@@ -620,7 +659,10 @@ func (p *ApplicationThreadProxy) BindApplication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadBindApplication, "request", _cleanupErr)
 		}
@@ -829,7 +871,10 @@ func (p *ApplicationThreadProxy) BindApplication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadBindApplication, "reply", _cleanupErr)
 			}
@@ -838,6 +883,9 @@ func (p *ApplicationThreadProxy) BindApplication(
 	return _err
 }
 
+// RunIsolatedEntryPoint calls runIsolatedEntryPoint on the remote Binder endpoint.
+//
+// Example: call RunIsolatedEntryPoint on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	ctx context.Context,
 	entryPoint string,
@@ -859,7 +907,10 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRunIsolatedEntryPoint, "request", _cleanupErr)
 		}
@@ -902,7 +953,10 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRunIsolatedEntryPoint, "reply", _cleanupErr)
 			}
@@ -911,6 +965,9 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	return _err
 }
 
+// ScheduleExit calls scheduleExit on the remote Binder endpoint.
+//
+// Example: call ScheduleExit on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleExit(
 	ctx context.Context,
 ) (_err error) {
@@ -930,7 +987,10 @@ func (p *ApplicationThreadProxy) ScheduleExit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleExit, "request", _cleanupErr)
 		}
@@ -953,7 +1013,10 @@ func (p *ApplicationThreadProxy) ScheduleExit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleExit, "reply", _cleanupErr)
 			}
@@ -962,6 +1025,9 @@ func (p *ApplicationThreadProxy) ScheduleExit(
 	return _err
 }
 
+// ScheduleServiceArgs calls scheduleServiceArgs on the remote Binder endpoint.
+//
+// Example: call ScheduleServiceArgs on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	ctx context.Context,
 	token binder.IBinder,
@@ -982,7 +1048,10 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleServiceArgs, "request", _cleanupErr)
 		}
@@ -1022,7 +1091,10 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleServiceArgs, "reply", _cleanupErr)
 			}
@@ -1031,6 +1103,9 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	return _err
 }
 
+// UpdateTimeZone calls updateTimeZone on the remote Binder endpoint.
+//
+// Example: call UpdateTimeZone on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UpdateTimeZone(
 	ctx context.Context,
 ) (_err error) {
@@ -1050,7 +1125,10 @@ func (p *ApplicationThreadProxy) UpdateTimeZone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateTimeZone, "request", _cleanupErr)
 		}
@@ -1073,7 +1151,10 @@ func (p *ApplicationThreadProxy) UpdateTimeZone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateTimeZone, "reply", _cleanupErr)
 			}
@@ -1082,6 +1163,9 @@ func (p *ApplicationThreadProxy) UpdateTimeZone(
 	return _err
 }
 
+// ProcessInBackground calls processInBackground on the remote Binder endpoint.
+//
+// Example: call ProcessInBackground on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ProcessInBackground(
 	ctx context.Context,
 ) (_err error) {
@@ -1101,7 +1185,10 @@ func (p *ApplicationThreadProxy) ProcessInBackground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadProcessInBackground, "request", _cleanupErr)
 		}
@@ -1124,7 +1211,10 @@ func (p *ApplicationThreadProxy) ProcessInBackground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadProcessInBackground, "reply", _cleanupErr)
 			}
@@ -1133,6 +1223,9 @@ func (p *ApplicationThreadProxy) ProcessInBackground(
 	return _err
 }
 
+// ScheduleBindService calls scheduleBindService on the remote Binder endpoint.
+//
+// Example: call ScheduleBindService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleBindService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1156,7 +1249,10 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleBindService, "request", _cleanupErr)
 		}
@@ -1205,7 +1301,10 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleBindService, "reply", _cleanupErr)
 			}
@@ -1214,6 +1313,9 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 	return _err
 }
 
+// ScheduleUnbindService calls scheduleUnbindService on the remote Binder endpoint.
+//
+// Example: call ScheduleUnbindService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1234,7 +1336,10 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleUnbindService, "request", _cleanupErr)
 		}
@@ -1274,7 +1379,10 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleUnbindService, "reply", _cleanupErr)
 			}
@@ -1283,6 +1391,9 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	return _err
 }
 
+// DumpService calls dumpService on the remote Binder endpoint.
+//
+// Example: call DumpService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpService(
 	ctx context.Context,
 	fd int32,
@@ -1304,7 +1415,10 @@ func (p *ApplicationThreadProxy) DumpService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpService, "request", _cleanupErr)
 		}
@@ -1355,7 +1469,10 @@ func (p *ApplicationThreadProxy) DumpService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpService, "reply", _cleanupErr)
 			}
@@ -1364,6 +1481,9 @@ func (p *ApplicationThreadProxy) DumpService(
 	return _err
 }
 
+// ScheduleRegisteredReceiver calls scheduleRegisteredReceiver on the remote Binder endpoint.
+//
+// Example: call ScheduleRegisteredReceiver on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	ctx context.Context,
 	receiver content.IIntentReceiver,
@@ -1394,7 +1514,10 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleRegisteredReceiver, "request", _cleanupErr)
 		}
@@ -1470,7 +1593,10 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleRegisteredReceiver, "reply", _cleanupErr)
 			}
@@ -1479,6 +1605,9 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	return _err
 }
 
+// ScheduleLowMemory calls scheduleLowMemory on the remote Binder endpoint.
+//
+// Example: call ScheduleLowMemory on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	ctx context.Context,
 ) (_err error) {
@@ -1498,7 +1627,10 @@ func (p *ApplicationThreadProxy) ScheduleLowMemory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleLowMemory, "request", _cleanupErr)
 		}
@@ -1521,7 +1653,10 @@ func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleLowMemory, "reply", _cleanupErr)
 			}
@@ -1530,6 +1665,9 @@ func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	return _err
 }
 
+// ProfilerControl calls profilerControl on the remote Binder endpoint.
+//
+// Example: call ProfilerControl on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ProfilerControl(
 	ctx context.Context,
 	start bool,
@@ -1552,7 +1690,10 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadProfilerControl, "request", _cleanupErr)
 		}
@@ -1590,7 +1731,10 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadProfilerControl, "reply", _cleanupErr)
 			}
@@ -1599,6 +1743,9 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 	return _err
 }
 
+// SetSchedulingGroup calls setSchedulingGroup on the remote Binder endpoint.
+//
+// Example: call SetSchedulingGroup on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	ctx context.Context,
 	group int32,
@@ -1619,7 +1766,10 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetSchedulingGroup, "request", _cleanupErr)
 		}
@@ -1645,7 +1795,10 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetSchedulingGroup, "reply", _cleanupErr)
 			}
@@ -1654,6 +1807,9 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	return _err
 }
 
+// ScheduleCreateBackupAgent calls scheduleCreateBackupAgent on the remote Binder endpoint.
+//
+// Example: call ScheduleCreateBackupAgent on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	ctx context.Context,
 	app types.ApplicationInfo,
@@ -1677,7 +1833,10 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateBackupAgent, "request", _cleanupErr)
 		}
@@ -1718,7 +1877,10 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateBackupAgent, "reply", _cleanupErr)
 			}
@@ -1727,6 +1889,9 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	return _err
 }
 
+// ScheduleDestroyBackupAgent calls scheduleDestroyBackupAgent on the remote Binder endpoint.
+//
+// Example: call ScheduleDestroyBackupAgent on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	ctx context.Context,
 	app types.ApplicationInfo,
@@ -1748,7 +1913,10 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleDestroyBackupAgent, "request", _cleanupErr)
 		}
@@ -1783,7 +1951,10 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleDestroyBackupAgent, "reply", _cleanupErr)
 			}
@@ -1792,6 +1963,9 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	return _err
 }
 
+// ScheduleOnNewSceneTransitionInfo calls scheduleOnNewSceneTransitionInfo on the remote Binder endpoint.
+//
+// Example: call ScheduleOnNewSceneTransitionInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1812,7 +1986,10 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleOnNewSceneTransitionInfo, "request", _cleanupErr)
 		}
@@ -1852,7 +2029,10 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleOnNewSceneTransitionInfo, "reply", _cleanupErr)
 			}
@@ -1861,6 +2041,9 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	return _err
 }
 
+// ScheduleSuicide calls scheduleSuicide on the remote Binder endpoint.
+//
+// Example: call ScheduleSuicide on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleSuicide(
 	ctx context.Context,
 ) (_err error) {
@@ -1880,7 +2063,10 @@ func (p *ApplicationThreadProxy) ScheduleSuicide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleSuicide, "request", _cleanupErr)
 		}
@@ -1903,7 +2089,10 @@ func (p *ApplicationThreadProxy) ScheduleSuicide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleSuicide, "reply", _cleanupErr)
 			}
@@ -1912,6 +2101,9 @@ func (p *ApplicationThreadProxy) ScheduleSuicide(
 	return _err
 }
 
+// DispatchPackageBroadcast calls dispatchPackageBroadcast on the remote Binder endpoint.
+//
+// Example: call DispatchPackageBroadcast on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	ctx context.Context,
 	cmd int32,
@@ -1933,7 +2125,10 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDispatchPackageBroadcast, "request", _cleanupErr)
 		}
@@ -1976,7 +2171,10 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDispatchPackageBroadcast, "reply", _cleanupErr)
 			}
@@ -1985,6 +2183,9 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	return _err
 }
 
+// ScheduleCrash calls scheduleCrash on the remote Binder endpoint.
+//
+// Example: call ScheduleCrash on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleCrash(
 	ctx context.Context,
 	msg string,
@@ -2006,7 +2207,10 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCrash, "request", _cleanupErr)
 		}
@@ -2045,7 +2249,10 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCrash, "reply", _cleanupErr)
 			}
@@ -2054,6 +2261,9 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 	return _err
 }
 
+// DumpHeap calls dumpHeap on the remote Binder endpoint.
+//
+// Example: call DumpHeap on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpHeap(
 	ctx context.Context,
 	managed bool,
@@ -2078,7 +2288,10 @@ func (p *ApplicationThreadProxy) DumpHeap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpHeap, "request", _cleanupErr)
 		}
@@ -2126,7 +2339,10 @@ func (p *ApplicationThreadProxy) DumpHeap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpHeap, "reply", _cleanupErr)
 			}
@@ -2135,6 +2351,9 @@ func (p *ApplicationThreadProxy) DumpHeap(
 	return _err
 }
 
+// DumpActivity calls dumpActivity on the remote Binder endpoint.
+//
+// Example: call DumpActivity on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpActivity(
 	ctx context.Context,
 	fd int32,
@@ -2157,7 +2376,10 @@ func (p *ApplicationThreadProxy) DumpActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpActivity, "request", _cleanupErr)
 		}
@@ -2211,7 +2433,10 @@ func (p *ApplicationThreadProxy) DumpActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpActivity, "reply", _cleanupErr)
 			}
@@ -2220,6 +2445,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 	return _err
 }
 
+// DumpResources calls dumpResources on the remote Binder endpoint.
+//
+// Example: call DumpResources on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpResources(
 	ctx context.Context,
 	fd int32,
@@ -2240,7 +2468,10 @@ func (p *ApplicationThreadProxy) DumpResources(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpResources, "request", _cleanupErr)
 		}
@@ -2276,7 +2507,10 @@ func (p *ApplicationThreadProxy) DumpResources(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpResources, "reply", _cleanupErr)
 			}
@@ -2285,6 +2519,9 @@ func (p *ApplicationThreadProxy) DumpResources(
 	return _err
 }
 
+// ClearDnsCache calls clearDnsCache on the remote Binder endpoint.
+//
+// Example: call ClearDnsCache on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ClearDnsCache(
 	ctx context.Context,
 ) (_err error) {
@@ -2304,7 +2541,10 @@ func (p *ApplicationThreadProxy) ClearDnsCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadClearDnsCache, "request", _cleanupErr)
 		}
@@ -2327,7 +2567,10 @@ func (p *ApplicationThreadProxy) ClearDnsCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadClearDnsCache, "reply", _cleanupErr)
 			}
@@ -2336,6 +2579,9 @@ func (p *ApplicationThreadProxy) ClearDnsCache(
 	return _err
 }
 
+// UpdateHttpProxy calls updateHttpProxy on the remote Binder endpoint.
+//
+// Example: call UpdateHttpProxy on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	ctx context.Context,
 ) (_err error) {
@@ -2355,7 +2601,10 @@ func (p *ApplicationThreadProxy) UpdateHttpProxy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateHttpProxy, "request", _cleanupErr)
 		}
@@ -2378,7 +2627,10 @@ func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateHttpProxy, "reply", _cleanupErr)
 			}
@@ -2387,6 +2639,9 @@ func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	return _err
 }
 
+// SetCoreSettings calls setCoreSettings on the remote Binder endpoint.
+//
+// Example: call SetCoreSettings on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) SetCoreSettings(
 	ctx context.Context,
 	coreSettings os.Bundle,
@@ -2406,7 +2661,10 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetCoreSettings, "request", _cleanupErr)
 		}
@@ -2439,7 +2697,10 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetCoreSettings, "reply", _cleanupErr)
 			}
@@ -2448,6 +2709,9 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 	return _err
 }
 
+// UpdatePackageCompatibilityInfo calls updatePackageCompatibilityInfo on the remote Binder endpoint.
+//
+// Example: call UpdatePackageCompatibilityInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	ctx context.Context,
 	pkg string,
@@ -2469,7 +2733,10 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdatePackageCompatibilityInfo, "request", _cleanupErr)
 		}
@@ -2504,7 +2771,10 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdatePackageCompatibilityInfo, "reply", _cleanupErr)
 			}
@@ -2513,6 +2783,9 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	return _err
 }
 
+// ScheduleTrimMemory calls scheduleTrimMemory on the remote Binder endpoint.
+//
+// Example: call ScheduleTrimMemory on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	ctx context.Context,
 	level int32,
@@ -2533,7 +2806,10 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTrimMemory, "request", _cleanupErr)
 		}
@@ -2559,7 +2835,10 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTrimMemory, "reply", _cleanupErr)
 			}
@@ -2568,6 +2847,9 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	return _err
 }
 
+// DumpMemInfo calls dumpMemInfo on the remote Binder endpoint.
+//
+// Example: call DumpMemInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpMemInfo(
 	ctx context.Context,
 	fd int32,
@@ -2596,7 +2878,10 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfo, "request", _cleanupErr)
 		}
@@ -2666,7 +2951,10 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfo, "reply", _cleanupErr)
 			}
@@ -2675,6 +2963,9 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 	return _err
 }
 
+// DumpMemInfoProto calls dumpMemInfoProto on the remote Binder endpoint.
+//
+// Example: call DumpMemInfoProto on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	ctx context.Context,
 	fd int32,
@@ -2701,7 +2992,10 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfoProto, "request", _cleanupErr)
 		}
@@ -2765,7 +3059,10 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfoProto, "reply", _cleanupErr)
 			}
@@ -2774,6 +3071,9 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	return _err
 }
 
+// DumpGfxInfo calls dumpGfxInfo on the remote Binder endpoint.
+//
+// Example: call DumpGfxInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpGfxInfo(
 	ctx context.Context,
 	fd int32,
@@ -2795,7 +3095,10 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpGfxInfo, "request", _cleanupErr)
 		}
@@ -2838,7 +3141,10 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpGfxInfo, "reply", _cleanupErr)
 			}
@@ -2847,6 +3153,9 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 	return _err
 }
 
+// DumpCacheInfo calls dumpCacheInfo on the remote Binder endpoint.
+//
+// Example: call DumpCacheInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpCacheInfo(
 	ctx context.Context,
 	fd int32,
@@ -2868,7 +3177,10 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpCacheInfo, "request", _cleanupErr)
 		}
@@ -2911,7 +3223,10 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpCacheInfo, "reply", _cleanupErr)
 			}
@@ -2920,6 +3235,9 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 	return _err
 }
 
+// DumpProvider calls dumpProvider on the remote Binder endpoint.
+//
+// Example: call DumpProvider on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpProvider(
 	ctx context.Context,
 	fd int32,
@@ -2941,7 +3259,10 @@ func (p *ApplicationThreadProxy) DumpProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpProvider, "request", _cleanupErr)
 		}
@@ -2992,7 +3313,10 @@ func (p *ApplicationThreadProxy) DumpProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpProvider, "reply", _cleanupErr)
 			}
@@ -3001,6 +3325,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 	return _err
 }
 
+// DumpDbInfo calls dumpDbInfo on the remote Binder endpoint.
+//
+// Example: call DumpDbInfo on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) DumpDbInfo(
 	ctx context.Context,
 	fd int32,
@@ -3022,7 +3349,10 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpDbInfo, "request", _cleanupErr)
 		}
@@ -3065,7 +3395,10 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpDbInfo, "reply", _cleanupErr)
 			}
@@ -3074,6 +3407,9 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 	return _err
 }
 
+// UnstableProviderDied calls unstableProviderDied on the remote Binder endpoint.
+//
+// Example: call UnstableProviderDied on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UnstableProviderDied(
 	ctx context.Context,
 	provider binder.IBinder,
@@ -3093,7 +3429,10 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUnstableProviderDied, "request", _cleanupErr)
 		}
@@ -3124,7 +3463,10 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUnstableProviderDied, "reply", _cleanupErr)
 			}
@@ -3133,6 +3475,9 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 	return _err
 }
 
+// RequestAssistContextExtras calls requestAssistContextExtras on the remote Binder endpoint.
+//
+// Example: call RequestAssistContextExtras on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -3156,7 +3501,10 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestAssistContextExtras, "request", _cleanupErr)
 		}
@@ -3203,7 +3551,10 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestAssistContextExtras, "reply", _cleanupErr)
 			}
@@ -3212,6 +3563,9 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	return _err
 }
 
+// ScheduleTranslucentConversionComplete calls scheduleTranslucentConversionComplete on the remote Binder endpoint.
+//
+// Example: call ScheduleTranslucentConversionComplete on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3232,7 +3586,10 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTranslucentConversionComplete, "request", _cleanupErr)
 		}
@@ -3266,7 +3623,10 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTranslucentConversionComplete, "reply", _cleanupErr)
 			}
@@ -3275,6 +3635,9 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	return _err
 }
 
+// SetProcessState calls setProcessState on the remote Binder endpoint.
+//
+// Example: call SetProcessState on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) SetProcessState(
 	ctx context.Context,
 	state int32,
@@ -3295,7 +3658,10 @@ func (p *ApplicationThreadProxy) SetProcessState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetProcessState, "request", _cleanupErr)
 		}
@@ -3321,7 +3687,10 @@ func (p *ApplicationThreadProxy) SetProcessState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetProcessState, "reply", _cleanupErr)
 			}
@@ -3330,6 +3699,9 @@ func (p *ApplicationThreadProxy) SetProcessState(
 	return _err
 }
 
+// ScheduleInstallProvider calls scheduleInstallProvider on the remote Binder endpoint.
+//
+// Example: call ScheduleInstallProvider on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	ctx context.Context,
 	provider types.ProviderInfo,
@@ -3350,7 +3722,10 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleInstallProvider, "request", _cleanupErr)
 		}
@@ -3382,7 +3757,10 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleInstallProvider, "reply", _cleanupErr)
 			}
@@ -3391,6 +3769,9 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	return _err
 }
 
+// UpdateTimePrefs calls updateTimePrefs on the remote Binder endpoint.
+//
+// Example: call UpdateTimePrefs on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	ctx context.Context,
 	timeFormatPreference int32,
@@ -3411,7 +3792,10 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateTimePrefs, "request", _cleanupErr)
 		}
@@ -3437,7 +3821,10 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateTimePrefs, "reply", _cleanupErr)
 			}
@@ -3446,6 +3833,9 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	return _err
 }
 
+// ScheduleEnterAnimationComplete calls scheduleEnterAnimationComplete on the remote Binder endpoint.
+//
+// Example: call ScheduleEnterAnimationComplete on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3465,7 +3855,10 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleEnterAnimationComplete, "request", _cleanupErr)
 		}
@@ -3496,7 +3889,10 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleEnterAnimationComplete, "reply", _cleanupErr)
 			}
@@ -3505,6 +3901,9 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	return _err
 }
 
+// NotifyCleartextNetwork calls notifyCleartextNetwork on the remote Binder endpoint.
+//
+// Example: call NotifyCleartextNetwork on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	ctx context.Context,
 	firstPacket []byte,
@@ -3525,7 +3924,10 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyCleartextNetwork, "request", _cleanupErr)
 		}
@@ -3551,7 +3953,10 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyCleartextNetwork, "reply", _cleanupErr)
 			}
@@ -3560,6 +3965,9 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	return _err
 }
 
+// StartBinderTracking calls startBinderTracking on the remote Binder endpoint.
+//
+// Example: call StartBinderTracking on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) StartBinderTracking(
 	ctx context.Context,
 ) (_err error) {
@@ -3579,7 +3987,10 @@ func (p *ApplicationThreadProxy) StartBinderTracking(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadStartBinderTracking, "request", _cleanupErr)
 		}
@@ -3602,7 +4013,10 @@ func (p *ApplicationThreadProxy) StartBinderTracking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadStartBinderTracking, "reply", _cleanupErr)
 			}
@@ -3611,6 +4025,9 @@ func (p *ApplicationThreadProxy) StartBinderTracking(
 	return _err
 }
 
+// StopBinderTrackingAndDump calls stopBinderTrackingAndDump on the remote Binder endpoint.
+//
+// Example: call StopBinderTrackingAndDump on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	ctx context.Context,
 	fd int32,
@@ -3631,7 +4048,10 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadStopBinderTrackingAndDump, "request", _cleanupErr)
 		}
@@ -3657,7 +4077,10 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadStopBinderTrackingAndDump, "reply", _cleanupErr)
 			}
@@ -3666,6 +4089,9 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	return _err
 }
 
+// ScheduleLocalVoiceInteractionStarted calls scheduleLocalVoiceInteractionStarted on the remote Binder endpoint.
+//
+// Example: call ScheduleLocalVoiceInteractionStarted on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3686,7 +4112,10 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleLocalVoiceInteractionStarted, "request", _cleanupErr)
 		}
@@ -3724,7 +4153,10 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleLocalVoiceInteractionStarted, "reply", _cleanupErr)
 			}
@@ -3733,6 +4165,9 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	return _err
 }
 
+// HandleTrustStorageUpdate calls handleTrustStorageUpdate on the remote Binder endpoint.
+//
+// Example: call HandleTrustStorageUpdate on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -3752,7 +4187,10 @@ func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadHandleTrustStorageUpdate, "request", _cleanupErr)
 		}
@@ -3775,7 +4213,10 @@ func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadHandleTrustStorageUpdate, "reply", _cleanupErr)
 			}
@@ -3784,6 +4225,9 @@ func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	return _err
 }
 
+// AttachAgent calls attachAgent on the remote Binder endpoint.
+//
+// Example: call AttachAgent on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) AttachAgent(
 	ctx context.Context,
 	path string,
@@ -3804,7 +4248,10 @@ func (p *ApplicationThreadProxy) AttachAgent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachAgent, "request", _cleanupErr)
 		}
@@ -3830,7 +4277,10 @@ func (p *ApplicationThreadProxy) AttachAgent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachAgent, "reply", _cleanupErr)
 			}
@@ -3839,6 +4289,9 @@ func (p *ApplicationThreadProxy) AttachAgent(
 	return _err
 }
 
+// AttachStartupAgents calls attachStartupAgents on the remote Binder endpoint.
+//
+// Example: call AttachStartupAgents on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) AttachStartupAgents(
 	ctx context.Context,
 	dataDir string,
@@ -3859,7 +4312,10 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachStartupAgents, "request", _cleanupErr)
 		}
@@ -3885,7 +4341,10 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachStartupAgents, "reply", _cleanupErr)
 			}
@@ -3894,6 +4353,9 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 	return _err
 }
 
+// ScheduleApplicationInfoChanged calls scheduleApplicationInfoChanged on the remote Binder endpoint.
+//
+// Example: call ScheduleApplicationInfoChanged on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	ctx context.Context,
 	ai types.ApplicationInfo,
@@ -3914,7 +4376,10 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleApplicationInfoChanged, "request", _cleanupErr)
 		}
@@ -3946,7 +4411,10 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleApplicationInfoChanged, "reply", _cleanupErr)
 			}
@@ -3955,6 +4423,9 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	return _err
 }
 
+// SetNetworkBlockSeq calls setNetworkBlockSeq on the remote Binder endpoint.
+//
+// Example: call SetNetworkBlockSeq on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	ctx context.Context,
 	procStateSeq int64,
@@ -3975,7 +4446,10 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetNetworkBlockSeq, "request", _cleanupErr)
 		}
@@ -4001,7 +4475,10 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSetNetworkBlockSeq, "reply", _cleanupErr)
 			}
@@ -4010,6 +4487,9 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	return _err
 }
 
+// ScheduleTransaction calls scheduleTransaction on the remote Binder endpoint.
+//
+// Example: call ScheduleTransaction on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTransaction(
 	ctx context.Context,
 	transaction servertransaction.ClientTransaction,
@@ -4030,7 +4510,10 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTransaction, "request", _cleanupErr)
 		}
@@ -4062,7 +4545,10 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTransaction, "reply", _cleanupErr)
 			}
@@ -4071,6 +4557,9 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 	return _err
 }
 
+// ScheduleTaskFragmentTransaction calls scheduleTaskFragmentTransaction on the remote Binder endpoint.
+//
+// Example: call ScheduleTaskFragmentTransaction on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	ctx context.Context,
 	organizer window.ITaskFragmentOrganizer,
@@ -4091,7 +4580,10 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTaskFragmentTransaction, "request", _cleanupErr)
 		}
@@ -4131,7 +4623,10 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTaskFragmentTransaction, "reply", _cleanupErr)
 			}
@@ -4140,6 +4635,9 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	return _err
 }
 
+// RequestDirectActions calls requestDirectActions on the remote Binder endpoint.
+//
+// Example: call RequestDirectActions on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) RequestDirectActions(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4162,7 +4660,10 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestDirectActions, "request", _cleanupErr)
 		}
@@ -4218,7 +4719,10 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestDirectActions, "reply", _cleanupErr)
 			}
@@ -4227,6 +4731,9 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 	return _err
 }
 
+// PerformDirectAction calls performDirectAction on the remote Binder endpoint.
+//
+// Example: call PerformDirectAction on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) PerformDirectAction(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4250,7 +4757,10 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadPerformDirectAction, "request", _cleanupErr)
 		}
@@ -4311,7 +4821,10 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadPerformDirectAction, "reply", _cleanupErr)
 			}
@@ -4320,6 +4833,9 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 	return _err
 }
 
+// NotifyContentProviderPublishStatus calls notifyContentProviderPublishStatus on the remote Binder endpoint.
+//
+// Example: call NotifyContentProviderPublishStatus on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	ctx context.Context,
 	holder ContentProviderHolder,
@@ -4342,7 +4858,10 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyContentProviderPublishStatus, "request", _cleanupErr)
 		}
@@ -4384,7 +4903,10 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyContentProviderPublishStatus, "reply", _cleanupErr)
 			}
@@ -4393,6 +4915,9 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	return _err
 }
 
+// InstrumentWithoutRestart calls instrumentWithoutRestart on the remote Binder endpoint.
+//
+// Example: call InstrumentWithoutRestart on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	ctx context.Context,
 	instrumentationName content.ComponentName,
@@ -4416,7 +4941,10 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadInstrumentWithoutRestart, "request", _cleanupErr)
 		}
@@ -4481,7 +5009,10 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadInstrumentWithoutRestart, "reply", _cleanupErr)
 			}
@@ -4490,6 +5021,9 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	return _err
 }
 
+// UpdateUiTranslationState calls updateUiTranslationState on the remote Binder endpoint.
+//
+// Example: call UpdateUiTranslationState on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4514,7 +5048,10 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateUiTranslationState, "request", _cleanupErr)
 		}
@@ -4598,7 +5135,10 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateUiTranslationState, "reply", _cleanupErr)
 			}
@@ -4607,6 +5147,9 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	return _err
 }
 
+// ScheduleTimeoutService calls scheduleTimeoutService on the remote Binder endpoint.
+//
+// Example: call ScheduleTimeoutService on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4627,7 +5170,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutService, "request", _cleanupErr)
 		}
@@ -4661,7 +5207,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutService, "reply", _cleanupErr)
 			}
@@ -4670,6 +5219,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	return _err
 }
 
+// ScheduleTimeoutServiceForType calls scheduleTimeoutServiceForType on the remote Binder endpoint.
+//
+// Example: call ScheduleTimeoutServiceForType on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4691,7 +5243,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutServiceForType, "request", _cleanupErr)
 		}
@@ -4728,7 +5283,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutServiceForType, "reply", _cleanupErr)
 			}
@@ -4737,6 +5295,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	return _err
 }
 
+// SchedulePing calls schedulePing on the remote Binder endpoint.
+//
+// Example: call SchedulePing on the IApplicationThread service using the caller's context.
 func (p *ApplicationThreadProxy) SchedulePing(
 	ctx context.Context,
 	pong os.RemoteCallback,
@@ -4756,7 +5317,10 @@ func (p *ApplicationThreadProxy) SchedulePing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSchedulePing, "request", _cleanupErr)
 		}
@@ -4789,7 +5353,10 @@ func (p *ApplicationThreadProxy) SchedulePing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApplicationThread+"."+MethodIApplicationThreadSchedulePing, "reply", _cleanupErr)
 			}

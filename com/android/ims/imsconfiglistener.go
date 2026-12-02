@@ -49,6 +49,9 @@ func (p *msConfigListenerProxy) AsBinder() binder.IBinder {
 
 var _ ImsConfigListener = (*msConfigListenerProxy)(nil)
 
+// OnGetFeatureResponse calls onGetFeatureResponse on the remote Binder endpoint.
+//
+// Example: call OnGetFeatureResponse on the ImsConfigListener service using the caller's context.
 func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	ctx context.Context,
 	feature int32,
@@ -72,7 +75,10 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	return _err
 }
 
+// OnSetFeatureResponse calls onSetFeatureResponse on the remote Binder endpoint.
+//
+// Example: call OnSetFeatureResponse on the ImsConfigListener service using the caller's context.
 func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	ctx context.Context,
 	feature int32,
@@ -139,7 +151,10 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	return _err
 }
 
+// OnGetVideoQuality calls onGetVideoQuality on the remote Binder endpoint.
+//
+// Example: call OnGetVideoQuality on the ImsConfigListener service using the caller's context.
 func (p *msConfigListenerProxy) OnGetVideoQuality(
 	ctx context.Context,
 	status int32,
@@ -204,7 +225,10 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, "reply", _cleanupErr)
 			}
@@ -242,6 +269,9 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 	return _err
 }
 
+// OnSetVideoQuality calls onSetVideoQuality on the remote Binder endpoint.
+//
+// Example: call OnSetVideoQuality on the ImsConfigListener service using the caller's context.
 func (p *msConfigListenerProxy) OnSetVideoQuality(
 	ctx context.Context,
 	status int32,
@@ -262,7 +292,10 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, "request", _cleanupErr)
 		}
@@ -288,7 +321,10 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, "reply", _cleanupErr)
 			}

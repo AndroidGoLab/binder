@@ -52,6 +52,9 @@ func (p *EvsUltrasonicsArrayProxy) AsBinder() binder.IBinder {
 
 var _ IEvsUltrasonicsArray = (*EvsUltrasonicsArrayProxy)(nil)
 
+// DoneWithDataFrame calls doneWithDataFrame on the remote Binder endpoint.
+//
+// Example: call DoneWithDataFrame on the IEvsUltrasonicsArray service using the caller's context.
 func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
@@ -72,7 +75,10 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	return nil
 }
 
+// GetUltrasonicArrayInfo calls getUltrasonicArrayInfo on the remote Binder endpoint.
+//
+// Example: call GetUltrasonicArrayInfo on the IEvsUltrasonicsArray service using the caller's context.
 func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	ctx context.Context,
 ) (_result UltrasonicsArrayDesc, _err error) {
@@ -143,7 +155,10 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, "reply", _cleanupErr)
 			}
@@ -196,6 +214,9 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	return _result, nil
 }
 
+// SetMaxFramesInFlight calls setMaxFramesInFlight on the remote Binder endpoint.
+//
+// Example: call SetMaxFramesInFlight on the IEvsUltrasonicsArray service using the caller's context.
 func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	ctx context.Context,
 	bufferCount int32,
@@ -216,7 +237,10 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, "request", _cleanupErr)
 		}
@@ -242,7 +266,10 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	return nil
 }
 
+// StartStream calls startStream on the remote Binder endpoint.
+//
+// Example: call StartStream on the IEvsUltrasonicsArray service using the caller's context.
 func (p *EvsUltrasonicsArrayProxy) StartStream(
 	ctx context.Context,
 	stream IEvsUltrasonicsArrayStream,
@@ -281,7 +311,10 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, "request", _cleanupErr)
 		}
@@ -312,7 +345,10 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, "reply", _cleanupErr)
 			}
@@ -340,6 +376,9 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	return nil
 }
 
+// StopStream calls stopStream on the remote Binder endpoint.
+//
+// Example: call StopStream on the IEvsUltrasonicsArray service using the caller's context.
 func (p *EvsUltrasonicsArrayProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {
@@ -359,7 +398,10 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, "request", _cleanupErr)
 		}
@@ -382,7 +424,10 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, "reply", _cleanupErr)
 			}

@@ -62,6 +62,9 @@ func (p *ComponentStoreProxy) AsBinder() binder.IBinder {
 
 var _ IComponentStore = (*ComponentStoreProxy)(nil)
 
+// CopyBuffer calls copyBuffer on the remote Binder endpoint.
+//
+// Example: call CopyBuffer on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) CopyBuffer(
 	ctx context.Context,
 	src Buffer,
@@ -83,7 +86,10 @@ func (p *ComponentStoreProxy) CopyBuffer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, "reply", _cleanupErr)
 			}
@@ -144,6 +153,9 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	return nil
 }
 
+// CreateComponent calls createComponent on the remote Binder endpoint.
+//
+// Example: call CreateComponent on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) CreateComponent(
 	ctx context.Context,
 	name string,
@@ -165,7 +177,10 @@ func (p *ComponentStoreProxy) CreateComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, "request", _cleanupErr)
 		}
@@ -206,7 +221,10 @@ func (p *ComponentStoreProxy) CreateComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, "reply", _cleanupErr)
 			}
@@ -242,6 +260,9 @@ func (p *ComponentStoreProxy) CreateComponent(
 	return _result, nil
 }
 
+// CreateInterface calls createInterface on the remote Binder endpoint.
+//
+// Example: call CreateInterface on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) CreateInterface(
 	ctx context.Context,
 	name string,
@@ -261,7 +282,10 @@ func (p *ComponentStoreProxy) CreateInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, "request", _cleanupErr)
 		}
@@ -288,7 +312,10 @@ func (p *ComponentStoreProxy) CreateInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, "reply", _cleanupErr)
 			}
@@ -324,6 +351,9 @@ func (p *ComponentStoreProxy) CreateInterface(
 	return _result, nil
 }
 
+// GetConfigurable calls getConfigurable on the remote Binder endpoint.
+//
+// Example: call GetConfigurable on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -342,7 +372,10 @@ func (p *ComponentStoreProxy) GetConfigurable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, "request", _cleanupErr)
 		}
@@ -366,7 +399,10 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, "reply", _cleanupErr)
 			}
@@ -402,6 +438,9 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	return _result, nil
 }
 
+// GetPoolClientManager calls getPoolClientManager on the remote Binder endpoint.
+//
+// Example: call GetPoolClientManager on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) GetPoolClientManager(
 	ctx context.Context,
 ) (_result bufferpool2.IClientManager, _err error) {
@@ -420,7 +459,10 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, "request", _cleanupErr)
 		}
@@ -444,7 +486,10 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, "reply", _cleanupErr)
 			}
@@ -480,6 +525,9 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	return _result, nil
 }
 
+// GetStructDescriptors calls getStructDescriptors on the remote Binder endpoint.
+//
+// Example: call GetStructDescriptors on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) GetStructDescriptors(
 	ctx context.Context,
 	indices []int32,
@@ -500,7 +548,10 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, "request", _cleanupErr)
 		}
@@ -536,7 +587,10 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, "reply", _cleanupErr)
 			}
@@ -579,6 +633,9 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	return _result, nil
 }
 
+// ListComponents calls listComponents on the remote Binder endpoint.
+//
+// Example: call ListComponents on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) ListComponents(
 	ctx context.Context,
 ) (_result []IComponentStoreComponentTraits, _err error) {
@@ -598,7 +655,10 @@ func (p *ComponentStoreProxy) ListComponents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, "request", _cleanupErr)
 		}
@@ -621,7 +681,10 @@ func (p *ComponentStoreProxy) ListComponents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, "reply", _cleanupErr)
 			}
@@ -664,6 +727,9 @@ func (p *ComponentStoreProxy) ListComponents(
 	return _result, nil
 }
 
+// CreateInputSurface calls createInputSurface on the remote Binder endpoint.
+//
+// Example: call CreateInputSurface on the IComponentStore service using the caller's context.
 func (p *ComponentStoreProxy) CreateInputSurface(
 	ctx context.Context,
 ) (_result IInputSurface, _err error) {
@@ -682,7 +748,10 @@ func (p *ComponentStoreProxy) CreateInputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, "request", _cleanupErr)
 		}
@@ -706,7 +775,10 @@ func (p *ComponentStoreProxy) CreateInputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, "reply", _cleanupErr)
 			}

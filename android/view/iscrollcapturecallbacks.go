@@ -47,6 +47,9 @@ func (p *ScrollCaptureCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IScrollCaptureCallbacks = (*ScrollCaptureCallbacksProxy)(nil)
 
+// OnCaptureStarted calls onCaptureStarted on the remote Binder endpoint.
+//
+// Example: call OnCaptureStarted on the IScrollCaptureCallbacks service using the caller's context.
 func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -66,7 +69,10 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureStarted, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureStarted, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	return _err
 }
 
+// OnImageRequestCompleted calls onImageRequestCompleted on the remote Binder endpoint.
+//
+// Example: call OnImageRequestCompleted on the IScrollCaptureCallbacks service using the caller's context.
 func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	ctx context.Context,
 	flags int32,
@@ -119,7 +131,10 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnImageRequestCompleted, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnImageRequestCompleted, "reply", _cleanupErr)
 			}
@@ -163,6 +181,9 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	return _err
 }
 
+// OnCaptureEnded calls onCaptureEnded on the remote Binder endpoint.
+//
+// Example: call OnCaptureEnded on the IScrollCaptureCallbacks service using the caller's context.
 func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -182,7 +203,10 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureEnded, "request", _cleanupErr)
 		}
@@ -205,7 +229,10 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureEnded, "reply", _cleanupErr)
 			}

@@ -47,6 +47,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) AsBinder() bin
 
 var _ IMicrophoneHotwordDetectionVoiceInteractionCallback = (*MicrophoneHotwordDetectionVoiceInteractionCallbackProxy)(nil)
 
+// OnDetected calls onDetected on the remote Binder endpoint.
+//
+// Example: call OnDetected on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
@@ -69,7 +72,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	return _err
 }
 
+// OnHotwordDetectionServiceFailure calls onHotwordDetectionServiceFailure on the remote Binder endpoint.
+//
+// Example: call OnHotwordDetectionServiceFailure on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure HotwordDetectionServiceFailure,
@@ -142,7 +154,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 	return _err
 }
 
+// OnRejected calls onRejected on the remote Binder endpoint.
+//
+// Example: call OnRejected on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	ctx context.Context,
 	hotwordRejectedResult HotwordRejectedResult,
@@ -203,7 +224,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, "reply", _cleanupErr)
 			}

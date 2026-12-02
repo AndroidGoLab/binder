@@ -55,6 +55,9 @@ func (p *NetdEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetdEventCallback = (*NetdEventCallbackProxy)(nil)
 
+// OnDnsEvent calls onDnsEvent on the remote Binder endpoint.
+//
+// Example: call OnDnsEvent on the INetdEventCallback service using the caller's context.
 func (p *NetdEventCallbackProxy) OnDnsEvent(
 	ctx context.Context,
 	netId int32,
@@ -82,7 +85,10 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, "request", _cleanupErr)
 		}
@@ -143,7 +149,10 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 	return _err
 }
 
+// OnNat64PrefixEvent calls onNat64PrefixEvent on the remote Binder endpoint.
+//
+// Example: call OnNat64PrefixEvent on the INetdEventCallback service using the caller's context.
 func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	ctx context.Context,
 	netId int32,
@@ -175,7 +187,10 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, "request", _cleanupErr)
 		}
@@ -210,7 +225,10 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, "reply", _cleanupErr)
 			}
@@ -219,6 +237,9 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	return _err
 }
 
+// OnPrivateDnsValidationEvent calls onPrivateDnsValidationEvent on the remote Binder endpoint.
+//
+// Example: call OnPrivateDnsValidationEvent on the INetdEventCallback service using the caller's context.
 func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	ctx context.Context,
 	netId int32,
@@ -242,7 +263,10 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, "request", _cleanupErr)
 		}
@@ -277,7 +301,10 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, "reply", _cleanupErr)
 			}
@@ -286,6 +313,9 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	return _err
 }
 
+// OnConnectEvent calls onConnectEvent on the remote Binder endpoint.
+//
+// Example: call OnConnectEvent on the INetdEventCallback service using the caller's context.
 func (p *NetdEventCallbackProxy) OnConnectEvent(
 	ctx context.Context,
 	ipAddr string,
@@ -309,7 +339,10 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, "request", _cleanupErr)
 		}
@@ -344,7 +377,10 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, "reply", _cleanupErr)
 			}

@@ -261,6 +261,9 @@ func (p *PowerManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPowerManager = (*PowerManagerProxy)(nil)
 
+// AcquireWakeLock calls acquireWakeLock on the remote Binder endpoint.
+//
+// Example: call AcquireWakeLock on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) AcquireWakeLock(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -287,7 +290,10 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLock, "request", _cleanupErr)
 		}
@@ -349,7 +355,10 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLock, "reply", _cleanupErr)
 			}
@@ -377,6 +386,9 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	return nil
 }
 
+// AcquireWakeLockWithUid calls acquireWakeLockWithUid on the remote Binder endpoint.
+//
+// Example: call AcquireWakeLockWithUid on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -402,7 +414,10 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockWithUid, "request", _cleanupErr)
 		}
@@ -455,7 +470,10 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockWithUid, "reply", _cleanupErr)
 			}
@@ -483,6 +501,9 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	return nil
 }
 
+// ReleaseWakeLock calls releaseWakeLock on the remote Binder endpoint.
+//
+// Example: call ReleaseWakeLock on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) ReleaseWakeLock(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -503,7 +524,10 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLock, "request", _cleanupErr)
 		}
@@ -537,7 +561,10 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLock, "reply", _cleanupErr)
 			}
@@ -565,6 +592,9 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	return nil
 }
 
+// UpdateWakeLockUids calls updateWakeLockUids on the remote Binder endpoint.
+//
+// Example: call UpdateWakeLockUids on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) UpdateWakeLockUids(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -585,7 +615,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUids, "request", _cleanupErr)
 		}
@@ -633,7 +666,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUids, "reply", _cleanupErr)
 			}
@@ -661,6 +697,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	return nil
 }
 
+// SetPowerBoost calls setPowerBoost on the remote Binder endpoint.
+//
+// Example: call SetPowerBoost on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetPowerBoost(
 	ctx context.Context,
 	boost int32,
@@ -682,7 +721,10 @@ func (p *PowerManagerProxy) SetPowerBoost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerBoost, "request", _cleanupErr)
 		}
@@ -711,7 +753,10 @@ func (p *PowerManagerProxy) SetPowerBoost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerBoost, "reply", _cleanupErr)
 			}
@@ -720,6 +765,9 @@ func (p *PowerManagerProxy) SetPowerBoost(
 	return _err
 }
 
+// SetPowerMode calls setPowerMode on the remote Binder endpoint.
+//
+// Example: call SetPowerMode on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetPowerMode(
 	ctx context.Context,
 	mode int32,
@@ -741,7 +789,10 @@ func (p *PowerManagerProxy) SetPowerMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerMode, "request", _cleanupErr)
 		}
@@ -770,7 +821,10 @@ func (p *PowerManagerProxy) SetPowerMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerMode, "reply", _cleanupErr)
 			}
@@ -779,6 +833,9 @@ func (p *PowerManagerProxy) SetPowerMode(
 	return _err
 }
 
+// SetPowerModeChecked calls setPowerModeChecked on the remote Binder endpoint.
+//
+// Example: call SetPowerModeChecked on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetPowerModeChecked(
 	ctx context.Context,
 	mode int32,
@@ -800,7 +857,10 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerModeChecked, "request", _cleanupErr)
 		}
@@ -829,7 +889,10 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerModeChecked, "reply", _cleanupErr)
 			}
@@ -854,6 +917,9 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	return _result, nil
 }
 
+// UpdateWakeLockWorkSource calls updateWakeLockWorkSource on the remote Binder endpoint.
+//
+// Example: call UpdateWakeLockWorkSource on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -875,7 +941,10 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockWorkSource, "request", _cleanupErr)
 		}
@@ -918,7 +987,10 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockWorkSource, "reply", _cleanupErr)
 			}
@@ -946,6 +1018,9 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	return nil
 }
 
+// UpdateWakeLockCallback calls updateWakeLockCallback on the remote Binder endpoint.
+//
+// Example: call UpdateWakeLockCallback on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -966,7 +1041,10 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockCallback, "request", _cleanupErr)
 		}
@@ -1004,7 +1082,10 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockCallback, "reply", _cleanupErr)
 			}
@@ -1032,6 +1113,9 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	return nil
 }
 
+// IsWakeLockLevelSupported calls isWakeLockLevelSupported on the remote Binder endpoint.
+//
+// Example: call IsWakeLockLevelSupported on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	ctx context.Context,
 	level int32,
@@ -1052,7 +1136,10 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsWakeLockLevelSupported, "request", _cleanupErr)
 		}
@@ -1078,7 +1165,10 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsWakeLockLevelSupported, "reply", _cleanupErr)
 			}
@@ -1103,6 +1193,9 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	return _result, nil
 }
 
+// UserActivity calls userActivity on the remote Binder endpoint.
+//
+// Example: call UserActivity on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) UserActivity(
 	ctx context.Context,
 	displayId int32,
@@ -1126,7 +1219,10 @@ func (p *PowerManagerProxy) UserActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUserActivity, "request", _cleanupErr)
 		}
@@ -1161,7 +1257,10 @@ func (p *PowerManagerProxy) UserActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUserActivity, "reply", _cleanupErr)
 			}
@@ -1181,6 +1280,9 @@ func (p *PowerManagerProxy) UserActivity(
 	return nil
 }
 
+// WakeUp calls wakeUp on the remote Binder endpoint.
+//
+// Example: call WakeUp on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) WakeUp(
 	ctx context.Context,
 	time int64,
@@ -1204,7 +1306,10 @@ func (p *PowerManagerProxy) WakeUp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerWakeUp, "request", _cleanupErr)
 		}
@@ -1239,7 +1344,10 @@ func (p *PowerManagerProxy) WakeUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerWakeUp, "reply", _cleanupErr)
 			}
@@ -1259,6 +1367,9 @@ func (p *PowerManagerProxy) WakeUp(
 	return nil
 }
 
+// GoToSleep calls goToSleep on the remote Binder endpoint.
+//
+// Example: call GoToSleep on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GoToSleep(
 	ctx context.Context,
 	time int64,
@@ -1281,7 +1392,10 @@ func (p *PowerManagerProxy) GoToSleep(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleep, "request", _cleanupErr)
 		}
@@ -1313,7 +1427,10 @@ func (p *PowerManagerProxy) GoToSleep(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleep, "reply", _cleanupErr)
 			}
@@ -1333,6 +1450,9 @@ func (p *PowerManagerProxy) GoToSleep(
 	return nil
 }
 
+// GoToSleepWithDisplayId calls goToSleepWithDisplayId on the remote Binder endpoint.
+//
+// Example: call GoToSleepWithDisplayId on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	ctx context.Context,
 	displayId int32,
@@ -1356,7 +1476,10 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleepWithDisplayId, "request", _cleanupErr)
 		}
@@ -1391,7 +1514,10 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleepWithDisplayId, "reply", _cleanupErr)
 			}
@@ -1411,6 +1537,9 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	return nil
 }
 
+// Nap calls nap on the remote Binder endpoint.
+//
+// Example: call Nap on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) Nap(
 	ctx context.Context,
 	time int64,
@@ -1431,7 +1560,10 @@ func (p *PowerManagerProxy) Nap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerNap, "request", _cleanupErr)
 		}
@@ -1457,7 +1589,10 @@ func (p *PowerManagerProxy) Nap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerNap, "reply", _cleanupErr)
 			}
@@ -1477,6 +1612,9 @@ func (p *PowerManagerProxy) Nap(
 	return nil
 }
 
+// GetBrightnessConstraint calls getBrightnessConstraint on the remote Binder endpoint.
+//
+// Example: call GetBrightnessConstraint on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetBrightnessConstraint(
 	ctx context.Context,
 	constraint int32,
@@ -1497,7 +1635,10 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBrightnessConstraint, "request", _cleanupErr)
 		}
@@ -1523,7 +1664,10 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBrightnessConstraint, "reply", _cleanupErr)
 			}
@@ -1548,6 +1692,9 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	return _result, nil
 }
 
+// IsInteractive calls isInteractive on the remote Binder endpoint.
+//
+// Example: call IsInteractive on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsInteractive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1567,7 +1714,10 @@ func (p *PowerManagerProxy) IsInteractive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsInteractive, "request", _cleanupErr)
 		}
@@ -1590,7 +1740,10 @@ func (p *PowerManagerProxy) IsInteractive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsInteractive, "reply", _cleanupErr)
 			}
@@ -1615,6 +1768,9 @@ func (p *PowerManagerProxy) IsInteractive(
 	return _result, nil
 }
 
+// IsDisplayInteractive calls isDisplayInteractive on the remote Binder endpoint.
+//
+// Example: call IsDisplayInteractive on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsDisplayInteractive(
 	ctx context.Context,
 	displayId int32,
@@ -1635,7 +1791,10 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDisplayInteractive, "request", _cleanupErr)
 		}
@@ -1661,7 +1820,10 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDisplayInteractive, "reply", _cleanupErr)
 			}
@@ -1686,6 +1848,9 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	return _result, nil
 }
 
+// AreAutoPowerSaveModesEnabled calls areAutoPowerSaveModesEnabled on the remote Binder endpoint.
+//
+// Example: call AreAutoPowerSaveModesEnabled on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1705,7 +1870,10 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAreAutoPowerSaveModesEnabled, "request", _cleanupErr)
 		}
@@ -1728,7 +1896,10 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAreAutoPowerSaveModesEnabled, "reply", _cleanupErr)
 			}
@@ -1753,6 +1924,9 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	return _result, nil
 }
 
+// IsPowerSaveMode calls isPowerSaveMode on the remote Binder endpoint.
+//
+// Example: call IsPowerSaveMode on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsPowerSaveMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1772,7 +1946,10 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsPowerSaveMode, "request", _cleanupErr)
 		}
@@ -1795,7 +1972,10 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsPowerSaveMode, "reply", _cleanupErr)
 			}
@@ -1820,6 +2000,9 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	return _result, nil
 }
 
+// GetPowerSaveState calls getPowerSaveState on the remote Binder endpoint.
+//
+// Example: call GetPowerSaveState on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetPowerSaveState(
 	ctx context.Context,
 	serviceType int32,
@@ -1840,7 +2023,10 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveState, "request", _cleanupErr)
 		}
@@ -1866,7 +2052,10 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveState, "reply", _cleanupErr)
 			}
@@ -1896,6 +2085,9 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 	return _result, nil
 }
 
+// SetPowerSaveModeEnabled calls setPowerSaveModeEnabled on the remote Binder endpoint.
+//
+// Example: call SetPowerSaveModeEnabled on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	ctx context.Context,
 	mode bool,
@@ -1916,7 +2108,10 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerSaveModeEnabled, "request", _cleanupErr)
 		}
@@ -1942,7 +2137,10 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerSaveModeEnabled, "reply", _cleanupErr)
 			}
@@ -1967,6 +2165,9 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	return _result, nil
 }
 
+// IsBatterySaverSupported calls isBatterySaverSupported on the remote Binder endpoint.
+//
+// Example: call IsBatterySaverSupported on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsBatterySaverSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1986,7 +2187,10 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatterySaverSupported, "request", _cleanupErr)
 		}
@@ -2009,7 +2213,10 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatterySaverSupported, "reply", _cleanupErr)
 			}
@@ -2034,6 +2241,9 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	return _result, nil
 }
 
+// GetFullPowerSavePolicy calls getFullPowerSavePolicy on the remote Binder endpoint.
+//
+// Example: call GetFullPowerSavePolicy on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	ctx context.Context,
 ) (_result BatterySaverPolicyConfig, _err error) {
@@ -2053,7 +2263,10 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetFullPowerSavePolicy, "request", _cleanupErr)
 		}
@@ -2076,7 +2289,10 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetFullPowerSavePolicy, "reply", _cleanupErr)
 			}
@@ -2106,6 +2322,9 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	return _result, nil
 }
 
+// SetFullPowerSavePolicy calls setFullPowerSavePolicy on the remote Binder endpoint.
+//
+// Example: call SetFullPowerSavePolicy on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	ctx context.Context,
 	config BatterySaverPolicyConfig,
@@ -2126,7 +2345,10 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetFullPowerSavePolicy, "request", _cleanupErr)
 		}
@@ -2158,7 +2380,10 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetFullPowerSavePolicy, "reply", _cleanupErr)
 			}
@@ -2183,6 +2408,9 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	return _result, nil
 }
 
+// SetDynamicPowerSaveHint calls setDynamicPowerSaveHint on the remote Binder endpoint.
+//
+// Example: call SetDynamicPowerSaveHint on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	ctx context.Context,
 	powerSaveHint bool,
@@ -2204,7 +2432,10 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDynamicPowerSaveHint, "request", _cleanupErr)
 		}
@@ -2233,7 +2464,10 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDynamicPowerSaveHint, "reply", _cleanupErr)
 			}
@@ -2258,6 +2492,9 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	return _result, nil
 }
 
+// SetAdaptivePowerSavePolicy calls setAdaptivePowerSavePolicy on the remote Binder endpoint.
+//
+// Example: call SetAdaptivePowerSavePolicy on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	ctx context.Context,
 	config BatterySaverPolicyConfig,
@@ -2278,7 +2515,10 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSavePolicy, "request", _cleanupErr)
 		}
@@ -2310,7 +2550,10 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSavePolicy, "reply", _cleanupErr)
 			}
@@ -2335,6 +2578,9 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	return _result, nil
 }
 
+// SetAdaptivePowerSaveEnabled calls setAdaptivePowerSaveEnabled on the remote Binder endpoint.
+//
+// Example: call SetAdaptivePowerSaveEnabled on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -2355,7 +2601,10 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSaveEnabled, "request", _cleanupErr)
 		}
@@ -2381,7 +2630,10 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSaveEnabled, "reply", _cleanupErr)
 			}
@@ -2406,6 +2658,9 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	return _result, nil
 }
 
+// GetPowerSaveModeTrigger calls getPowerSaveModeTrigger on the remote Binder endpoint.
+//
+// Example: call GetPowerSaveModeTrigger on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2425,7 +2680,10 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveModeTrigger, "request", _cleanupErr)
 		}
@@ -2448,7 +2706,10 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveModeTrigger, "reply", _cleanupErr)
 			}
@@ -2473,6 +2734,9 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	return _result, nil
 }
 
+// SetBatteryDischargePrediction calls setBatteryDischargePrediction on the remote Binder endpoint.
+//
+// Example: call SetBatteryDischargePrediction on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	ctx context.Context,
 	timeRemaining ParcelDuration,
@@ -2494,7 +2758,10 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetBatteryDischargePrediction, "request", _cleanupErr)
 		}
@@ -2529,7 +2796,10 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetBatteryDischargePrediction, "reply", _cleanupErr)
 			}
@@ -2549,6 +2819,9 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	return nil
 }
 
+// GetBatteryDischargePrediction calls getBatteryDischargePrediction on the remote Binder endpoint.
+//
+// Example: call GetBatteryDischargePrediction on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	ctx context.Context,
 ) (_result ParcelDuration, _err error) {
@@ -2568,7 +2841,10 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBatteryDischargePrediction, "request", _cleanupErr)
 		}
@@ -2591,7 +2867,10 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBatteryDischargePrediction, "reply", _cleanupErr)
 			}
@@ -2621,6 +2900,9 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	return _result, nil
 }
 
+// IsBatteryDischargePredictionPersonalized calls isBatteryDischargePredictionPersonalized on the remote Binder endpoint.
+//
+// Example: call IsBatteryDischargePredictionPersonalized on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2640,7 +2922,10 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatteryDischargePredictionPersonalized, "request", _cleanupErr)
 		}
@@ -2663,7 +2948,10 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatteryDischargePredictionPersonalized, "reply", _cleanupErr)
 			}
@@ -2688,6 +2976,9 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	return _result, nil
 }
 
+// IsDeviceIdleMode calls isDeviceIdleMode on the remote Binder endpoint.
+//
+// Example: call IsDeviceIdleMode on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsDeviceIdleMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2707,7 +2998,10 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDeviceIdleMode, "request", _cleanupErr)
 		}
@@ -2730,7 +3024,10 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDeviceIdleMode, "reply", _cleanupErr)
 			}
@@ -2755,6 +3052,9 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	return _result, nil
 }
 
+// IsLightDeviceIdleMode calls isLightDeviceIdleMode on the remote Binder endpoint.
+//
+// Example: call IsLightDeviceIdleMode on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2774,7 +3074,10 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLightDeviceIdleMode, "request", _cleanupErr)
 		}
@@ -2797,7 +3100,10 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLightDeviceIdleMode, "reply", _cleanupErr)
 			}
@@ -2822,6 +3128,9 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	return _result, nil
 }
 
+// IsLowPowerStandbySupported calls isLowPowerStandbySupported on the remote Binder endpoint.
+//
+// Example: call IsLowPowerStandbySupported on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2841,7 +3150,10 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbySupported, "request", _cleanupErr)
 		}
@@ -2864,7 +3176,10 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbySupported, "reply", _cleanupErr)
 			}
@@ -2889,6 +3204,9 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	return _result, nil
 }
 
+// IsLowPowerStandbyEnabled calls isLowPowerStandbyEnabled on the remote Binder endpoint.
+//
+// Example: call IsLowPowerStandbyEnabled on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2908,7 +3226,10 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbyEnabled, "request", _cleanupErr)
 		}
@@ -2931,7 +3252,10 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbyEnabled, "reply", _cleanupErr)
 			}
@@ -2956,6 +3280,9 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	return _result, nil
 }
 
+// SetLowPowerStandbyEnabled calls setLowPowerStandbyEnabled on the remote Binder endpoint.
+//
+// Example: call SetLowPowerStandbyEnabled on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -2976,7 +3303,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyEnabled, "request", _cleanupErr)
 		}
@@ -3002,7 +3332,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyEnabled, "reply", _cleanupErr)
 			}
@@ -3022,6 +3355,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	return nil
 }
 
+// SetLowPowerStandbyActiveDuringMaintenance calls setLowPowerStandbyActiveDuringMaintenance on the remote Binder endpoint.
+//
+// Example: call SetLowPowerStandbyActiveDuringMaintenance on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	ctx context.Context,
 	activeDuringMaintenance bool,
@@ -3042,7 +3378,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, "request", _cleanupErr)
 		}
@@ -3068,7 +3407,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, "reply", _cleanupErr)
 			}
@@ -3088,6 +3430,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	return nil
 }
 
+// ForceLowPowerStandbyActive calls forceLowPowerStandbyActive on the remote Binder endpoint.
+//
+// Example: call ForceLowPowerStandbyActive on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	ctx context.Context,
 	active bool,
@@ -3108,7 +3453,10 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceLowPowerStandbyActive, "request", _cleanupErr)
 		}
@@ -3134,7 +3482,10 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceLowPowerStandbyActive, "reply", _cleanupErr)
 			}
@@ -3154,6 +3505,9 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	return nil
 }
 
+// SetLowPowerStandbyPolicy calls setLowPowerStandbyPolicy on the remote Binder endpoint.
+//
+// Example: call SetLowPowerStandbyPolicy on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	ctx context.Context,
 	policy *IPowerManagerLowPowerStandbyPolicy,
@@ -3174,7 +3528,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyPolicy, "request", _cleanupErr)
 		}
@@ -3214,7 +3571,10 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyPolicy, "reply", _cleanupErr)
 			}
@@ -3234,6 +3594,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	return nil
 }
 
+// GetLowPowerStandbyPolicy calls getLowPowerStandbyPolicy on the remote Binder endpoint.
+//
+// Example: call GetLowPowerStandbyPolicy on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	ctx context.Context,
 ) (_result IPowerManagerLowPowerStandbyPolicy, _err error) {
@@ -3253,7 +3616,10 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLowPowerStandbyPolicy, "request", _cleanupErr)
 		}
@@ -3276,7 +3642,10 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLowPowerStandbyPolicy, "reply", _cleanupErr)
 			}
@@ -3306,6 +3675,9 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	return _result, nil
 }
 
+// IsExemptFromLowPowerStandby calls isExemptFromLowPowerStandby on the remote Binder endpoint.
+//
+// Example: call IsExemptFromLowPowerStandby on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3325,7 +3697,10 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsExemptFromLowPowerStandby, "request", _cleanupErr)
 		}
@@ -3348,7 +3723,10 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsExemptFromLowPowerStandby, "reply", _cleanupErr)
 			}
@@ -3373,6 +3751,9 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	return _result, nil
 }
 
+// IsReasonAllowedInLowPowerStandby calls isReasonAllowedInLowPowerStandby on the remote Binder endpoint.
+//
+// Example: call IsReasonAllowedInLowPowerStandby on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	ctx context.Context,
 	reason int32,
@@ -3393,7 +3774,10 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsReasonAllowedInLowPowerStandby, "request", _cleanupErr)
 		}
@@ -3419,7 +3803,10 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsReasonAllowedInLowPowerStandby, "reply", _cleanupErr)
 			}
@@ -3444,6 +3831,9 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	return _result, nil
 }
 
+// IsFeatureAllowedInLowPowerStandby calls isFeatureAllowedInLowPowerStandby on the remote Binder endpoint.
+//
+// Example: call IsFeatureAllowedInLowPowerStandby on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	ctx context.Context,
 	feature string,
@@ -3464,7 +3854,10 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, "request", _cleanupErr)
 		}
@@ -3490,7 +3883,10 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, "reply", _cleanupErr)
 			}
@@ -3515,6 +3911,9 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	return _result, nil
 }
 
+// AcquireLowPowerStandbyPorts calls acquireLowPowerStandbyPorts on the remote Binder endpoint.
+//
+// Example: call AcquireLowPowerStandbyPorts on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3535,7 +3934,10 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireLowPowerStandbyPorts, "request", _cleanupErr)
 		}
@@ -3589,7 +3991,10 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireLowPowerStandbyPorts, "reply", _cleanupErr)
 			}
@@ -3617,6 +4022,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	return nil
 }
 
+// ReleaseLowPowerStandbyPorts calls releaseLowPowerStandbyPorts on the remote Binder endpoint.
+//
+// Example: call ReleaseLowPowerStandbyPorts on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3636,7 +4044,10 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseLowPowerStandbyPorts, "request", _cleanupErr)
 		}
@@ -3667,7 +4078,10 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseLowPowerStandbyPorts, "reply", _cleanupErr)
 			}
@@ -3695,6 +4109,9 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	return nil
 }
 
+// GetActiveLowPowerStandbyPorts calls getActiveLowPowerStandbyPorts on the remote Binder endpoint.
+//
+// Example: call GetActiveLowPowerStandbyPorts on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	ctx context.Context,
 ) (_result []IPowerManagerLowPowerStandbyPortDescription, _err error) {
@@ -3714,7 +4131,10 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetActiveLowPowerStandbyPorts, "request", _cleanupErr)
 		}
@@ -3737,7 +4157,10 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetActiveLowPowerStandbyPorts, "reply", _cleanupErr)
 			}
@@ -3780,6 +4203,9 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	return _result, nil
 }
 
+// Reboot calls reboot on the remote Binder endpoint.
+//
+// Example: call Reboot on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) Reboot(
 	ctx context.Context,
 	confirm bool,
@@ -3802,7 +4228,10 @@ func (p *PowerManagerProxy) Reboot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReboot, "request", _cleanupErr)
 		}
@@ -3834,7 +4263,10 @@ func (p *PowerManagerProxy) Reboot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReboot, "reply", _cleanupErr)
 			}
@@ -3854,6 +4286,9 @@ func (p *PowerManagerProxy) Reboot(
 	return nil
 }
 
+// RebootSafeMode calls rebootSafeMode on the remote Binder endpoint.
+//
+// Example: call RebootSafeMode on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) RebootSafeMode(
 	ctx context.Context,
 	confirm bool,
@@ -3875,7 +4310,10 @@ func (p *PowerManagerProxy) RebootSafeMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerRebootSafeMode, "request", _cleanupErr)
 		}
@@ -3904,7 +4342,10 @@ func (p *PowerManagerProxy) RebootSafeMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerRebootSafeMode, "reply", _cleanupErr)
 			}
@@ -3924,6 +4365,9 @@ func (p *PowerManagerProxy) RebootSafeMode(
 	return nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) Shutdown(
 	ctx context.Context,
 	confirm bool,
@@ -3946,7 +4390,10 @@ func (p *PowerManagerProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerShutdown, "request", _cleanupErr)
 		}
@@ -3978,7 +4425,10 @@ func (p *PowerManagerProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerShutdown, "reply", _cleanupErr)
 			}
@@ -3998,6 +4448,9 @@ func (p *PowerManagerProxy) Shutdown(
 	return nil
 }
 
+// Crash calls crash on the remote Binder endpoint.
+//
+// Example: call Crash on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) Crash(
 	ctx context.Context,
 	message string,
@@ -4018,7 +4471,10 @@ func (p *PowerManagerProxy) Crash(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerCrash, "request", _cleanupErr)
 		}
@@ -4044,7 +4500,10 @@ func (p *PowerManagerProxy) Crash(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerCrash, "reply", _cleanupErr)
 			}
@@ -4064,6 +4523,9 @@ func (p *PowerManagerProxy) Crash(
 	return nil
 }
 
+// GetLastShutdownReason calls getLastShutdownReason on the remote Binder endpoint.
+//
+// Example: call GetLastShutdownReason on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetLastShutdownReason(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4083,7 +4545,10 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastShutdownReason, "request", _cleanupErr)
 		}
@@ -4106,7 +4571,10 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastShutdownReason, "reply", _cleanupErr)
 			}
@@ -4131,6 +4599,9 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	return _result, nil
 }
 
+// GetLastSleepReason calls getLastSleepReason on the remote Binder endpoint.
+//
+// Example: call GetLastSleepReason on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) GetLastSleepReason(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4150,7 +4621,10 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastSleepReason, "request", _cleanupErr)
 		}
@@ -4173,7 +4647,10 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastSleepReason, "reply", _cleanupErr)
 			}
@@ -4198,6 +4675,9 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	return _result, nil
 }
 
+// SetStayOnSetting calls setStayOnSetting on the remote Binder endpoint.
+//
+// Example: call SetStayOnSetting on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetStayOnSetting(
 	ctx context.Context,
 	val int32,
@@ -4218,7 +4698,10 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetStayOnSetting, "request", _cleanupErr)
 		}
@@ -4244,7 +4727,10 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetStayOnSetting, "reply", _cleanupErr)
 			}
@@ -4264,6 +4750,9 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 	return nil
 }
 
+// BoostScreenBrightness calls boostScreenBrightness on the remote Binder endpoint.
+//
+// Example: call BoostScreenBrightness on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) BoostScreenBrightness(
 	ctx context.Context,
 	time int64,
@@ -4284,7 +4773,10 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerBoostScreenBrightness, "request", _cleanupErr)
 		}
@@ -4310,7 +4802,10 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerBoostScreenBrightness, "reply", _cleanupErr)
 			}
@@ -4330,6 +4825,9 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 	return nil
 }
 
+// AcquireWakeLockAsync calls acquireWakeLockAsync on the remote Binder endpoint.
+//
+// Example: call AcquireWakeLockAsync on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -4354,7 +4852,10 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockAsync, "request", _cleanupErr)
 		}
@@ -4406,7 +4907,10 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockAsync, "reply", _cleanupErr)
 			}
@@ -4415,6 +4919,9 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	return _err
 }
 
+// ReleaseWakeLockAsync calls releaseWakeLockAsync on the remote Binder endpoint.
+//
+// Example: call ReleaseWakeLockAsync on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -4435,7 +4942,10 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLockAsync, "request", _cleanupErr)
 		}
@@ -4469,7 +4979,10 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLockAsync, "reply", _cleanupErr)
 			}
@@ -4478,6 +4991,9 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	return _err
 }
 
+// UpdateWakeLockUidsAsync calls updateWakeLockUidsAsync on the remote Binder endpoint.
+//
+// Example: call UpdateWakeLockUidsAsync on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -4498,7 +5014,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUidsAsync, "request", _cleanupErr)
 		}
@@ -4546,7 +5065,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUidsAsync, "reply", _cleanupErr)
 			}
@@ -4555,6 +5077,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	return _err
 }
 
+// IsScreenBrightnessBoosted calls isScreenBrightnessBoosted on the remote Binder endpoint.
+//
+// Example: call IsScreenBrightnessBoosted on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4574,7 +5099,10 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsScreenBrightnessBoosted, "request", _cleanupErr)
 		}
@@ -4597,7 +5125,10 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsScreenBrightnessBoosted, "reply", _cleanupErr)
 			}
@@ -4622,6 +5153,9 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	return _result, nil
 }
 
+// SetAttentionLight calls setAttentionLight on the remote Binder endpoint.
+//
+// Example: call SetAttentionLight on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetAttentionLight(
 	ctx context.Context,
 	on bool,
@@ -4643,7 +5177,10 @@ func (p *PowerManagerProxy) SetAttentionLight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAttentionLight, "request", _cleanupErr)
 		}
@@ -4672,7 +5209,10 @@ func (p *PowerManagerProxy) SetAttentionLight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAttentionLight, "reply", _cleanupErr)
 			}
@@ -4692,6 +5232,9 @@ func (p *PowerManagerProxy) SetAttentionLight(
 	return nil
 }
 
+// SetDozeAfterScreenOff calls setDozeAfterScreenOff on the remote Binder endpoint.
+//
+// Example: call SetDozeAfterScreenOff on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	ctx context.Context,
 	on bool,
@@ -4712,7 +5255,10 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDozeAfterScreenOff, "request", _cleanupErr)
 		}
@@ -4738,7 +5284,10 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDozeAfterScreenOff, "reply", _cleanupErr)
 			}
@@ -4758,6 +5307,9 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	return nil
 }
 
+// IsAmbientDisplayAvailable calls isAmbientDisplayAvailable on the remote Binder endpoint.
+//
+// Example: call IsAmbientDisplayAvailable on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4777,7 +5329,10 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplayAvailable, "request", _cleanupErr)
 		}
@@ -4800,7 +5355,10 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplayAvailable, "reply", _cleanupErr)
 			}
@@ -4825,6 +5383,9 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	return _result, nil
 }
 
+// SuppressAmbientDisplay calls suppressAmbientDisplay on the remote Binder endpoint.
+//
+// Example: call SuppressAmbientDisplay on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	token string,
@@ -4846,7 +5407,10 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSuppressAmbientDisplay, "request", _cleanupErr)
 		}
@@ -4875,7 +5439,10 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSuppressAmbientDisplay, "reply", _cleanupErr)
 			}
@@ -4895,6 +5462,9 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	return nil
 }
 
+// IsAmbientDisplaySuppressedForToken calls isAmbientDisplaySuppressedForToken on the remote Binder endpoint.
+//
+// Example: call IsAmbientDisplaySuppressedForToken on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	ctx context.Context,
 	token string,
@@ -4915,7 +5485,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForToken, "request", _cleanupErr)
 		}
@@ -4941,7 +5514,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForToken, "reply", _cleanupErr)
 			}
@@ -4966,6 +5542,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	return _result, nil
 }
 
+// IsAmbientDisplaySuppressed calls isAmbientDisplaySuppressed on the remote Binder endpoint.
+//
+// Example: call IsAmbientDisplaySuppressed on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4985,7 +5564,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressed, "request", _cleanupErr)
 		}
@@ -5008,7 +5590,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressed, "reply", _cleanupErr)
 			}
@@ -5033,6 +5618,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	return _result, nil
 }
 
+// IsAmbientDisplaySuppressedForTokenByApp calls isAmbientDisplaySuppressedForTokenByApp on the remote Binder endpoint.
+//
+// Example: call IsAmbientDisplaySuppressedForTokenByApp on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	ctx context.Context,
 	token string,
@@ -5054,7 +5642,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, "request", _cleanupErr)
 		}
@@ -5083,7 +5674,10 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, "reply", _cleanupErr)
 			}
@@ -5108,6 +5702,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	return _result, nil
 }
 
+// ForceSuspend calls forceSuspend on the remote Binder endpoint.
+//
+// Example: call ForceSuspend on the IPowerManager service using the caller's context.
 func (p *PowerManagerProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5127,7 +5724,10 @@ func (p *PowerManagerProxy) ForceSuspend(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceSuspend, "request", _cleanupErr)
 		}
@@ -5150,7 +5750,10 @@ func (p *PowerManagerProxy) ForceSuspend(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceSuspend, "reply", _cleanupErr)
 			}

@@ -47,6 +47,9 @@ func (p *RecentTasksListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecentTasksListener = (*RecentTasksListenerProxy)(nil)
 
+// OnRecentTasksChanged calls onRecentTasksChanged on the remote Binder endpoint.
+//
+// Example: call OnRecentTasksChanged on the IRecentTasksListener service using the caller's context.
 func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -66,7 +69,10 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	return _err
 }
 
+// OnRunningTaskAppeared calls onRunningTaskAppeared on the remote Binder endpoint.
+//
+// Example: call OnRunningTaskAppeared on the IRecentTasksListener service using the caller's context.
 func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
@@ -118,7 +130,10 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, "reply", _cleanupErr)
 			}
@@ -159,6 +177,9 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	return _err
 }
 
+// OnRunningTaskVanished calls onRunningTaskVanished on the remote Binder endpoint.
+//
+// Example: call OnRunningTaskVanished on the IRecentTasksListener service using the caller's context.
 func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
@@ -179,7 +200,10 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, "request", _cleanupErr)
 		}
@@ -211,7 +235,10 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, "reply", _cleanupErr)
 			}

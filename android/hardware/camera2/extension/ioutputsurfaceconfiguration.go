@@ -49,6 +49,9 @@ func (p *OutputSurfaceConfigurationProxy) AsBinder() binder.IBinder {
 
 var _ IOutputSurfaceConfiguration = (*OutputSurfaceConfigurationProxy)(nil)
 
+// GetPreviewOutputSurface calls getPreviewOutputSurface on the remote Binder endpoint.
+//
+// Example: call GetPreviewOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
 func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -68,7 +71,10 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	return _result, nil
 }
 
+// GetImageCaptureOutputSurface calls getImageCaptureOutputSurface on the remote Binder endpoint.
+//
+// Example: call GetImageCaptureOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
 func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -140,7 +152,10 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, "reply", _cleanupErr)
 			}
@@ -193,6 +211,9 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	return _result, nil
 }
 
+// GetImageAnalysisOutputSurface calls getImageAnalysisOutputSurface on the remote Binder endpoint.
+//
+// Example: call GetImageAnalysisOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
 func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -212,7 +233,10 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	return _result, nil
 }
 
+// GetPostviewOutputSurface calls getPostviewOutputSurface on the remote Binder endpoint.
+//
+// Example: call GetPostviewOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
 func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -284,7 +314,10 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, "request", _cleanupErr)
 		}
@@ -307,7 +340,10 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, "reply", _cleanupErr)
 			}

@@ -49,6 +49,9 @@ func (p *TransportSelectorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransportSelectorCallback = (*TransportSelectorCallbackProxy)(nil)
 
+// OnCreated calls onCreated on the remote Binder endpoint.
+//
+// Example: call OnCreated on the ITransportSelectorCallback service using the caller's context.
 func (p *TransportSelectorCallbackProxy) OnCreated(
 	ctx context.Context,
 	selector IDomainSelector,
@@ -68,7 +71,10 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnCreated, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnCreated, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 	return _err
 }
 
+// OnWlanSelected calls onWlanSelected on the remote Binder endpoint.
+//
+// Example: call OnWlanSelected on the ITransportSelectorCallback service using the caller's context.
 func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	ctx context.Context,
 	useEmergencyPdn bool,
@@ -128,7 +140,10 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWlanSelected, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWlanSelected, "reply", _cleanupErr)
 			}
@@ -163,6 +181,9 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	return _err
 }
 
+// OnWwanSelectedAsync calls onWwanSelectedAsync on the remote Binder endpoint.
+//
+// Example: call OnWwanSelectedAsync on the ITransportSelectorCallback service using the caller's context.
 func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	ctx context.Context,
 	cb ITransportSelectorResultCallback,
@@ -182,7 +203,10 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWwanSelectedAsync, "request", _cleanupErr)
 		}
@@ -213,7 +237,10 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWwanSelectedAsync, "reply", _cleanupErr)
 			}
@@ -222,6 +249,9 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	return _err
 }
 
+// OnSelectionTerminated calls onSelectionTerminated on the remote Binder endpoint.
+//
+// Example: call OnSelectionTerminated on the ITransportSelectorCallback service using the caller's context.
 func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 	ctx context.Context,
 	cause int32,
@@ -242,7 +272,10 @@ func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnSelectionTerminated, "request", _cleanupErr)
 		}
@@ -268,7 +301,10 @@ func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnSelectionTerminated, "reply", _cleanupErr)
 			}

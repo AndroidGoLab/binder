@@ -63,6 +63,9 @@ func (p *DumpstateProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstate = (*DumpstateProxy)(nil)
 
+// PreDumpUiData calls preDumpUiData on the remote Binder endpoint.
+//
+// Example: call PreDumpUiData on the IDumpstate service using the caller's context.
 func (p *DumpstateProxy) PreDumpUiData(
 	ctx context.Context,
 ) (_err error) {
@@ -83,7 +86,10 @@ func (p *DumpstateProxy) PreDumpUiData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *DumpstateProxy) PreDumpUiData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *DumpstateProxy) PreDumpUiData(
 	return nil
 }
 
+// StartBugreport calls startBugreport on the remote Binder endpoint.
+//
+// Example: call StartBugreport on the IDumpstate service using the caller's context.
 func (p *DumpstateProxy) StartBugreport(
 	ctx context.Context,
 	bugreportFd int32,
@@ -154,7 +166,10 @@ func (p *DumpstateProxy) StartBugreport(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateStartBugreport, "request", _cleanupErr)
 		}
@@ -206,7 +221,10 @@ func (p *DumpstateProxy) StartBugreport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateStartBugreport, "reply", _cleanupErr)
 			}
@@ -234,6 +252,9 @@ func (p *DumpstateProxy) StartBugreport(
 	return nil
 }
 
+// CancelBugreport calls cancelBugreport on the remote Binder endpoint.
+//
+// Example: call CancelBugreport on the IDumpstate service using the caller's context.
 func (p *DumpstateProxy) CancelBugreport(
 	ctx context.Context,
 ) (_err error) {
@@ -254,7 +275,10 @@ func (p *DumpstateProxy) CancelBugreport(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, "request", _cleanupErr)
 		}
@@ -283,7 +307,10 @@ func (p *DumpstateProxy) CancelBugreport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, "reply", _cleanupErr)
 			}
@@ -303,6 +330,9 @@ func (p *DumpstateProxy) CancelBugreport(
 	return nil
 }
 
+// RetrieveBugreport calls retrieveBugreport on the remote Binder endpoint.
+//
+// Example: call RetrieveBugreport on the IDumpstate service using the caller's context.
 func (p *DumpstateProxy) RetrieveBugreport(
 	ctx context.Context,
 	bugreportFd int32,
@@ -326,7 +356,10 @@ func (p *DumpstateProxy) RetrieveBugreport(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateRetrieveBugreport, "request", _cleanupErr)
 		}
@@ -375,7 +408,10 @@ func (p *DumpstateProxy) RetrieveBugreport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateRetrieveBugreport, "reply", _cleanupErr)
 			}

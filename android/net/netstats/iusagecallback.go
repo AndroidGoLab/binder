@@ -44,6 +44,9 @@ func (p *UsageCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsageCallback = (*UsageCallbackProxy)(nil)
 
+// OnThresholdReached calls onThresholdReached on the remote Binder endpoint.
+//
+// Example: call OnThresholdReached on the IUsageCallback service using the caller's context.
 func (p *UsageCallbackProxy) OnThresholdReached(
 	ctx context.Context,
 	request *types.DataUsageRequest,
@@ -67,7 +70,10 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 	return _err
 }
 
+// OnCallbackReleased calls onCallbackReleased on the remote Binder endpoint.
+//
+// Example: call OnCallbackReleased on the IUsageCallback service using the caller's context.
 func (p *UsageCallbackProxy) OnCallbackReleased(
 	ctx context.Context,
 	request *types.DataUsageRequest,
@@ -125,7 +137,10 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, "request", _cleanupErr)
 		}
@@ -151,7 +166,10 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, "reply", _cleanupErr)
 			}

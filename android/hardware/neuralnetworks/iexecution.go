@@ -43,6 +43,9 @@ func (p *ExecutionProxy) AsBinder() binder.IBinder {
 
 var _ IExecution = (*ExecutionProxy)(nil)
 
+// ExecuteSynchronously calls executeSynchronously on the remote Binder endpoint.
+//
+// Example: call ExecuteSynchronously on the IExecution service using the caller's context.
 func (p *ExecutionProxy) ExecuteSynchronously(
 	ctx context.Context,
 	deadlineNs int64,
@@ -63,7 +66,10 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 	return _result, nil
 }
 
+// ExecuteFenced calls executeFenced on the remote Binder endpoint.
+//
+// Example: call ExecuteFenced on the IExecution service using the caller's context.
 func (p *ExecutionProxy) ExecuteFenced(
 	ctx context.Context,
 	waitFor []int32,
@@ -140,7 +152,10 @@ func (p *ExecutionProxy) ExecuteFenced(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExecution+"."+MethodIExecutionExecuteFenced, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *ExecutionProxy) ExecuteFenced(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExecution+"."+MethodIExecutionExecuteFenced, "reply", _cleanupErr)
 			}

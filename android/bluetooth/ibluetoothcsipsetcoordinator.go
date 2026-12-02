@@ -81,6 +81,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothCsipSetCoordinator = (*BluetoothCsipSetCoordinatorProxy)(nil)
 
+// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+//
+// Example: call GetConnectedDevices on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -100,7 +103,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, "request", _cleanupErr)
 		}
@@ -133,7 +139,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, "reply", _cleanupErr)
 			}
@@ -184,6 +193,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	return _result, nil
 }
 
+// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+//
+// Example: call GetDevicesMatchingConnectionStates on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -204,7 +216,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
@@ -254,7 +269,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
 			}
@@ -305,6 +323,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
+// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+//
+// Example: call GetConnectionState on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -325,7 +346,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionState, "request", _cleanupErr)
 		}
@@ -367,7 +391,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionState, "reply", _cleanupErr)
 			}
@@ -400,6 +427,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	return _result, nil
 }
 
+// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call SetConnectionPolicy on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -421,7 +451,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorSetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -466,7 +499,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorSetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -499,6 +535,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
+// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call GetConnectionPolicy on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -519,7 +558,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -561,7 +603,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -594,6 +639,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
+// GetAllGroupIds calls getAllGroupIds on the remote Binder endpoint.
+//
+// Example: call GetAllGroupIds on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -614,7 +662,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, "request", _cleanupErr)
 		}
@@ -656,7 +707,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, "reply", _cleanupErr)
 			}
@@ -698,6 +752,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	return _result, nil
 }
 
+// GetGroupUuidMapByDevice calls getGroupUuidMapByDevice on the remote Binder endpoint.
+//
+// Example: call GetGroupUuidMapByDevice on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -718,7 +775,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, "request", _cleanupErr)
 		}
@@ -760,7 +820,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, "reply", _cleanupErr)
 			}
@@ -809,6 +872,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	return _result, nil
 }
 
+// GetDesiredGroupSize calls getDesiredGroupSize on the remote Binder endpoint.
+//
+// Example: call GetDesiredGroupSize on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	ctx context.Context,
 	group_id int32,
@@ -829,7 +895,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDesiredGroupSize, "request", _cleanupErr)
 		}
@@ -865,7 +934,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDesiredGroupSize, "reply", _cleanupErr)
 			}
@@ -898,6 +970,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	return _result, nil
 }
 
+// LockGroup calls lockGroup on the remote Binder endpoint.
+//
+// Example: call LockGroup on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	ctx context.Context,
 	groupId int32,
@@ -919,7 +994,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, "request", _cleanupErr)
 		}
@@ -962,7 +1040,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, "reply", _cleanupErr)
 			}
@@ -1000,6 +1081,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	return _result, nil
 }
 
+// UnlockGroup calls unlockGroup on the remote Binder endpoint.
+//
+// Example: call UnlockGroup on the IBluetoothCsipSetCoordinator service using the caller's context.
 func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	ctx context.Context,
 	lockUuid os.ParcelUuid,
@@ -1020,7 +1104,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorUnlockGroup, "request", _cleanupErr)
 		}
@@ -1062,7 +1149,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorUnlockGroup, "reply", _cleanupErr)
 			}

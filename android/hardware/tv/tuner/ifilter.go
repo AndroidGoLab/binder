@@ -84,6 +84,9 @@ func (p *FilterProxy) AsBinder() binder.IBinder {
 
 var _ IFilter = (*FilterProxy)(nil)
 
+// GetQueueDesc calls getQueueDesc on the remote Binder endpoint.
+//
+// Example: call GetQueueDesc on the IFilter service using the caller's context.
 func (p *FilterProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_outQueue fmq.MQDescriptor, _err error) {
@@ -103,7 +106,10 @@ func (p *FilterProxy) GetQueueDesc(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetQueueDesc, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *FilterProxy) GetQueueDesc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetQueueDesc, "reply", _cleanupErr)
 			}
@@ -177,6 +186,9 @@ func (p *FilterProxy) GetQueueDesc(
 	return _outQueue, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IFilter service using the caller's context.
 func (p *FilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -196,7 +208,10 @@ func (p *FilterProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterClose, "request", _cleanupErr)
 		}
@@ -219,7 +234,10 @@ func (p *FilterProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterClose, "reply", _cleanupErr)
 			}
@@ -239,6 +257,9 @@ func (p *FilterProxy) Close(
 	return nil
 }
 
+// Configure calls configure on the remote Binder endpoint.
+//
+// Example: call Configure on the IFilter service using the caller's context.
 func (p *FilterProxy) Configure(
 	ctx context.Context,
 	settings DemuxFilterSettings,
@@ -259,7 +280,10 @@ func (p *FilterProxy) Configure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigure, "request", _cleanupErr)
 		}
@@ -291,7 +315,10 @@ func (p *FilterProxy) Configure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigure, "reply", _cleanupErr)
 			}
@@ -311,6 +338,9 @@ func (p *FilterProxy) Configure(
 	return nil
 }
 
+// ConfigureAvStreamType calls configureAvStreamType on the remote Binder endpoint.
+//
+// Example: call ConfigureAvStreamType on the IFilter service using the caller's context.
 func (p *FilterProxy) ConfigureAvStreamType(
 	ctx context.Context,
 	avStreamType AvStreamType,
@@ -331,7 +361,10 @@ func (p *FilterProxy) ConfigureAvStreamType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureAvStreamType, "request", _cleanupErr)
 		}
@@ -363,7 +396,10 @@ func (p *FilterProxy) ConfigureAvStreamType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureAvStreamType, "reply", _cleanupErr)
 			}
@@ -383,6 +419,9 @@ func (p *FilterProxy) ConfigureAvStreamType(
 	return nil
 }
 
+// ConfigureIpCid calls configureIpCid on the remote Binder endpoint.
+//
+// Example: call ConfigureIpCid on the IFilter service using the caller's context.
 func (p *FilterProxy) ConfigureIpCid(
 	ctx context.Context,
 	ipCid int32,
@@ -403,7 +442,10 @@ func (p *FilterProxy) ConfigureIpCid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureIpCid, "request", _cleanupErr)
 		}
@@ -429,7 +471,10 @@ func (p *FilterProxy) ConfigureIpCid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureIpCid, "reply", _cleanupErr)
 			}
@@ -449,6 +494,9 @@ func (p *FilterProxy) ConfigureIpCid(
 	return nil
 }
 
+// ConfigureMonitorEvent calls configureMonitorEvent on the remote Binder endpoint.
+//
+// Example: call ConfigureMonitorEvent on the IFilter service using the caller's context.
 func (p *FilterProxy) ConfigureMonitorEvent(
 	ctx context.Context,
 	monitorEventTypes int32,
@@ -469,7 +517,10 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureMonitorEvent, "request", _cleanupErr)
 		}
@@ -495,7 +546,10 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterConfigureMonitorEvent, "reply", _cleanupErr)
 			}
@@ -515,6 +569,9 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 	return nil
 }
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IFilter service using the caller's context.
 func (p *FilterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -534,7 +591,10 @@ func (p *FilterProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterStart, "request", _cleanupErr)
 		}
@@ -557,7 +617,10 @@ func (p *FilterProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterStart, "reply", _cleanupErr)
 			}
@@ -577,6 +640,9 @@ func (p *FilterProxy) Start(
 	return nil
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IFilter service using the caller's context.
 func (p *FilterProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -596,7 +662,10 @@ func (p *FilterProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterStop, "request", _cleanupErr)
 		}
@@ -619,7 +688,10 @@ func (p *FilterProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterStop, "reply", _cleanupErr)
 			}
@@ -639,6 +711,9 @@ func (p *FilterProxy) Stop(
 	return nil
 }
 
+// Flush calls flush on the remote Binder endpoint.
+//
+// Example: call Flush on the IFilter service using the caller's context.
 func (p *FilterProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -658,7 +733,10 @@ func (p *FilterProxy) Flush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterFlush, "request", _cleanupErr)
 		}
@@ -681,7 +759,10 @@ func (p *FilterProxy) Flush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterFlush, "reply", _cleanupErr)
 			}
@@ -701,6 +782,9 @@ func (p *FilterProxy) Flush(
 	return nil
 }
 
+// GetAvSharedHandle calls getAvSharedHandle on the remote Binder endpoint.
+//
+// Example: call GetAvSharedHandle on the IFilter service using the caller's context.
 func (p *FilterProxy) GetAvSharedHandle(
 	ctx context.Context,
 ) (_result int64, _outAvMemory common.NativeHandle, _err error) {
@@ -720,7 +804,10 @@ func (p *FilterProxy) GetAvSharedHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle, "request", _cleanupErr)
 		}
@@ -744,7 +831,10 @@ func (p *FilterProxy) GetAvSharedHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle, "reply", _cleanupErr)
 			}
@@ -799,6 +889,9 @@ func (p *FilterProxy) GetAvSharedHandle(
 	return _result, _outAvMemory, nil
 }
 
+// GetId calls getId on the remote Binder endpoint.
+//
+// Example: call GetId on the IFilter service using the caller's context.
 func (p *FilterProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -818,7 +911,10 @@ func (p *FilterProxy) GetId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetId, "request", _cleanupErr)
 		}
@@ -841,7 +937,10 @@ func (p *FilterProxy) GetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetId, "reply", _cleanupErr)
 			}
@@ -866,6 +965,9 @@ func (p *FilterProxy) GetId(
 	return _result, nil
 }
 
+// GetId64Bit calls getId64Bit on the remote Binder endpoint.
+//
+// Example: call GetId64Bit on the IFilter service using the caller's context.
 func (p *FilterProxy) GetId64Bit(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -885,7 +987,10 @@ func (p *FilterProxy) GetId64Bit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetId64Bit, "request", _cleanupErr)
 		}
@@ -908,7 +1013,10 @@ func (p *FilterProxy) GetId64Bit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterGetId64Bit, "reply", _cleanupErr)
 			}
@@ -933,6 +1041,9 @@ func (p *FilterProxy) GetId64Bit(
 	return _result, nil
 }
 
+// ReleaseAvHandle calls releaseAvHandle on the remote Binder endpoint.
+//
+// Example: call ReleaseAvHandle on the IFilter service using the caller's context.
 func (p *FilterProxy) ReleaseAvHandle(
 	ctx context.Context,
 	avMemory common.NativeHandle,
@@ -954,7 +1065,10 @@ func (p *FilterProxy) ReleaseAvHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterReleaseAvHandle, "request", _cleanupErr)
 		}
@@ -989,7 +1103,10 @@ func (p *FilterProxy) ReleaseAvHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterReleaseAvHandle, "reply", _cleanupErr)
 			}
@@ -1009,6 +1126,9 @@ func (p *FilterProxy) ReleaseAvHandle(
 	return nil
 }
 
+// SetDataSource calls setDataSource on the remote Binder endpoint.
+//
+// Example: call SetDataSource on the IFilter service using the caller's context.
 func (p *FilterProxy) SetDataSource(
 	ctx context.Context,
 	filter IFilter,
@@ -1028,7 +1148,10 @@ func (p *FilterProxy) SetDataSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterSetDataSource, "request", _cleanupErr)
 		}
@@ -1059,7 +1182,10 @@ func (p *FilterProxy) SetDataSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterSetDataSource, "reply", _cleanupErr)
 			}
@@ -1087,6 +1213,9 @@ func (p *FilterProxy) SetDataSource(
 	return nil
 }
 
+// SetDelayHint calls setDelayHint on the remote Binder endpoint.
+//
+// Example: call SetDelayHint on the IFilter service using the caller's context.
 func (p *FilterProxy) SetDelayHint(
 	ctx context.Context,
 	hint FilterDelayHint,
@@ -1107,7 +1236,10 @@ func (p *FilterProxy) SetDelayHint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterSetDelayHint, "request", _cleanupErr)
 		}
@@ -1139,7 +1271,10 @@ func (p *FilterProxy) SetDelayHint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilter+"."+MethodIFilterSetDelayHint, "reply", _cleanupErr)
 			}

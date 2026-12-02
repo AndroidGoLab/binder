@@ -40,6 +40,9 @@ func (p *AudioRoutesObserverProxy) AsBinder() binder.IBinder {
 
 var _ IAudioRoutesObserver = (*AudioRoutesObserverProxy)(nil)
 
+// DispatchAudioRoutesChanged calls dispatchAudioRoutesChanged on the remote Binder endpoint.
+//
+// Example: call DispatchAudioRoutesChanged on the IAudioRoutesObserver service using the caller's context.
 func (p *AudioRoutesObserverProxy) DispatchAudioRoutesChanged(
 	ctx context.Context,
 	newRoutes AudioRoutesInfo,
@@ -59,7 +62,10 @@ func (p *AudioRoutesObserverProxy) DispatchAudioRoutesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRoutesObserver+"."+MethodIAudioRoutesObserverDispatchAudioRoutesChanged, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *AudioRoutesObserverProxy) DispatchAudioRoutesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRoutesObserver+"."+MethodIAudioRoutesObserverDispatchAudioRoutesChanged, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *TetheredInterfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITetheredInterfaceCallback = (*TetheredInterfaceCallbackProxy)(nil)
 
+// OnAvailable calls onAvailable on the remote Binder endpoint.
+//
+// Example: call OnAvailable on the ITetheredInterfaceCallback service using the caller's context.
 func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	ctx context.Context,
 	iface string,
@@ -63,7 +66,10 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	return _err
 }
 
+// OnUnavailable calls onUnavailable on the remote Binder endpoint.
+//
+// Example: call OnUnavailable on the ITetheredInterfaceCallback service using the caller's context.
 func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	ctx context.Context,
 ) (_err error) {
@@ -117,7 +129,10 @@ func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, "request", _cleanupErr)
 		}
@@ -140,7 +155,10 @@ func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, "reply", _cleanupErr)
 			}

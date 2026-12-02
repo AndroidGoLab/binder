@@ -43,6 +43,9 @@ func (p *ImsMultiEndpointProxy) AsBinder() binder.IBinder {
 
 var _ IImsMultiEndpoint = (*ImsMultiEndpointProxy)(nil)
 
+// SetListener calls setListener on the remote Binder endpoint.
+//
+// Example: call SetListener on the IImsMultiEndpoint service using the caller's context.
 func (p *ImsMultiEndpointProxy) SetListener(
 	ctx context.Context,
 	listener IImsExternalCallStateListener,
@@ -62,7 +65,10 @@ func (p *ImsMultiEndpointProxy) SetListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointSetListener, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *ImsMultiEndpointProxy) SetListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointSetListener, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *ImsMultiEndpointProxy) SetListener(
 	return nil
 }
 
+// RequestImsExternalCallStateInfo calls requestImsExternalCallStateInfo on the remote Binder endpoint.
+//
+// Example: call RequestImsExternalCallStateInfo on the IImsMultiEndpoint service using the caller's context.
 func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +152,10 @@ func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointRequestImsExternalCallStateInfo, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointRequestImsExternalCallStateInfo, "reply", _cleanupErr)
 			}

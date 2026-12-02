@@ -225,6 +225,9 @@ func (p *StorageManagerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageManager = (*StorageManagerProxy)(nil)
 
+// RegisterListener calls registerListener on the remote Binder endpoint.
+//
+// Example: call RegisterListener on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener IStorageEventListener,
@@ -244,7 +247,10 @@ func (p *StorageManagerProxy) RegisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRegisterListener, "request", _cleanupErr)
 		}
@@ -275,7 +281,10 @@ func (p *StorageManagerProxy) RegisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRegisterListener, "reply", _cleanupErr)
 			}
@@ -303,6 +312,9 @@ func (p *StorageManagerProxy) RegisterListener(
 	return nil
 }
 
+// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+//
+// Example: call UnregisterListener on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener IStorageEventListener,
@@ -322,7 +334,10 @@ func (p *StorageManagerProxy) UnregisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnregisterListener, "request", _cleanupErr)
 		}
@@ -353,7 +368,10 @@ func (p *StorageManagerProxy) UnregisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnregisterListener, "reply", _cleanupErr)
 			}
@@ -381,6 +399,9 @@ func (p *StorageManagerProxy) UnregisterListener(
 	return nil
 }
 
+// Shutdown calls shutdown on the remote Binder endpoint.
+//
+// Example: call Shutdown on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Shutdown(
 	ctx context.Context,
 	observer IStorageShutdownObserver,
@@ -400,7 +421,10 @@ func (p *StorageManagerProxy) Shutdown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerShutdown, "request", _cleanupErr)
 		}
@@ -431,7 +455,10 @@ func (p *StorageManagerProxy) Shutdown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerShutdown, "reply", _cleanupErr)
 			}
@@ -459,6 +486,9 @@ func (p *StorageManagerProxy) Shutdown(
 	return nil
 }
 
+// MountObb calls mountObb on the remote Binder endpoint.
+//
+// Example: call MountObb on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) MountObb(
 	ctx context.Context,
 	rawPath string,
@@ -482,7 +512,10 @@ func (p *StorageManagerProxy) MountObb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMountObb, "request", _cleanupErr)
 		}
@@ -531,7 +564,10 @@ func (p *StorageManagerProxy) MountObb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMountObb, "reply", _cleanupErr)
 			}
@@ -559,6 +595,9 @@ func (p *StorageManagerProxy) MountObb(
 	return nil
 }
 
+// UnmountObb calls unmountObb on the remote Binder endpoint.
+//
+// Example: call UnmountObb on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) UnmountObb(
 	ctx context.Context,
 	rawPath string,
@@ -581,7 +620,10 @@ func (p *StorageManagerProxy) UnmountObb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnmountObb, "request", _cleanupErr)
 		}
@@ -621,7 +663,10 @@ func (p *StorageManagerProxy) UnmountObb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnmountObb, "reply", _cleanupErr)
 			}
@@ -649,6 +694,9 @@ func (p *StorageManagerProxy) UnmountObb(
 	return nil
 }
 
+// IsObbMounted calls isObbMounted on the remote Binder endpoint.
+//
+// Example: call IsObbMounted on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) IsObbMounted(
 	ctx context.Context,
 	rawPath string,
@@ -669,7 +717,10 @@ func (p *StorageManagerProxy) IsObbMounted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsObbMounted, "request", _cleanupErr)
 		}
@@ -695,7 +746,10 @@ func (p *StorageManagerProxy) IsObbMounted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsObbMounted, "reply", _cleanupErr)
 			}
@@ -720,6 +774,9 @@ func (p *StorageManagerProxy) IsObbMounted(
 	return _result, nil
 }
 
+// GetMountedObbPath calls getMountedObbPath on the remote Binder endpoint.
+//
+// Example: call GetMountedObbPath on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetMountedObbPath(
 	ctx context.Context,
 	rawPath string,
@@ -740,7 +797,10 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetMountedObbPath, "request", _cleanupErr)
 		}
@@ -766,7 +826,10 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetMountedObbPath, "reply", _cleanupErr)
 			}
@@ -791,6 +854,9 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 	return _result, nil
 }
 
+// GetVolumeList calls getVolumeList on the remote Binder endpoint.
+//
+// Example: call GetVolumeList on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetVolumeList(
 	ctx context.Context,
 	flags int32,
@@ -812,7 +878,10 @@ func (p *StorageManagerProxy) GetVolumeList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumeList, "request", _cleanupErr)
 		}
@@ -844,7 +913,10 @@ func (p *StorageManagerProxy) GetVolumeList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumeList, "reply", _cleanupErr)
 			}
@@ -887,6 +959,9 @@ func (p *StorageManagerProxy) GetVolumeList(
 	return _result, nil
 }
 
+// Mkdirs calls mkdirs on the remote Binder endpoint.
+//
+// Example: call Mkdirs on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Mkdirs(
 	ctx context.Context,
 	callingPkg string,
@@ -908,7 +983,10 @@ func (p *StorageManagerProxy) Mkdirs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMkdirs, "request", _cleanupErr)
 		}
@@ -937,7 +1015,10 @@ func (p *StorageManagerProxy) Mkdirs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMkdirs, "reply", _cleanupErr)
 			}
@@ -957,6 +1038,9 @@ func (p *StorageManagerProxy) Mkdirs(
 	return nil
 }
 
+// LastMaintenance calls lastMaintenance on the remote Binder endpoint.
+//
+// Example: call LastMaintenance on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) LastMaintenance(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -976,7 +1060,10 @@ func (p *StorageManagerProxy) LastMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerLastMaintenance, "request", _cleanupErr)
 		}
@@ -999,7 +1086,10 @@ func (p *StorageManagerProxy) LastMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerLastMaintenance, "reply", _cleanupErr)
 			}
@@ -1024,6 +1114,9 @@ func (p *StorageManagerProxy) LastMaintenance(
 	return _result, nil
 }
 
+// RunMaintenance calls runMaintenance on the remote Binder endpoint.
+//
+// Example: call RunMaintenance on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) RunMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -1043,7 +1136,10 @@ func (p *StorageManagerProxy) RunMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRunMaintenance, "request", _cleanupErr)
 		}
@@ -1066,7 +1162,10 @@ func (p *StorageManagerProxy) RunMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRunMaintenance, "reply", _cleanupErr)
 			}
@@ -1086,6 +1185,9 @@ func (p *StorageManagerProxy) RunMaintenance(
 	return nil
 }
 
+// GetDisks calls getDisks on the remote Binder endpoint.
+//
+// Example: call GetDisks on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetDisks(
 	ctx context.Context,
 ) (_result []DiskInfo, _err error) {
@@ -1105,7 +1207,10 @@ func (p *StorageManagerProxy) GetDisks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetDisks, "request", _cleanupErr)
 		}
@@ -1128,7 +1233,10 @@ func (p *StorageManagerProxy) GetDisks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetDisks, "reply", _cleanupErr)
 			}
@@ -1171,6 +1279,9 @@ func (p *StorageManagerProxy) GetDisks(
 	return _result, nil
 }
 
+// GetVolumes calls getVolumes on the remote Binder endpoint.
+//
+// Example: call GetVolumes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetVolumes(
 	ctx context.Context,
 	flags int32,
@@ -1191,7 +1302,10 @@ func (p *StorageManagerProxy) GetVolumes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumes, "request", _cleanupErr)
 		}
@@ -1217,7 +1331,10 @@ func (p *StorageManagerProxy) GetVolumes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumes, "reply", _cleanupErr)
 			}
@@ -1260,6 +1377,9 @@ func (p *StorageManagerProxy) GetVolumes(
 	return _result, nil
 }
 
+// GetVolumeRecords calls getVolumeRecords on the remote Binder endpoint.
+//
+// Example: call GetVolumeRecords on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetVolumeRecords(
 	ctx context.Context,
 	flags int32,
@@ -1280,7 +1400,10 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumeRecords, "request", _cleanupErr)
 		}
@@ -1306,7 +1429,10 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetVolumeRecords, "reply", _cleanupErr)
 			}
@@ -1349,6 +1475,9 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 	return _result, nil
 }
 
+// Mount calls mount on the remote Binder endpoint.
+//
+// Example: call Mount on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Mount(
 	ctx context.Context,
 	volId string,
@@ -1369,7 +1498,10 @@ func (p *StorageManagerProxy) Mount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMount, "request", _cleanupErr)
 		}
@@ -1395,7 +1527,10 @@ func (p *StorageManagerProxy) Mount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMount, "reply", _cleanupErr)
 			}
@@ -1415,6 +1550,9 @@ func (p *StorageManagerProxy) Mount(
 	return nil
 }
 
+// Unmount calls unmount on the remote Binder endpoint.
+//
+// Example: call Unmount on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Unmount(
 	ctx context.Context,
 	volId string,
@@ -1435,7 +1573,10 @@ func (p *StorageManagerProxy) Unmount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnmount, "request", _cleanupErr)
 		}
@@ -1461,7 +1602,10 @@ func (p *StorageManagerProxy) Unmount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnmount, "reply", _cleanupErr)
 			}
@@ -1481,6 +1625,9 @@ func (p *StorageManagerProxy) Unmount(
 	return nil
 }
 
+// Format calls format on the remote Binder endpoint.
+//
+// Example: call Format on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Format(
 	ctx context.Context,
 	volId string,
@@ -1501,7 +1648,10 @@ func (p *StorageManagerProxy) Format(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFormat, "request", _cleanupErr)
 		}
@@ -1527,7 +1677,10 @@ func (p *StorageManagerProxy) Format(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFormat, "reply", _cleanupErr)
 			}
@@ -1547,6 +1700,9 @@ func (p *StorageManagerProxy) Format(
 	return nil
 }
 
+// PartitionPublic calls partitionPublic on the remote Binder endpoint.
+//
+// Example: call PartitionPublic on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) PartitionPublic(
 	ctx context.Context,
 	diskId string,
@@ -1567,7 +1723,10 @@ func (p *StorageManagerProxy) PartitionPublic(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionPublic, "request", _cleanupErr)
 		}
@@ -1593,7 +1752,10 @@ func (p *StorageManagerProxy) PartitionPublic(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionPublic, "reply", _cleanupErr)
 			}
@@ -1613,6 +1775,9 @@ func (p *StorageManagerProxy) PartitionPublic(
 	return nil
 }
 
+// PartitionPrivate calls partitionPrivate on the remote Binder endpoint.
+//
+// Example: call PartitionPrivate on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) PartitionPrivate(
 	ctx context.Context,
 	diskId string,
@@ -1633,7 +1798,10 @@ func (p *StorageManagerProxy) PartitionPrivate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionPrivate, "request", _cleanupErr)
 		}
@@ -1659,7 +1827,10 @@ func (p *StorageManagerProxy) PartitionPrivate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionPrivate, "reply", _cleanupErr)
 			}
@@ -1679,6 +1850,9 @@ func (p *StorageManagerProxy) PartitionPrivate(
 	return nil
 }
 
+// PartitionMixed calls partitionMixed on the remote Binder endpoint.
+//
+// Example: call PartitionMixed on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) PartitionMixed(
 	ctx context.Context,
 	diskId string,
@@ -1700,7 +1874,10 @@ func (p *StorageManagerProxy) PartitionMixed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionMixed, "request", _cleanupErr)
 		}
@@ -1729,7 +1906,10 @@ func (p *StorageManagerProxy) PartitionMixed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPartitionMixed, "reply", _cleanupErr)
 			}
@@ -1749,6 +1929,9 @@ func (p *StorageManagerProxy) PartitionMixed(
 	return nil
 }
 
+// SetVolumeNickname calls setVolumeNickname on the remote Binder endpoint.
+//
+// Example: call SetVolumeNickname on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetVolumeNickname(
 	ctx context.Context,
 	fsUuid string,
@@ -1770,7 +1953,10 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetVolumeNickname, "request", _cleanupErr)
 		}
@@ -1799,7 +1985,10 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetVolumeNickname, "reply", _cleanupErr)
 			}
@@ -1819,6 +2008,9 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 	return nil
 }
 
+// SetVolumeUserFlags calls setVolumeUserFlags on the remote Binder endpoint.
+//
+// Example: call SetVolumeUserFlags on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetVolumeUserFlags(
 	ctx context.Context,
 	fsUuid string,
@@ -1841,7 +2033,10 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetVolumeUserFlags, "request", _cleanupErr)
 		}
@@ -1873,7 +2068,10 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetVolumeUserFlags, "reply", _cleanupErr)
 			}
@@ -1893,6 +2091,9 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 	return nil
 }
 
+// ForgetVolume calls forgetVolume on the remote Binder endpoint.
+//
+// Example: call ForgetVolume on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) ForgetVolume(
 	ctx context.Context,
 	fsUuid string,
@@ -1913,7 +2114,10 @@ func (p *StorageManagerProxy) ForgetVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerForgetVolume, "request", _cleanupErr)
 		}
@@ -1939,7 +2143,10 @@ func (p *StorageManagerProxy) ForgetVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerForgetVolume, "reply", _cleanupErr)
 			}
@@ -1959,6 +2166,9 @@ func (p *StorageManagerProxy) ForgetVolume(
 	return nil
 }
 
+// ForgetAllVolumes calls forgetAllVolumes on the remote Binder endpoint.
+//
+// Example: call ForgetAllVolumes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) ForgetAllVolumes(
 	ctx context.Context,
 ) (_err error) {
@@ -1978,7 +2188,10 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerForgetAllVolumes, "request", _cleanupErr)
 		}
@@ -2001,7 +2214,10 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerForgetAllVolumes, "reply", _cleanupErr)
 			}
@@ -2021,6 +2237,9 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 	return nil
 }
 
+// GetPrimaryStorageUuid calls getPrimaryStorageUuid on the remote Binder endpoint.
+//
+// Example: call GetPrimaryStorageUuid on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2040,7 +2259,10 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetPrimaryStorageUuid, "request", _cleanupErr)
 		}
@@ -2063,7 +2285,10 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetPrimaryStorageUuid, "reply", _cleanupErr)
 			}
@@ -2088,6 +2313,9 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	return _result, nil
 }
 
+// SetPrimaryStorageUuid calls setPrimaryStorageUuid on the remote Binder endpoint.
+//
+// Example: call SetPrimaryStorageUuid on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	ctx context.Context,
 	volumeUuid string,
@@ -2108,7 +2336,10 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetPrimaryStorageUuid, "request", _cleanupErr)
 		}
@@ -2142,7 +2373,10 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetPrimaryStorageUuid, "reply", _cleanupErr)
 			}
@@ -2170,6 +2404,9 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	return nil
 }
 
+// Benchmark calls benchmark on the remote Binder endpoint.
+//
+// Example: call Benchmark on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Benchmark(
 	ctx context.Context,
 	volId string,
@@ -2190,7 +2427,10 @@ func (p *StorageManagerProxy) Benchmark(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerBenchmark, "request", _cleanupErr)
 		}
@@ -2224,7 +2464,10 @@ func (p *StorageManagerProxy) Benchmark(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerBenchmark, "reply", _cleanupErr)
 			}
@@ -2252,6 +2495,9 @@ func (p *StorageManagerProxy) Benchmark(
 	return nil
 }
 
+// SetDebugFlags calls setDebugFlags on the remote Binder endpoint.
+//
+// Example: call SetDebugFlags on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetDebugFlags(
 	ctx context.Context,
 	flags int32,
@@ -2273,7 +2519,10 @@ func (p *StorageManagerProxy) SetDebugFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetDebugFlags, "request", _cleanupErr)
 		}
@@ -2302,7 +2551,10 @@ func (p *StorageManagerProxy) SetDebugFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetDebugFlags, "reply", _cleanupErr)
 			}
@@ -2322,6 +2574,9 @@ func (p *StorageManagerProxy) SetDebugFlags(
 	return nil
 }
 
+// CreateUserStorageKeys calls createUserStorageKeys on the remote Binder endpoint.
+//
+// Example: call CreateUserStorageKeys on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) CreateUserStorageKeys(
 	ctx context.Context,
 	ephemeral bool,
@@ -2343,7 +2598,10 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerCreateUserStorageKeys, "request", _cleanupErr)
 		}
@@ -2372,7 +2630,10 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerCreateUserStorageKeys, "reply", _cleanupErr)
 			}
@@ -2392,6 +2653,9 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 	return nil
 }
 
+// DestroyUserStorageKeys calls destroyUserStorageKeys on the remote Binder endpoint.
+//
+// Example: call DestroyUserStorageKeys on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -2412,7 +2676,10 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDestroyUserStorageKeys, "request", _cleanupErr)
 		}
@@ -2438,7 +2705,10 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDestroyUserStorageKeys, "reply", _cleanupErr)
 			}
@@ -2458,6 +2728,9 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	return nil
 }
 
+// UnlockCeStorage calls unlockCeStorage on the remote Binder endpoint.
+//
+// Example: call UnlockCeStorage on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) UnlockCeStorage(
 	ctx context.Context,
 	secret []byte,
@@ -2479,7 +2752,10 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnlockCeStorage, "request", _cleanupErr)
 		}
@@ -2508,7 +2784,10 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerUnlockCeStorage, "reply", _cleanupErr)
 			}
@@ -2528,6 +2807,9 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 	return nil
 }
 
+// LockCeStorage calls lockCeStorage on the remote Binder endpoint.
+//
+// Example: call LockCeStorage on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) LockCeStorage(
 	ctx context.Context,
 ) (_err error) {
@@ -2548,7 +2830,10 @@ func (p *StorageManagerProxy) LockCeStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerLockCeStorage, "request", _cleanupErr)
 		}
@@ -2574,7 +2859,10 @@ func (p *StorageManagerProxy) LockCeStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerLockCeStorage, "reply", _cleanupErr)
 			}
@@ -2594,6 +2882,9 @@ func (p *StorageManagerProxy) LockCeStorage(
 	return nil
 }
 
+// IsCeStorageUnlocked calls isCeStorageUnlocked on the remote Binder endpoint.
+//
+// Example: call IsCeStorageUnlocked on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2614,7 +2905,10 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsCeStorageUnlocked, "request", _cleanupErr)
 		}
@@ -2640,7 +2934,10 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsCeStorageUnlocked, "reply", _cleanupErr)
 			}
@@ -2665,6 +2962,9 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	return _result, nil
 }
 
+// PrepareUserStorage calls prepareUserStorage on the remote Binder endpoint.
+//
+// Example: call PrepareUserStorage on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) PrepareUserStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -2687,7 +2987,10 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPrepareUserStorage, "request", _cleanupErr)
 		}
@@ -2719,7 +3022,10 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerPrepareUserStorage, "reply", _cleanupErr)
 			}
@@ -2739,6 +3045,9 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 	return nil
 }
 
+// DestroyUserStorage calls destroyUserStorage on the remote Binder endpoint.
+//
+// Example: call DestroyUserStorage on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) DestroyUserStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -2761,7 +3070,10 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDestroyUserStorage, "request", _cleanupErr)
 		}
@@ -2793,7 +3105,10 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDestroyUserStorage, "reply", _cleanupErr)
 			}
@@ -2813,6 +3128,9 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 	return nil
 }
 
+// SetCeStorageProtection calls setCeStorageProtection on the remote Binder endpoint.
+//
+// Example: call SetCeStorageProtection on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetCeStorageProtection(
 	ctx context.Context,
 	secret []byte,
@@ -2834,7 +3152,10 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetCeStorageProtection, "request", _cleanupErr)
 		}
@@ -2863,7 +3184,10 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetCeStorageProtection, "reply", _cleanupErr)
 			}
@@ -2883,6 +3207,9 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 	return nil
 }
 
+// Fstrim calls fstrim on the remote Binder endpoint.
+//
+// Example: call Fstrim on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) Fstrim(
 	ctx context.Context,
 	flags int32,
@@ -2903,7 +3230,10 @@ func (p *StorageManagerProxy) Fstrim(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFstrim, "request", _cleanupErr)
 		}
@@ -2937,7 +3267,10 @@ func (p *StorageManagerProxy) Fstrim(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFstrim, "reply", _cleanupErr)
 			}
@@ -2965,6 +3298,9 @@ func (p *StorageManagerProxy) Fstrim(
 	return nil
 }
 
+// MountProxyFileDescriptorBridge calls mountProxyFileDescriptorBridge on the remote Binder endpoint.
+//
+// Example: call MountProxyFileDescriptorBridge on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	ctx context.Context,
 ) (_result os.AppFuseMount, _err error) {
@@ -2984,7 +3320,10 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMountProxyFileDescriptorBridge, "request", _cleanupErr)
 		}
@@ -3007,7 +3346,10 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerMountProxyFileDescriptorBridge, "reply", _cleanupErr)
 			}
@@ -3037,6 +3379,9 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	return _result, nil
 }
 
+// OpenProxyFileDescriptor calls openProxyFileDescriptor on the remote Binder endpoint.
+//
+// Example: call OpenProxyFileDescriptor on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	ctx context.Context,
 	mountPointId int32,
@@ -3059,7 +3404,10 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerOpenProxyFileDescriptor, "request", _cleanupErr)
 		}
@@ -3091,7 +3439,10 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerOpenProxyFileDescriptor, "reply", _cleanupErr)
 			}
@@ -3116,6 +3467,9 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	return _result, nil
 }
 
+// GetCacheQuotaBytes calls getCacheQuotaBytes on the remote Binder endpoint.
+//
+// Example: call GetCacheQuotaBytes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3137,7 +3491,10 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCacheQuotaBytes, "request", _cleanupErr)
 		}
@@ -3166,7 +3523,10 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCacheQuotaBytes, "reply", _cleanupErr)
 			}
@@ -3191,6 +3551,9 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	return _result, nil
 }
 
+// GetCacheSizeBytes calls getCacheSizeBytes on the remote Binder endpoint.
+//
+// Example: call GetCacheSizeBytes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetCacheSizeBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3212,7 +3575,10 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCacheSizeBytes, "request", _cleanupErr)
 		}
@@ -3241,7 +3607,10 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCacheSizeBytes, "reply", _cleanupErr)
 			}
@@ -3266,6 +3635,9 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 	return _result, nil
 }
 
+// GetAllocatableBytes calls getAllocatableBytes on the remote Binder endpoint.
+//
+// Example: call GetAllocatableBytes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetAllocatableBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3288,7 +3660,10 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetAllocatableBytes, "request", _cleanupErr)
 		}
@@ -3320,7 +3695,10 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetAllocatableBytes, "reply", _cleanupErr)
 			}
@@ -3345,6 +3723,9 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 	return _result, nil
 }
 
+// AllocateBytes calls allocateBytes on the remote Binder endpoint.
+//
+// Example: call AllocateBytes on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) AllocateBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3368,7 +3749,10 @@ func (p *StorageManagerProxy) AllocateBytes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAllocateBytes, "request", _cleanupErr)
 		}
@@ -3403,7 +3787,10 @@ func (p *StorageManagerProxy) AllocateBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAllocateBytes, "reply", _cleanupErr)
 			}
@@ -3423,6 +3810,9 @@ func (p *StorageManagerProxy) AllocateBytes(
 	return nil
 }
 
+// RunIdleMaintenance calls runIdleMaintenance on the remote Binder endpoint.
+//
+// Example: call RunIdleMaintenance on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) RunIdleMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -3442,7 +3832,10 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRunIdleMaintenance, "request", _cleanupErr)
 		}
@@ -3465,7 +3858,10 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerRunIdleMaintenance, "reply", _cleanupErr)
 			}
@@ -3485,6 +3881,9 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 	return nil
 }
 
+// AbortIdleMaintenance calls abortIdleMaintenance on the remote Binder endpoint.
+//
+// Example: call AbortIdleMaintenance on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) AbortIdleMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -3504,7 +3903,10 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAbortIdleMaintenance, "request", _cleanupErr)
 		}
@@ -3527,7 +3929,10 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAbortIdleMaintenance, "reply", _cleanupErr)
 			}
@@ -3547,6 +3952,9 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 	return nil
 }
 
+// CommitChanges calls commitChanges on the remote Binder endpoint.
+//
+// Example: call CommitChanges on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -3566,7 +3974,10 @@ func (p *StorageManagerProxy) CommitChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerCommitChanges, "request", _cleanupErr)
 		}
@@ -3589,7 +4000,10 @@ func (p *StorageManagerProxy) CommitChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerCommitChanges, "reply", _cleanupErr)
 			}
@@ -3609,6 +4023,9 @@ func (p *StorageManagerProxy) CommitChanges(
 	return nil
 }
 
+// SupportsCheckpoint calls supportsCheckpoint on the remote Binder endpoint.
+//
+// Example: call SupportsCheckpoint on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SupportsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3628,7 +4045,10 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSupportsCheckpoint, "request", _cleanupErr)
 		}
@@ -3651,7 +4071,10 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSupportsCheckpoint, "reply", _cleanupErr)
 			}
@@ -3676,6 +4099,9 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 	return _result, nil
 }
 
+// StartCheckpoint calls startCheckpoint on the remote Binder endpoint.
+//
+// Example: call StartCheckpoint on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) StartCheckpoint(
 	ctx context.Context,
 	numTries int32,
@@ -3696,7 +4122,10 @@ func (p *StorageManagerProxy) StartCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerStartCheckpoint, "request", _cleanupErr)
 		}
@@ -3722,7 +4151,10 @@ func (p *StorageManagerProxy) StartCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerStartCheckpoint, "reply", _cleanupErr)
 			}
@@ -3742,6 +4174,9 @@ func (p *StorageManagerProxy) StartCheckpoint(
 	return nil
 }
 
+// NeedsCheckpoint calls needsCheckpoint on the remote Binder endpoint.
+//
+// Example: call NeedsCheckpoint on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) NeedsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3761,7 +4196,10 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNeedsCheckpoint, "request", _cleanupErr)
 		}
@@ -3784,7 +4222,10 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNeedsCheckpoint, "reply", _cleanupErr)
 			}
@@ -3809,6 +4250,9 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 	return _result, nil
 }
 
+// AbortChanges calls abortChanges on the remote Binder endpoint.
+//
+// Example: call AbortChanges on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) AbortChanges(
 	ctx context.Context,
 	message string,
@@ -3830,7 +4274,10 @@ func (p *StorageManagerProxy) AbortChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAbortChanges, "request", _cleanupErr)
 		}
@@ -3859,7 +4306,10 @@ func (p *StorageManagerProxy) AbortChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerAbortChanges, "reply", _cleanupErr)
 			}
@@ -3879,6 +4329,9 @@ func (p *StorageManagerProxy) AbortChanges(
 	return nil
 }
 
+// FixupAppDir calls fixupAppDir on the remote Binder endpoint.
+//
+// Example: call FixupAppDir on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) FixupAppDir(
 	ctx context.Context,
 	path string,
@@ -3899,7 +4352,10 @@ func (p *StorageManagerProxy) FixupAppDir(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFixupAppDir, "request", _cleanupErr)
 		}
@@ -3925,7 +4381,10 @@ func (p *StorageManagerProxy) FixupAppDir(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerFixupAppDir, "reply", _cleanupErr)
 			}
@@ -3945,6 +4404,9 @@ func (p *StorageManagerProxy) FixupAppDir(
 	return nil
 }
 
+// DisableAppDataIsolation calls disableAppDataIsolation on the remote Binder endpoint.
+//
+// Example: call DisableAppDataIsolation on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) DisableAppDataIsolation(
 	ctx context.Context,
 	pkgName string,
@@ -3967,7 +4429,10 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDisableAppDataIsolation, "request", _cleanupErr)
 		}
@@ -3999,7 +4464,10 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerDisableAppDataIsolation, "reply", _cleanupErr)
 			}
@@ -4019,6 +4487,9 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 	return nil
 }
 
+// GetManageSpaceActivityIntent calls getManageSpaceActivityIntent on the remote Binder endpoint.
+//
+// Example: call GetManageSpaceActivityIntent on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 	ctx context.Context,
 	packageName string,
@@ -4039,7 +4510,10 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetManageSpaceActivityIntent, "request", _cleanupErr)
 		}
@@ -4069,7 +4543,10 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetManageSpaceActivityIntent, "reply", _cleanupErr)
 			}
@@ -4107,6 +4584,9 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 	return _result, nil
 }
 
+// NotifyAppIoBlocked calls notifyAppIoBlocked on the remote Binder endpoint.
+//
+// Example: call NotifyAppIoBlocked on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) NotifyAppIoBlocked(
 	ctx context.Context,
 	volumeUuid string,
@@ -4130,7 +4610,10 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNotifyAppIoBlocked, "request", _cleanupErr)
 		}
@@ -4165,7 +4648,10 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNotifyAppIoBlocked, "reply", _cleanupErr)
 			}
@@ -4185,6 +4671,9 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 	return nil
 }
 
+// NotifyAppIoResumed calls notifyAppIoResumed on the remote Binder endpoint.
+//
+// Example: call NotifyAppIoResumed on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) NotifyAppIoResumed(
 	ctx context.Context,
 	volumeUuid string,
@@ -4208,7 +4697,10 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNotifyAppIoResumed, "request", _cleanupErr)
 		}
@@ -4243,7 +4735,10 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerNotifyAppIoResumed, "reply", _cleanupErr)
 			}
@@ -4263,6 +4758,9 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 	return nil
 }
 
+// GetExternalStorageMountMode calls getExternalStorageMountMode on the remote Binder endpoint.
+//
+// Example: call GetExternalStorageMountMode on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	ctx context.Context,
 	uid int32,
@@ -4284,7 +4782,10 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetExternalStorageMountMode, "request", _cleanupErr)
 		}
@@ -4313,7 +4814,10 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetExternalStorageMountMode, "reply", _cleanupErr)
 			}
@@ -4338,6 +4842,9 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	return _result, nil
 }
 
+// IsAppIoBlocked calls isAppIoBlocked on the remote Binder endpoint.
+//
+// Example: call IsAppIoBlocked on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) IsAppIoBlocked(
 	ctx context.Context,
 	volumeUuid string,
@@ -4361,7 +4868,10 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsAppIoBlocked, "request", _cleanupErr)
 		}
@@ -4396,7 +4906,10 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerIsAppIoBlocked, "reply", _cleanupErr)
 			}
@@ -4421,6 +4934,9 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 	return _result, nil
 }
 
+// SetCloudMediaProvider calls setCloudMediaProvider on the remote Binder endpoint.
+//
+// Example: call SetCloudMediaProvider on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) SetCloudMediaProvider(
 	ctx context.Context,
 	authority string,
@@ -4441,7 +4957,10 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetCloudMediaProvider, "request", _cleanupErr)
 		}
@@ -4467,7 +4986,10 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerSetCloudMediaProvider, "reply", _cleanupErr)
 			}
@@ -4487,6 +5009,9 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 	return nil
 }
 
+// GetCloudMediaProvider calls getCloudMediaProvider on the remote Binder endpoint.
+//
+// Example: call GetCloudMediaProvider on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetCloudMediaProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -4506,7 +5031,10 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCloudMediaProvider, "request", _cleanupErr)
 		}
@@ -4529,7 +5057,10 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetCloudMediaProvider, "reply", _cleanupErr)
 			}
@@ -4554,6 +5085,9 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 	return _result, nil
 }
 
+// GetInternalStorageBlockDeviceSize calls getInternalStorageBlockDeviceSize on the remote Binder endpoint.
+//
+// Example: call GetInternalStorageBlockDeviceSize on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -4573,7 +5107,10 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetInternalStorageBlockDeviceSize, "request", _cleanupErr)
 		}
@@ -4596,7 +5133,10 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetInternalStorageBlockDeviceSize, "reply", _cleanupErr)
 			}
@@ -4621,6 +5161,9 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	return _result, nil
 }
 
+// GetInternalStorageRemainingLifetime calls getInternalStorageRemainingLifetime on the remote Binder endpoint.
+//
+// Example: call GetInternalStorageRemainingLifetime on the IStorageManager service using the caller's context.
 func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4640,7 +5183,10 @@ func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetInternalStorageRemainingLifetime, "request", _cleanupErr)
 		}
@@ -4663,7 +5209,10 @@ func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageManager+"."+MethodIStorageManagerGetInternalStorageRemainingLifetime, "reply", _cleanupErr)
 			}

@@ -76,6 +76,9 @@ func (p *RemoteAccessProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteAccess = (*RemoteAccessProxy)(nil)
 
+// GetVehicleId calls getVehicleId on the remote Binder endpoint.
+//
+// Example: call GetVehicleId on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) GetVehicleId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -95,7 +98,10 @@ func (p *RemoteAccessProxy) GetVehicleId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, "request", _cleanupErr)
 		}
@@ -118,7 +124,10 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, "reply", _cleanupErr)
 			}
@@ -143,6 +152,9 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	return _result, nil
 }
 
+// GetWakeupServiceName calls getWakeupServiceName on the remote Binder endpoint.
+//
+// Example: call GetWakeupServiceName on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) GetWakeupServiceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -162,7 +174,10 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, "reply", _cleanupErr)
 			}
@@ -210,6 +228,9 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	return _result, nil
 }
 
+// GetProcessorId calls getProcessorId on the remote Binder endpoint.
+//
+// Example: call GetProcessorId on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) GetProcessorId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -229,7 +250,10 @@ func (p *RemoteAccessProxy) GetProcessorId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, "request", _cleanupErr)
 		}
@@ -252,7 +276,10 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	return _result, nil
 }
 
+// SetRemoteTaskCallback calls setRemoteTaskCallback on the remote Binder endpoint.
+//
+// Example: call SetRemoteTaskCallback on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	ctx context.Context,
 	callback IRemoteTaskCallback,
@@ -296,7 +326,10 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, "request", _cleanupErr)
 		}
@@ -327,7 +360,10 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, "reply", _cleanupErr)
 			}
@@ -355,6 +391,9 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	return nil
 }
 
+// ClearRemoteTaskCallback calls clearRemoteTaskCallback on the remote Binder endpoint.
+//
+// Example: call ClearRemoteTaskCallback on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	ctx context.Context,
 ) (_err error) {
@@ -374,7 +413,10 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, "request", _cleanupErr)
 		}
@@ -397,7 +439,10 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, "reply", _cleanupErr)
 			}
@@ -417,6 +462,9 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	return nil
 }
 
+// NotifyApStateChange calls notifyApStateChange on the remote Binder endpoint.
+//
+// Example: call NotifyApStateChange on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) NotifyApStateChange(
 	ctx context.Context,
 	state ApState,
@@ -437,7 +485,10 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, "request", _cleanupErr)
 		}
@@ -469,7 +520,10 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, "reply", _cleanupErr)
 			}
@@ -489,6 +543,9 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	return nil
 }
 
+// IsTaskScheduleSupported calls isTaskScheduleSupported on the remote Binder endpoint.
+//
+// Example: call IsTaskScheduleSupported on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -508,7 +565,10 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, "request", _cleanupErr)
 		}
@@ -531,7 +591,10 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, "reply", _cleanupErr)
 			}
@@ -556,6 +619,9 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	return _result, nil
 }
 
+// GetSupportedTaskTypesForScheduling calls getSupportedTaskTypesForScheduling on the remote Binder endpoint.
+//
+// Example: call GetSupportedTaskTypesForScheduling on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	ctx context.Context,
 ) (_result []TaskType, _err error) {
@@ -575,7 +641,10 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, "request", _cleanupErr)
 		}
@@ -598,7 +667,10 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, "reply", _cleanupErr)
 			}
@@ -637,6 +709,9 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	return _result, nil
 }
 
+// ScheduleTask calls scheduleTask on the remote Binder endpoint.
+//
+// Example: call ScheduleTask on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) ScheduleTask(
 	ctx context.Context,
 	scheduleInfo ScheduleInfo,
@@ -657,7 +732,10 @@ func (p *RemoteAccessProxy) ScheduleTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, "request", _cleanupErr)
 		}
@@ -689,7 +767,10 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, "reply", _cleanupErr)
 			}
@@ -709,6 +790,9 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	return nil
 }
 
+// UnscheduleTask calls unscheduleTask on the remote Binder endpoint.
+//
+// Example: call UnscheduleTask on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) UnscheduleTask(
 	ctx context.Context,
 	clientId string,
@@ -730,7 +814,10 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, "request", _cleanupErr)
 		}
@@ -759,7 +846,10 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, "reply", _cleanupErr)
 			}
@@ -779,6 +869,9 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	return nil
 }
 
+// UnscheduleAllTasks calls unscheduleAllTasks on the remote Binder endpoint.
+//
+// Example: call UnscheduleAllTasks on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	ctx context.Context,
 	clientId string,
@@ -799,7 +892,10 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, "request", _cleanupErr)
 		}
@@ -825,7 +921,10 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, "reply", _cleanupErr)
 			}
@@ -845,6 +944,9 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	return nil
 }
 
+// IsTaskScheduled calls isTaskScheduled on the remote Binder endpoint.
+//
+// Example: call IsTaskScheduled on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) IsTaskScheduled(
 	ctx context.Context,
 	clientId string,
@@ -866,7 +968,10 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, "request", _cleanupErr)
 		}
@@ -895,7 +1000,10 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, "reply", _cleanupErr)
 			}
@@ -920,6 +1028,9 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	return _result, nil
 }
 
+// GetAllPendingScheduledTasks calls getAllPendingScheduledTasks on the remote Binder endpoint.
+//
+// Example: call GetAllPendingScheduledTasks on the IRemoteAccess service using the caller's context.
 func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	ctx context.Context,
 	clientId string,
@@ -940,7 +1051,10 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, "request", _cleanupErr)
 		}
@@ -966,7 +1080,10 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, "reply", _cleanupErr)
 			}

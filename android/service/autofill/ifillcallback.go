@@ -47,6 +47,9 @@ func (p *FillCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFillCallback = (*FillCallbackProxy)(nil)
 
+// OnCancellable calls onCancellable on the remote Binder endpoint.
+//
+// Example: call OnCancellable on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -66,7 +69,10 @@ func (p *FillCallbackProxy) OnCancellable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *FillCallbackProxy) OnCancellable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *FillCallbackProxy) OnCancellable(
 	return _err
 }
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response FillResponse,
@@ -125,7 +137,10 @@ func (p *FillCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *FillCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *FillCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IFillCallback service using the caller's context.
 func (p *FillCallbackProxy) OnFailure(
 	ctx context.Context,
 	requestId int32,
@@ -187,7 +208,10 @@ func (p *FillCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *FillCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnFailure, "reply", _cleanupErr)
 			}

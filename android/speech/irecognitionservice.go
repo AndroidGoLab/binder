@@ -53,6 +53,9 @@ func (p *RecognitionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionService = (*RecognitionServiceProxy)(nil)
 
+// StartListening calls startListening on the remote Binder endpoint.
+//
+// Example: call StartListening on the IRecognitionService service using the caller's context.
 func (p *RecognitionServiceProxy) StartListening(
 	ctx context.Context,
 	recognizerIntent content.Intent,
@@ -74,7 +77,10 @@ func (p *RecognitionServiceProxy) StartListening(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *RecognitionServiceProxy) StartListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *RecognitionServiceProxy) StartListening(
 	return _err
 }
 
+// StopListening calls stopListening on the remote Binder endpoint.
+//
+// Example: call StopListening on the IRecognitionService service using the caller's context.
 func (p *RecognitionServiceProxy) StopListening(
 	ctx context.Context,
 	listener IRecognitionListener,
@@ -151,7 +163,10 @@ func (p *RecognitionServiceProxy) StopListening(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *RecognitionServiceProxy) StopListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *RecognitionServiceProxy) StopListening(
 	return _err
 }
 
+// Cancel calls cancel on the remote Binder endpoint.
+//
+// Example: call Cancel on the IRecognitionService service using the caller's context.
 func (p *RecognitionServiceProxy) Cancel(
 	ctx context.Context,
 	listener IRecognitionListener,
@@ -211,7 +232,10 @@ func (p *RecognitionServiceProxy) Cancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *RecognitionServiceProxy) Cancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, "reply", _cleanupErr)
 			}
@@ -254,6 +281,9 @@ func (p *RecognitionServiceProxy) Cancel(
 	return _err
 }
 
+// CheckRecognitionSupport calls checkRecognitionSupport on the remote Binder endpoint.
+//
+// Example: call CheckRecognitionSupport on the IRecognitionService service using the caller's context.
 func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	ctx context.Context,
 	recognizerIntent content.Intent,
@@ -275,7 +305,10 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, "request", _cleanupErr)
 		}
@@ -324,7 +357,10 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, "reply", _cleanupErr)
 			}
@@ -333,6 +369,9 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	return _err
 }
 
+// TriggerModelDownload calls triggerModelDownload on the remote Binder endpoint.
+//
+// Example: call TriggerModelDownload on the IRecognitionService service using the caller's context.
 func (p *RecognitionServiceProxy) TriggerModelDownload(
 	ctx context.Context,
 	recognizerIntent content.Intent,
@@ -354,7 +393,10 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, "request", _cleanupErr)
 		}
@@ -403,7 +445,10 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, "reply", _cleanupErr)
 			}

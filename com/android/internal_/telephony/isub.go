@@ -216,6 +216,9 @@ func (p *SubProxy) AsBinder() binder.IBinder {
 
 var _ ISub = (*SubProxy)(nil)
 
+// GetAllSubInfoList calls getAllSubInfoList on the remote Binder endpoint.
+//
+// Example: call GetAllSubInfoList on the ISub service using the caller's context.
 func (p *SubProxy) GetAllSubInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -235,7 +238,10 @@ func (p *SubProxy) GetAllSubInfoList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAllSubInfoList, "request", _cleanupErr)
 		}
@@ -265,7 +271,10 @@ func (p *SubProxy) GetAllSubInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAllSubInfoList, "reply", _cleanupErr)
 			}
@@ -316,6 +325,9 @@ func (p *SubProxy) GetAllSubInfoList(
 	return _result, nil
 }
 
+// GetActiveSubscriptionInfo calls getActiveSubscriptionInfo on the remote Binder endpoint.
+//
+// Example: call GetActiveSubscriptionInfo on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubscriptionInfo(
 	ctx context.Context,
 	subId int32,
@@ -336,7 +348,10 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfo, "request", _cleanupErr)
 		}
@@ -369,7 +384,10 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfo, "reply", _cleanupErr)
 			}
@@ -407,6 +425,9 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	return _result, nil
 }
 
+// GetActiveSubscriptionInfoForIccId calls getActiveSubscriptionInfoForIccId on the remote Binder endpoint.
+//
+// Example: call GetActiveSubscriptionInfoForIccId on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	ctx context.Context,
 	iccId string,
@@ -427,7 +448,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForIccId, "request", _cleanupErr)
 		}
@@ -460,7 +484,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForIccId, "reply", _cleanupErr)
 			}
@@ -498,6 +525,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	return _result, nil
 }
 
+// GetActiveSubscriptionInfoForSimSlotIndex calls getActiveSubscriptionInfoForSimSlotIndex on the remote Binder endpoint.
+//
+// Example: call GetActiveSubscriptionInfoForSimSlotIndex on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	ctx context.Context,
 	slotIndex int32,
@@ -518,7 +548,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForSimSlotIndex, "request", _cleanupErr)
 		}
@@ -551,7 +584,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForSimSlotIndex, "reply", _cleanupErr)
 			}
@@ -589,6 +625,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	return _result, nil
 }
 
+// GetActiveSubscriptionInfoList calls getActiveSubscriptionInfoList on the remote Binder endpoint.
+//
+// Example: call GetActiveSubscriptionInfoList on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubscriptionInfoList(
 	ctx context.Context,
 	isForAllProfiles bool,
@@ -609,7 +648,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoList, "request", _cleanupErr)
 		}
@@ -642,7 +684,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoList, "reply", _cleanupErr)
 			}
@@ -693,6 +738,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	return _result, nil
 }
 
+// GetActiveSubInfoCount calls getActiveSubInfoCount on the remote Binder endpoint.
+//
+// Example: call GetActiveSubInfoCount on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubInfoCount(
 	ctx context.Context,
 	isForAllProfile bool,
@@ -714,7 +762,10 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCount, "request", _cleanupErr)
 		}
@@ -746,7 +797,10 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCount, "reply", _cleanupErr)
 			}
@@ -771,6 +825,9 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	return _result, nil
 }
 
+// GetActiveSubInfoCountMax calls getActiveSubInfoCountMax on the remote Binder endpoint.
+//
+// Example: call GetActiveSubInfoCountMax on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubInfoCountMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -790,7 +847,10 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCountMax, "request", _cleanupErr)
 		}
@@ -813,7 +873,10 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCountMax, "reply", _cleanupErr)
 			}
@@ -838,6 +901,9 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	return _result, nil
 }
 
+// GetAvailableSubscriptionInfoList calls getAvailableSubscriptionInfoList on the remote Binder endpoint.
+//
+// Example: call GetAvailableSubscriptionInfoList on the ISub service using the caller's context.
 func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -857,7 +923,10 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAvailableSubscriptionInfoList, "request", _cleanupErr)
 		}
@@ -887,7 +956,10 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAvailableSubscriptionInfoList, "reply", _cleanupErr)
 			}
@@ -938,6 +1010,9 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	return _result, nil
 }
 
+// GetAccessibleSubscriptionInfoList calls getAccessibleSubscriptionInfoList on the remote Binder endpoint.
+//
+// Example: call GetAccessibleSubscriptionInfoList on the ISub service using the caller's context.
 func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -957,7 +1032,10 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAccessibleSubscriptionInfoList, "request", _cleanupErr)
 		}
@@ -984,7 +1062,10 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetAccessibleSubscriptionInfoList, "reply", _cleanupErr)
 			}
@@ -1035,6 +1116,9 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	return _result, nil
 }
 
+// RequestEmbeddedSubscriptionInfoListRefresh calls requestEmbeddedSubscriptionInfoListRefresh on the remote Binder endpoint.
+//
+// Example: call RequestEmbeddedSubscriptionInfoListRefresh on the ISub service using the caller's context.
 func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	ctx context.Context,
 	cardId int32,
@@ -1055,7 +1139,10 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRequestEmbeddedSubscriptionInfoListRefresh, "request", _cleanupErr)
 		}
@@ -1081,7 +1168,10 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRequestEmbeddedSubscriptionInfoListRefresh, "reply", _cleanupErr)
 			}
@@ -1090,6 +1180,9 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	return _err
 }
 
+// AddSubInfo calls addSubInfo on the remote Binder endpoint.
+//
+// Example: call AddSubInfo on the ISub service using the caller's context.
 func (p *SubProxy) AddSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1113,7 +1206,10 @@ func (p *SubProxy) AddSubInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubInfo, "request", _cleanupErr)
 		}
@@ -1148,7 +1244,10 @@ func (p *SubProxy) AddSubInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubInfo, "reply", _cleanupErr)
 			}
@@ -1173,6 +1272,9 @@ func (p *SubProxy) AddSubInfo(
 	return _result, nil
 }
 
+// RemoveSubInfo calls removeSubInfo on the remote Binder endpoint.
+//
+// Example: call RemoveSubInfo on the ISub service using the caller's context.
 func (p *SubProxy) RemoveSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1194,7 +1296,10 @@ func (p *SubProxy) RemoveSubInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubInfo, "request", _cleanupErr)
 		}
@@ -1223,7 +1328,10 @@ func (p *SubProxy) RemoveSubInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubInfo, "reply", _cleanupErr)
 			}
@@ -1248,6 +1356,9 @@ func (p *SubProxy) RemoveSubInfo(
 	return _result, nil
 }
 
+// SetIconTint calls setIconTint on the remote Binder endpoint.
+//
+// Example: call SetIconTint on the ISub service using the caller's context.
 func (p *SubProxy) SetIconTint(
 	ctx context.Context,
 	subId int32,
@@ -1269,7 +1380,10 @@ func (p *SubProxy) SetIconTint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetIconTint, "request", _cleanupErr)
 		}
@@ -1298,7 +1412,10 @@ func (p *SubProxy) SetIconTint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetIconTint, "reply", _cleanupErr)
 			}
@@ -1323,6 +1440,9 @@ func (p *SubProxy) SetIconTint(
 	return _result, nil
 }
 
+// SetDisplayNameUsingSrc calls setDisplayNameUsingSrc on the remote Binder endpoint.
+//
+// Example: call SetDisplayNameUsingSrc on the ISub service using the caller's context.
 func (p *SubProxy) SetDisplayNameUsingSrc(
 	ctx context.Context,
 	displayName string,
@@ -1345,7 +1465,10 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNameUsingSrc, "request", _cleanupErr)
 		}
@@ -1377,7 +1500,10 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNameUsingSrc, "reply", _cleanupErr)
 			}
@@ -1402,6 +1528,9 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 	return _result, nil
 }
 
+// SetDisplayNumber calls setDisplayNumber on the remote Binder endpoint.
+//
+// Example: call SetDisplayNumber on the ISub service using the caller's context.
 func (p *SubProxy) SetDisplayNumber(
 	ctx context.Context,
 	number string,
@@ -1423,7 +1552,10 @@ func (p *SubProxy) SetDisplayNumber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNumber, "request", _cleanupErr)
 		}
@@ -1452,7 +1584,10 @@ func (p *SubProxy) SetDisplayNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNumber, "reply", _cleanupErr)
 			}
@@ -1477,6 +1612,9 @@ func (p *SubProxy) SetDisplayNumber(
 	return _result, nil
 }
 
+// SetDataRoaming calls setDataRoaming on the remote Binder endpoint.
+//
+// Example: call SetDataRoaming on the ISub service using the caller's context.
 func (p *SubProxy) SetDataRoaming(
 	ctx context.Context,
 	roaming int32,
@@ -1498,7 +1636,10 @@ func (p *SubProxy) SetDataRoaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDataRoaming, "request", _cleanupErr)
 		}
@@ -1527,7 +1668,10 @@ func (p *SubProxy) SetDataRoaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDataRoaming, "reply", _cleanupErr)
 			}
@@ -1552,6 +1696,9 @@ func (p *SubProxy) SetDataRoaming(
 	return _result, nil
 }
 
+// SetOpportunistic calls setOpportunistic on the remote Binder endpoint.
+//
+// Example: call SetOpportunistic on the ISub service using the caller's context.
 func (p *SubProxy) SetOpportunistic(
 	ctx context.Context,
 	opportunistic bool,
@@ -1574,7 +1721,10 @@ func (p *SubProxy) SetOpportunistic(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetOpportunistic, "request", _cleanupErr)
 		}
@@ -1606,7 +1756,10 @@ func (p *SubProxy) SetOpportunistic(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetOpportunistic, "reply", _cleanupErr)
 			}
@@ -1631,6 +1784,9 @@ func (p *SubProxy) SetOpportunistic(
 	return _result, nil
 }
 
+// CreateSubscriptionGroup calls createSubscriptionGroup on the remote Binder endpoint.
+//
+// Example: call CreateSubscriptionGroup on the ISub service using the caller's context.
 func (p *SubProxy) CreateSubscriptionGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -1652,7 +1808,10 @@ func (p *SubProxy) CreateSubscriptionGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCreateSubscriptionGroup, "request", _cleanupErr)
 		}
@@ -1695,7 +1854,10 @@ func (p *SubProxy) CreateSubscriptionGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCreateSubscriptionGroup, "reply", _cleanupErr)
 			}
@@ -1725,6 +1887,9 @@ func (p *SubProxy) CreateSubscriptionGroup(
 	return _result, nil
 }
 
+// SetPreferredDataSubscriptionId calls setPreferredDataSubscriptionId on the remote Binder endpoint.
+//
+// Example: call SetPreferredDataSubscriptionId on the ISub service using the caller's context.
 func (p *SubProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -1746,7 +1911,10 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
@@ -1783,7 +1951,10 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetPreferredDataSubscriptionId, "reply", _cleanupErr)
 			}
@@ -1811,6 +1982,9 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	return nil
 }
 
+// GetPreferredDataSubscriptionId calls getPreferredDataSubscriptionId on the remote Binder endpoint.
+//
+// Example: call GetPreferredDataSubscriptionId on the ISub service using the caller's context.
 func (p *SubProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1830,7 +2004,10 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
@@ -1853,7 +2030,10 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPreferredDataSubscriptionId, "reply", _cleanupErr)
 			}
@@ -1878,6 +2058,9 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	return _result, nil
 }
 
+// GetOpportunisticSubscriptions calls getOpportunisticSubscriptions on the remote Binder endpoint.
+//
+// Example: call GetOpportunisticSubscriptions on the ISub service using the caller's context.
 func (p *SubProxy) GetOpportunisticSubscriptions(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -1897,7 +2080,10 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetOpportunisticSubscriptions, "request", _cleanupErr)
 		}
@@ -1927,7 +2113,10 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetOpportunisticSubscriptions, "reply", _cleanupErr)
 			}
@@ -1978,6 +2167,9 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	return _result, nil
 }
 
+// RemoveSubscriptionsFromGroup calls removeSubscriptionsFromGroup on the remote Binder endpoint.
+//
+// Example: call RemoveSubscriptionsFromGroup on the ISub service using the caller's context.
 func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2000,7 +2192,10 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubscriptionsFromGroup, "request", _cleanupErr)
 		}
@@ -2052,7 +2247,10 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubscriptionsFromGroup, "reply", _cleanupErr)
 			}
@@ -2072,6 +2270,9 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	return nil
 }
 
+// AddSubscriptionsIntoGroup calls addSubscriptionsIntoGroup on the remote Binder endpoint.
+//
+// Example: call AddSubscriptionsIntoGroup on the ISub service using the caller's context.
 func (p *SubProxy) AddSubscriptionsIntoGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2094,7 +2295,10 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubscriptionsIntoGroup, "request", _cleanupErr)
 		}
@@ -2146,7 +2350,10 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubscriptionsIntoGroup, "reply", _cleanupErr)
 			}
@@ -2166,6 +2373,9 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 	return nil
 }
 
+// GetSubscriptionsInGroup calls getSubscriptionsInGroup on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionsInGroup on the ISub service using the caller's context.
 func (p *SubProxy) GetSubscriptionsInGroup(
 	ctx context.Context,
 	groupUuid types.ParcelUuid,
@@ -2186,7 +2396,10 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionsInGroup, "request", _cleanupErr)
 		}
@@ -2225,7 +2438,10 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionsInGroup, "reply", _cleanupErr)
 			}
@@ -2276,6 +2492,9 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	return _result, nil
 }
 
+// GetSlotIndex calls getSlotIndex on the remote Binder endpoint.
+//
+// Example: call GetSlotIndex on the ISub service using the caller's context.
 func (p *SubProxy) GetSlotIndex(
 	ctx context.Context,
 	subId int32,
@@ -2296,7 +2515,10 @@ func (p *SubProxy) GetSlotIndex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSlotIndex, "request", _cleanupErr)
 		}
@@ -2322,7 +2544,10 @@ func (p *SubProxy) GetSlotIndex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSlotIndex, "reply", _cleanupErr)
 			}
@@ -2347,6 +2572,9 @@ func (p *SubProxy) GetSlotIndex(
 	return _result, nil
 }
 
+// GetSubId calls getSubId on the remote Binder endpoint.
+//
+// Example: call GetSubId on the ISub service using the caller's context.
 func (p *SubProxy) GetSubId(
 	ctx context.Context,
 	slotIndex int32,
@@ -2367,7 +2595,10 @@ func (p *SubProxy) GetSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubId, "request", _cleanupErr)
 		}
@@ -2393,7 +2624,10 @@ func (p *SubProxy) GetSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubId, "reply", _cleanupErr)
 			}
@@ -2418,6 +2652,9 @@ func (p *SubProxy) GetSubId(
 	return _result, nil
 }
 
+// GetDefaultSubId calls getDefaultSubId on the remote Binder endpoint.
+//
+// Example: call GetDefaultSubId on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2437,7 +2674,10 @@ func (p *SubProxy) GetDefaultSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubId, "request", _cleanupErr)
 		}
@@ -2460,7 +2700,10 @@ func (p *SubProxy) GetDefaultSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubId, "reply", _cleanupErr)
 			}
@@ -2485,6 +2728,9 @@ func (p *SubProxy) GetDefaultSubId(
 	return _result, nil
 }
 
+// GetDefaultSubIdAsUser calls getDefaultSubIdAsUser on the remote Binder endpoint.
+//
+// Example: call GetDefaultSubIdAsUser on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2505,7 +2751,10 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubIdAsUser, "request", _cleanupErr)
 		}
@@ -2531,7 +2780,10 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubIdAsUser, "reply", _cleanupErr)
 			}
@@ -2556,6 +2808,9 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	return _result, nil
 }
 
+// GetPhoneId calls getPhoneId on the remote Binder endpoint.
+//
+// Example: call GetPhoneId on the ISub service using the caller's context.
 func (p *SubProxy) GetPhoneId(
 	ctx context.Context,
 	subId int32,
@@ -2576,7 +2831,10 @@ func (p *SubProxy) GetPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneId, "request", _cleanupErr)
 		}
@@ -2602,7 +2860,10 @@ func (p *SubProxy) GetPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneId, "reply", _cleanupErr)
 			}
@@ -2627,6 +2888,9 @@ func (p *SubProxy) GetPhoneId(
 	return _result, nil
 }
 
+// GetDefaultDataSubId calls getDefaultDataSubId on the remote Binder endpoint.
+//
+// Example: call GetDefaultDataSubId on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultDataSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2646,7 +2910,10 @@ func (p *SubProxy) GetDefaultDataSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultDataSubId, "request", _cleanupErr)
 		}
@@ -2669,7 +2936,10 @@ func (p *SubProxy) GetDefaultDataSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultDataSubId, "reply", _cleanupErr)
 			}
@@ -2694,6 +2964,9 @@ func (p *SubProxy) GetDefaultDataSubId(
 	return _result, nil
 }
 
+// SetDefaultDataSubId calls setDefaultDataSubId on the remote Binder endpoint.
+//
+// Example: call SetDefaultDataSubId on the ISub service using the caller's context.
 func (p *SubProxy) SetDefaultDataSubId(
 	ctx context.Context,
 	subId int32,
@@ -2714,7 +2987,10 @@ func (p *SubProxy) SetDefaultDataSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultDataSubId, "request", _cleanupErr)
 		}
@@ -2740,7 +3016,10 @@ func (p *SubProxy) SetDefaultDataSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultDataSubId, "reply", _cleanupErr)
 			}
@@ -2760,6 +3039,9 @@ func (p *SubProxy) SetDefaultDataSubId(
 	return nil
 }
 
+// GetDefaultVoiceSubId calls getDefaultVoiceSubId on the remote Binder endpoint.
+//
+// Example: call GetDefaultVoiceSubId on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultVoiceSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2779,7 +3061,10 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubId, "request", _cleanupErr)
 		}
@@ -2802,7 +3087,10 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubId, "reply", _cleanupErr)
 			}
@@ -2827,6 +3115,9 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	return _result, nil
 }
 
+// GetDefaultVoiceSubIdAsUser calls getDefaultVoiceSubIdAsUser on the remote Binder endpoint.
+//
+// Example: call GetDefaultVoiceSubIdAsUser on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2847,7 +3138,10 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubIdAsUser, "request", _cleanupErr)
 		}
@@ -2873,7 +3167,10 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubIdAsUser, "reply", _cleanupErr)
 			}
@@ -2898,6 +3195,9 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	return _result, nil
 }
 
+// SetDefaultVoiceSubId calls setDefaultVoiceSubId on the remote Binder endpoint.
+//
+// Example: call SetDefaultVoiceSubId on the ISub service using the caller's context.
 func (p *SubProxy) SetDefaultVoiceSubId(
 	ctx context.Context,
 	subId int32,
@@ -2918,7 +3218,10 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultVoiceSubId, "request", _cleanupErr)
 		}
@@ -2944,7 +3247,10 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultVoiceSubId, "reply", _cleanupErr)
 			}
@@ -2964,6 +3270,9 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 	return nil
 }
 
+// GetDefaultSmsSubId calls getDefaultSmsSubId on the remote Binder endpoint.
+//
+// Example: call GetDefaultSmsSubId on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultSmsSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2983,7 +3292,10 @@ func (p *SubProxy) GetDefaultSmsSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubId, "request", _cleanupErr)
 		}
@@ -3006,7 +3318,10 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubId, "reply", _cleanupErr)
 			}
@@ -3031,6 +3346,9 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	return _result, nil
 }
 
+// GetDefaultSmsSubIdAsUser calls getDefaultSmsSubIdAsUser on the remote Binder endpoint.
+//
+// Example: call GetDefaultSmsSubIdAsUser on the ISub service using the caller's context.
 func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3051,7 +3369,10 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubIdAsUser, "request", _cleanupErr)
 		}
@@ -3077,7 +3398,10 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubIdAsUser, "reply", _cleanupErr)
 			}
@@ -3102,6 +3426,9 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	return _result, nil
 }
 
+// SetDefaultSmsSubId calls setDefaultSmsSubId on the remote Binder endpoint.
+//
+// Example: call SetDefaultSmsSubId on the ISub service using the caller's context.
 func (p *SubProxy) SetDefaultSmsSubId(
 	ctx context.Context,
 	subId int32,
@@ -3122,7 +3449,10 @@ func (p *SubProxy) SetDefaultSmsSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultSmsSubId, "request", _cleanupErr)
 		}
@@ -3148,7 +3478,10 @@ func (p *SubProxy) SetDefaultSmsSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultSmsSubId, "reply", _cleanupErr)
 			}
@@ -3168,6 +3501,9 @@ func (p *SubProxy) SetDefaultSmsSubId(
 	return nil
 }
 
+// GetActiveSubIdList calls getActiveSubIdList on the remote Binder endpoint.
+//
+// Example: call GetActiveSubIdList on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveSubIdList(
 	ctx context.Context,
 	visibleOnly bool,
@@ -3188,7 +3524,10 @@ func (p *SubProxy) GetActiveSubIdList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubIdList, "request", _cleanupErr)
 		}
@@ -3214,7 +3553,10 @@ func (p *SubProxy) GetActiveSubIdList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubIdList, "reply", _cleanupErr)
 			}
@@ -3252,6 +3594,9 @@ func (p *SubProxy) GetActiveSubIdList(
 	return _result, nil
 }
 
+// SetSubscriptionProperty calls setSubscriptionProperty on the remote Binder endpoint.
+//
+// Example: call SetSubscriptionProperty on the ISub service using the caller's context.
 func (p *SubProxy) SetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3274,7 +3619,10 @@ func (p *SubProxy) SetSubscriptionProperty(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionProperty, "request", _cleanupErr)
 		}
@@ -3306,7 +3654,10 @@ func (p *SubProxy) SetSubscriptionProperty(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionProperty, "reply", _cleanupErr)
 			}
@@ -3326,6 +3677,9 @@ func (p *SubProxy) SetSubscriptionProperty(
 	return nil
 }
 
+// GetSubscriptionProperty calls getSubscriptionProperty on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionProperty on the ISub service using the caller's context.
 func (p *SubProxy) GetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3348,7 +3702,10 @@ func (p *SubProxy) GetSubscriptionProperty(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionProperty, "request", _cleanupErr)
 		}
@@ -3383,7 +3740,10 @@ func (p *SubProxy) GetSubscriptionProperty(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionProperty, "reply", _cleanupErr)
 			}
@@ -3408,6 +3768,9 @@ func (p *SubProxy) GetSubscriptionProperty(
 	return _result, nil
 }
 
+// IsSubscriptionEnabled calls isSubscriptionEnabled on the remote Binder endpoint.
+//
+// Example: call IsSubscriptionEnabled on the ISub service using the caller's context.
 func (p *SubProxy) IsSubscriptionEnabled(
 	ctx context.Context,
 	subId int32,
@@ -3428,7 +3791,10 @@ func (p *SubProxy) IsSubscriptionEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionEnabled, "request", _cleanupErr)
 		}
@@ -3454,7 +3820,10 @@ func (p *SubProxy) IsSubscriptionEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionEnabled, "reply", _cleanupErr)
 			}
@@ -3479,6 +3848,9 @@ func (p *SubProxy) IsSubscriptionEnabled(
 	return _result, nil
 }
 
+// GetEnabledSubscriptionId calls getEnabledSubscriptionId on the remote Binder endpoint.
+//
+// Example: call GetEnabledSubscriptionId on the ISub service using the caller's context.
 func (p *SubProxy) GetEnabledSubscriptionId(
 	ctx context.Context,
 	slotIndex int32,
@@ -3499,7 +3871,10 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetEnabledSubscriptionId, "request", _cleanupErr)
 		}
@@ -3525,7 +3900,10 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetEnabledSubscriptionId, "reply", _cleanupErr)
 			}
@@ -3550,6 +3928,9 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 	return _result, nil
 }
 
+// IsActiveSubId calls isActiveSubId on the remote Binder endpoint.
+//
+// Example: call IsActiveSubId on the ISub service using the caller's context.
 func (p *SubProxy) IsActiveSubId(
 	ctx context.Context,
 	subId int32,
@@ -3571,7 +3952,10 @@ func (p *SubProxy) IsActiveSubId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsActiveSubId, "request", _cleanupErr)
 		}
@@ -3603,7 +3987,10 @@ func (p *SubProxy) IsActiveSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsActiveSubId, "reply", _cleanupErr)
 			}
@@ -3628,6 +4015,9 @@ func (p *SubProxy) IsActiveSubId(
 	return _result, nil
 }
 
+// GetActiveDataSubscriptionId calls getActiveDataSubscriptionId on the remote Binder endpoint.
+//
+// Example: call GetActiveDataSubscriptionId on the ISub service using the caller's context.
 func (p *SubProxy) GetActiveDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3647,7 +4037,10 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveDataSubscriptionId, "request", _cleanupErr)
 		}
@@ -3670,7 +4063,10 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveDataSubscriptionId, "reply", _cleanupErr)
 			}
@@ -3695,6 +4091,9 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	return _result, nil
 }
 
+// CanDisablePhysicalSubscription calls canDisablePhysicalSubscription on the remote Binder endpoint.
+//
+// Example: call CanDisablePhysicalSubscription on the ISub service using the caller's context.
 func (p *SubProxy) CanDisablePhysicalSubscription(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3714,7 +4113,10 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCanDisablePhysicalSubscription, "request", _cleanupErr)
 		}
@@ -3737,7 +4139,10 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCanDisablePhysicalSubscription, "reply", _cleanupErr)
 			}
@@ -3762,6 +4167,9 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	return _result, nil
 }
 
+// SetUiccApplicationsEnabled calls setUiccApplicationsEnabled on the remote Binder endpoint.
+//
+// Example: call SetUiccApplicationsEnabled on the ISub service using the caller's context.
 func (p *SubProxy) SetUiccApplicationsEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -3783,7 +4191,10 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUiccApplicationsEnabled, "request", _cleanupErr)
 		}
@@ -3812,7 +4223,10 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUiccApplicationsEnabled, "reply", _cleanupErr)
 			}
@@ -3832,6 +4246,9 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 	return nil
 }
 
+// SetDeviceToDeviceStatusSharing calls setDeviceToDeviceStatusSharing on the remote Binder endpoint.
+//
+// Example: call SetDeviceToDeviceStatusSharing on the ISub service using the caller's context.
 func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	ctx context.Context,
 	sharing int32,
@@ -3853,7 +4270,10 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharing, "request", _cleanupErr)
 		}
@@ -3882,7 +4302,10 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharing, "reply", _cleanupErr)
 			}
@@ -3907,6 +4330,9 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	return _result, nil
 }
 
+// SetDeviceToDeviceStatusSharingContacts calls setDeviceToDeviceStatusSharingContacts on the remote Binder endpoint.
+//
+// Example: call SetDeviceToDeviceStatusSharingContacts on the ISub service using the caller's context.
 func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	ctx context.Context,
 	contacts string,
@@ -3928,7 +4354,10 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharingContacts, "request", _cleanupErr)
 		}
@@ -3957,7 +4386,10 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharingContacts, "reply", _cleanupErr)
 			}
@@ -3982,6 +4414,9 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	return _result, nil
 }
 
+// GetPhoneNumber calls getPhoneNumber on the remote Binder endpoint.
+//
+// Example: call GetPhoneNumber on the ISub service using the caller's context.
 func (p *SubProxy) GetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4004,7 +4439,10 @@ func (p *SubProxy) GetPhoneNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumber, "request", _cleanupErr)
 		}
@@ -4039,7 +4477,10 @@ func (p *SubProxy) GetPhoneNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumber, "reply", _cleanupErr)
 			}
@@ -4064,6 +4505,9 @@ func (p *SubProxy) GetPhoneNumber(
 	return _result, nil
 }
 
+// GetPhoneNumberFromFirstAvailableSource calls getPhoneNumberFromFirstAvailableSource on the remote Binder endpoint.
+//
+// Example: call GetPhoneNumberFromFirstAvailableSource on the ISub service using the caller's context.
 func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	ctx context.Context,
 	subId int32,
@@ -4085,7 +4529,10 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumberFromFirstAvailableSource, "request", _cleanupErr)
 		}
@@ -4117,7 +4564,10 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumberFromFirstAvailableSource, "reply", _cleanupErr)
 			}
@@ -4142,6 +4592,9 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	return _result, nil
 }
 
+// SetPhoneNumber calls setPhoneNumber on the remote Binder endpoint.
+//
+// Example: call SetPhoneNumber on the ISub service using the caller's context.
 func (p *SubProxy) SetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4165,7 +4618,10 @@ func (p *SubProxy) SetPhoneNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetPhoneNumber, "request", _cleanupErr)
 		}
@@ -4203,7 +4659,10 @@ func (p *SubProxy) SetPhoneNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetPhoneNumber, "reply", _cleanupErr)
 			}
@@ -4223,6 +4682,9 @@ func (p *SubProxy) SetPhoneNumber(
 	return nil
 }
 
+// SetUsageSetting calls setUsageSetting on the remote Binder endpoint.
+//
+// Example: call SetUsageSetting on the ISub service using the caller's context.
 func (p *SubProxy) SetUsageSetting(
 	ctx context.Context,
 	usageSetting int32,
@@ -4245,7 +4707,10 @@ func (p *SubProxy) SetUsageSetting(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUsageSetting, "request", _cleanupErr)
 		}
@@ -4277,7 +4742,10 @@ func (p *SubProxy) SetUsageSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUsageSetting, "reply", _cleanupErr)
 			}
@@ -4302,6 +4770,9 @@ func (p *SubProxy) SetUsageSetting(
 	return _result, nil
 }
 
+// SetSubscriptionUserHandle calls setSubscriptionUserHandle on the remote Binder endpoint.
+//
+// Example: call SetSubscriptionUserHandle on the ISub service using the caller's context.
 func (p *SubProxy) SetSubscriptionUserHandle(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -4323,7 +4794,10 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionUserHandle, "request", _cleanupErr)
 		}
@@ -4358,7 +4832,10 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionUserHandle, "reply", _cleanupErr)
 			}
@@ -4383,6 +4860,9 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	return _result, nil
 }
 
+// GetSubscriptionUserHandle calls getSubscriptionUserHandle on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionUserHandle on the ISub service using the caller's context.
 func (p *SubProxy) GetSubscriptionUserHandle(
 	ctx context.Context,
 	subId int32,
@@ -4403,7 +4883,10 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionUserHandle, "request", _cleanupErr)
 		}
@@ -4429,7 +4912,10 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionUserHandle, "reply", _cleanupErr)
 			}
@@ -4459,6 +4945,9 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 	return _result, nil
 }
 
+// IsSubscriptionAssociatedWithCallingUser calls isSubscriptionAssociatedWithCallingUser on the remote Binder endpoint.
+//
+// Example: call IsSubscriptionAssociatedWithCallingUser on the ISub service using the caller's context.
 func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -4479,7 +4968,10 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithCallingUser, "request", _cleanupErr)
 		}
@@ -4505,7 +4997,10 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithCallingUser, "reply", _cleanupErr)
 			}
@@ -4530,6 +5025,9 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	return _result, nil
 }
 
+// IsSubscriptionAssociatedWithUser calls isSubscriptionAssociatedWithUser on the remote Binder endpoint.
+//
+// Example: call IsSubscriptionAssociatedWithUser on the ISub service using the caller's context.
 func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -4551,7 +5049,10 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithUser, "request", _cleanupErr)
 		}
@@ -4586,7 +5087,10 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithUser, "reply", _cleanupErr)
 			}
@@ -4611,6 +5115,9 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	return _result, nil
 }
 
+// GetSubscriptionInfoListAssociatedWithUser calls getSubscriptionInfoListAssociatedWithUser on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionInfoListAssociatedWithUser on the ISub service using the caller's context.
 func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -4630,7 +5137,10 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionInfoListAssociatedWithUser, "request", _cleanupErr)
 		}
@@ -4663,7 +5173,10 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionInfoListAssociatedWithUser, "reply", _cleanupErr)
 			}
@@ -4714,6 +5227,9 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	return _result, nil
 }
 
+// RestoreAllSimSpecificSettingsFromBackup calls restoreAllSimSpecificSettingsFromBackup on the remote Binder endpoint.
+//
+// Example: call RestoreAllSimSpecificSettingsFromBackup on the ISub service using the caller's context.
 func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	ctx context.Context,
 	data []byte,
@@ -4734,7 +5250,10 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRestoreAllSimSpecificSettingsFromBackup, "request", _cleanupErr)
 		}
@@ -4760,7 +5279,10 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRestoreAllSimSpecificSettingsFromBackup, "reply", _cleanupErr)
 			}
@@ -4780,6 +5302,9 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	return nil
 }
 
+// SetTransferStatus calls setTransferStatus on the remote Binder endpoint.
+//
+// Example: call SetTransferStatus on the ISub service using the caller's context.
 func (p *SubProxy) SetTransferStatus(
 	ctx context.Context,
 	subId int32,
@@ -4801,7 +5326,10 @@ func (p *SubProxy) SetTransferStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetTransferStatus, "request", _cleanupErr)
 		}
@@ -4830,7 +5358,10 @@ func (p *SubProxy) SetTransferStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetTransferStatus, "reply", _cleanupErr)
 			}

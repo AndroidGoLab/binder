@@ -43,6 +43,9 @@ func (p *SerialManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISerialManager = (*SerialManagerProxy)(nil)
 
+// GetSerialPorts calls getSerialPorts on the remote Binder endpoint.
+//
+// Example: call GetSerialPorts on the ISerialManager service using the caller's context.
 func (p *SerialManagerProxy) GetSerialPorts(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -62,7 +65,10 @@ func (p *SerialManagerProxy) GetSerialPorts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *SerialManagerProxy) GetSerialPorts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *SerialManagerProxy) GetSerialPorts(
 	return _result, nil
 }
 
+// OpenSerialPort calls openSerialPort on the remote Binder endpoint.
+//
+// Example: call OpenSerialPort on the ISerialManager service using the caller's context.
 func (p *SerialManagerProxy) OpenSerialPort(
 	ctx context.Context,
 	name string,
@@ -143,7 +155,10 @@ func (p *SerialManagerProxy) OpenSerialPort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *SerialManagerProxy) OpenSerialPort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, "reply", _cleanupErr)
 			}

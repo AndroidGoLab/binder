@@ -49,6 +49,9 @@ func (p *KeyguardStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardStateCallback = (*KeyguardStateCallbackProxy)(nil)
 
+// OnShowingStateChanged calls onShowingStateChanged on the remote Binder endpoint.
+//
+// Example: call OnShowingStateChanged on the IKeyguardStateCallback service using the caller's context.
 func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	ctx context.Context,
 	showing bool,
@@ -70,7 +73,10 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	return nil
 }
 
+// OnSimSecureStateChanged calls onSimSecureStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSimSecureStateChanged on the IKeyguardStateCallback service using the caller's context.
 func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	ctx context.Context,
 	simSecure bool,
@@ -139,7 +151,10 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	return nil
 }
 
+// OnInputRestrictedStateChanged calls onInputRestrictedStateChanged on the remote Binder endpoint.
+//
+// Example: call OnInputRestrictedStateChanged on the IKeyguardStateCallback service using the caller's context.
 func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	ctx context.Context,
 	inputRestricted bool,
@@ -205,7 +226,10 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, "request", _cleanupErr)
 		}
@@ -231,7 +255,10 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, "reply", _cleanupErr)
 			}
@@ -251,6 +278,9 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	return nil
 }
 
+// OnTrustedChanged calls onTrustedChanged on the remote Binder endpoint.
+//
+// Example: call OnTrustedChanged on the IKeyguardStateCallback service using the caller's context.
 func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	ctx context.Context,
 	trusted bool,
@@ -271,7 +301,10 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, "request", _cleanupErr)
 		}
@@ -297,7 +330,10 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, "reply", _cleanupErr)
 			}

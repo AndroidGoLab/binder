@@ -52,6 +52,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) AsBinder() binder.IB
 
 var _ IVisualQueryDetectionVoiceInteractionCallback = (*VisualQueryDetectionVoiceInteractionCallbackProxy)(nil)
 
+// OnQueryDetected calls onQueryDetected on the remote Binder endpoint.
+//
+// Example: call OnQueryDetected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
@@ -72,7 +75,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	return _err
 }
 
+// OnResultDetected calls onResultDetected on the remote Binder endpoint.
+//
+// Example: call OnResultDetected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
@@ -127,7 +139,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, "reply", _cleanupErr)
 			}
@@ -168,6 +186,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	return _err
 }
 
+// OnQueryFinished calls onQueryFinished on the remote Binder endpoint.
+//
+// Example: call OnQueryFinished on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -187,7 +208,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, "request", _cleanupErr)
 		}
@@ -210,7 +234,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, "reply", _cleanupErr)
 			}
@@ -219,6 +246,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	return _err
 }
 
+// OnQueryRejected calls onQueryRejected on the remote Binder endpoint.
+//
+// Example: call OnQueryRejected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
 ) (_err error) {
@@ -238,7 +268,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, "request", _cleanupErr)
 		}
@@ -261,7 +294,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, "reply", _cleanupErr)
 			}
@@ -270,6 +306,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	return _err
 }
 
+// OnVisualQueryDetectionServiceFailure calls onVisualQueryDetectionServiceFailure on the remote Binder endpoint.
+//
+// Example: call OnVisualQueryDetectionServiceFailure on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetectionServiceFailure(
 	ctx context.Context,
 	visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure,
@@ -290,7 +329,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, "request", _cleanupErr)
 		}
@@ -322,7 +364,10 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, "reply", _cleanupErr)
 			}

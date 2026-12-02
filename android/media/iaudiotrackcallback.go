@@ -40,6 +40,9 @@ func (p *AudioTrackCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioTrackCallback = (*AudioTrackCallbackProxy)(nil)
 
+// OnCodecFormatChanged calls onCodecFormatChanged on the remote Binder endpoint.
+//
+// Example: call OnCodecFormatChanged on the IAudioTrackCallback service using the caller's context.
 func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
@@ -60,7 +63,10 @@ func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioTrackCallback+"."+MethodIAudioTrackCallbackOnCodecFormatChanged, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioTrackCallback+"."+MethodIAudioTrackCallbackOnCodecFormatChanged, "reply", _cleanupErr)
 			}

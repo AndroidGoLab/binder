@@ -49,6 +49,9 @@ func (p *BluetoothManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothManagerCallback = (*BluetoothManagerCallbackProxy)(nil)
 
+// OnBluetoothServiceUp calls onBluetoothServiceUp on the remote Binder endpoint.
+//
+// Example: call OnBluetoothServiceUp on the IBluetoothManagerCallback service using the caller's context.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 	ctx context.Context,
 	bluetoothService binder.IBinder,
@@ -68,7 +71,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothServiceUp, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothServiceUp, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 	return _err
 }
 
+// OnBluetoothServiceDown calls onBluetoothServiceDown on the remote Binder endpoint.
+//
+// Example: call OnBluetoothServiceDown on the IBluetoothManagerCallback service using the caller's context.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	ctx context.Context,
 ) (_err error) {
@@ -127,7 +139,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothServiceDown, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothServiceDown, "reply", _cleanupErr)
 			}
@@ -159,6 +177,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	return _err
 }
 
+// OnBluetoothOn calls onBluetoothOn on the remote Binder endpoint.
+//
+// Example: call OnBluetoothOn on the IBluetoothManagerCallback service using the caller's context.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	ctx context.Context,
 ) (_err error) {
@@ -178,7 +199,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothOn, "request", _cleanupErr)
 		}
@@ -201,7 +225,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothOn, "reply", _cleanupErr)
 			}
@@ -210,6 +237,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	return _err
 }
 
+// OnBluetoothOff calls onBluetoothOff on the remote Binder endpoint.
+//
+// Example: call OnBluetoothOff on the IBluetoothManagerCallback service using the caller's context.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothOff(
 	ctx context.Context,
 ) (_err error) {
@@ -229,7 +259,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothOff, "request", _cleanupErr)
 		}
@@ -252,7 +285,10 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManagerCallback+"."+MethodIBluetoothManagerCallbackOnBluetoothOff, "reply", _cleanupErr)
 			}

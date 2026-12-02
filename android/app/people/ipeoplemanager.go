@@ -74,6 +74,9 @@ func (p *PeopleManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPeopleManager = (*PeopleManagerProxy)(nil)
 
+// GetConversation calls getConversation on the remote Binder endpoint.
+//
+// Example: call GetConversation on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) GetConversation(
 	ctx context.Context,
 	packageName string,
@@ -95,7 +98,10 @@ func (p *PeopleManagerProxy) GetConversation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, "request", _cleanupErr)
 		}
@@ -128,7 +134,10 @@ func (p *PeopleManagerProxy) GetConversation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, "reply", _cleanupErr)
 			}
@@ -166,6 +175,9 @@ func (p *PeopleManagerProxy) GetConversation(
 	return _result, nil
 }
 
+// GetRecentConversations calls getRecentConversations on the remote Binder endpoint.
+//
+// Example: call GetRecentConversations on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) GetRecentConversations(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -185,7 +197,10 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, "request", _cleanupErr)
 		}
@@ -208,7 +223,10 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	return _result, nil
 }
 
+// RemoveRecentConversation calls removeRecentConversation on the remote Binder endpoint.
+//
+// Example: call RemoveRecentConversation on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) RemoveRecentConversation(
 	ctx context.Context,
 	packageName string,
@@ -260,7 +281,10 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, "request", _cleanupErr)
 		}
@@ -292,7 +316,10 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, "reply", _cleanupErr)
 			}
@@ -312,6 +339,9 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	return nil
 }
 
+// RemoveAllRecentConversations calls removeAllRecentConversations on the remote Binder endpoint.
+//
+// Example: call RemoveAllRecentConversations on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	ctx context.Context,
 ) (_err error) {
@@ -331,7 +361,10 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, "request", _cleanupErr)
 		}
@@ -354,7 +387,10 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, "reply", _cleanupErr)
 			}
@@ -374,6 +410,9 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	return nil
 }
 
+// IsConversation calls isConversation on the remote Binder endpoint.
+//
+// Example: call IsConversation on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) IsConversation(
 	ctx context.Context,
 	packageName string,
@@ -396,7 +435,10 @@ func (p *PeopleManagerProxy) IsConversation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, "request", _cleanupErr)
 		}
@@ -428,7 +470,10 @@ func (p *PeopleManagerProxy) IsConversation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, "reply", _cleanupErr)
 			}
@@ -453,6 +498,9 @@ func (p *PeopleManagerProxy) IsConversation(
 	return _result, nil
 }
 
+// GetLastInteraction calls getLastInteraction on the remote Binder endpoint.
+//
+// Example: call GetLastInteraction on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) GetLastInteraction(
 	ctx context.Context,
 	packageName string,
@@ -475,7 +523,10 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, "reply", _cleanupErr)
 			}
@@ -532,6 +586,9 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	return _result, nil
 }
 
+// AddOrUpdateStatus calls addOrUpdateStatus on the remote Binder endpoint.
+//
+// Example: call AddOrUpdateStatus on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	ctx context.Context,
 	packageName string,
@@ -555,7 +612,10 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, "request", _cleanupErr)
 		}
@@ -596,7 +656,10 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, "reply", _cleanupErr)
 			}
@@ -616,6 +679,9 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	return nil
 }
 
+// ClearStatus calls clearStatus on the remote Binder endpoint.
+//
+// Example: call ClearStatus on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) ClearStatus(
 	ctx context.Context,
 	packageName string,
@@ -639,7 +705,10 @@ func (p *PeopleManagerProxy) ClearStatus(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, "request", _cleanupErr)
 		}
@@ -674,7 +743,10 @@ func (p *PeopleManagerProxy) ClearStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, "reply", _cleanupErr)
 			}
@@ -694,6 +766,9 @@ func (p *PeopleManagerProxy) ClearStatus(
 	return nil
 }
 
+// ClearStatuses calls clearStatuses on the remote Binder endpoint.
+//
+// Example: call ClearStatuses on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) ClearStatuses(
 	ctx context.Context,
 	packageName string,
@@ -716,7 +791,10 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, "request", _cleanupErr)
 		}
@@ -748,7 +826,10 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, "reply", _cleanupErr)
 			}
@@ -768,6 +849,9 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	return nil
 }
 
+// GetStatuses calls getStatuses on the remote Binder endpoint.
+//
+// Example: call GetStatuses on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) GetStatuses(
 	ctx context.Context,
 	packageName string,
@@ -790,7 +874,10 @@ func (p *PeopleManagerProxy) GetStatuses(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, "request", _cleanupErr)
 		}
@@ -822,7 +909,10 @@ func (p *PeopleManagerProxy) GetStatuses(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, "reply", _cleanupErr)
 			}
@@ -852,6 +942,9 @@ func (p *PeopleManagerProxy) GetStatuses(
 	return _result, nil
 }
 
+// RegisterConversationListener calls registerConversationListener on the remote Binder endpoint.
+//
+// Example: call RegisterConversationListener on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) RegisterConversationListener(
 	ctx context.Context,
 	packageName string,
@@ -874,7 +967,10 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, "request", _cleanupErr)
 		}
@@ -914,7 +1010,10 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, "reply", _cleanupErr)
 			}
@@ -942,6 +1041,9 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	return nil
 }
 
+// UnregisterConversationListener calls unregisterConversationListener on the remote Binder endpoint.
+//
+// Example: call UnregisterConversationListener on the IPeopleManager service using the caller's context.
 func (p *PeopleManagerProxy) UnregisterConversationListener(
 	ctx context.Context,
 	callback IConversationListener,
@@ -961,7 +1063,10 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, "request", _cleanupErr)
 		}
@@ -992,7 +1097,10 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, "reply", _cleanupErr)
 			}

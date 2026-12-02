@@ -43,6 +43,9 @@ func (p *ArtManagerProxy) AsBinder() binder.IBinder {
 
 var _ IArtManager = (*ArtManagerProxy)(nil)
 
+// SnapshotRuntimeProfile calls snapshotRuntimeProfile on the remote Binder endpoint.
+//
+// Example: call SnapshotRuntimeProfile on the IArtManager service using the caller's context.
 func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	ctx context.Context,
 	profileType int32,
@@ -66,7 +69,10 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	return nil
 }
 
+// IsRuntimeProfilingEnabled calls isRuntimeProfilingEnabled on the remote Binder endpoint.
+//
+// Example: call IsRuntimeProfilingEnabled on the IArtManager service using the caller's context.
 func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	ctx context.Context,
 	profileType int32,
@@ -158,7 +170,10 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, "request", _cleanupErr)
 		}
@@ -187,7 +202,10 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, "reply", _cleanupErr)
 			}

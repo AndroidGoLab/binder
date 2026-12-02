@@ -43,6 +43,9 @@ func (p *WakelockCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWakelockCallback = (*WakelockCallbackProxy)(nil)
 
+// NotifyAcquired calls notifyAcquired on the remote Binder endpoint.
+//
+// Example: call NotifyAcquired on the IWakelockCallback service using the caller's context.
 func (p *WakelockCallbackProxy) NotifyAcquired(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *WakelockCallbackProxy) NotifyAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyAcquired, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *WakelockCallbackProxy) NotifyAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyAcquired, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *WakelockCallbackProxy) NotifyAcquired(
 	return _err
 }
 
+// NotifyReleased calls notifyReleased on the remote Binder endpoint.
+//
+// Example: call NotifyReleased on the IWakelockCallback service using the caller's context.
 func (p *WakelockCallbackProxy) NotifyReleased(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *WakelockCallbackProxy) NotifyReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyReleased, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *WakelockCallbackProxy) NotifyReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyReleased, "reply", _cleanupErr)
 			}

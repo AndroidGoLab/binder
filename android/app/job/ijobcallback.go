@@ -68,6 +68,9 @@ func (p *JobCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IJobCallback = (*JobCallbackProxy)(nil)
 
+// AcknowledgeGetTransferredDownloadBytesMessage calls acknowledgeGetTransferredDownloadBytesMessage on the remote Binder endpoint.
+//
+// Example: call AcknowledgeGetTransferredDownloadBytesMessage on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -90,7 +93,10 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	return nil
 }
 
+// AcknowledgeGetTransferredUploadBytesMessage calls acknowledgeGetTransferredUploadBytesMessage on the remote Binder endpoint.
+//
+// Example: call AcknowledgeGetTransferredUploadBytesMessage on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -164,7 +176,10 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, "request", _cleanupErr)
 		}
@@ -196,7 +211,10 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, "reply", _cleanupErr)
 			}
@@ -216,6 +234,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	return nil
 }
 
+// AcknowledgeStartMessage calls acknowledgeStartMessage on the remote Binder endpoint.
+//
+// Example: call AcknowledgeStartMessage on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	ctx context.Context,
 	jobId int32,
@@ -237,7 +258,10 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, "reply", _cleanupErr)
 			}
@@ -286,6 +313,9 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	return nil
 }
 
+// AcknowledgeStopMessage calls acknowledgeStopMessage on the remote Binder endpoint.
+//
+// Example: call AcknowledgeStopMessage on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	ctx context.Context,
 	jobId int32,
@@ -307,7 +337,10 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, "request", _cleanupErr)
 		}
@@ -336,7 +369,10 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, "reply", _cleanupErr)
 			}
@@ -356,6 +392,9 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	return nil
 }
 
+// DequeueWork calls dequeueWork on the remote Binder endpoint.
+//
+// Example: call DequeueWork on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) DequeueWork(
 	ctx context.Context,
 	jobId int32,
@@ -375,7 +414,10 @@ func (p *JobCallbackProxy) DequeueWork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, "request", _cleanupErr)
 		}
@@ -402,7 +444,10 @@ func (p *JobCallbackProxy) DequeueWork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, "reply", _cleanupErr)
 			}
@@ -440,6 +485,9 @@ func (p *JobCallbackProxy) DequeueWork(
 	return _result, nil
 }
 
+// CompleteWork calls completeWork on the remote Binder endpoint.
+//
+// Example: call CompleteWork on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) CompleteWork(
 	ctx context.Context,
 	jobId int32,
@@ -461,7 +509,10 @@ func (p *JobCallbackProxy) CompleteWork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, "request", _cleanupErr)
 		}
@@ -490,7 +541,10 @@ func (p *JobCallbackProxy) CompleteWork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, "reply", _cleanupErr)
 			}
@@ -515,6 +569,9 @@ func (p *JobCallbackProxy) CompleteWork(
 	return _result, nil
 }
 
+// JobFinished calls jobFinished on the remote Binder endpoint.
+//
+// Example: call JobFinished on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) JobFinished(
 	ctx context.Context,
 	jobId int32,
@@ -536,7 +593,10 @@ func (p *JobCallbackProxy) JobFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, "request", _cleanupErr)
 		}
@@ -565,7 +625,10 @@ func (p *JobCallbackProxy) JobFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, "reply", _cleanupErr)
 			}
@@ -585,6 +648,9 @@ func (p *JobCallbackProxy) JobFinished(
 	return nil
 }
 
+// UpdateEstimatedNetworkBytes calls updateEstimatedNetworkBytes on the remote Binder endpoint.
+//
+// Example: call UpdateEstimatedNetworkBytes on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -607,7 +673,10 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, "request", _cleanupErr)
 		}
@@ -649,7 +718,10 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, "reply", _cleanupErr)
 			}
@@ -677,6 +749,9 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	return nil
 }
 
+// UpdateTransferredNetworkBytes calls updateTransferredNetworkBytes on the remote Binder endpoint.
+//
+// Example: call UpdateTransferredNetworkBytes on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -699,7 +774,10 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, "request", _cleanupErr)
 		}
@@ -741,7 +819,10 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, "reply", _cleanupErr)
 			}
@@ -769,6 +850,9 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	return nil
 }
 
+// SetNotification calls setNotification on the remote Binder endpoint.
+//
+// Example: call SetNotification on the IJobCallback service using the caller's context.
 func (p *JobCallbackProxy) SetNotification(
 	ctx context.Context,
 	jobId int32,
@@ -791,7 +875,10 @@ func (p *JobCallbackProxy) SetNotification(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, "request", _cleanupErr)
 		}
@@ -833,7 +920,10 @@ func (p *JobCallbackProxy) SetNotification(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, "reply", _cleanupErr)
 			}

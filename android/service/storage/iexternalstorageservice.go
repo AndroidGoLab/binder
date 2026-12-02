@@ -54,6 +54,9 @@ func (p *ExternalStorageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExternalStorageService = (*ExternalStorageServiceProxy)(nil)
 
+// StartSession calls startSession on the remote Binder endpoint.
+//
+// Example: call StartSession on the IExternalStorageService service using the caller's context.
 func (p *ExternalStorageServiceProxy) StartSession(
 	ctx context.Context,
 	sessionId string,
@@ -78,7 +81,10 @@ func (p *ExternalStorageServiceProxy) StartSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	return _err
 }
 
+// EndSession calls endSession on the remote Binder endpoint.
+//
+// Example: call EndSession on the IExternalStorageService service using the caller's context.
 func (p *ExternalStorageServiceProxy) EndSession(
 	ctx context.Context,
 	sessionId string,
@@ -155,7 +167,10 @@ func (p *ExternalStorageServiceProxy) EndSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	return _err
 }
 
+// NotifyVolumeStateChanged calls notifyVolumeStateChanged on the remote Binder endpoint.
+//
+// Example: call NotifyVolumeStateChanged on the IExternalStorageService service using the caller's context.
 func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	ctx context.Context,
 	sessionId string,
@@ -221,7 +242,10 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, "reply", _cleanupErr)
 			}
@@ -275,6 +302,9 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	return _err
 }
 
+// FreeCache calls freeCache on the remote Binder endpoint.
+//
+// Example: call FreeCache on the IExternalStorageService service using the caller's context.
 func (p *ExternalStorageServiceProxy) FreeCache(
 	ctx context.Context,
 	sessionId string,
@@ -297,7 +327,10 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	return _err
 }
 
+// NotifyAnrDelayStarted calls notifyAnrDelayStarted on the remote Binder endpoint.
+//
+// Example: call NotifyAnrDelayStarted on the IExternalStorageService service using the caller's context.
 func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	ctx context.Context,
 	packageName string,
@@ -371,7 +410,10 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, "request", _cleanupErr)
 		}
@@ -406,7 +448,10 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, "reply", _cleanupErr)
 			}

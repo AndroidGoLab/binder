@@ -45,6 +45,9 @@ func (p *InstrumentationWatcherProxy) AsBinder() binder.IBinder {
 
 var _ IInstrumentationWatcher = (*InstrumentationWatcherProxy)(nil)
 
+// InstrumentationStatus calls instrumentationStatus on the remote Binder endpoint.
+//
+// Example: call InstrumentationStatus on the IInstrumentationWatcher service using the caller's context.
 func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	ctx context.Context,
 	name content.ComponentName,
@@ -66,7 +69,10 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationStatus, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationStatus, "reply", _cleanupErr)
 			}
@@ -139,6 +148,9 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	return nil
 }
 
+// InstrumentationFinished calls instrumentationFinished on the remote Binder endpoint.
+//
+// Example: call InstrumentationFinished on the IInstrumentationWatcher service using the caller's context.
 func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	ctx context.Context,
 	name content.ComponentName,
@@ -160,7 +172,10 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationFinished, "request", _cleanupErr)
 		}
@@ -205,7 +220,10 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationFinished, "reply", _cleanupErr)
 			}

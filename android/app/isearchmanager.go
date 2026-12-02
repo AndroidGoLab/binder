@@ -58,6 +58,9 @@ func (p *SearchManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISearchManager = (*SearchManagerProxy)(nil)
 
+// GetSearchableInfo calls getSearchableInfo on the remote Binder endpoint.
+//
+// Example: call GetSearchableInfo on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) GetSearchableInfo(
 	ctx context.Context,
 	launchActivity content.ComponentName,
@@ -78,7 +81,10 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, "reply", _cleanupErr)
 			}
@@ -140,6 +149,9 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	return _result, nil
 }
 
+// GetSearchablesInGlobalSearch calls getSearchablesInGlobalSearch on the remote Binder endpoint.
+//
+// Example: call GetSearchablesInGlobalSearch on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	ctx context.Context,
 ) (_result []SearchableInfo, _err error) {
@@ -159,7 +171,10 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, "reply", _cleanupErr)
 			}
@@ -225,6 +243,9 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	return _result, nil
 }
 
+// GetGlobalSearchActivities calls getGlobalSearchActivities on the remote Binder endpoint.
+//
+// Example: call GetGlobalSearchActivities on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	ctx context.Context,
 ) (_result []types.ResolveInfo, _err error) {
@@ -243,7 +264,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, "request", _cleanupErr)
 		}
@@ -267,7 +291,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, "reply", _cleanupErr)
 			}
@@ -318,6 +345,9 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	return _result, nil
 }
 
+// GetGlobalSearchActivity calls getGlobalSearchActivity on the remote Binder endpoint.
+//
+// Example: call GetGlobalSearchActivity on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -337,7 +367,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, "request", _cleanupErr)
 		}
@@ -360,7 +393,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, "reply", _cleanupErr)
 			}
@@ -390,6 +426,9 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	return _result, nil
 }
 
+// GetWebSearchActivity calls getWebSearchActivity on the remote Binder endpoint.
+//
+// Example: call GetWebSearchActivity on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) GetWebSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -409,7 +448,10 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, "request", _cleanupErr)
 		}
@@ -432,7 +474,10 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, "reply", _cleanupErr)
 			}
@@ -462,6 +507,9 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	return _result, nil
 }
 
+// LaunchAssist calls launchAssist on the remote Binder endpoint.
+//
+// Example: call LaunchAssist on the ISearchManager service using the caller's context.
 func (p *SearchManagerProxy) LaunchAssist(
 	ctx context.Context,
 	args os.Bundle,
@@ -482,7 +530,10 @@ func (p *SearchManagerProxy) LaunchAssist(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, "request", _cleanupErr)
 		}
@@ -518,7 +569,10 @@ func (p *SearchManagerProxy) LaunchAssist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, "reply", _cleanupErr)
 			}

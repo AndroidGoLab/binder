@@ -49,6 +49,9 @@ func (p *RecentsAnimationRunnerProxy) AsBinder() binder.IBinder {
 
 var _ IRecentsAnimationRunner = (*RecentsAnimationRunnerProxy)(nil)
 
+// OnAnimationCanceled calls onAnimationCanceled on the remote Binder endpoint.
+//
+// Example: call OnAnimationCanceled on the IRecentsAnimationRunner service using the caller's context.
 func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	ctx context.Context,
 	taskIds []int32,
@@ -70,7 +73,10 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationCanceled, "request", _cleanupErr)
 		}
@@ -133,7 +139,10 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationCanceled, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	return _err
 }
 
+// OnAnimationStart calls onAnimationStart on the remote Binder endpoint.
+//
+// Example: call OnAnimationStart on the IRecentsAnimationRunner service using the caller's context.
 func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	ctx context.Context,
 	controller IRecentsAnimationController,
@@ -166,7 +178,10 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationStart, "request", _cleanupErr)
 		}
@@ -270,7 +285,10 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationStart, "reply", _cleanupErr)
 			}
@@ -279,6 +297,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	return _err
 }
 
+// OnTasksAppeared calls onTasksAppeared on the remote Binder endpoint.
+//
+// Example: call OnTasksAppeared on the IRecentsAnimationRunner service using the caller's context.
 func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 	ctx context.Context,
 	app []RemoteAnimationTarget,
@@ -299,7 +320,10 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnTasksAppeared, "request", _cleanupErr)
 		}
@@ -345,7 +369,10 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnTasksAppeared, "reply", _cleanupErr)
 			}

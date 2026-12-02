@@ -63,6 +63,9 @@ func (p *VcnManagementServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVcnManagementService = (*VcnManagementServiceProxy)(nil)
 
+// SetVcnConfig calls setVcnConfig on the remote Binder endpoint.
+//
+// Example: call SetVcnConfig on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) SetVcnConfig(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -85,7 +88,10 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig, "reply", _cleanupErr)
 			}
@@ -149,6 +158,9 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	return nil
 }
 
+// ClearVcnConfig calls clearVcnConfig on the remote Binder endpoint.
+//
+// Example: call ClearVcnConfig on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -170,7 +182,10 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig, "request", _cleanupErr)
 		}
@@ -205,7 +220,10 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig, "reply", _cleanupErr)
 			}
@@ -225,6 +243,9 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	return nil
 }
 
+// GetConfiguredSubscriptionGroups calls getConfiguredSubscriptionGroups on the remote Binder endpoint.
+//
+// Example: call GetConfiguredSubscriptionGroups on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	ctx context.Context,
 	opPkgName string,
@@ -245,7 +266,10 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, "request", _cleanupErr)
 		}
@@ -271,7 +295,10 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, "reply", _cleanupErr)
 			}
@@ -314,6 +341,9 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	return _result, nil
 }
 
+// AddVcnUnderlyingNetworkPolicyListener calls addVcnUnderlyingNetworkPolicyListener on the remote Binder endpoint.
+//
+// Example: call AddVcnUnderlyingNetworkPolicyListener on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
@@ -333,7 +363,10 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, "request", _cleanupErr)
 		}
@@ -364,7 +397,10 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, "reply", _cleanupErr)
 			}
@@ -392,6 +428,9 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	return nil
 }
 
+// RemoveVcnUnderlyingNetworkPolicyListener calls removeVcnUnderlyingNetworkPolicyListener on the remote Binder endpoint.
+//
+// Example: call RemoveVcnUnderlyingNetworkPolicyListener on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
@@ -411,7 +450,10 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, "request", _cleanupErr)
 		}
@@ -442,7 +484,10 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, "reply", _cleanupErr)
 			}
@@ -470,6 +515,9 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	return nil
 }
 
+// GetUnderlyingNetworkPolicy calls getUnderlyingNetworkPolicy on the remote Binder endpoint.
+//
+// Example: call GetUnderlyingNetworkPolicy on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
 	nc *net.NetworkCapabilities,
@@ -497,7 +545,10 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, "request", _cleanupErr)
 		}
@@ -526,7 +577,10 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, "reply", _cleanupErr)
 			}
@@ -556,6 +610,9 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	return _result, nil
 }
 
+// RegisterVcnStatusCallback calls registerVcnStatusCallback on the remote Binder endpoint.
+//
+// Example: call RegisterVcnStatusCallback on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -577,7 +634,10 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback, "request", _cleanupErr)
 		}
@@ -620,7 +680,10 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback, "reply", _cleanupErr)
 			}
@@ -648,6 +711,9 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	return nil
 }
 
+// UnregisterVcnStatusCallback calls unregisterVcnStatusCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterVcnStatusCallback on the IVcnManagementService service using the caller's context.
 func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	ctx context.Context,
 	callback IVcnStatusCallback,
@@ -667,7 +733,10 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback, "request", _cleanupErr)
 		}
@@ -698,7 +767,10 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback, "reply", _cleanupErr)
 			}

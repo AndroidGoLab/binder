@@ -52,6 +52,9 @@ func (p *DockedStackListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDockedStackListener = (*DockedStackListenerProxy)(nil)
 
+// OnDividerVisibilityChanged calls onDividerVisibilityChanged on the remote Binder endpoint.
+//
+// Example: call OnDividerVisibilityChanged on the IDockedStackListener service using the caller's context.
 func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	ctx context.Context,
 	visible bool,
@@ -72,7 +75,10 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	return _err
 }
 
+// OnDockedStackExistsChanged calls onDockedStackExistsChanged on the remote Binder endpoint.
+//
+// Example: call OnDockedStackExistsChanged on the IDockedStackListener service using the caller's context.
 func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	ctx context.Context,
 	exists bool,
@@ -127,7 +139,10 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, "request", _cleanupErr)
 		}
@@ -153,7 +168,10 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, "reply", _cleanupErr)
 			}
@@ -162,6 +180,9 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	return _err
 }
 
+// OnDockedStackMinimizedChanged calls onDockedStackMinimizedChanged on the remote Binder endpoint.
+//
+// Example: call OnDockedStackMinimizedChanged on the IDockedStackListener service using the caller's context.
 func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	ctx context.Context,
 	minimized bool,
@@ -184,7 +205,10 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, "request", _cleanupErr)
 		}
@@ -216,7 +240,10 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, "reply", _cleanupErr)
 			}
@@ -225,6 +252,9 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	return _err
 }
 
+// OnAdjustedForImeChanged calls onAdjustedForImeChanged on the remote Binder endpoint.
+//
+// Example: call OnAdjustedForImeChanged on the IDockedStackListener service using the caller's context.
 func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	ctx context.Context,
 	adjustedForIme bool,
@@ -246,7 +276,10 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, "request", _cleanupErr)
 		}
@@ -275,7 +308,10 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, "reply", _cleanupErr)
 			}
@@ -284,6 +320,9 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	return _err
 }
 
+// OnDockSideChanged calls onDockSideChanged on the remote Binder endpoint.
+//
+// Example: call OnDockSideChanged on the IDockedStackListener service using the caller's context.
 func (p *DockedStackListenerProxy) OnDockSideChanged(
 	ctx context.Context,
 	newDockSide int32,
@@ -304,7 +343,10 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, "request", _cleanupErr)
 		}
@@ -330,7 +372,10 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, "reply", _cleanupErr)
 			}

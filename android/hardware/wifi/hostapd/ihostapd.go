@@ -55,6 +55,9 @@ func (p *HostapdProxy) AsBinder() binder.IBinder {
 
 var _ IHostapd = (*HostapdProxy)(nil)
 
+// AddAccessPoint calls addAccessPoint on the remote Binder endpoint.
+//
+// Example: call AddAccessPoint on the IHostapd service using the caller's context.
 func (p *HostapdProxy) AddAccessPoint(
 	ctx context.Context,
 	ifaceParams IfaceParams,
@@ -76,7 +79,10 @@ func (p *HostapdProxy) AddAccessPoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *HostapdProxy) AddAccessPoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *HostapdProxy) AddAccessPoint(
 	return nil
 }
 
+// ForceClientDisconnect calls forceClientDisconnect on the remote Binder endpoint.
+//
+// Example: call ForceClientDisconnect on the IHostapd service using the caller's context.
 func (p *HostapdProxy) ForceClientDisconnect(
 	ctx context.Context,
 	ifaceName string,
@@ -159,7 +171,10 @@ func (p *HostapdProxy) ForceClientDisconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *HostapdProxy) ForceClientDisconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, "reply", _cleanupErr)
 			}
@@ -219,6 +237,9 @@ func (p *HostapdProxy) ForceClientDisconnect(
 	return nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IHostapd service using the caller's context.
 func (p *HostapdProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHostapdCallback,
@@ -238,7 +259,10 @@ func (p *HostapdProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdRegisterCallback, "request", _cleanupErr)
 		}
@@ -269,7 +293,10 @@ func (p *HostapdProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdRegisterCallback, "reply", _cleanupErr)
 			}
@@ -297,6 +324,9 @@ func (p *HostapdProxy) RegisterCallback(
 	return nil
 }
 
+// RemoveAccessPoint calls removeAccessPoint on the remote Binder endpoint.
+//
+// Example: call RemoveAccessPoint on the IHostapd service using the caller's context.
 func (p *HostapdProxy) RemoveAccessPoint(
 	ctx context.Context,
 	ifaceName string,
@@ -317,7 +347,10 @@ func (p *HostapdProxy) RemoveAccessPoint(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, "request", _cleanupErr)
 		}
@@ -343,7 +376,10 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, "reply", _cleanupErr)
 			}
@@ -363,6 +399,9 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	return nil
 }
 
+// SetDebugParams calls setDebugParams on the remote Binder endpoint.
+//
+// Example: call SetDebugParams on the IHostapd service using the caller's context.
 func (p *HostapdProxy) SetDebugParams(
 	ctx context.Context,
 	level DebugLevel,
@@ -383,7 +422,10 @@ func (p *HostapdProxy) SetDebugParams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, "request", _cleanupErr)
 		}
@@ -409,7 +451,10 @@ func (p *HostapdProxy) SetDebugParams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, "reply", _cleanupErr)
 			}
@@ -429,6 +474,9 @@ func (p *HostapdProxy) SetDebugParams(
 	return nil
 }
 
+// Terminate calls terminate on the remote Binder endpoint.
+//
+// Example: call Terminate on the IHostapd service using the caller's context.
 func (p *HostapdProxy) Terminate(
 	ctx context.Context,
 ) (_err error) {
@@ -448,7 +496,10 @@ func (p *HostapdProxy) Terminate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdTerminate, "request", _cleanupErr)
 		}
@@ -471,7 +522,10 @@ func (p *HostapdProxy) Terminate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdTerminate, "reply", _cleanupErr)
 			}

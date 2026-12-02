@@ -56,6 +56,9 @@ func (p *OptionsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsListener = (*OptionsListenerProxy)(nil)
 
+// GetVersionCb calls getVersionCb on the remote Binder endpoint.
+//
+// Example: call GetVersionCb on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
@@ -76,7 +79,10 @@ func (p *OptionsListenerProxy) GetVersionCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *OptionsListenerProxy) GetVersionCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *OptionsListenerProxy) GetVersionCb(
 	return nil
 }
 
+// ServiceAvailable calls serviceAvailable on the remote Binder endpoint.
+//
+// Example: call ServiceAvailable on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -142,7 +154,10 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	return nil
 }
 
+// ServiceUnavailable calls serviceUnavailable on the remote Binder endpoint.
+//
+// Example: call ServiceUnavailable on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) ServiceUnavailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -214,7 +235,10 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable, "request", _cleanupErr)
 		}
@@ -246,7 +270,10 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	return nil
 }
 
+// SipResponseReceived calls sipResponseReceived on the remote Binder endpoint.
+//
+// Example: call SipResponseReceived on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	uri string,
@@ -288,7 +318,10 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived, "request", _cleanupErr)
 		}
@@ -332,7 +365,10 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived, "reply", _cleanupErr)
 			}
@@ -352,6 +388,9 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	return nil
 }
 
+// CmdStatus calls cmdStatus on the remote Binder endpoint.
+//
+// Example: call CmdStatus on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus OptionsCmdStatus,
@@ -372,7 +411,10 @@ func (p *OptionsListenerProxy) CmdStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus, "request", _cleanupErr)
 		}
@@ -404,7 +446,10 @@ func (p *OptionsListenerProxy) CmdStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus, "reply", _cleanupErr)
 			}
@@ -424,6 +469,9 @@ func (p *OptionsListenerProxy) CmdStatus(
 	return nil
 }
 
+// IncomingOptions calls incomingOptions on the remote Binder endpoint.
+//
+// Example: call IncomingOptions on the IOptionsListener service using the caller's context.
 func (p *OptionsListenerProxy) IncomingOptions(
 	ctx context.Context,
 	uri string,
@@ -446,7 +494,10 @@ func (p *OptionsListenerProxy) IncomingOptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *OptionsListenerProxy) IncomingOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions, "reply", _cleanupErr)
 			}

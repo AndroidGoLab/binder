@@ -64,6 +64,9 @@ func (p *OnDeviceIntelligenceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IOnDeviceIntelligenceService = (*OnDeviceIntelligenceServiceProxy)(nil)
 
+// GetVersion calls getVersion on the remote Binder endpoint.
+//
+// Example: call GetVersion on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 	ctx context.Context,
 	remoteCallback os.RemoteCallback,
@@ -83,7 +86,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 	return _err
 }
 
+// GetFeature calls getFeature on the remote Binder endpoint.
+//
+// Example: call GetFeature on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 	ctx context.Context,
 	featureId int32,
@@ -145,7 +157,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 	return _err
 }
 
+// ListFeatures calls listFeatures on the remote Binder endpoint.
+//
+// Example: call ListFeatures on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 	ctx context.Context,
 	listFeaturesCallback appOndeviceintelligence.IListFeaturesCallback,
@@ -207,7 +228,10 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, "reply", _cleanupErr)
 			}
@@ -247,6 +274,9 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 	return _err
 }
 
+// GetFeatureDetails calls getFeatureDetails on the remote Binder endpoint.
+//
+// Example: call GetFeatureDetails on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -267,7 +297,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, "request", _cleanupErr)
 		}
@@ -307,7 +340,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, "reply", _cleanupErr)
 			}
@@ -316,6 +352,9 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 	return _err
 }
 
+// GetReadOnlyFileDescriptor calls getReadOnlyFileDescriptor on the remote Binder endpoint.
+//
+// Example: call GetReadOnlyFileDescriptor on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 	ctx context.Context,
 	fileName string,
@@ -337,7 +376,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, "request", _cleanupErr)
 		}
@@ -372,7 +414,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, "reply", _cleanupErr)
 			}
@@ -381,6 +426,9 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 	return _err
 }
 
+// GetReadOnlyFeatureFileDescriptorMap calls getReadOnlyFeatureFileDescriptorMap on the remote Binder endpoint.
+//
+// Example: call GetReadOnlyFeatureFileDescriptorMap on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -401,7 +449,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, "request", _cleanupErr)
 		}
@@ -443,7 +494,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, "reply", _cleanupErr)
 			}
@@ -452,6 +506,9 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	return _err
 }
 
+// RequestFeatureDownload calls requestFeatureDownload on the remote Binder endpoint.
+//
+// Example: call RequestFeatureDownload on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -473,7 +530,10 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, "request", _cleanupErr)
 		}
@@ -520,7 +580,10 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, "reply", _cleanupErr)
 			}
@@ -529,6 +592,9 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 	return _err
 }
 
+// RegisterRemoteServices calls registerRemoteServices on the remote Binder endpoint.
+//
+// Example: call RegisterRemoteServices on the IOnDeviceIntelligenceService service using the caller's context.
 func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 	ctx context.Context,
 	remoteProcessingService IRemoteProcessingService,
@@ -548,7 +614,10 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, "request", _cleanupErr)
 		}
@@ -579,7 +648,10 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, "reply", _cleanupErr)
 			}

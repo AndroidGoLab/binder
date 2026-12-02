@@ -81,6 +81,9 @@ func (p *ResourceManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IResourceManagerService = (*ResourceManagerServiceProxy)(nil)
 
+// Config calls config on the remote Binder endpoint.
+//
+// Example: call Config on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) Config(
 	ctx context.Context,
 	policies []MediaResourcePolicyParcel,
@@ -101,7 +104,10 @@ func (p *ResourceManagerServiceProxy) Config(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, "request", _cleanupErr)
 		}
@@ -143,7 +149,10 @@ func (p *ResourceManagerServiceProxy) Config(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, "reply", _cleanupErr)
 			}
@@ -163,6 +172,9 @@ func (p *ResourceManagerServiceProxy) Config(
 	return nil
 }
 
+// AddResource calls addResource on the remote Binder endpoint.
+//
+// Example: call AddResource on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) AddResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -184,7 +196,10 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, "request", _cleanupErr)
 		}
@@ -243,7 +258,10 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, "reply", _cleanupErr)
 			}
@@ -271,6 +289,9 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	return nil
 }
 
+// RemoveResource calls removeResource on the remote Binder endpoint.
+//
+// Example: call RemoveResource on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) RemoveResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -292,7 +313,10 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, "request", _cleanupErr)
 		}
@@ -343,7 +367,10 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, "reply", _cleanupErr)
 			}
@@ -363,6 +390,9 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	return nil
 }
 
+// RemoveClient calls removeClient on the remote Binder endpoint.
+//
+// Example: call RemoveClient on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) RemoveClient(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -383,7 +413,10 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, "request", _cleanupErr)
 		}
@@ -415,7 +448,10 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, "reply", _cleanupErr)
 			}
@@ -435,6 +471,9 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	return nil
 }
 
+// ReclaimResource calls reclaimResource on the remote Binder endpoint.
+//
+// Example: call ReclaimResource on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) ReclaimResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -456,7 +495,10 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, "request", _cleanupErr)
 		}
@@ -507,7 +549,10 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, "reply", _cleanupErr)
 			}
@@ -532,6 +577,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	return _result, nil
 }
 
+// OverridePid calls overridePid on the remote Binder endpoint.
+//
+// Example: call OverridePid on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) OverridePid(
 	ctx context.Context,
 	originalPid int32,
@@ -553,7 +601,10 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, "request", _cleanupErr)
 		}
@@ -582,7 +633,10 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, "reply", _cleanupErr)
 			}
@@ -602,6 +656,9 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	return nil
 }
 
+// OverrideProcessInfo calls overrideProcessInfo on the remote Binder endpoint.
+//
+// Example: call OverrideProcessInfo on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	ctx context.Context,
 	client IResourceManagerClient,
@@ -624,7 +681,10 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, "request", _cleanupErr)
 		}
@@ -664,7 +724,10 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, "reply", _cleanupErr)
 			}
@@ -692,6 +755,9 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	return nil
 }
 
+// MarkClientForPendingRemoval calls markClientForPendingRemoval on the remote Binder endpoint.
+//
+// Example: call MarkClientForPendingRemoval on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -712,7 +778,10 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, "request", _cleanupErr)
 		}
@@ -744,7 +813,10 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, "reply", _cleanupErr)
 			}
@@ -764,6 +836,9 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	return nil
 }
 
+// ReclaimResourcesFromClientsPendingRemoval calls reclaimResourcesFromClientsPendingRemoval on the remote Binder endpoint.
+//
+// Example: call ReclaimResourcesFromClientsPendingRemoval on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	ctx context.Context,
 	pid int32,
@@ -784,7 +859,10 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, "request", _cleanupErr)
 		}
@@ -810,7 +888,10 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, "reply", _cleanupErr)
 			}
@@ -830,6 +911,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	return nil
 }
 
+// NotifyClientCreated calls notifyClientCreated on the remote Binder endpoint.
+//
+// Example: call NotifyClientCreated on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -850,7 +934,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, "request", _cleanupErr)
 		}
@@ -882,7 +969,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, "reply", _cleanupErr)
 			}
@@ -902,6 +992,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	return nil
 }
 
+// NotifyClientStarted calls notifyClientStarted on the remote Binder endpoint.
+//
+// Example: call NotifyClientStarted on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -922,7 +1015,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, "request", _cleanupErr)
 		}
@@ -954,7 +1050,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, "reply", _cleanupErr)
 			}
@@ -974,6 +1073,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	return nil
 }
 
+// NotifyClientStopped calls notifyClientStopped on the remote Binder endpoint.
+//
+// Example: call NotifyClientStopped on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -994,7 +1096,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, "request", _cleanupErr)
 		}
@@ -1026,7 +1131,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, "reply", _cleanupErr)
 			}
@@ -1046,6 +1154,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	return nil
 }
 
+// NotifyClientConfigChanged calls notifyClientConfigChanged on the remote Binder endpoint.
+//
+// Example: call NotifyClientConfigChanged on the IResourceManagerService service using the caller's context.
 func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -1066,7 +1177,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, "request", _cleanupErr)
 		}
@@ -1098,7 +1212,10 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, "reply", _cleanupErr)
 			}

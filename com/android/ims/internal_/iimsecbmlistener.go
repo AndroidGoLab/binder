@@ -43,6 +43,9 @@ func (p *ImsEcbmListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsEcbmListener = (*ImsEcbmListenerProxy)(nil)
 
+// EnteredECBM calls enteredECBM on the remote Binder endpoint.
+//
+// Example: call EnteredECBM on the IImsEcbmListener service using the caller's context.
 func (p *ImsEcbmListenerProxy) EnteredECBM(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *ImsEcbmListenerProxy) EnteredECBM(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerEnteredECBM, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *ImsEcbmListenerProxy) EnteredECBM(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerEnteredECBM, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *ImsEcbmListenerProxy) EnteredECBM(
 	return _err
 }
 
+// ExitedECBM calls exitedECBM on the remote Binder endpoint.
+//
+// Example: call ExitedECBM on the IImsEcbmListener service using the caller's context.
 func (p *ImsEcbmListenerProxy) ExitedECBM(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *ImsEcbmListenerProxy) ExitedECBM(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerExitedECBM, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *ImsEcbmListenerProxy) ExitedECBM(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerExitedECBM, "reply", _cleanupErr)
 			}

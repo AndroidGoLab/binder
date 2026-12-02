@@ -43,6 +43,9 @@ func (p *WalletContextualLocationsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWalletContextualLocationsService = (*WalletContextualLocationsServiceProxy)(nil)
 
+// AddWalletCardsUpdatedListener calls addWalletCardsUpdatedListener on the remote Binder endpoint.
+//
+// Example: call AddWalletCardsUpdatedListener on the IWalletContextualLocationsService service using the caller's context.
 func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	ctx context.Context,
 	listener IWalletCardsUpdatedListener,
@@ -62,7 +65,10 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	return nil
 }
 
+// OnWalletContextualLocationsStateUpdated calls onWalletContextualLocationsStateUpdated on the remote Binder endpoint.
+//
+// Example: call OnWalletContextualLocationsStateUpdated on the IWalletContextualLocationsService service using the caller's context.
 func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsStateUpdated(
 	ctx context.Context,
 	storeLocations []string,
@@ -141,7 +153,10 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, "reply", _cleanupErr)
 			}

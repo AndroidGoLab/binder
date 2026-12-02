@@ -45,6 +45,9 @@ func (p *MusicRecognitionServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionServiceCallback = (*MusicRecognitionServiceCallbackProxy)(nil)
 
+// OnRecognitionSucceeded calls onRecognitionSucceeded on the remote Binder endpoint.
+//
+// Example: call OnRecognitionSucceeded on the IMusicRecognitionServiceCallback service using the caller's context.
 func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 	ctx context.Context,
 	result media.MediaMetadata,
@@ -65,7 +68,10 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionServiceCallback+"."+MethodIMusicRecognitionServiceCallbackOnRecognitionSucceeded, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionServiceCallback+"."+MethodIMusicRecognitionServiceCallbackOnRecognitionSucceeded, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 	return _err
 }
 
+// OnRecognitionFailed calls onRecognitionFailed on the remote Binder endpoint.
+//
+// Example: call OnRecognitionFailed on the IMusicRecognitionServiceCallback service using the caller's context.
 func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionFailed(
 	ctx context.Context,
 	failureCode int32,
@@ -136,7 +148,10 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionServiceCallback+"."+MethodIMusicRecognitionServiceCallbackOnRecognitionFailed, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionServiceCallback+"."+MethodIMusicRecognitionServiceCallbackOnRecognitionFailed, "reply", _cleanupErr)
 			}

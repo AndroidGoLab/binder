@@ -71,6 +71,9 @@ func (p *VrManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVrManager = (*VrManagerProxy)(nil)
 
+// RegisterListener calls registerListener on the remote Binder endpoint.
+//
+// Example: call RegisterListener on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) RegisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -90,7 +93,10 @@ func (p *VrManagerProxy) RegisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *VrManagerProxy) RegisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, "reply", _cleanupErr)
 			}
@@ -149,6 +158,9 @@ func (p *VrManagerProxy) RegisterListener(
 	return nil
 }
 
+// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+//
+// Example: call UnregisterListener on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) UnregisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -168,7 +180,10 @@ func (p *VrManagerProxy) UnregisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *VrManagerProxy) UnregisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, "reply", _cleanupErr)
 			}
@@ -227,6 +245,9 @@ func (p *VrManagerProxy) UnregisterListener(
 	return nil
 }
 
+// RegisterPersistentVrStateListener calls registerPersistentVrStateListener on the remote Binder endpoint.
+//
+// Example: call RegisterPersistentVrStateListener on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -246,7 +267,10 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, "request", _cleanupErr)
 		}
@@ -277,7 +301,10 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, "reply", _cleanupErr)
 			}
@@ -305,6 +332,9 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	return nil
 }
 
+// UnregisterPersistentVrStateListener calls unregisterPersistentVrStateListener on the remote Binder endpoint.
+//
+// Example: call UnregisterPersistentVrStateListener on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -324,7 +354,10 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, "request", _cleanupErr)
 		}
@@ -355,7 +388,10 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, "reply", _cleanupErr)
 			}
@@ -383,6 +419,9 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	return nil
 }
 
+// GetVrModeState calls getVrModeState on the remote Binder endpoint.
+//
+// Example: call GetVrModeState on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) GetVrModeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -402,7 +441,10 @@ func (p *VrManagerProxy) GetVrModeState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, "request", _cleanupErr)
 		}
@@ -425,7 +467,10 @@ func (p *VrManagerProxy) GetVrModeState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, "reply", _cleanupErr)
 			}
@@ -450,6 +495,9 @@ func (p *VrManagerProxy) GetVrModeState(
 	return _result, nil
 }
 
+// GetPersistentVrModeEnabled calls getPersistentVrModeEnabled on the remote Binder endpoint.
+//
+// Example: call GetPersistentVrModeEnabled on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -469,7 +517,10 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, "request", _cleanupErr)
 		}
@@ -492,7 +543,10 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, "reply", _cleanupErr)
 			}
@@ -517,6 +571,9 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	return _result, nil
 }
 
+// SetPersistentVrModeEnabled calls setPersistentVrModeEnabled on the remote Binder endpoint.
+//
+// Example: call SetPersistentVrModeEnabled on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -537,7 +594,10 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, "request", _cleanupErr)
 		}
@@ -563,7 +623,10 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, "reply", _cleanupErr)
 			}
@@ -583,6 +646,9 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	return nil
 }
 
+// SetVr2dDisplayProperties calls setVr2dDisplayProperties on the remote Binder endpoint.
+//
+// Example: call SetVr2dDisplayProperties on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	ctx context.Context,
 	vr2dDisplayProperties app.Vr2dDisplayProperties,
@@ -603,7 +669,10 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, "request", _cleanupErr)
 		}
@@ -635,7 +704,10 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, "reply", _cleanupErr)
 			}
@@ -655,6 +727,9 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	return nil
 }
 
+// GetVr2dDisplayId calls getVr2dDisplayId on the remote Binder endpoint.
+//
+// Example: call GetVr2dDisplayId on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) GetVr2dDisplayId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -674,7 +749,10 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, "request", _cleanupErr)
 		}
@@ -697,7 +775,10 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, "reply", _cleanupErr)
 			}
@@ -722,6 +803,9 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 	return _result, nil
 }
 
+// SetAndBindCompositor calls setAndBindCompositor on the remote Binder endpoint.
+//
+// Example: call SetAndBindCompositor on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) SetAndBindCompositor(
 	ctx context.Context,
 	componentName string,
@@ -742,7 +826,10 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, "request", _cleanupErr)
 		}
@@ -768,7 +855,10 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, "reply", _cleanupErr)
 			}
@@ -788,6 +878,9 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 	return nil
 }
 
+// SetStandbyEnabled calls setStandbyEnabled on the remote Binder endpoint.
+//
+// Example: call SetStandbyEnabled on the IVrManager service using the caller's context.
 func (p *VrManagerProxy) SetStandbyEnabled(
 	ctx context.Context,
 	standby bool,
@@ -808,7 +901,10 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, "request", _cleanupErr)
 		}
@@ -834,7 +930,10 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, "reply", _cleanupErr)
 			}

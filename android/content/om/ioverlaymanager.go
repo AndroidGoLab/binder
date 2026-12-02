@@ -82,6 +82,9 @@ func (p *OverlayManagerProxy) AsBinder() binder.IBinder {
 
 var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 
+// GetAllOverlays calls getAllOverlays on the remote Binder endpoint.
+//
+// Example: call GetAllOverlays on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
 ) (_result map[string][]OverlayInfo, _err error) {
@@ -102,7 +105,10 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, "request", _cleanupErr)
 		}
@@ -128,7 +134,10 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, "reply", _cleanupErr)
 			}
@@ -183,6 +192,9 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	return _result, nil
 }
 
+// GetOverlayInfosForTarget calls getOverlayInfosForTarget on the remote Binder endpoint.
+//
+// Example: call GetOverlayInfosForTarget on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
@@ -204,7 +216,10 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, "request", _cleanupErr)
 		}
@@ -233,7 +248,10 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, "reply", _cleanupErr)
 			}
@@ -276,6 +294,9 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	return _result, nil
 }
 
+// GetOverlayInfo calls getOverlayInfo on the remote Binder endpoint.
+//
+// Example: call GetOverlayInfo on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
@@ -297,7 +318,10 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, "request", _cleanupErr)
 		}
@@ -326,7 +350,10 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, "reply", _cleanupErr)
 			}
@@ -356,6 +383,9 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	return _result, nil
 }
 
+// GetOverlayInfoByIdentifier calls getOverlayInfoByIdentifier on the remote Binder endpoint.
+//
+// Example: call GetOverlayInfoByIdentifier on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
@@ -377,7 +407,10 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, "request", _cleanupErr)
 		}
@@ -412,7 +445,10 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, "reply", _cleanupErr)
 			}
@@ -442,6 +478,9 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	return _result, nil
 }
 
+// SetEnabled calls setEnabled on the remote Binder endpoint.
+//
+// Example: call SetEnabled on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetEnabled(
 	ctx context.Context,
 	packageName string,
@@ -464,7 +503,10 @@ func (p *OverlayManagerProxy) SetEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, "request", _cleanupErr)
 		}
@@ -496,7 +538,10 @@ func (p *OverlayManagerProxy) SetEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, "reply", _cleanupErr)
 			}
@@ -521,6 +566,9 @@ func (p *OverlayManagerProxy) SetEnabled(
 	return _result, nil
 }
 
+// SetEnabledExclusive calls setEnabledExclusive on the remote Binder endpoint.
+//
+// Example: call SetEnabledExclusive on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetEnabledExclusive(
 	ctx context.Context,
 	packageName string,
@@ -543,7 +591,10 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, "request", _cleanupErr)
 		}
@@ -575,7 +626,10 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, "reply", _cleanupErr)
 			}
@@ -600,6 +654,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	return _result, nil
 }
 
+// SetEnabledExclusiveInCategory calls setEnabledExclusiveInCategory on the remote Binder endpoint.
+//
+// Example: call SetEnabledExclusiveInCategory on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	ctx context.Context,
 	packageName string,
@@ -621,7 +678,10 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, "request", _cleanupErr)
 		}
@@ -650,7 +710,10 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, "reply", _cleanupErr)
 			}
@@ -675,6 +738,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	return _result, nil
 }
 
+// SetPriority calls setPriority on the remote Binder endpoint.
+//
+// Example: call SetPriority on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetPriority(
 	ctx context.Context,
 	packageName string,
@@ -697,7 +763,10 @@ func (p *OverlayManagerProxy) SetPriority(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, "request", _cleanupErr)
 		}
@@ -729,7 +798,10 @@ func (p *OverlayManagerProxy) SetPriority(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, "reply", _cleanupErr)
 			}
@@ -754,6 +826,9 @@ func (p *OverlayManagerProxy) SetPriority(
 	return _result, nil
 }
 
+// SetHighestPriority calls setHighestPriority on the remote Binder endpoint.
+//
+// Example: call SetHighestPriority on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetHighestPriority(
 	ctx context.Context,
 	packageName string,
@@ -775,7 +850,10 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, "request", _cleanupErr)
 		}
@@ -804,7 +882,10 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, "reply", _cleanupErr)
 			}
@@ -829,6 +910,9 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	return _result, nil
 }
 
+// SetLowestPriority calls setLowestPriority on the remote Binder endpoint.
+//
+// Example: call SetLowestPriority on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) SetLowestPriority(
 	ctx context.Context,
 	packageName string,
@@ -850,7 +934,10 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, "request", _cleanupErr)
 		}
@@ -879,7 +966,10 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, "reply", _cleanupErr)
 			}
@@ -904,6 +994,9 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	return _result, nil
 }
 
+// GetDefaultOverlayPackages calls getDefaultOverlayPackages on the remote Binder endpoint.
+//
+// Example: call GetDefaultOverlayPackages on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -923,7 +1016,10 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, "request", _cleanupErr)
 		}
@@ -946,7 +1042,10 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, "reply", _cleanupErr)
 			}
@@ -984,6 +1083,9 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	return _result, nil
 }
 
+// InvalidateCachesForOverlay calls invalidateCachesForOverlay on the remote Binder endpoint.
+//
+// Example: call InvalidateCachesForOverlay on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	ctx context.Context,
 	packageName string,
@@ -1005,7 +1107,10 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, "request", _cleanupErr)
 		}
@@ -1034,7 +1139,10 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, "reply", _cleanupErr)
 			}
@@ -1054,6 +1162,9 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	return nil
 }
 
+// Commit calls commit on the remote Binder endpoint.
+//
+// Example: call Commit on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) Commit(
 	ctx context.Context,
 	transaction OverlayManagerTransaction,
@@ -1074,7 +1185,10 @@ func (p *OverlayManagerProxy) Commit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, "request", _cleanupErr)
 		}
@@ -1106,7 +1220,10 @@ func (p *OverlayManagerProxy) Commit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, "reply", _cleanupErr)
 			}
@@ -1126,6 +1243,9 @@ func (p *OverlayManagerProxy) Commit(
 	return nil
 }
 
+// GetPartitionOrder calls getPartitionOrder on the remote Binder endpoint.
+//
+// Example: call GetPartitionOrder on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) GetPartitionOrder(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1145,7 +1265,10 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, "request", _cleanupErr)
 		}
@@ -1168,7 +1291,10 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, "reply", _cleanupErr)
 			}
@@ -1193,6 +1319,9 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	return _result, nil
 }
 
+// IsDefaultPartitionOrder calls isDefaultPartitionOrder on the remote Binder endpoint.
+//
+// Example: call IsDefaultPartitionOrder on the IOverlayManager service using the caller's context.
 func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1212,7 +1341,10 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, "request", _cleanupErr)
 		}
@@ -1235,7 +1367,10 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *BootstrapAuthenticationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBootstrapAuthenticationCallback = (*BootstrapAuthenticationCallbackProxy)(nil)
 
+// OnKeysAvailable calls onKeysAvailable on the remote Binder endpoint.
+//
+// Example: call OnKeysAvailable on the IBootstrapAuthenticationCallback service using the caller's context.
 func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	ctx context.Context,
 	token int32,
@@ -65,7 +68,10 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	return _err
 }
 
+// OnAuthenticationFailure calls onAuthenticationFailure on the remote Binder endpoint.
+//
+// Example: call OnAuthenticationFailure on the IBootstrapAuthenticationCallback service using the caller's context.
 func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 	ctx context.Context,
 	token int32,
@@ -127,7 +139,10 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, "reply", _cleanupErr)
 			}

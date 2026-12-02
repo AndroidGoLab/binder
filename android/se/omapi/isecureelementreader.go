@@ -49,6 +49,9 @@ func (p *SecureElementReaderProxy) AsBinder() binder.IBinder {
 
 var _ ISecureElementReader = (*SecureElementReaderProxy)(nil)
 
+// IsSecureElementPresent calls isSecureElementPresent on the remote Binder endpoint.
+//
+// Example: call IsSecureElementPresent on the ISecureElementReader service using the caller's context.
 func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -68,7 +71,10 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	return _result, nil
 }
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the ISecureElementReader service using the caller's context.
 func (p *SecureElementReaderProxy) OpenSession(
 	ctx context.Context,
 ) (_result ISecureElementSession, _err error) {
@@ -134,7 +146,10 @@ func (p *SecureElementReaderProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *SecureElementReaderProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *SecureElementReaderProxy) OpenSession(
 	return _result, nil
 }
 
+// CloseSessions calls closeSessions on the remote Binder endpoint.
+//
+// Example: call CloseSessions on the ISecureElementReader service using the caller's context.
 func (p *SecureElementReaderProxy) CloseSessions(
 	ctx context.Context,
 ) (_err error) {
@@ -213,7 +234,10 @@ func (p *SecureElementReaderProxy) CloseSessions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *SecureElementReaderProxy) CloseSessions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, "reply", _cleanupErr)
 			}
@@ -256,6 +283,9 @@ func (p *SecureElementReaderProxy) CloseSessions(
 	return nil
 }
 
+// Reset calls reset on the remote Binder endpoint.
+//
+// Example: call Reset on the ISecureElementReader service using the caller's context.
 func (p *SecureElementReaderProxy) Reset(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -275,7 +305,10 @@ func (p *SecureElementReaderProxy) Reset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, "request", _cleanupErr)
 		}
@@ -298,7 +331,10 @@ func (p *SecureElementReaderProxy) Reset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, "reply", _cleanupErr)
 			}

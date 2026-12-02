@@ -150,6 +150,9 @@ func (p *PhoneSubInfoProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneSubInfo = (*PhoneSubInfoProxy)(nil)
 
+// GetDeviceId calls getDeviceId on the remote Binder endpoint.
+//
+// Example: call GetDeviceId on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetDeviceId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -170,7 +173,10 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, "request", _cleanupErr)
 		}
@@ -196,7 +202,10 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, "reply", _cleanupErr)
 			}
@@ -221,6 +230,9 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	return _result, nil
 }
 
+// GetDeviceIdWithFeature calls getDeviceIdWithFeature on the remote Binder endpoint.
+//
+// Example: call GetDeviceIdWithFeature on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -241,7 +253,10 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, "request", _cleanupErr)
 		}
@@ -270,7 +285,10 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, "reply", _cleanupErr)
 			}
@@ -295,6 +313,9 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	return _result, nil
 }
 
+// GetNaiForSubscriber calls getNaiForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetNaiForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -316,7 +337,10 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, "request", _cleanupErr)
 		}
@@ -348,7 +372,10 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, "reply", _cleanupErr)
 			}
@@ -373,6 +400,9 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	return _result, nil
 }
 
+// GetDeviceIdForPhone calls getDeviceIdForPhone on the remote Binder endpoint.
+//
+// Example: call GetDeviceIdForPhone on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	ctx context.Context,
 	phoneId int32,
@@ -394,7 +424,10 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, "request", _cleanupErr)
 		}
@@ -426,7 +459,10 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, "reply", _cleanupErr)
 			}
@@ -451,6 +487,9 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	return _result, nil
 }
 
+// GetImeiForSubscriber calls getImeiForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetImeiForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -472,7 +511,10 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, "request", _cleanupErr)
 		}
@@ -504,7 +546,10 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, "reply", _cleanupErr)
 			}
@@ -529,6 +574,9 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	return _result, nil
 }
 
+// GetDeviceSvn calls getDeviceSvn on the remote Binder endpoint.
+//
+// Example: call GetDeviceSvn on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -549,7 +597,10 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, "request", _cleanupErr)
 		}
@@ -578,7 +629,10 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, "reply", _cleanupErr)
 			}
@@ -603,6 +657,9 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	return _result, nil
 }
 
+// GetDeviceSvnUsingSubId calls getDeviceSvnUsingSubId on the remote Binder endpoint.
+//
+// Example: call GetDeviceSvnUsingSubId on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	ctx context.Context,
 	subId int32,
@@ -624,7 +681,10 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, "request", _cleanupErr)
 		}
@@ -656,7 +716,10 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, "reply", _cleanupErr)
 			}
@@ -681,6 +744,9 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	return _result, nil
 }
 
+// GetSubscriberId calls getSubscriberId on the remote Binder endpoint.
+//
+// Example: call GetSubscriberId on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetSubscriberId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -701,7 +767,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, "request", _cleanupErr)
 		}
@@ -727,7 +796,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, "reply", _cleanupErr)
 			}
@@ -752,6 +824,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	return _result, nil
 }
 
+// GetSubscriberIdWithFeature calls getSubscriberIdWithFeature on the remote Binder endpoint.
+//
+// Example: call GetSubscriberIdWithFeature on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	ctx context.Context,
 	callingComponenId string,
@@ -773,7 +848,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, "request", _cleanupErr)
 		}
@@ -802,7 +880,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, "reply", _cleanupErr)
 			}
@@ -827,6 +908,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	return _result, nil
 }
 
+// GetSubscriberIdForSubscriber calls getSubscriberIdForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetSubscriberIdForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -848,7 +932,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, "request", _cleanupErr)
 		}
@@ -880,7 +967,10 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, "reply", _cleanupErr)
 			}
@@ -905,6 +995,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	return _result, nil
 }
 
+// GetGroupIdLevel1ForSubscriber calls getGroupIdLevel1ForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetGroupIdLevel1ForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -926,7 +1019,10 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, "request", _cleanupErr)
 		}
@@ -958,7 +1054,10 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, "reply", _cleanupErr)
 			}
@@ -983,6 +1082,9 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	return _result, nil
 }
 
+// GetIccSerialNumber calls getIccSerialNumber on the remote Binder endpoint.
+//
+// Example: call GetIccSerialNumber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1003,7 +1105,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, "request", _cleanupErr)
 		}
@@ -1029,7 +1134,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, "reply", _cleanupErr)
 			}
@@ -1054,6 +1162,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	return _result, nil
 }
 
+// GetIccSerialNumberWithFeature calls getIccSerialNumberWithFeature on the remote Binder endpoint.
+//
+// Example: call GetIccSerialNumberWithFeature on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1074,7 +1185,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, "request", _cleanupErr)
 		}
@@ -1103,7 +1217,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, "reply", _cleanupErr)
 			}
@@ -1128,6 +1245,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	return _result, nil
 }
 
+// GetIccSerialNumberForSubscriber calls getIccSerialNumberForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetIccSerialNumberForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1149,7 +1269,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, "request", _cleanupErr)
 		}
@@ -1181,7 +1304,10 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, "reply", _cleanupErr)
 			}
@@ -1206,6 +1332,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	return _result, nil
 }
 
+// GetLine1Number calls getLine1Number on the remote Binder endpoint.
+//
+// Example: call GetLine1Number on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetLine1Number(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1226,7 +1355,10 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, "request", _cleanupErr)
 		}
@@ -1255,7 +1387,10 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, "reply", _cleanupErr)
 			}
@@ -1280,6 +1415,9 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	return _result, nil
 }
 
+// GetLine1NumberForSubscriber calls getLine1NumberForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetLine1NumberForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1301,7 +1439,10 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, "request", _cleanupErr)
 		}
@@ -1333,7 +1474,10 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, "reply", _cleanupErr)
 			}
@@ -1358,6 +1502,9 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	return _result, nil
 }
 
+// GetLine1AlphaTag calls getLine1AlphaTag on the remote Binder endpoint.
+//
+// Example: call GetLine1AlphaTag on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1378,7 +1525,10 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, "request", _cleanupErr)
 		}
@@ -1407,7 +1557,10 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, "reply", _cleanupErr)
 			}
@@ -1432,6 +1585,9 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	return _result, nil
 }
 
+// GetLine1AlphaTagForSubscriber calls getLine1AlphaTagForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetLine1AlphaTagForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1453,7 +1609,10 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, "request", _cleanupErr)
 		}
@@ -1485,7 +1644,10 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, "reply", _cleanupErr)
 			}
@@ -1510,6 +1672,9 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	return _result, nil
 }
 
+// GetMsisdn calls getMsisdn on the remote Binder endpoint.
+//
+// Example: call GetMsisdn on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetMsisdn(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1530,7 +1695,10 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, "request", _cleanupErr)
 		}
@@ -1559,7 +1727,10 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, "reply", _cleanupErr)
 			}
@@ -1584,6 +1755,9 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	return _result, nil
 }
 
+// GetMsisdnForSubscriber calls getMsisdnForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetMsisdnForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1605,7 +1779,10 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, "request", _cleanupErr)
 		}
@@ -1637,7 +1814,10 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, "reply", _cleanupErr)
 			}
@@ -1662,6 +1842,9 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	return _result, nil
 }
 
+// GetVoiceMailNumber calls getVoiceMailNumber on the remote Binder endpoint.
+//
+// Example: call GetVoiceMailNumber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1682,7 +1865,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, "request", _cleanupErr)
 		}
@@ -1711,7 +1897,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, "reply", _cleanupErr)
 			}
@@ -1736,6 +1925,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	return _result, nil
 }
 
+// GetVoiceMailNumberForSubscriber calls getVoiceMailNumberForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetVoiceMailNumberForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1757,7 +1949,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, "request", _cleanupErr)
 		}
@@ -1789,7 +1984,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, "reply", _cleanupErr)
 			}
@@ -1814,6 +2012,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	return _result, nil
 }
 
+// GetCarrierInfoForImsiEncryption calls getCarrierInfoForImsiEncryption on the remote Binder endpoint.
+//
+// Example: call GetCarrierInfoForImsiEncryption on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -1836,7 +2037,10 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, "request", _cleanupErr)
 		}
@@ -1868,7 +2072,10 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, "reply", _cleanupErr)
 			}
@@ -1898,6 +2105,9 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	return _result, nil
 }
 
+// SetCarrierInfoForImsiEncryption calls setCarrierInfoForImsiEncryption on the remote Binder endpoint.
+//
+// Example: call SetCarrierInfoForImsiEncryption on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -1920,7 +2130,10 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, "request", _cleanupErr)
 		}
@@ -1958,7 +2171,10 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, "reply", _cleanupErr)
 			}
@@ -1978,6 +2194,9 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	return nil
 }
 
+// ResetCarrierKeysForImsiEncryption calls resetCarrierKeysForImsiEncryption on the remote Binder endpoint.
+//
+// Example: call ResetCarrierKeysForImsiEncryption on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -1999,7 +2218,10 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, "request", _cleanupErr)
 		}
@@ -2028,7 +2250,10 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, "reply", _cleanupErr)
 			}
@@ -2048,6 +2273,9 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	return nil
 }
 
+// GetVoiceMailAlphaTag calls getVoiceMailAlphaTag on the remote Binder endpoint.
+//
+// Example: call GetVoiceMailAlphaTag on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2068,7 +2296,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, "request", _cleanupErr)
 		}
@@ -2097,7 +2328,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, "reply", _cleanupErr)
 			}
@@ -2122,6 +2356,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	return _result, nil
 }
 
+// GetVoiceMailAlphaTagForSubscriber calls getVoiceMailAlphaTagForSubscriber on the remote Binder endpoint.
+//
+// Example: call GetVoiceMailAlphaTagForSubscriber on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2143,7 +2380,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, "request", _cleanupErr)
 		}
@@ -2175,7 +2415,10 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, "reply", _cleanupErr)
 			}
@@ -2200,6 +2443,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	return _result, nil
 }
 
+// GetIsimImpi calls getIsimImpi on the remote Binder endpoint.
+//
+// Example: call GetIsimImpi on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIsimImpi(
 	ctx context.Context,
 	subId int32,
@@ -2220,7 +2466,10 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, "request", _cleanupErr)
 		}
@@ -2246,7 +2495,10 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, "reply", _cleanupErr)
 			}
@@ -2271,6 +2523,9 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	return _result, nil
 }
 
+// GetImsPrivateUserIdentity calls getImsPrivateUserIdentity on the remote Binder endpoint.
+//
+// Example: call GetImsPrivateUserIdentity on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	ctx context.Context,
 	subId int32,
@@ -2292,7 +2547,10 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, "request", _cleanupErr)
 		}
@@ -2324,7 +2582,10 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, "reply", _cleanupErr)
 			}
@@ -2349,6 +2610,9 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	return _result, nil
 }
 
+// GetIsimDomain calls getIsimDomain on the remote Binder endpoint.
+//
+// Example: call GetIsimDomain on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIsimDomain(
 	ctx context.Context,
 	subId int32,
@@ -2369,7 +2633,10 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, "request", _cleanupErr)
 		}
@@ -2395,7 +2662,10 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, "reply", _cleanupErr)
 			}
@@ -2420,6 +2690,9 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	return _result, nil
 }
 
+// GetIsimImpu calls getIsimImpu on the remote Binder endpoint.
+//
+// Example: call GetIsimImpu on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIsimImpu(
 	ctx context.Context,
 	subId int32,
@@ -2440,7 +2713,10 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, "request", _cleanupErr)
 		}
@@ -2466,7 +2742,10 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, "reply", _cleanupErr)
 			}
@@ -2504,6 +2783,9 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 	return _result, nil
 }
 
+// GetImsPublicUserIdentities calls getImsPublicUserIdentities on the remote Binder endpoint.
+//
+// Example: call GetImsPublicUserIdentities on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
@@ -2524,7 +2806,10 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, "request", _cleanupErr)
 		}
@@ -2557,7 +2842,10 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, "reply", _cleanupErr)
 			}
@@ -2608,6 +2896,9 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	return _result, nil
 }
 
+// GetIsimIst calls getIsimIst on the remote Binder endpoint.
+//
+// Example: call GetIsimIst on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIsimIst(
 	ctx context.Context,
 	subId int32,
@@ -2628,7 +2919,10 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, "request", _cleanupErr)
 		}
@@ -2654,7 +2948,10 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, "reply", _cleanupErr)
 			}
@@ -2679,6 +2976,9 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	return _result, nil
 }
 
+// GetIsimPcscf calls getIsimPcscf on the remote Binder endpoint.
+//
+// Example: call GetIsimPcscf on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	ctx context.Context,
 	subId int32,
@@ -2699,7 +2999,10 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, "request", _cleanupErr)
 		}
@@ -2725,7 +3028,10 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, "reply", _cleanupErr)
 			}
@@ -2763,6 +3069,9 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	return _result, nil
 }
 
+// GetIccSimChallengeResponse calls getIccSimChallengeResponse on the remote Binder endpoint.
+//
+// Example: call GetIccSimChallengeResponse on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	ctx context.Context,
 	subId int32,
@@ -2787,7 +3096,10 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, "request", _cleanupErr)
 		}
@@ -2828,7 +3140,10 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, "reply", _cleanupErr)
 			}
@@ -2853,6 +3168,9 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	return _result, nil
 }
 
+// GetSmscIdentity calls getSmscIdentity on the remote Binder endpoint.
+//
+// Example: call GetSmscIdentity on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
@@ -2873,7 +3191,10 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, "request", _cleanupErr)
 		}
@@ -2903,7 +3224,10 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, "reply", _cleanupErr)
 			}
@@ -2941,6 +3265,9 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	return _result, nil
 }
 
+// GetSimServiceTable calls getSimServiceTable on the remote Binder endpoint.
+//
+// Example: call GetSimServiceTable on the IPhoneSubInfo service using the caller's context.
 func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	ctx context.Context,
 	subId int32,
@@ -2962,7 +3289,10 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, "request", _cleanupErr)
 		}
@@ -2991,7 +3321,10 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, "reply", _cleanupErr)
 			}

@@ -58,6 +58,9 @@ func (p *PlayerProxy) AsBinder() binder.IBinder {
 
 var _ IPlayer = (*PlayerProxy)(nil)
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IPlayer service using the caller's context.
 func (p *PlayerProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -77,7 +80,10 @@ func (p *PlayerProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStart, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *PlayerProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStart, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *PlayerProxy) Start(
 	return _err
 }
 
+// Pause calls pause on the remote Binder endpoint.
+//
+// Example: call Pause on the IPlayer service using the caller's context.
 func (p *PlayerProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
@@ -128,7 +140,10 @@ func (p *PlayerProxy) Pause(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerPause, "request", _cleanupErr)
 		}
@@ -151,7 +166,10 @@ func (p *PlayerProxy) Pause(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerPause, "reply", _cleanupErr)
 			}
@@ -160,6 +178,9 @@ func (p *PlayerProxy) Pause(
 	return _err
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IPlayer service using the caller's context.
 func (p *PlayerProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -179,7 +200,10 @@ func (p *PlayerProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStop, "request", _cleanupErr)
 		}
@@ -202,7 +226,10 @@ func (p *PlayerProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStop, "reply", _cleanupErr)
 			}
@@ -211,6 +238,9 @@ func (p *PlayerProxy) Stop(
 	return _err
 }
 
+// SetVolume calls setVolume on the remote Binder endpoint.
+//
+// Example: call SetVolume on the IPlayer service using the caller's context.
 func (p *PlayerProxy) SetVolume(
 	ctx context.Context,
 	vol float32,
@@ -231,7 +261,10 @@ func (p *PlayerProxy) SetVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetVolume, "request", _cleanupErr)
 		}
@@ -257,7 +290,10 @@ func (p *PlayerProxy) SetVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetVolume, "reply", _cleanupErr)
 			}
@@ -266,6 +302,9 @@ func (p *PlayerProxy) SetVolume(
 	return _err
 }
 
+// SetPan calls setPan on the remote Binder endpoint.
+//
+// Example: call SetPan on the IPlayer service using the caller's context.
 func (p *PlayerProxy) SetPan(
 	ctx context.Context,
 	pan float32,
@@ -286,7 +325,10 @@ func (p *PlayerProxy) SetPan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetPan, "request", _cleanupErr)
 		}
@@ -312,7 +354,10 @@ func (p *PlayerProxy) SetPan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetPan, "reply", _cleanupErr)
 			}
@@ -321,6 +366,9 @@ func (p *PlayerProxy) SetPan(
 	return _err
 }
 
+// SetStartDelayMs calls setStartDelayMs on the remote Binder endpoint.
+//
+// Example: call SetStartDelayMs on the IPlayer service using the caller's context.
 func (p *PlayerProxy) SetStartDelayMs(
 	ctx context.Context,
 	delayMs int32,
@@ -341,7 +389,10 @@ func (p *PlayerProxy) SetStartDelayMs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, "request", _cleanupErr)
 		}
@@ -367,7 +418,10 @@ func (p *PlayerProxy) SetStartDelayMs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, "reply", _cleanupErr)
 			}
@@ -376,6 +430,9 @@ func (p *PlayerProxy) SetStartDelayMs(
 	return _err
 }
 
+// ApplyVolumeShaper calls applyVolumeShaper on the remote Binder endpoint.
+//
+// Example: call ApplyVolumeShaper on the IPlayer service using the caller's context.
 func (p *PlayerProxy) ApplyVolumeShaper(
 	ctx context.Context,
 	configuration VolumeShaperConfiguration,
@@ -397,7 +454,10 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, "request", _cleanupErr)
 		}
@@ -438,7 +498,10 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, "reply", _cleanupErr)
 			}

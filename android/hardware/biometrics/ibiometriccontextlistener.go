@@ -46,6 +46,9 @@ func (p *BiometricContextListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricContextListener = (*BiometricContextListenerProxy)(nil)
 
+// OnFoldChanged calls onFoldChanged on the remote Binder endpoint.
+//
+// Example: call OnFoldChanged on the IBiometricContextListener service using the caller's context.
 func (p *BiometricContextListenerProxy) OnFoldChanged(
 	ctx context.Context,
 	FoldState IBiometricContextListenerFoldState,
@@ -66,7 +69,10 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, "reply", _cleanupErr)
 			}
@@ -101,6 +110,9 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 	return _err
 }
 
+// OnDisplayStateChanged calls onDisplayStateChanged on the remote Binder endpoint.
+//
+// Example: call OnDisplayStateChanged on the IBiometricContextListener service using the caller's context.
 func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	ctx context.Context,
 	displayState int32,
@@ -121,7 +133,10 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	return _err
 }
 
+// OnHardwareIgnoreTouchesChanged calls onHardwareIgnoreTouchesChanged on the remote Binder endpoint.
+//
+// Example: call OnHardwareIgnoreTouchesChanged on the IBiometricContextListener service using the caller's context.
 func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	ctx context.Context,
 	shouldIgnore bool,
@@ -176,7 +197,10 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, "request", _cleanupErr)
 		}
@@ -202,7 +226,10 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, "reply", _cleanupErr)
 			}

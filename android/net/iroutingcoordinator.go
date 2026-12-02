@@ -58,6 +58,9 @@ func (p *RoutingCoordinatorProxy) AsBinder() binder.IBinder {
 
 var _ IRoutingCoordinator = (*RoutingCoordinatorProxy)(nil)
 
+// AddRoute calls addRoute on the remote Binder endpoint.
+//
+// Example: call AddRoute on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) AddRoute(
 	ctx context.Context,
 	netId int32,
@@ -82,7 +85,10 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	return nil
 }
 
+// RemoveRoute calls removeRoute on the remote Binder endpoint.
+//
+// Example: call RemoveRoute on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) RemoveRoute(
 	ctx context.Context,
 	netId int32,
@@ -155,7 +167,10 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, "request", _cleanupErr)
 		}
@@ -184,7 +199,10 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, "reply", _cleanupErr)
 			}
@@ -204,6 +222,9 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	return nil
 }
 
+// UpdateRoute calls updateRoute on the remote Binder endpoint.
+//
+// Example: call UpdateRoute on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) UpdateRoute(
 	ctx context.Context,
 	netId int32,
@@ -228,7 +249,10 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, "reply", _cleanupErr)
 			}
@@ -277,6 +304,9 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	return nil
 }
 
+// AddInterfaceToNetwork calls addInterfaceToNetwork on the remote Binder endpoint.
+//
+// Example: call AddInterfaceToNetwork on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	ctx context.Context,
 	netId int32,
@@ -298,7 +328,10 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, "request", _cleanupErr)
 		}
@@ -327,7 +360,10 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, "reply", _cleanupErr)
 			}
@@ -347,6 +383,9 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	return nil
 }
 
+// RemoveInterfaceFromNetwork calls removeInterfaceFromNetwork on the remote Binder endpoint.
+//
+// Example: call RemoveInterfaceFromNetwork on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	ctx context.Context,
 	netId int32,
@@ -368,7 +407,10 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, "request", _cleanupErr)
 		}
@@ -397,7 +439,10 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, "reply", _cleanupErr)
 			}
@@ -417,6 +462,9 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	return nil
 }
 
+// AddInterfaceForward calls addInterfaceForward on the remote Binder endpoint.
+//
+// Example: call AddInterfaceForward on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	ctx context.Context,
 	fromIface string,
@@ -438,7 +486,10 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, "request", _cleanupErr)
 		}
@@ -467,7 +518,10 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, "reply", _cleanupErr)
 			}
@@ -487,6 +541,9 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	return nil
 }
 
+// RemoveInterfaceForward calls removeInterfaceForward on the remote Binder endpoint.
+//
+// Example: call RemoveInterfaceForward on the IRoutingCoordinator service using the caller's context.
 func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	ctx context.Context,
 	fromIface string,
@@ -508,7 +565,10 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, "request", _cleanupErr)
 		}
@@ -537,7 +597,10 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, "reply", _cleanupErr)
 			}

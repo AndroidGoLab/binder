@@ -73,6 +73,9 @@ func (p *SurfaceComposerClientProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceComposerClient = (*SurfaceComposerClientProxy)(nil)
 
+// CreateSurface calls createSurface on the remote Binder endpoint.
+//
+// Example: call CreateSurface on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) CreateSurface(
 	ctx context.Context,
 	name string,
@@ -95,7 +98,10 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, "request", _cleanupErr)
 		}
@@ -141,7 +147,10 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, "reply", _cleanupErr)
 			}
@@ -179,6 +188,9 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	return _result, nil
 }
 
+// ClearLayerFrameStats calls clearLayerFrameStats on the remote Binder endpoint.
+//
+// Example: call ClearLayerFrameStats on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
@@ -198,7 +210,10 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, "request", _cleanupErr)
 		}
@@ -229,7 +244,10 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, "reply", _cleanupErr)
 			}
@@ -257,6 +275,9 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	return nil
 }
 
+// GetLayerFrameStats calls getLayerFrameStats on the remote Binder endpoint.
+//
+// Example: call GetLayerFrameStats on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
@@ -276,7 +297,10 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, "request", _cleanupErr)
 		}
@@ -307,7 +331,10 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, "reply", _cleanupErr)
 			}
@@ -345,6 +372,9 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	return _result, nil
 }
 
+// MirrorSurface calls mirrorSurface on the remote Binder endpoint.
+//
+// Example: call MirrorSurface on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) MirrorSurface(
 	ctx context.Context,
 	mirrorFromHandle binder.IBinder,
@@ -364,7 +394,10 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, "request", _cleanupErr)
 		}
@@ -395,7 +428,10 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, "reply", _cleanupErr)
 			}
@@ -433,6 +469,9 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 	return _result, nil
 }
 
+// MirrorDisplay calls mirrorDisplay on the remote Binder endpoint.
+//
+// Example: call MirrorDisplay on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int64,
@@ -452,7 +491,10 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, "request", _cleanupErr)
 		}
@@ -479,7 +521,10 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, "reply", _cleanupErr)
 			}
@@ -517,6 +562,9 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	return _result, nil
 }
 
+// GetSchedulingPolicy calls getSchedulingPolicy on the remote Binder endpoint.
+//
+// Example: call GetSchedulingPolicy on the ISurfaceComposerClient service using the caller's context.
 func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {
@@ -536,7 +584,10 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, "request", _cleanupErr)
 		}
@@ -559,7 +610,10 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, "reply", _cleanupErr)
 			}

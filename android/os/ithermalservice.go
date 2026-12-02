@@ -73,6 +73,9 @@ func (p *ThermalServiceProxy) AsBinder() binder.IBinder {
 
 var _ IThermalService = (*ThermalServiceProxy)(nil)
 
+// RegisterThermalEventListener calls registerThermalEventListener on the remote Binder endpoint.
+//
+// Example: call RegisterThermalEventListener on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -92,7 +95,10 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, "reply", _cleanupErr)
 			}
@@ -156,6 +165,9 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	return _result, nil
 }
 
+// RegisterThermalEventListenerWithType calls registerThermalEventListenerWithType on the remote Binder endpoint.
+//
+// Example: call RegisterThermalEventListenerWithType on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -176,7 +188,10 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, "request", _cleanupErr)
 		}
@@ -210,7 +225,10 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, "reply", _cleanupErr)
 			}
@@ -243,6 +261,9 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	return _result, nil
 }
 
+// UnregisterThermalEventListener calls unregisterThermalEventListener on the remote Binder endpoint.
+//
+// Example: call UnregisterThermalEventListener on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -262,7 +283,10 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, "request", _cleanupErr)
 		}
@@ -293,7 +317,10 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, "reply", _cleanupErr)
 			}
@@ -326,6 +353,9 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	return _result, nil
 }
 
+// GetCurrentTemperatures calls getCurrentTemperatures on the remote Binder endpoint.
+//
+// Example: call GetCurrentTemperatures on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	ctx context.Context,
 ) (_result []Temperature, _err error) {
@@ -345,7 +375,10 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, "request", _cleanupErr)
 		}
@@ -368,7 +401,10 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, "reply", _cleanupErr)
 			}
@@ -411,6 +447,9 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	return _result, nil
 }
 
+// GetCurrentTemperaturesWithType calls getCurrentTemperaturesWithType on the remote Binder endpoint.
+//
+// Example: call GetCurrentTemperaturesWithType on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -431,7 +470,10 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, "request", _cleanupErr)
 		}
@@ -457,7 +499,10 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, "reply", _cleanupErr)
 			}
@@ -500,6 +545,9 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	return _result, nil
 }
 
+// RegisterThermalStatusListener calls registerThermalStatusListener on the remote Binder endpoint.
+//
+// Example: call RegisterThermalStatusListener on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -519,7 +567,10 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, "request", _cleanupErr)
 		}
@@ -550,7 +601,10 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, "reply", _cleanupErr)
 			}
@@ -583,6 +637,9 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	return _result, nil
 }
 
+// UnregisterThermalStatusListener calls unregisterThermalStatusListener on the remote Binder endpoint.
+//
+// Example: call UnregisterThermalStatusListener on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -602,7 +659,10 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, "request", _cleanupErr)
 		}
@@ -633,7 +693,10 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, "reply", _cleanupErr)
 			}
@@ -666,6 +729,9 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	return _result, nil
 }
 
+// GetCurrentThermalStatus calls getCurrentThermalStatus on the remote Binder endpoint.
+//
+// Example: call GetCurrentThermalStatus on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -685,7 +751,10 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, "request", _cleanupErr)
 		}
@@ -708,7 +777,10 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, "reply", _cleanupErr)
 			}
@@ -733,6 +805,9 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	return _result, nil
 }
 
+// GetCurrentCoolingDevices calls getCurrentCoolingDevices on the remote Binder endpoint.
+//
+// Example: call GetCurrentCoolingDevices on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	ctx context.Context,
 ) (_result []CoolingDevice, _err error) {
@@ -752,7 +827,10 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, "request", _cleanupErr)
 		}
@@ -775,7 +853,10 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, "reply", _cleanupErr)
 			}
@@ -818,6 +899,9 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	return _result, nil
 }
 
+// GetCurrentCoolingDevicesWithType calls getCurrentCoolingDevicesWithType on the remote Binder endpoint.
+//
+// Example: call GetCurrentCoolingDevicesWithType on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -838,7 +922,10 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, "request", _cleanupErr)
 		}
@@ -864,7 +951,10 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, "reply", _cleanupErr)
 			}
@@ -907,6 +997,9 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	return _result, nil
 }
 
+// GetThermalHeadroom calls getThermalHeadroom on the remote Binder endpoint.
+//
+// Example: call GetThermalHeadroom on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetThermalHeadroom(
 	ctx context.Context,
 	forecastSeconds int32,
@@ -927,7 +1020,10 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, "request", _cleanupErr)
 		}
@@ -953,7 +1049,10 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, "reply", _cleanupErr)
 			}
@@ -978,6 +1077,9 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 	return _result, nil
 }
 
+// GetThermalHeadroomThresholds calls getThermalHeadroomThresholds on the remote Binder endpoint.
+//
+// Example: call GetThermalHeadroomThresholds on the IThermalService service using the caller's context.
 func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -997,7 +1099,10 @@ func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, "request", _cleanupErr)
 		}
@@ -1020,7 +1125,10 @@ func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, "reply", _cleanupErr)
 			}

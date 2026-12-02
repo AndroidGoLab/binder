@@ -68,6 +68,9 @@ func (p *WebViewUpdateServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWebViewUpdateService = (*WebViewUpdateServiceProxy)(nil)
 
+// NotifyRelroCreationCompleted calls notifyRelroCreationCompleted on the remote Binder endpoint.
+//
+// Example: call NotifyRelroCreationCompleted on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -87,7 +90,10 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	return nil
 }
 
+// WaitForAndGetProvider calls waitForAndGetProvider on the remote Binder endpoint.
+//
+// Example: call WaitForAndGetProvider on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	ctx context.Context,
 ) (_result WebViewProviderResponse, _err error) {
@@ -149,7 +161,10 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	return _result, nil
 }
 
+// ChangeProviderAndSetting calls changeProviderAndSetting on the remote Binder endpoint.
+//
+// Example: call ChangeProviderAndSetting on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	ctx context.Context,
 	newProvider string,
@@ -222,7 +243,10 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, "reply", _cleanupErr)
 			}
@@ -273,6 +300,9 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	return _result, nil
 }
 
+// GetValidWebViewPackages calls getValidWebViewPackages on the remote Binder endpoint.
+//
+// Example: call GetValidWebViewPackages on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
@@ -292,7 +322,10 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, "request", _cleanupErr)
 		}
@@ -315,7 +348,10 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, "reply", _cleanupErr)
 			}
@@ -358,6 +394,9 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	return _result, nil
 }
 
+// GetAllWebViewPackages calls getAllWebViewPackages on the remote Binder endpoint.
+//
+// Example: call GetAllWebViewPackages on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
@@ -377,7 +416,10 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, "request", _cleanupErr)
 		}
@@ -400,7 +442,10 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, "reply", _cleanupErr)
 			}
@@ -443,6 +488,9 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	return _result, nil
 }
 
+// GetCurrentWebViewPackageName calls getCurrentWebViewPackageName on the remote Binder endpoint.
+//
+// Example: call GetCurrentWebViewPackageName on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -462,7 +510,10 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, "request", _cleanupErr)
 		}
@@ -485,7 +536,10 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, "reply", _cleanupErr)
 			}
@@ -510,6 +564,9 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	return _result, nil
 }
 
+// GetCurrentWebViewPackage calls getCurrentWebViewPackage on the remote Binder endpoint.
+//
+// Example: call GetCurrentWebViewPackage on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	ctx context.Context,
 ) (_result pm.PackageInfo, _err error) {
@@ -529,7 +586,10 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, "request", _cleanupErr)
 		}
@@ -552,7 +612,10 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, "reply", _cleanupErr)
 			}
@@ -582,6 +645,9 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	return _result, nil
 }
 
+// IsMultiProcessEnabled calls isMultiProcessEnabled on the remote Binder endpoint.
+//
+// Example: call IsMultiProcessEnabled on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -601,7 +667,10 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, "request", _cleanupErr)
 		}
@@ -624,7 +693,10 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, "reply", _cleanupErr)
 			}
@@ -649,6 +721,9 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	return _result, nil
 }
 
+// EnableMultiProcess calls enableMultiProcess on the remote Binder endpoint.
+//
+// Example: call EnableMultiProcess on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	ctx context.Context,
 	enable bool,
@@ -669,7 +744,10 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, "request", _cleanupErr)
 		}
@@ -695,7 +773,10 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, "reply", _cleanupErr)
 			}
@@ -715,6 +796,9 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	return nil
 }
 
+// GetDefaultWebViewPackage calls getDefaultWebViewPackage on the remote Binder endpoint.
+//
+// Example: call GetDefaultWebViewPackage on the IWebViewUpdateService service using the caller's context.
 func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	ctx context.Context,
 ) (_result WebViewProviderInfo, _err error) {
@@ -734,7 +818,10 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, "request", _cleanupErr)
 		}
@@ -757,7 +844,10 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, "reply", _cleanupErr)
 			}

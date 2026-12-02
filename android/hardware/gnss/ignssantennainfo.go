@@ -43,6 +43,9 @@ func (p *GnssAntennaInfoProxy) AsBinder() binder.IBinder {
 
 var _ IGnssAntennaInfo = (*GnssAntennaInfoProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IGnssAntennaInfo service using the caller's context.
 func (p *GnssAntennaInfoProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssAntennaInfoCallback,
@@ -62,7 +65,10 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 	return nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IGnssAntennaInfo service using the caller's context.
 func (p *GnssAntennaInfoProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +152,10 @@ func (p *GnssAntennaInfoProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *GnssAntennaInfoProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, "reply", _cleanupErr)
 			}

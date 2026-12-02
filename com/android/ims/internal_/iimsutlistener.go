@@ -66,6 +66,9 @@ func (p *ImsUtListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsUtListener = (*ImsUtListenerProxy)(nil)
 
+// UtConfigurationUpdated calls utConfigurationUpdated on the remote Binder endpoint.
+//
+// Example: call UtConfigurationUpdated on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	ctx context.Context,
 	ut IImsUt,
@@ -86,7 +89,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, "reply", _cleanupErr)
 			}
@@ -129,6 +138,9 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	return _err
 }
 
+// UtConfigurationUpdateFailed calls utConfigurationUpdateFailed on the remote Binder endpoint.
+//
+// Example: call UtConfigurationUpdateFailed on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	ctx context.Context,
 	ut IImsUt,
@@ -150,7 +162,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, "request", _cleanupErr)
 		}
@@ -193,7 +208,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	return _err
 }
 
+// UtConfigurationQueried calls utConfigurationQueried on the remote Binder endpoint.
+//
+// Example: call UtConfigurationQueried on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -223,7 +244,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, "reply", _cleanupErr)
 			}
@@ -275,6 +302,9 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	return _err
 }
 
+// UtConfigurationQueryFailed calls utConfigurationQueryFailed on the remote Binder endpoint.
+//
+// Example: call UtConfigurationQueryFailed on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	ctx context.Context,
 	ut IImsUt,
@@ -296,7 +326,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, "reply", _cleanupErr)
 			}
@@ -348,6 +384,9 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	return _err
 }
 
+// LineIdentificationSupplementaryServiceResponse calls lineIdentificationSupplementaryServiceResponse on the remote Binder endpoint.
+//
+// Example: call LineIdentificationSupplementaryServiceResponse on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	ctx context.Context,
 	id int32,
@@ -369,7 +408,10 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, "request", _cleanupErr)
 		}
@@ -404,7 +446,10 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, "reply", _cleanupErr)
 			}
@@ -413,6 +458,9 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	return _err
 }
 
+// UtConfigurationCallBarringQueried calls utConfigurationCallBarringQueried on the remote Binder endpoint.
+//
+// Example: call UtConfigurationCallBarringQueried on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -434,7 +482,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, "request", _cleanupErr)
 		}
@@ -491,7 +542,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, "reply", _cleanupErr)
 			}
@@ -500,6 +554,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	return _err
 }
 
+// UtConfigurationCallForwardQueried calls utConfigurationCallForwardQueried on the remote Binder endpoint.
+//
+// Example: call UtConfigurationCallForwardQueried on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -521,7 +578,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, "request", _cleanupErr)
 		}
@@ -578,7 +638,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, "reply", _cleanupErr)
 			}
@@ -587,6 +650,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	return _err
 }
 
+// UtConfigurationCallWaitingQueried calls utConfigurationCallWaitingQueried on the remote Binder endpoint.
+//
+// Example: call UtConfigurationCallWaitingQueried on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -608,7 +674,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, "request", _cleanupErr)
 		}
@@ -665,7 +734,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, "reply", _cleanupErr)
 			}
@@ -674,6 +746,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	return _err
 }
 
+// OnSupplementaryServiceIndication calls onSupplementaryServiceIndication on the remote Binder endpoint.
+//
+// Example: call OnSupplementaryServiceIndication on the IImsUtListener service using the caller's context.
 func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 	ctx context.Context,
 	ssData ims.ImsSsData,
@@ -694,7 +769,10 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerOnSupplementaryServiceIndication, "request", _cleanupErr)
 		}
@@ -726,7 +804,10 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerOnSupplementaryServiceIndication, "reply", _cleanupErr)
 			}

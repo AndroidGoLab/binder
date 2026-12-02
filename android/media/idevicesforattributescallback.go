@@ -40,6 +40,9 @@ func (p *DevicesForAttributesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDevicesForAttributesCallback = (*DevicesForAttributesCallbackProxy)(nil)
 
+// OnDevicesForAttributesChanged calls onDevicesForAttributesChanged on the remote Binder endpoint.
+//
+// Example: call OnDevicesForAttributesChanged on the IDevicesForAttributesCallback service using the caller's context.
 func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 	ctx context.Context,
 	attributes AudioAttributes,
@@ -62,7 +65,10 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicesForAttributesCallback+"."+MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, "request", _cleanupErr)
 		}
@@ -120,7 +126,10 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicesForAttributesCallback+"."+MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, "reply", _cleanupErr)
 			}

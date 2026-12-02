@@ -61,6 +61,9 @@ func (p *EffectProxy) AsBinder() binder.IBinder {
 
 var _ IEffect = (*EffectProxy)(nil)
 
+// Open calls open on the remote Binder endpoint.
+//
+// Example: call Open on the IEffect service using the caller's context.
 func (p *EffectProxy) Open(
 	ctx context.Context,
 	common ParameterCommon,
@@ -82,7 +85,10 @@ func (p *EffectProxy) Open(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectOpen, "request", _cleanupErr)
 		}
@@ -131,7 +137,10 @@ func (p *EffectProxy) Open(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectOpen, "reply", _cleanupErr)
 			}
@@ -161,6 +170,9 @@ func (p *EffectProxy) Open(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IEffect service using the caller's context.
 func (p *EffectProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -180,7 +192,10 @@ func (p *EffectProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectClose, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *EffectProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectClose, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *EffectProxy) Close(
 	return nil
 }
 
+// GetDescriptor calls getDescriptor on the remote Binder endpoint.
+//
+// Example: call GetDescriptor on the IEffect service using the caller's context.
 func (p *EffectProxy) GetDescriptor(
 	ctx context.Context,
 ) (_result Descriptor, _err error) {
@@ -242,7 +263,10 @@ func (p *EffectProxy) GetDescriptor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetDescriptor, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *EffectProxy) GetDescriptor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetDescriptor, "reply", _cleanupErr)
 			}
@@ -295,6 +322,9 @@ func (p *EffectProxy) GetDescriptor(
 	return _result, nil
 }
 
+// Command calls command on the remote Binder endpoint.
+//
+// Example: call Command on the IEffect service using the caller's context.
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	commandId CommandId,
@@ -315,7 +345,10 @@ func (p *EffectProxy) Command(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *EffectProxy) Command(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "reply", _cleanupErr)
 			}
@@ -361,6 +397,9 @@ func (p *EffectProxy) Command(
 	return nil
 }
 
+// GetState calls getState on the remote Binder endpoint.
+//
+// Example: call GetState on the IEffect service using the caller's context.
 func (p *EffectProxy) GetState(
 	ctx context.Context,
 ) (_result State, _err error) {
@@ -380,7 +419,10 @@ func (p *EffectProxy) GetState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetState, "request", _cleanupErr)
 		}
@@ -403,7 +445,10 @@ func (p *EffectProxy) GetState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetState, "reply", _cleanupErr)
 			}
@@ -429,6 +474,9 @@ func (p *EffectProxy) GetState(
 	return _result, nil
 }
 
+// SetParameter calls setParameter on the remote Binder endpoint.
+//
+// Example: call SetParameter on the IEffect service using the caller's context.
 func (p *EffectProxy) SetParameter(
 	ctx context.Context,
 	param Parameter,
@@ -449,7 +497,10 @@ func (p *EffectProxy) SetParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectSetParameter, "request", _cleanupErr)
 		}
@@ -481,7 +532,10 @@ func (p *EffectProxy) SetParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectSetParameter, "reply", _cleanupErr)
 			}
@@ -501,6 +555,9 @@ func (p *EffectProxy) SetParameter(
 	return nil
 }
 
+// GetParameter calls getParameter on the remote Binder endpoint.
+//
+// Example: call GetParameter on the IEffect service using the caller's context.
 func (p *EffectProxy) GetParameter(
 	ctx context.Context,
 	paramId ParameterId,
@@ -521,7 +578,10 @@ func (p *EffectProxy) GetParameter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetParameter, "request", _cleanupErr)
 		}
@@ -553,7 +613,10 @@ func (p *EffectProxy) GetParameter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetParameter, "reply", _cleanupErr)
 			}
@@ -583,6 +646,9 @@ func (p *EffectProxy) GetParameter(
 	return _result, nil
 }
 
+// Reopen calls reopen on the remote Binder endpoint.
+//
+// Example: call Reopen on the IEffect service using the caller's context.
 func (p *EffectProxy) Reopen(
 	ctx context.Context,
 ) (_result IEffectOpenEffectReturn, _err error) {
@@ -602,7 +668,10 @@ func (p *EffectProxy) Reopen(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectReopen, "request", _cleanupErr)
 		}
@@ -625,7 +694,10 @@ func (p *EffectProxy) Reopen(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectReopen, "reply", _cleanupErr)
 			}

@@ -58,6 +58,9 @@ func (p *NfcDtaProxy) AsBinder() binder.IBinder {
 
 var _ INfcDta = (*NfcDtaProxy)(nil)
 
+// EnableDta calls enableDta on the remote Binder endpoint.
+//
+// Example: call EnableDta on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) EnableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -77,7 +80,10 @@ func (p *NfcDtaProxy) EnableDta(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableDta, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *NfcDtaProxy) EnableDta(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableDta, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *NfcDtaProxy) EnableDta(
 	return nil
 }
 
+// DisableDta calls disableDta on the remote Binder endpoint.
+//
+// Example: call DisableDta on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) DisableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -139,7 +151,10 @@ func (p *NfcDtaProxy) DisableDta(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableDta, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *NfcDtaProxy) DisableDta(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableDta, "reply", _cleanupErr)
 			}
@@ -182,6 +200,9 @@ func (p *NfcDtaProxy) DisableDta(
 	return nil
 }
 
+// EnableServer calls enableServer on the remote Binder endpoint.
+//
+// Example: call EnableServer on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) EnableServer(
 	ctx context.Context,
 	serviceName string,
@@ -206,7 +227,10 @@ func (p *NfcDtaProxy) EnableServer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableServer, "request", _cleanupErr)
 		}
@@ -244,7 +268,10 @@ func (p *NfcDtaProxy) EnableServer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableServer, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *NfcDtaProxy) EnableServer(
 	return _result, nil
 }
 
+// DisableServer calls disableServer on the remote Binder endpoint.
+//
+// Example: call DisableServer on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) DisableServer(
 	ctx context.Context,
 ) (_err error) {
@@ -288,7 +318,10 @@ func (p *NfcDtaProxy) DisableServer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableServer, "request", _cleanupErr)
 		}
@@ -311,7 +344,10 @@ func (p *NfcDtaProxy) DisableServer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableServer, "reply", _cleanupErr)
 			}
@@ -331,6 +367,9 @@ func (p *NfcDtaProxy) DisableServer(
 	return nil
 }
 
+// EnableClient calls enableClient on the remote Binder endpoint.
+//
+// Example: call EnableClient on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) EnableClient(
 	ctx context.Context,
 	serviceName string,
@@ -354,7 +393,10 @@ func (p *NfcDtaProxy) EnableClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableClient, "request", _cleanupErr)
 		}
@@ -389,7 +431,10 @@ func (p *NfcDtaProxy) EnableClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaEnableClient, "reply", _cleanupErr)
 			}
@@ -414,6 +459,9 @@ func (p *NfcDtaProxy) EnableClient(
 	return _result, nil
 }
 
+// DisableClient calls disableClient on the remote Binder endpoint.
+//
+// Example: call DisableClient on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) DisableClient(
 	ctx context.Context,
 ) (_err error) {
@@ -433,7 +481,10 @@ func (p *NfcDtaProxy) DisableClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableClient, "request", _cleanupErr)
 		}
@@ -456,7 +507,10 @@ func (p *NfcDtaProxy) DisableClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaDisableClient, "reply", _cleanupErr)
 			}
@@ -476,6 +530,9 @@ func (p *NfcDtaProxy) DisableClient(
 	return nil
 }
 
+// RegisterMessageService calls registerMessageService on the remote Binder endpoint.
+//
+// Example: call RegisterMessageService on the INfcDta service using the caller's context.
 func (p *NfcDtaProxy) RegisterMessageService(
 	ctx context.Context,
 	msgServiceName string,
@@ -496,7 +553,10 @@ func (p *NfcDtaProxy) RegisterMessageService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaRegisterMessageService, "request", _cleanupErr)
 		}
@@ -522,7 +582,10 @@ func (p *NfcDtaProxy) RegisterMessageService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcDta+"."+MethodINfcDtaRegisterMessageService, "reply", _cleanupErr)
 			}

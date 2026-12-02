@@ -52,6 +52,9 @@ func (p *ComponentListenerProxy) AsBinder() binder.IBinder {
 
 var _ IComponentListener = (*ComponentListenerProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IComponentListener service using the caller's context.
 func (p *ComponentListenerProxy) OnError(
 	ctx context.Context,
 	status Status,
@@ -73,7 +76,10 @@ func (p *ComponentListenerProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnError, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *ComponentListenerProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnError, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *ComponentListenerProxy) OnError(
 	return _err
 }
 
+// OnFramesRendered calls onFramesRendered on the remote Binder endpoint.
+//
+// Example: call OnFramesRendered on the IComponentListener service using the caller's context.
 func (p *ComponentListenerProxy) OnFramesRendered(
 	ctx context.Context,
 	renderedFrames []IComponentListenerRenderedFrame,
@@ -137,7 +149,10 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnFramesRendered, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnFramesRendered, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 	return _err
 }
 
+// OnInputBuffersReleased calls onInputBuffersReleased on the remote Binder endpoint.
+//
+// Example: call OnInputBuffersReleased on the IComponentListener service using the caller's context.
 func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	ctx context.Context,
 	inputBuffers []IComponentListenerInputBuffer,
@@ -208,7 +229,10 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnInputBuffersReleased, "request", _cleanupErr)
 		}
@@ -250,7 +274,10 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnInputBuffersReleased, "reply", _cleanupErr)
 			}
@@ -259,6 +286,9 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	return _err
 }
 
+// OnTripped calls onTripped on the remote Binder endpoint.
+//
+// Example: call OnTripped on the IComponentListener service using the caller's context.
 func (p *ComponentListenerProxy) OnTripped(
 	ctx context.Context,
 	settingResults []SettingResult,
@@ -279,7 +309,10 @@ func (p *ComponentListenerProxy) OnTripped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnTripped, "request", _cleanupErr)
 		}
@@ -321,7 +354,10 @@ func (p *ComponentListenerProxy) OnTripped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnTripped, "reply", _cleanupErr)
 			}
@@ -330,6 +366,9 @@ func (p *ComponentListenerProxy) OnTripped(
 	return _err
 }
 
+// OnWorkDone calls onWorkDone on the remote Binder endpoint.
+//
+// Example: call OnWorkDone on the IComponentListener service using the caller's context.
 func (p *ComponentListenerProxy) OnWorkDone(
 	ctx context.Context,
 	workBundle WorkBundle,
@@ -350,7 +389,10 @@ func (p *ComponentListenerProxy) OnWorkDone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnWorkDone, "request", _cleanupErr)
 		}
@@ -382,7 +424,10 @@ func (p *ComponentListenerProxy) OnWorkDone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnWorkDone, "reply", _cleanupErr)
 			}

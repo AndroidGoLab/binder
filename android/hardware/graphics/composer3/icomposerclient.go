@@ -194,6 +194,9 @@ func (p *ComposerClientProxy) AsBinder() binder.IBinder {
 
 var _ IComposerClient = (*ComposerClientProxy)(nil)
 
+// CreateLayer calls createLayer on the remote Binder endpoint.
+//
+// Example: call CreateLayer on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) CreateLayer(
 	ctx context.Context,
 	display int64,
@@ -215,7 +218,10 @@ func (p *ComposerClientProxy) CreateLayer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientCreateLayer, "request", _cleanupErr)
 		}
@@ -244,7 +250,10 @@ func (p *ComposerClientProxy) CreateLayer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientCreateLayer, "reply", _cleanupErr)
 			}
@@ -269,6 +278,9 @@ func (p *ComposerClientProxy) CreateLayer(
 	return _result, nil
 }
 
+// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call CreateVirtualDisplay on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	width int32,
@@ -292,7 +304,10 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, "request", _cleanupErr)
 		}
@@ -327,7 +342,10 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -357,6 +375,9 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
+// DestroyLayer calls destroyLayer on the remote Binder endpoint.
+//
+// Example: call DestroyLayer on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) DestroyLayer(
 	ctx context.Context,
 	display int64,
@@ -378,7 +399,10 @@ func (p *ComposerClientProxy) DestroyLayer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientDestroyLayer, "request", _cleanupErr)
 		}
@@ -407,7 +431,10 @@ func (p *ComposerClientProxy) DestroyLayer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientDestroyLayer, "reply", _cleanupErr)
 			}
@@ -427,6 +454,9 @@ func (p *ComposerClientProxy) DestroyLayer(
 	return nil
 }
 
+// DestroyVirtualDisplay calls destroyVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call DestroyVirtualDisplay on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	ctx context.Context,
 	display int64,
@@ -447,7 +477,10 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientDestroyVirtualDisplay, "request", _cleanupErr)
 		}
@@ -473,7 +506,10 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientDestroyVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -493,6 +529,9 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	return nil
 }
 
+// ExecuteCommands calls executeCommands on the remote Binder endpoint.
+//
+// Example: call ExecuteCommands on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) ExecuteCommands(
 	ctx context.Context,
 	commands []DisplayCommand,
@@ -513,7 +552,10 @@ func (p *ComposerClientProxy) ExecuteCommands(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, "request", _cleanupErr)
 		}
@@ -555,7 +597,10 @@ func (p *ComposerClientProxy) ExecuteCommands(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, "reply", _cleanupErr)
 			}
@@ -598,6 +643,9 @@ func (p *ComposerClientProxy) ExecuteCommands(
 	return _result, nil
 }
 
+// GetActiveConfig calls getActiveConfig on the remote Binder endpoint.
+//
+// Example: call GetActiveConfig on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetActiveConfig(
 	ctx context.Context,
 	display int64,
@@ -618,7 +666,10 @@ func (p *ComposerClientProxy) GetActiveConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetActiveConfig, "request", _cleanupErr)
 		}
@@ -644,7 +695,10 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetActiveConfig, "reply", _cleanupErr)
 			}
@@ -669,6 +723,9 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	return _result, nil
 }
 
+// GetColorModes calls getColorModes on the remote Binder endpoint.
+//
+// Example: call GetColorModes on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetColorModes(
 	ctx context.Context,
 	display int64,
@@ -689,7 +746,10 @@ func (p *ComposerClientProxy) GetColorModes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, "request", _cleanupErr)
 		}
@@ -715,7 +775,10 @@ func (p *ComposerClientProxy) GetColorModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, "reply", _cleanupErr)
 			}
@@ -754,6 +817,9 @@ func (p *ComposerClientProxy) GetColorModes(
 	return _result, nil
 }
 
+// GetDataspaceSaturationMatrix calls getDataspaceSaturationMatrix on the remote Binder endpoint.
+//
+// Example: call GetDataspaceSaturationMatrix on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	ctx context.Context,
 	dataspace common.Dataspace,
@@ -774,7 +840,10 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, "request", _cleanupErr)
 		}
@@ -800,7 +869,10 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, "reply", _cleanupErr)
 			}
@@ -838,6 +910,9 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	return _result, nil
 }
 
+// GetDisplayAttribute calls getDisplayAttribute on the remote Binder endpoint.
+//
+// Example: call GetDisplayAttribute on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayAttribute(
 	ctx context.Context,
 	display int64,
@@ -860,7 +935,10 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayAttribute, "request", _cleanupErr)
 		}
@@ -892,7 +970,10 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayAttribute, "reply", _cleanupErr)
 			}
@@ -917,6 +998,9 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	return _result, nil
 }
 
+// GetDisplayCapabilities calls getDisplayCapabilities on the remote Binder endpoint.
+//
+// Example: call GetDisplayCapabilities on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayCapabilities(
 	ctx context.Context,
 	display int64,
@@ -937,7 +1021,10 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, "request", _cleanupErr)
 		}
@@ -963,7 +1050,10 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, "reply", _cleanupErr)
 			}
@@ -1002,6 +1092,9 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 	return _result, nil
 }
 
+// GetDisplayConfigs calls getDisplayConfigs on the remote Binder endpoint.
+//
+// Example: call GetDisplayConfigs on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayConfigs(
 	ctx context.Context,
 	display int64,
@@ -1022,7 +1115,10 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, "request", _cleanupErr)
 		}
@@ -1048,7 +1144,10 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, "reply", _cleanupErr)
 			}
@@ -1086,6 +1185,9 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 	return _result, nil
 }
 
+// GetDisplayConnectionType calls getDisplayConnectionType on the remote Binder endpoint.
+//
+// Example: call GetDisplayConnectionType on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayConnectionType(
 	ctx context.Context,
 	display int64,
@@ -1106,7 +1208,10 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, "request", _cleanupErr)
 		}
@@ -1132,7 +1237,10 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, "reply", _cleanupErr)
 			}
@@ -1158,6 +1266,9 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 	return _result, nil
 }
 
+// GetDisplayIdentificationData calls getDisplayIdentificationData on the remote Binder endpoint.
+//
+// Example: call GetDisplayIdentificationData on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	ctx context.Context,
 	display int64,
@@ -1178,7 +1289,10 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, "request", _cleanupErr)
 		}
@@ -1204,7 +1318,10 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, "reply", _cleanupErr)
 			}
@@ -1234,6 +1351,9 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	return _result, nil
 }
 
+// GetDisplayName calls getDisplayName on the remote Binder endpoint.
+//
+// Example: call GetDisplayName on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayName(
 	ctx context.Context,
 	display int64,
@@ -1254,7 +1374,10 @@ func (p *ComposerClientProxy) GetDisplayName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayName, "request", _cleanupErr)
 		}
@@ -1280,7 +1403,10 @@ func (p *ComposerClientProxy) GetDisplayName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayName, "reply", _cleanupErr)
 			}
@@ -1305,6 +1431,9 @@ func (p *ComposerClientProxy) GetDisplayName(
 	return _result, nil
 }
 
+// GetDisplayVsyncPeriod calls getDisplayVsyncPeriod on the remote Binder endpoint.
+//
+// Example: call GetDisplayVsyncPeriod on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	ctx context.Context,
 	display int64,
@@ -1325,7 +1454,10 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayVsyncPeriod, "request", _cleanupErr)
 		}
@@ -1351,7 +1483,10 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayVsyncPeriod, "reply", _cleanupErr)
 			}
@@ -1376,6 +1511,9 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	return _result, nil
 }
 
+// GetDisplayedContentSample calls getDisplayedContentSample on the remote Binder endpoint.
+//
+// Example: call GetDisplayedContentSample on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayedContentSample(
 	ctx context.Context,
 	display int64,
@@ -1398,7 +1536,10 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, "request", _cleanupErr)
 		}
@@ -1430,7 +1571,10 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, "reply", _cleanupErr)
 			}
@@ -1460,6 +1604,9 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 	return _result, nil
 }
 
+// GetDisplayedContentSamplingAttributes calls getDisplayedContentSamplingAttributes on the remote Binder endpoint.
+//
+// Example: call GetDisplayedContentSamplingAttributes on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	ctx context.Context,
 	display int64,
@@ -1480,7 +1627,10 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, "request", _cleanupErr)
 		}
@@ -1506,7 +1656,10 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, "reply", _cleanupErr)
 			}
@@ -1536,6 +1689,9 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	return _result, nil
 }
 
+// GetDisplayPhysicalOrientation calls getDisplayPhysicalOrientation on the remote Binder endpoint.
+//
+// Example: call GetDisplayPhysicalOrientation on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	ctx context.Context,
 	display int64,
@@ -1556,7 +1712,10 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, "request", _cleanupErr)
 		}
@@ -1582,7 +1741,10 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, "reply", _cleanupErr)
 			}
@@ -1608,6 +1770,9 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	return _result, nil
 }
 
+// GetHdrCapabilities calls getHdrCapabilities on the remote Binder endpoint.
+//
+// Example: call GetHdrCapabilities on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetHdrCapabilities(
 	ctx context.Context,
 	display int64,
@@ -1628,7 +1793,10 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, "request", _cleanupErr)
 		}
@@ -1654,7 +1822,10 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, "reply", _cleanupErr)
 			}
@@ -1684,6 +1855,9 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 	return _result, nil
 }
 
+// GetMaxVirtualDisplayCount calls getMaxVirtualDisplayCount on the remote Binder endpoint.
+//
+// Example: call GetMaxVirtualDisplayCount on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1703,7 +1877,10 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetMaxVirtualDisplayCount, "request", _cleanupErr)
 		}
@@ -1726,7 +1903,10 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetMaxVirtualDisplayCount, "reply", _cleanupErr)
 			}
@@ -1751,6 +1931,9 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	return _result, nil
 }
 
+// GetPerFrameMetadataKeys calls getPerFrameMetadataKeys on the remote Binder endpoint.
+//
+// Example: call GetPerFrameMetadataKeys on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	ctx context.Context,
 	display int64,
@@ -1771,7 +1954,10 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, "request", _cleanupErr)
 		}
@@ -1797,7 +1983,10 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, "reply", _cleanupErr)
 			}
@@ -1836,6 +2025,9 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	return _result, nil
 }
 
+// GetReadbackBufferAttributes calls getReadbackBufferAttributes on the remote Binder endpoint.
+//
+// Example: call GetReadbackBufferAttributes on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	ctx context.Context,
 	display int64,
@@ -1856,7 +2048,10 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, "request", _cleanupErr)
 		}
@@ -1882,7 +2077,10 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, "reply", _cleanupErr)
 			}
@@ -1912,6 +2110,9 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	return _result, nil
 }
 
+// GetReadbackBufferFence calls getReadbackBufferFence on the remote Binder endpoint.
+//
+// Example: call GetReadbackBufferFence on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetReadbackBufferFence(
 	ctx context.Context,
 	display int64,
@@ -1932,7 +2133,10 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, "request", _cleanupErr)
 		}
@@ -1958,7 +2162,10 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, "reply", _cleanupErr)
 			}
@@ -1983,6 +2190,9 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	return _result, nil
 }
 
+// GetRenderIntents calls getRenderIntents on the remote Binder endpoint.
+//
+// Example: call GetRenderIntents on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetRenderIntents(
 	ctx context.Context,
 	display int64,
@@ -2004,7 +2214,10 @@ func (p *ComposerClientProxy) GetRenderIntents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, "request", _cleanupErr)
 		}
@@ -2033,7 +2246,10 @@ func (p *ComposerClientProxy) GetRenderIntents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, "reply", _cleanupErr)
 			}
@@ -2072,6 +2288,9 @@ func (p *ComposerClientProxy) GetRenderIntents(
 	return _result, nil
 }
 
+// GetSupportedContentTypes calls getSupportedContentTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedContentTypes on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetSupportedContentTypes(
 	ctx context.Context,
 	display int64,
@@ -2092,7 +2311,10 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, "request", _cleanupErr)
 		}
@@ -2118,7 +2340,10 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, "reply", _cleanupErr)
 			}
@@ -2157,6 +2382,9 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 	return _result, nil
 }
 
+// GetDisplayDecorationSupport calls getDisplayDecorationSupport on the remote Binder endpoint.
+//
+// Example: call GetDisplayDecorationSupport on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	display int64,
@@ -2177,7 +2405,10 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, "request", _cleanupErr)
 		}
@@ -2203,7 +2434,10 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, "reply", _cleanupErr)
 			}
@@ -2233,6 +2467,9 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	return _result, nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) RegisterCallback(
 	ctx context.Context,
 	callback IComposerCallback,
@@ -2252,7 +2489,10 @@ func (p *ComposerClientProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientRegisterCallback, "request", _cleanupErr)
 		}
@@ -2283,7 +2523,10 @@ func (p *ComposerClientProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientRegisterCallback, "reply", _cleanupErr)
 			}
@@ -2311,6 +2554,9 @@ func (p *ComposerClientProxy) RegisterCallback(
 	return nil
 }
 
+// SetActiveConfig calls setActiveConfig on the remote Binder endpoint.
+//
+// Example: call SetActiveConfig on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetActiveConfig(
 	ctx context.Context,
 	display int64,
@@ -2332,7 +2578,10 @@ func (p *ComposerClientProxy) SetActiveConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfig, "request", _cleanupErr)
 		}
@@ -2361,7 +2610,10 @@ func (p *ComposerClientProxy) SetActiveConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfig, "reply", _cleanupErr)
 			}
@@ -2381,6 +2633,9 @@ func (p *ComposerClientProxy) SetActiveConfig(
 	return nil
 }
 
+// SetActiveConfigWithConstraints calls setActiveConfigWithConstraints on the remote Binder endpoint.
+//
+// Example: call SetActiveConfigWithConstraints on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	ctx context.Context,
 	display int64,
@@ -2403,7 +2658,10 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, "request", _cleanupErr)
 		}
@@ -2441,7 +2699,10 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, "reply", _cleanupErr)
 			}
@@ -2471,6 +2732,9 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	return _result, nil
 }
 
+// SetBootDisplayConfig calls setBootDisplayConfig on the remote Binder endpoint.
+//
+// Example: call SetBootDisplayConfig on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2492,7 +2756,10 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetBootDisplayConfig, "request", _cleanupErr)
 		}
@@ -2521,7 +2788,10 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetBootDisplayConfig, "reply", _cleanupErr)
 			}
@@ -2541,6 +2811,9 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 	return nil
 }
 
+// ClearBootDisplayConfig calls clearBootDisplayConfig on the remote Binder endpoint.
+//
+// Example: call ClearBootDisplayConfig on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2561,7 +2834,10 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientClearBootDisplayConfig, "request", _cleanupErr)
 		}
@@ -2587,7 +2863,10 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientClearBootDisplayConfig, "reply", _cleanupErr)
 			}
@@ -2607,6 +2886,9 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	return nil
 }
 
+// GetPreferredBootDisplayConfig calls getPreferredBootDisplayConfig on the remote Binder endpoint.
+//
+// Example: call GetPreferredBootDisplayConfig on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2627,7 +2909,10 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetPreferredBootDisplayConfig, "request", _cleanupErr)
 		}
@@ -2653,7 +2938,10 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetPreferredBootDisplayConfig, "reply", _cleanupErr)
 			}
@@ -2678,6 +2966,9 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	return _result, nil
 }
 
+// SetAutoLowLatencyMode calls setAutoLowLatencyMode on the remote Binder endpoint.
+//
+// Example: call SetAutoLowLatencyMode on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	ctx context.Context,
 	display int64,
@@ -2699,7 +2990,10 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetAutoLowLatencyMode, "request", _cleanupErr)
 		}
@@ -2728,7 +3022,10 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetAutoLowLatencyMode, "reply", _cleanupErr)
 			}
@@ -2748,6 +3045,9 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	return nil
 }
 
+// SetClientTargetSlotCount calls setClientTargetSlotCount on the remote Binder endpoint.
+//
+// Example: call SetClientTargetSlotCount on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	ctx context.Context,
 	display int64,
@@ -2769,7 +3069,10 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetClientTargetSlotCount, "request", _cleanupErr)
 		}
@@ -2798,7 +3101,10 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetClientTargetSlotCount, "reply", _cleanupErr)
 			}
@@ -2818,6 +3124,9 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	return nil
 }
 
+// SetColorMode calls setColorMode on the remote Binder endpoint.
+//
+// Example: call SetColorMode on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetColorMode(
 	ctx context.Context,
 	display int64,
@@ -2840,7 +3149,10 @@ func (p *ComposerClientProxy) SetColorMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetColorMode, "request", _cleanupErr)
 		}
@@ -2872,7 +3184,10 @@ func (p *ComposerClientProxy) SetColorMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetColorMode, "reply", _cleanupErr)
 			}
@@ -2892,6 +3207,9 @@ func (p *ComposerClientProxy) SetColorMode(
 	return nil
 }
 
+// SetContentType calls setContentType on the remote Binder endpoint.
+//
+// Example: call SetContentType on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetContentType(
 	ctx context.Context,
 	display int64,
@@ -2913,7 +3231,10 @@ func (p *ComposerClientProxy) SetContentType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetContentType, "request", _cleanupErr)
 		}
@@ -2942,7 +3263,10 @@ func (p *ComposerClientProxy) SetContentType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetContentType, "reply", _cleanupErr)
 			}
@@ -2962,6 +3286,9 @@ func (p *ComposerClientProxy) SetContentType(
 	return nil
 }
 
+// SetDisplayedContentSamplingEnabled calls setDisplayedContentSamplingEnabled on the remote Binder endpoint.
+//
+// Example: call SetDisplayedContentSamplingEnabled on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	ctx context.Context,
 	display int64,
@@ -2985,7 +3312,10 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetDisplayedContentSamplingEnabled, "request", _cleanupErr)
 		}
@@ -3020,7 +3350,10 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetDisplayedContentSamplingEnabled, "reply", _cleanupErr)
 			}
@@ -3040,6 +3373,9 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	return nil
 }
 
+// SetPowerMode calls setPowerMode on the remote Binder endpoint.
+//
+// Example: call SetPowerMode on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetPowerMode(
 	ctx context.Context,
 	display int64,
@@ -3061,7 +3397,10 @@ func (p *ComposerClientProxy) SetPowerMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetPowerMode, "request", _cleanupErr)
 		}
@@ -3090,7 +3429,10 @@ func (p *ComposerClientProxy) SetPowerMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetPowerMode, "reply", _cleanupErr)
 			}
@@ -3110,6 +3452,9 @@ func (p *ComposerClientProxy) SetPowerMode(
 	return nil
 }
 
+// SetReadbackBuffer calls setReadbackBuffer on the remote Binder endpoint.
+//
+// Example: call SetReadbackBuffer on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetReadbackBuffer(
 	ctx context.Context,
 	display int64,
@@ -3132,7 +3477,10 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetReadbackBuffer, "request", _cleanupErr)
 		}
@@ -3178,7 +3526,10 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetReadbackBuffer, "reply", _cleanupErr)
 			}
@@ -3198,6 +3549,9 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	return nil
 }
 
+// SetVsyncEnabled calls setVsyncEnabled on the remote Binder endpoint.
+//
+// Example: call SetVsyncEnabled on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetVsyncEnabled(
 	ctx context.Context,
 	display int64,
@@ -3219,7 +3573,10 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetVsyncEnabled, "request", _cleanupErr)
 		}
@@ -3248,7 +3605,10 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetVsyncEnabled, "reply", _cleanupErr)
 			}
@@ -3268,6 +3628,9 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 	return nil
 }
 
+// SetIdleTimerEnabled calls setIdleTimerEnabled on the remote Binder endpoint.
+//
+// Example: call SetIdleTimerEnabled on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	ctx context.Context,
 	display int64,
@@ -3289,7 +3652,10 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetIdleTimerEnabled, "request", _cleanupErr)
 		}
@@ -3318,7 +3684,10 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetIdleTimerEnabled, "reply", _cleanupErr)
 			}
@@ -3338,6 +3707,9 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	return nil
 }
 
+// GetOverlaySupport calls getOverlaySupport on the remote Binder endpoint.
+//
+// Example: call GetOverlaySupport on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result OverlayProperties, _err error) {
@@ -3357,7 +3729,10 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, "request", _cleanupErr)
 		}
@@ -3380,7 +3755,10 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, "reply", _cleanupErr)
 			}
@@ -3410,6 +3788,9 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 	return _result, nil
 }
 
+// GetHdrConversionCapabilities calls getHdrConversionCapabilities on the remote Binder endpoint.
+//
+// Example: call GetHdrConversionCapabilities on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	ctx context.Context,
 ) (_result []common.HdrConversionCapability, _err error) {
@@ -3429,7 +3810,10 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, "request", _cleanupErr)
 		}
@@ -3452,7 +3836,10 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, "reply", _cleanupErr)
 			}
@@ -3495,6 +3882,9 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	return _result, nil
 }
 
+// SetHdrConversionStrategy calls setHdrConversionStrategy on the remote Binder endpoint.
+//
+// Example: call SetHdrConversionStrategy on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	ctx context.Context,
 	conversionStrategy common.HdrConversionStrategy,
@@ -3515,7 +3905,10 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, "request", _cleanupErr)
 		}
@@ -3547,7 +3940,10 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, "reply", _cleanupErr)
 			}
@@ -3573,6 +3969,9 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	return _result, nil
 }
 
+// SetRefreshRateChangedCallbackDebugEnabled calls setRefreshRateChangedCallbackDebugEnabled on the remote Binder endpoint.
+//
+// Example: call SetRefreshRateChangedCallbackDebugEnabled on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	ctx context.Context,
 	display int64,
@@ -3594,7 +3993,10 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetRefreshRateChangedCallbackDebugEnabled, "request", _cleanupErr)
 		}
@@ -3623,7 +4025,10 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientSetRefreshRateChangedCallbackDebugEnabled, "reply", _cleanupErr)
 			}
@@ -3643,6 +4048,9 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	return nil
 }
 
+// GetDisplayConfigurations calls getDisplayConfigurations on the remote Binder endpoint.
+//
+// Example: call GetDisplayConfigurations on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) GetDisplayConfigurations(
 	ctx context.Context,
 	display int64,
@@ -3664,7 +4072,10 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, "request", _cleanupErr)
 		}
@@ -3693,7 +4104,10 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, "reply", _cleanupErr)
 			}
@@ -3736,6 +4150,9 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	return _result, nil
 }
 
+// NotifyExpectedPresent calls notifyExpectedPresent on the remote Binder endpoint.
+//
+// Example: call NotifyExpectedPresent on the IComposerClient service using the caller's context.
 func (p *ComposerClientProxy) NotifyExpectedPresent(
 	ctx context.Context,
 	display int64,
@@ -3758,7 +4175,10 @@ func (p *ComposerClientProxy) NotifyExpectedPresent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientNotifyExpectedPresent, "request", _cleanupErr)
 		}
@@ -3796,7 +4216,10 @@ func (p *ComposerClientProxy) NotifyExpectedPresent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerClient+"."+MethodIComposerClientNotifyExpectedPresent, "reply", _cleanupErr)
 			}

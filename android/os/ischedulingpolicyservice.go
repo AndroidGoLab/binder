@@ -43,6 +43,9 @@ func (p *SchedulingPolicyServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISchedulingPolicyService = (*SchedulingPolicyServiceProxy)(nil)
 
+// RequestPriority calls requestPriority on the remote Binder endpoint.
+//
+// Example: call RequestPriority on the ISchedulingPolicyService service using the caller's context.
 func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	ctx context.Context,
 	pid int32,
@@ -66,7 +69,10 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	return _result, nil
 }
 
+// RequestCpusetBoost calls requestCpusetBoost on the remote Binder endpoint.
+//
+// Example: call RequestCpusetBoost on the ISchedulingPolicyService service using the caller's context.
 func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	ctx context.Context,
 	enable bool,
@@ -146,7 +158,10 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, "reply", _cleanupErr)
 			}

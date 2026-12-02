@@ -52,6 +52,9 @@ func (p *OMXBufferSourceProxy) AsBinder() binder.IBinder {
 
 var _ IOMXBufferSource = (*OMXBufferSourceProxy)(nil)
 
+// OnOmxExecuting calls onOmxExecuting on the remote Binder endpoint.
+//
+// Example: call OnOmxExecuting on the IOMXBufferSource service using the caller's context.
 func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	ctx context.Context,
 ) (_err error) {
@@ -71,7 +74,10 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	return nil
 }
 
+// OnOmxIdle calls onOmxIdle on the remote Binder endpoint.
+//
+// Example: call OnOmxIdle on the IOMXBufferSource service using the caller's context.
 func (p *OMXBufferSourceProxy) OnOmxIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -133,7 +145,10 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, "reply", _cleanupErr)
 			}
@@ -176,6 +194,9 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	return nil
 }
 
+// OnOmxLoaded calls onOmxLoaded on the remote Binder endpoint.
+//
+// Example: call OnOmxLoaded on the IOMXBufferSource service using the caller's context.
 func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	ctx context.Context,
 ) (_err error) {
@@ -195,7 +216,10 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, "request", _cleanupErr)
 		}
@@ -218,7 +242,10 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, "reply", _cleanupErr)
 			}
@@ -238,6 +265,9 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	return nil
 }
 
+// OnInputBufferAdded calls onInputBufferAdded on the remote Binder endpoint.
+//
+// Example: call OnInputBufferAdded on the IOMXBufferSource service using the caller's context.
 func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	ctx context.Context,
 	bufferID int32,
@@ -258,7 +288,10 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, "request", _cleanupErr)
 		}
@@ -284,7 +317,10 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, "reply", _cleanupErr)
 			}
@@ -304,6 +340,9 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	return nil
 }
 
+// OnInputBufferEmptied calls onInputBufferEmptied on the remote Binder endpoint.
+//
+// Example: call OnInputBufferEmptied on the IOMXBufferSource service using the caller's context.
 func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	ctx context.Context,
 	bufferID int32,
@@ -325,7 +364,10 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, "request", _cleanupErr)
 		}
@@ -360,7 +402,10 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, "reply", _cleanupErr)
 			}

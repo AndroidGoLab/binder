@@ -43,6 +43,9 @@ func (p *NonStandardCertCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INonStandardCertCallback = (*NonStandardCertCallbackProxy)(nil)
 
+// GetBlob calls getBlob on the remote Binder endpoint.
+//
+// Example: call GetBlob on the INonStandardCertCallback service using the caller's context.
 func (p *NonStandardCertCallbackProxy) GetBlob(
 	ctx context.Context,
 	alias string,
@@ -63,7 +66,10 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 	return _result, nil
 }
 
+// ListAliases calls listAliases on the remote Binder endpoint.
+//
+// Example: call ListAliases on the INonStandardCertCallback service using the caller's context.
 func (p *NonStandardCertCallbackProxy) ListAliases(
 	ctx context.Context,
 	prefix string,
@@ -134,7 +146,10 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *EvsUltrasonicsArrayStreamProxy) AsBinder() binder.IBinder {
 
 var _ IEvsUltrasonicsArrayStream = (*EvsUltrasonicsArrayStreamProxy)(nil)
 
+// DeliverDataFrame calls deliverDataFrame on the remote Binder endpoint.
+//
+// Example: call DeliverDataFrame on the IEvsUltrasonicsArrayStream service using the caller's context.
 func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
@@ -63,7 +66,10 @@ func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArrayStream+"."+MethodIEvsUltrasonicsArrayStreamDeliverDataFrame, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArrayStream+"."+MethodIEvsUltrasonicsArrayStreamDeliverDataFrame, "reply", _cleanupErr)
 			}
@@ -104,6 +113,9 @@ func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 	return _err
 }
 
+// Notify calls notify on the remote Binder endpoint.
+//
+// Example: call Notify on the IEvsUltrasonicsArrayStream service using the caller's context.
 func (p *EvsUltrasonicsArrayStreamProxy) Notify(
 	ctx context.Context,
 	event EvsEventDesc,
@@ -124,7 +136,10 @@ func (p *EvsUltrasonicsArrayStreamProxy) Notify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArrayStream+"."+MethodIEvsUltrasonicsArrayStreamNotify, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *EvsUltrasonicsArrayStreamProxy) Notify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArrayStream+"."+MethodIEvsUltrasonicsArrayStreamNotify, "reply", _cleanupErr)
 			}

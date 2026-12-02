@@ -43,6 +43,9 @@ func (p *TimeZoneProviderProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneProvider = (*TimeZoneProviderProxy)(nil)
 
+// StartUpdates calls startUpdates on the remote Binder endpoint.
+//
+// Example: call StartUpdates on the ITimeZoneProvider service using the caller's context.
 func (p *TimeZoneProviderProxy) StartUpdates(
 	ctx context.Context,
 	manager ITimeZoneProviderManager,
@@ -64,7 +67,10 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStartUpdates, "request", _cleanupErr)
 		}
@@ -101,7 +107,10 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStartUpdates, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 	return _err
 }
 
+// StopUpdates calls stopUpdates on the remote Binder endpoint.
+//
+// Example: call StopUpdates on the ITimeZoneProvider service using the caller's context.
 func (p *TimeZoneProviderProxy) StopUpdates(
 	ctx context.Context,
 ) (_err error) {
@@ -129,7 +141,10 @@ func (p *TimeZoneProviderProxy) StopUpdates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStopUpdates, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *TimeZoneProviderProxy) StopUpdates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStopUpdates, "reply", _cleanupErr)
 			}

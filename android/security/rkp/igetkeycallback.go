@@ -46,6 +46,9 @@ func (p *GetKeyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetKeyCallback = (*GetKeyCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IGetKeyCallback service using the caller's context.
 func (p *GetKeyCallbackProxy) OnSuccess(
 	ctx context.Context,
 	key RemotelyProvisionedKey,
@@ -66,7 +69,10 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnCancel calls onCancel on the remote Binder endpoint.
+//
+// Example: call OnCancel on the IGetKeyCallback service using the caller's context.
 func (p *GetKeyCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -126,7 +138,10 @@ func (p *GetKeyCallbackProxy) OnCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, "request", _cleanupErr)
 		}
@@ -149,7 +164,10 @@ func (p *GetKeyCallbackProxy) OnCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, "reply", _cleanupErr)
 			}
@@ -158,6 +176,9 @@ func (p *GetKeyCallbackProxy) OnCancel(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IGetKeyCallback service using the caller's context.
 func (p *GetKeyCallbackProxy) OnError(
 	ctx context.Context,
 	error_ IGetKeyCallbackErrorCode,
@@ -179,7 +200,10 @@ func (p *GetKeyCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, "request", _cleanupErr)
 		}
@@ -208,7 +232,10 @@ func (p *GetKeyCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, "reply", _cleanupErr)
 			}

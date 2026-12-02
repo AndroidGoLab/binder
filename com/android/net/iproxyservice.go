@@ -43,6 +43,9 @@ func (p *ProxyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IProxyService = (*ProxyServiceProxy)(nil)
 
+// ResolvePacFile calls resolvePacFile on the remote Binder endpoint.
+//
+// Example: call ResolvePacFile on the IProxyService service using the caller's context.
 func (p *ProxyServiceProxy) ResolvePacFile(
 	ctx context.Context,
 	host string,
@@ -64,7 +67,10 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 	return _result, nil
 }
 
+// SetPacFile calls setPacFile on the remote Binder endpoint.
+//
+// Example: call SetPacFile on the IProxyService service using the caller's context.
 func (p *ProxyServiceProxy) SetPacFile(
 	ctx context.Context,
 	scriptContents string,
@@ -138,7 +150,10 @@ func (p *ProxyServiceProxy) SetPacFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *ProxyServiceProxy) SetPacFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, "reply", _cleanupErr)
 			}

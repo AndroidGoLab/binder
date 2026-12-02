@@ -55,6 +55,9 @@ func (p *TranscodingClientProxy) AsBinder() binder.IBinder {
 
 var _ ITranscodingClient = (*TranscodingClientProxy)(nil)
 
+// SubmitRequest calls submitRequest on the remote Binder endpoint.
+//
+// Example: call SubmitRequest on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
@@ -75,7 +78,10 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, "reply", _cleanupErr)
 			}
@@ -163,6 +172,9 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	return _result, _outSession, nil
 }
 
+// CancelSession calls cancelSession on the remote Binder endpoint.
+//
+// Example: call CancelSession on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) CancelSession(
 	ctx context.Context,
 	sessionId int32,
@@ -183,7 +195,10 @@ func (p *TranscodingClientProxy) CancelSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientCancelSession, "request", _cleanupErr)
 		}
@@ -209,7 +224,10 @@ func (p *TranscodingClientProxy) CancelSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientCancelSession, "reply", _cleanupErr)
 			}
@@ -234,6 +252,9 @@ func (p *TranscodingClientProxy) CancelSession(
 	return _result, nil
 }
 
+// GetSessionWithId calls getSessionWithId on the remote Binder endpoint.
+//
+// Example: call GetSessionWithId on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
@@ -254,7 +275,10 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, "request", _cleanupErr)
 		}
@@ -281,7 +305,10 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, "reply", _cleanupErr)
 			}
@@ -336,6 +363,9 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	return _result, _outSession, nil
 }
 
+// AddClientUid calls addClientUid on the remote Binder endpoint.
+//
+// Example: call AddClientUid on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) AddClientUid(
 	ctx context.Context,
 	sessionId int32,
@@ -357,7 +387,10 @@ func (p *TranscodingClientProxy) AddClientUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientAddClientUid, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *TranscodingClientProxy) AddClientUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientAddClientUid, "reply", _cleanupErr)
 			}
@@ -411,6 +447,9 @@ func (p *TranscodingClientProxy) AddClientUid(
 	return _result, nil
 }
 
+// GetClientUids calls getClientUids on the remote Binder endpoint.
+//
+// Example: call GetClientUids on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) GetClientUids(
 	ctx context.Context,
 	sessionId int32,
@@ -431,7 +470,10 @@ func (p *TranscodingClientProxy) GetClientUids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, "request", _cleanupErr)
 		}
@@ -457,7 +499,10 @@ func (p *TranscodingClientProxy) GetClientUids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, "reply", _cleanupErr)
 			}
@@ -495,6 +540,9 @@ func (p *TranscodingClientProxy) GetClientUids(
 	return _result, nil
 }
 
+// Unregister calls unregister on the remote Binder endpoint.
+//
+// Example: call Unregister on the ITranscodingClient service using the caller's context.
 func (p *TranscodingClientProxy) Unregister(
 	ctx context.Context,
 ) (_err error) {
@@ -514,7 +562,10 @@ func (p *TranscodingClientProxy) Unregister(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientUnregister, "request", _cleanupErr)
 		}
@@ -537,7 +588,10 @@ func (p *TranscodingClientProxy) Unregister(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClient+"."+MethodITranscodingClientUnregister, "reply", _cleanupErr)
 			}

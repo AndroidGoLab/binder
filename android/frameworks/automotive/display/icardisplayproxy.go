@@ -57,6 +57,9 @@ func (p *CarDisplayProxyProxy) AsBinder() binder.IBinder {
 
 var _ ICarDisplayProxy = (*CarDisplayProxyProxy)(nil)
 
+// GetDisplayIdList calls getDisplayIdList on the remote Binder endpoint.
+//
+// Example: call GetDisplayIdList on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -76,7 +79,10 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	return _result, nil
 }
 
+// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+//
+// Example: call GetDisplayInfo on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	ctx context.Context,
 	id int64,
@@ -157,7 +169,10 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, "reply", _cleanupErr)
 			}
@@ -213,6 +231,9 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	return _result, nil
 }
 
+// GetHGraphicBufferProducer calls getHGraphicBufferProducer on the remote Binder endpoint.
+//
+// Example: call GetHGraphicBufferProducer on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	ctx context.Context,
 	id int64,
@@ -233,7 +254,10 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, "request", _cleanupErr)
 		}
@@ -259,7 +283,10 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	return _result, nil
 }
 
+// HideWindow calls hideWindow on the remote Binder endpoint.
+//
+// Example: call HideWindow on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) HideWindow(
 	ctx context.Context,
 	id int64,
@@ -309,7 +339,10 @@ func (p *CarDisplayProxyProxy) HideWindow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, "request", _cleanupErr)
 		}
@@ -335,7 +368,10 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, "reply", _cleanupErr)
 			}
@@ -355,6 +391,9 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	return nil
 }
 
+// ShowWindow calls showWindow on the remote Binder endpoint.
+//
+// Example: call ShowWindow on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) ShowWindow(
 	ctx context.Context,
 	id int64,
@@ -375,7 +414,10 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, "request", _cleanupErr)
 		}
@@ -401,7 +443,10 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, "reply", _cleanupErr)
 			}
@@ -421,6 +466,9 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	return nil
 }
 
+// GetSurface calls getSurface on the remote Binder endpoint.
+//
+// Example: call GetSurface on the ICarDisplayProxy service using the caller's context.
 func (p *CarDisplayProxyProxy) GetSurface(
 	ctx context.Context,
 	id int64,
@@ -441,7 +489,10 @@ func (p *CarDisplayProxyProxy) GetSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, "request", _cleanupErr)
 		}
@@ -467,7 +518,10 @@ func (p *CarDisplayProxyProxy) GetSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, "reply", _cleanupErr)
 			}

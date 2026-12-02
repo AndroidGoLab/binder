@@ -43,6 +43,9 @@ func (p *DeviceIdentifiersPolicyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceIdentifiersPolicyService = (*DeviceIdentifiersPolicyServiceProxy)(nil)
 
+// GetSerial calls getSerial on the remote Binder endpoint.
+//
+// Example: call GetSerial on the IDeviceIdentifiersPolicyService service using the caller's context.
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -62,7 +65,10 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	return _result, nil
 }
 
+// GetSerialForPackage calls getSerialForPackage on the remote Binder endpoint.
+//
+// Example: call GetSerialForPackage on the IDeviceIdentifiersPolicyService service using the caller's context.
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -130,7 +142,10 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, "reply", _cleanupErr)
 			}

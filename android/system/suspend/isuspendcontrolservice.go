@@ -43,6 +43,9 @@ func (p *SuspendControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISuspendControlService = (*SuspendControlServiceProxy)(nil)
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the ISuspendControlService service using the caller's context.
 func (p *SuspendControlServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISuspendCallback,
@@ -62,7 +65,10 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 	return _result, nil
 }
 
+// RegisterWakelockCallback calls registerWakelockCallback on the remote Binder endpoint.
+//
+// Example: call RegisterWakelockCallback on the ISuspendControlService service using the caller's context.
 func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 	ctx context.Context,
 	callback IWakelockCallback,
@@ -146,7 +158,10 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, "reply", _cleanupErr)
 			}

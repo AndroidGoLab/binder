@@ -87,6 +87,9 @@ func (p *EuiccServiceProxy) AsBinder() binder.IBinder {
 
 var _ IEuiccService = (*EuiccServiceProxy)(nil)
 
+// DownloadSubscription calls downloadSubscription on the remote Binder endpoint.
+//
+// Example: call DownloadSubscription on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) DownloadSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -112,7 +115,10 @@ func (p *EuiccServiceProxy) DownloadSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDownloadSubscription, "request", _cleanupErr)
 		}
@@ -173,7 +179,10 @@ func (p *EuiccServiceProxy) DownloadSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDownloadSubscription, "reply", _cleanupErr)
 			}
@@ -182,6 +191,9 @@ func (p *EuiccServiceProxy) DownloadSubscription(
 	return _err
 }
 
+// GetDownloadableSubscriptionMetadata calls getDownloadableSubscriptionMetadata on the remote Binder endpoint.
+//
+// Example: call GetDownloadableSubscriptionMetadata on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	ctx context.Context,
 	slotId int32,
@@ -206,7 +218,10 @@ func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetDownloadableSubscriptionMetadata, "request", _cleanupErr)
 		}
@@ -258,7 +273,10 @@ func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetDownloadableSubscriptionMetadata, "reply", _cleanupErr)
 			}
@@ -267,6 +285,9 @@ func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	return _err
 }
 
+// GetEid calls getEid on the remote Binder endpoint.
+//
+// Example: call GetEid on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetEid(
 	ctx context.Context,
 	slotId int32,
@@ -287,7 +308,10 @@ func (p *EuiccServiceProxy) GetEid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEid, "request", _cleanupErr)
 		}
@@ -321,7 +345,10 @@ func (p *EuiccServiceProxy) GetEid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEid, "reply", _cleanupErr)
 			}
@@ -330,6 +357,9 @@ func (p *EuiccServiceProxy) GetEid(
 	return _err
 }
 
+// GetOtaStatus calls getOtaStatus on the remote Binder endpoint.
+//
+// Example: call GetOtaStatus on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetOtaStatus(
 	ctx context.Context,
 	slotId int32,
@@ -350,7 +380,10 @@ func (p *EuiccServiceProxy) GetOtaStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetOtaStatus, "request", _cleanupErr)
 		}
@@ -384,7 +417,10 @@ func (p *EuiccServiceProxy) GetOtaStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetOtaStatus, "reply", _cleanupErr)
 			}
@@ -393,6 +429,9 @@ func (p *EuiccServiceProxy) GetOtaStatus(
 	return _err
 }
 
+// StartOtaIfNecessary calls startOtaIfNecessary on the remote Binder endpoint.
+//
+// Example: call StartOtaIfNecessary on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	ctx context.Context,
 	slotId int32,
@@ -413,7 +452,10 @@ func (p *EuiccServiceProxy) StartOtaIfNecessary(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceStartOtaIfNecessary, "request", _cleanupErr)
 		}
@@ -447,7 +489,10 @@ func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceStartOtaIfNecessary, "reply", _cleanupErr)
 			}
@@ -456,6 +501,9 @@ func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	return _err
 }
 
+// GetEuiccProfileInfoList calls getEuiccProfileInfoList on the remote Binder endpoint.
+//
+// Example: call GetEuiccProfileInfoList on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	ctx context.Context,
 	slotId int32,
@@ -476,7 +524,10 @@ func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccProfileInfoList, "request", _cleanupErr)
 		}
@@ -510,7 +561,10 @@ func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccProfileInfoList, "reply", _cleanupErr)
 			}
@@ -519,6 +573,9 @@ func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	return _err
 }
 
+// GetDefaultDownloadableSubscriptionList calls getDefaultDownloadableSubscriptionList on the remote Binder endpoint.
+//
+// Example: call GetDefaultDownloadableSubscriptionList on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	ctx context.Context,
 	slotId int32,
@@ -540,7 +597,10 @@ func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetDefaultDownloadableSubscriptionList, "request", _cleanupErr)
 		}
@@ -577,7 +637,10 @@ func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetDefaultDownloadableSubscriptionList, "reply", _cleanupErr)
 			}
@@ -586,6 +649,9 @@ func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	return _err
 }
 
+// GetEuiccInfo calls getEuiccInfo on the remote Binder endpoint.
+//
+// Example: call GetEuiccInfo on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetEuiccInfo(
 	ctx context.Context,
 	slotId int32,
@@ -606,7 +672,10 @@ func (p *EuiccServiceProxy) GetEuiccInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccInfo, "request", _cleanupErr)
 		}
@@ -640,7 +709,10 @@ func (p *EuiccServiceProxy) GetEuiccInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccInfo, "reply", _cleanupErr)
 			}
@@ -649,6 +721,9 @@ func (p *EuiccServiceProxy) GetEuiccInfo(
 	return _err
 }
 
+// DeleteSubscription calls deleteSubscription on the remote Binder endpoint.
+//
+// Example: call DeleteSubscription on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) DeleteSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -670,7 +745,10 @@ func (p *EuiccServiceProxy) DeleteSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDeleteSubscription, "request", _cleanupErr)
 		}
@@ -707,7 +785,10 @@ func (p *EuiccServiceProxy) DeleteSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDeleteSubscription, "reply", _cleanupErr)
 			}
@@ -716,6 +797,9 @@ func (p *EuiccServiceProxy) DeleteSubscription(
 	return _err
 }
 
+// SwitchToSubscription calls switchToSubscription on the remote Binder endpoint.
+//
+// Example: call SwitchToSubscription on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) SwitchToSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -740,7 +824,10 @@ func (p *EuiccServiceProxy) SwitchToSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceSwitchToSubscription, "request", _cleanupErr)
 		}
@@ -786,7 +873,10 @@ func (p *EuiccServiceProxy) SwitchToSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceSwitchToSubscription, "reply", _cleanupErr)
 			}
@@ -795,6 +885,9 @@ func (p *EuiccServiceProxy) SwitchToSubscription(
 	return _err
 }
 
+// UpdateSubscriptionNickname calls updateSubscriptionNickname on the remote Binder endpoint.
+//
+// Example: call UpdateSubscriptionNickname on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	ctx context.Context,
 	slotId int32,
@@ -817,7 +910,10 @@ func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceUpdateSubscriptionNickname, "request", _cleanupErr)
 		}
@@ -857,7 +953,10 @@ func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceUpdateSubscriptionNickname, "reply", _cleanupErr)
 			}
@@ -866,6 +965,9 @@ func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	return _err
 }
 
+// EraseSubscriptions calls eraseSubscriptions on the remote Binder endpoint.
+//
+// Example: call EraseSubscriptions on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) EraseSubscriptions(
 	ctx context.Context,
 	slotId int32,
@@ -886,7 +988,10 @@ func (p *EuiccServiceProxy) EraseSubscriptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptions, "request", _cleanupErr)
 		}
@@ -920,7 +1025,10 @@ func (p *EuiccServiceProxy) EraseSubscriptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptions, "reply", _cleanupErr)
 			}
@@ -929,6 +1037,9 @@ func (p *EuiccServiceProxy) EraseSubscriptions(
 	return _err
 }
 
+// EraseSubscriptionsWithOptions calls eraseSubscriptionsWithOptions on the remote Binder endpoint.
+//
+// Example: call EraseSubscriptionsWithOptions on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	ctx context.Context,
 	slotIndex int32,
@@ -950,7 +1061,10 @@ func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptionsWithOptions, "request", _cleanupErr)
 		}
@@ -987,7 +1101,10 @@ func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptionsWithOptions, "reply", _cleanupErr)
 			}
@@ -996,6 +1113,9 @@ func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	return _err
 }
 
+// RetainSubscriptionsForFactoryReset calls retainSubscriptionsForFactoryReset on the remote Binder endpoint.
+//
+// Example: call RetainSubscriptionsForFactoryReset on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	ctx context.Context,
 	slotId int32,
@@ -1016,7 +1136,10 @@ func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceRetainSubscriptionsForFactoryReset, "request", _cleanupErr)
 		}
@@ -1050,7 +1173,10 @@ func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceRetainSubscriptionsForFactoryReset, "reply", _cleanupErr)
 			}
@@ -1059,6 +1185,9 @@ func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	return _err
 }
 
+// Dump calls dump on the remote Binder endpoint.
+//
+// Example: call Dump on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) Dump(
 	ctx context.Context,
 	callback IEuiccServiceDumpResultCallback,
@@ -1078,7 +1207,10 @@ func (p *EuiccServiceProxy) Dump(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDump, "request", _cleanupErr)
 		}
@@ -1109,7 +1241,10 @@ func (p *EuiccServiceProxy) Dump(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceDump, "reply", _cleanupErr)
 			}
@@ -1118,6 +1253,9 @@ func (p *EuiccServiceProxy) Dump(
 	return _err
 }
 
+// GetAvailableMemoryInBytes calls getAvailableMemoryInBytes on the remote Binder endpoint.
+//
+// Example: call GetAvailableMemoryInBytes on the IEuiccService service using the caller's context.
 func (p *EuiccServiceProxy) GetAvailableMemoryInBytes(
 	ctx context.Context,
 	slotId int32,
@@ -1138,7 +1276,10 @@ func (p *EuiccServiceProxy) GetAvailableMemoryInBytes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetAvailableMemoryInBytes, "request", _cleanupErr)
 		}
@@ -1172,7 +1313,10 @@ func (p *EuiccServiceProxy) GetAvailableMemoryInBytes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccService+"."+MethodIEuiccServiceGetAvailableMemoryInBytes, "reply", _cleanupErr)
 			}

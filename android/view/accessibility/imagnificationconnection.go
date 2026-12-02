@@ -70,6 +70,9 @@ func (p *MagnificationConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IMagnificationConnection = (*MagnificationConnectionProxy)(nil)
 
+// EnableWindowMagnification calls enableWindowMagnification on the remote Binder endpoint.
+//
+// Example: call EnableWindowMagnification on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -95,7 +98,10 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionEnableWindowMagnification, "request", _cleanupErr)
 		}
@@ -144,7 +150,10 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionEnableWindowMagnification, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	return _err
 }
 
+// SetScaleForWindowMagnification calls setScaleForWindowMagnification on the remote Binder endpoint.
+//
+// Example: call SetScaleForWindowMagnification on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -174,7 +186,10 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetScaleForWindowMagnification, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetScaleForWindowMagnification, "reply", _cleanupErr)
 			}
@@ -212,6 +230,9 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	return _err
 }
 
+// DisableWindowMagnification calls disableWindowMagnification on the remote Binder endpoint.
+//
+// Example: call DisableWindowMagnification on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -232,7 +253,10 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionDisableWindowMagnification, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionDisableWindowMagnification, "reply", _cleanupErr)
 			}
@@ -275,6 +302,9 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	return _err
 }
 
+// MoveWindowMagnifier calls moveWindowMagnifier on the remote Binder endpoint.
+//
+// Example: call MoveWindowMagnifier on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	ctx context.Context,
 	displayId int32,
@@ -297,7 +327,10 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifier, "request", _cleanupErr)
 		}
@@ -329,7 +362,10 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifier, "reply", _cleanupErr)
 			}
@@ -338,6 +374,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	return _err
 }
 
+// MoveWindowMagnifierToPosition calls moveWindowMagnifierToPosition on the remote Binder endpoint.
+//
+// Example: call MoveWindowMagnifierToPosition on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	ctx context.Context,
 	displayId int32,
@@ -360,7 +399,10 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifierToPosition, "request", _cleanupErr)
 		}
@@ -400,7 +442,10 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifierToPosition, "reply", _cleanupErr)
 			}
@@ -409,6 +454,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	return _err
 }
 
+// ShowMagnificationButton calls showMagnificationButton on the remote Binder endpoint.
+//
+// Example: call ShowMagnificationButton on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	ctx context.Context,
 	displayId int32,
@@ -430,7 +478,10 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionShowMagnificationButton, "request", _cleanupErr)
 		}
@@ -459,7 +510,10 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionShowMagnificationButton, "reply", _cleanupErr)
 			}
@@ -468,6 +522,9 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	return _err
 }
 
+// RemoveMagnificationButton calls removeMagnificationButton on the remote Binder endpoint.
+//
+// Example: call RemoveMagnificationButton on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	ctx context.Context,
 	displayId int32,
@@ -488,7 +545,10 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationButton, "request", _cleanupErr)
 		}
@@ -514,7 +574,10 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationButton, "reply", _cleanupErr)
 			}
@@ -523,6 +586,9 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	return _err
 }
 
+// RemoveMagnificationSettingsPanel calls removeMagnificationSettingsPanel on the remote Binder endpoint.
+//
+// Example: call RemoveMagnificationSettingsPanel on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	ctx context.Context,
 	displayId int32,
@@ -543,7 +609,10 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, "request", _cleanupErr)
 		}
@@ -569,7 +638,10 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, "reply", _cleanupErr)
 			}
@@ -578,6 +650,9 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	return _err
 }
 
+// SetConnectionCallback calls setConnectionCallback on the remote Binder endpoint.
+//
+// Example: call SetConnectionCallback on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	ctx context.Context,
 	callback IMagnificationConnectionCallback,
@@ -597,7 +672,10 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetConnectionCallback, "request", _cleanupErr)
 		}
@@ -628,7 +706,10 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetConnectionCallback, "reply", _cleanupErr)
 			}
@@ -637,6 +718,9 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	return _err
 }
 
+// OnUserMagnificationScaleChanged calls onUserMagnificationScaleChanged on the remote Binder endpoint.
+//
+// Example: call OnUserMagnificationScaleChanged on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	ctx context.Context,
 	displayId int32,
@@ -659,7 +743,10 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnUserMagnificationScaleChanged, "request", _cleanupErr)
 		}
@@ -691,7 +778,10 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnUserMagnificationScaleChanged, "reply", _cleanupErr)
 			}
@@ -700,6 +790,9 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	return _err
 }
 
+// OnFullscreenMagnificationActivationChanged calls onFullscreenMagnificationActivationChanged on the remote Binder endpoint.
+//
+// Example: call OnFullscreenMagnificationActivationChanged on the IMagnificationConnection service using the caller's context.
 func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChanged(
 	ctx context.Context,
 	displayId int32,
@@ -721,7 +814,10 @@ func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChange
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, "request", _cleanupErr)
 		}
@@ -750,7 +846,10 @@ func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChange
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, "reply", _cleanupErr)
 			}

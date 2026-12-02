@@ -43,6 +43,9 @@ func (p *BinderWorkSourceNestedServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderWorkSourceNestedService = (*BinderWorkSourceNestedServiceProxy)(nil)
 
+// NestedCallWithWorkSourceToSet calls nestedCallWithWorkSourceToSet on the remote Binder endpoint.
+//
+// Example: call NestedCallWithWorkSourceToSet on the IBinderWorkSourceNestedService service using the caller's context.
 func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	ctx context.Context,
 	uidToBlame int32,
@@ -63,7 +66,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	return _result, nil
 }
 
+// NestedCall calls nestedCall on the remote Binder endpoint.
+//
+// Example: call NestedCall on the IBinderWorkSourceNestedService service using the caller's context.
 func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -146,7 +158,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, "request", _cleanupErr)
 		}
@@ -169,7 +184,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, "reply", _cleanupErr)
 			}

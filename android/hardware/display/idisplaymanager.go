@@ -214,6 +214,9 @@ func (p *DisplayManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 
+// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+//
+// Example: call GetDisplayInfo on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
@@ -234,7 +237,10 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, "request", _cleanupErr)
 		}
@@ -260,7 +266,10 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, "reply", _cleanupErr)
 			}
@@ -290,6 +299,9 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 	return _result, nil
 }
 
+// GetDisplayIds calls getDisplayIds on the remote Binder endpoint.
+//
+// Example: call GetDisplayIds on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetDisplayIds(
 	ctx context.Context,
 	includeDisabled bool,
@@ -310,7 +322,10 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, "request", _cleanupErr)
 		}
@@ -336,7 +351,10 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, "reply", _cleanupErr)
 			}
@@ -374,6 +392,9 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 	return _result, nil
 }
 
+// IsUidPresentOnDisplay calls isUidPresentOnDisplay on the remote Binder endpoint.
+//
+// Example: call IsUidPresentOnDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	ctx context.Context,
 	uid int32,
@@ -395,7 +416,10 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, "request", _cleanupErr)
 		}
@@ -424,7 +448,10 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, "reply", _cleanupErr)
 			}
@@ -449,6 +476,9 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	return _result, nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -468,7 +498,10 @@ func (p *DisplayManagerProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, "request", _cleanupErr)
 		}
@@ -499,7 +532,10 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, "reply", _cleanupErr)
 			}
@@ -527,6 +563,9 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	return nil
 }
 
+// RegisterCallbackWithEventMask calls registerCallbackWithEventMask on the remote Binder endpoint.
+//
+// Example: call RegisterCallbackWithEventMask on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -547,7 +586,10 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, "request", _cleanupErr)
 		}
@@ -581,7 +623,10 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, "reply", _cleanupErr)
 			}
@@ -609,6 +654,9 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	return nil
 }
 
+// StartWifiDisplayScan calls startWifiDisplayScan on the remote Binder endpoint.
+//
+// Example: call StartWifiDisplayScan on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -628,7 +676,10 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, "request", _cleanupErr)
 		}
@@ -651,7 +702,10 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, "reply", _cleanupErr)
 			}
@@ -671,6 +725,9 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	return nil
 }
 
+// StopWifiDisplayScan calls stopWifiDisplayScan on the remote Binder endpoint.
+//
+// Example: call StopWifiDisplayScan on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -690,7 +747,10 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, "request", _cleanupErr)
 		}
@@ -713,7 +773,10 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, "reply", _cleanupErr)
 			}
@@ -733,6 +796,9 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	return nil
 }
 
+// ConnectWifiDisplay calls connectWifiDisplay on the remote Binder endpoint.
+//
+// Example: call ConnectWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -753,7 +819,10 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, "request", _cleanupErr)
 		}
@@ -779,7 +848,10 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, "reply", _cleanupErr)
 			}
@@ -799,6 +871,9 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	return nil
 }
 
+// DisconnectWifiDisplay calls disconnectWifiDisplay on the remote Binder endpoint.
+//
+// Example: call DisconnectWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -818,7 +893,10 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, "request", _cleanupErr)
 		}
@@ -841,7 +919,10 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, "reply", _cleanupErr)
 			}
@@ -861,6 +942,9 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	return nil
 }
 
+// RenameWifiDisplay calls renameWifiDisplay on the remote Binder endpoint.
+//
+// Example: call RenameWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) RenameWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -882,7 +966,10 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, "request", _cleanupErr)
 		}
@@ -911,7 +998,10 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, "reply", _cleanupErr)
 			}
@@ -931,6 +1021,9 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	return nil
 }
 
+// ForgetWifiDisplay calls forgetWifiDisplay on the remote Binder endpoint.
+//
+// Example: call ForgetWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -951,7 +1044,10 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, "request", _cleanupErr)
 		}
@@ -977,7 +1073,10 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, "reply", _cleanupErr)
 			}
@@ -997,6 +1096,9 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	return nil
 }
 
+// PauseWifiDisplay calls pauseWifiDisplay on the remote Binder endpoint.
+//
+// Example: call PauseWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) PauseWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1016,7 +1118,10 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, "request", _cleanupErr)
 		}
@@ -1039,7 +1144,10 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, "reply", _cleanupErr)
 			}
@@ -1059,6 +1167,9 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	return nil
 }
 
+// ResumeWifiDisplay calls resumeWifiDisplay on the remote Binder endpoint.
+//
+// Example: call ResumeWifiDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1078,7 +1189,10 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, "request", _cleanupErr)
 		}
@@ -1101,7 +1215,10 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, "reply", _cleanupErr)
 			}
@@ -1121,6 +1238,9 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	return nil
 }
 
+// GetWifiDisplayStatus calls getWifiDisplayStatus on the remote Binder endpoint.
+//
+// Example: call GetWifiDisplayStatus on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	ctx context.Context,
 ) (_result WifiDisplayStatus, _err error) {
@@ -1140,7 +1260,10 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, "request", _cleanupErr)
 		}
@@ -1163,7 +1286,10 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, "reply", _cleanupErr)
 			}
@@ -1193,6 +1319,9 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	return _result, nil
 }
 
+// SetUserDisabledHdrTypes calls setUserDisabledHdrTypes on the remote Binder endpoint.
+//
+// Example: call SetUserDisabledHdrTypes on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	ctx context.Context,
 	userDisabledTypes []int32,
@@ -1213,7 +1342,10 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, "request", _cleanupErr)
 		}
@@ -1253,7 +1385,10 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, "reply", _cleanupErr)
 			}
@@ -1273,6 +1408,9 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	return nil
 }
 
+// SetAreUserDisabledHdrTypesAllowed calls setAreUserDisabledHdrTypesAllowed on the remote Binder endpoint.
+//
+// Example: call SetAreUserDisabledHdrTypesAllowed on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 	areUserDisabledHdrTypesAllowed bool,
@@ -1293,7 +1431,10 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
 		}
@@ -1319,7 +1460,10 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, "reply", _cleanupErr)
 			}
@@ -1339,6 +1483,9 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	return nil
 }
 
+// AreUserDisabledHdrTypesAllowed calls areUserDisabledHdrTypesAllowed on the remote Binder endpoint.
+//
+// Example: call AreUserDisabledHdrTypesAllowed on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1358,7 +1505,10 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
 		}
@@ -1381,7 +1531,10 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, "reply", _cleanupErr)
 			}
@@ -1406,6 +1559,9 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	return _result, nil
 }
 
+// GetUserDisabledHdrTypes calls getUserDisabledHdrTypes on the remote Binder endpoint.
+//
+// Example: call GetUserDisabledHdrTypes on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1425,7 +1581,10 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, "request", _cleanupErr)
 		}
@@ -1448,7 +1607,10 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, "reply", _cleanupErr)
 			}
@@ -1486,6 +1648,9 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	return _result, nil
 }
 
+// OverrideHdrTypes calls overrideHdrTypes on the remote Binder endpoint.
+//
+// Example: call OverrideHdrTypes on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) OverrideHdrTypes(
 	ctx context.Context,
 	displayId int32,
@@ -1507,7 +1672,10 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, "request", _cleanupErr)
 		}
@@ -1550,7 +1718,10 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, "reply", _cleanupErr)
 			}
@@ -1570,6 +1741,9 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	return nil
 }
 
+// RequestColorMode calls requestColorMode on the remote Binder endpoint.
+//
+// Example: call RequestColorMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) RequestColorMode(
 	ctx context.Context,
 	displayId int32,
@@ -1591,7 +1765,10 @@ func (p *DisplayManagerProxy) RequestColorMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, "request", _cleanupErr)
 		}
@@ -1620,7 +1797,10 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, "reply", _cleanupErr)
 			}
@@ -1640,6 +1820,9 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	return nil
 }
 
+// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call CreateVirtualDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig VirtualDisplayConfig,
@@ -1662,7 +1845,10 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, "request", _cleanupErr)
 		}
@@ -1712,7 +1898,10 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -1745,6 +1934,9 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
+// ResizeVirtualDisplay calls resizeVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call ResizeVirtualDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -1767,7 +1959,10 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, "request", _cleanupErr)
 		}
@@ -1807,7 +2002,10 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -1835,6 +2033,9 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	return nil
 }
 
+// SetVirtualDisplaySurface calls setVirtualDisplaySurface on the remote Binder endpoint.
+//
+// Example: call SetVirtualDisplaySurface on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -1855,7 +2056,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, "request", _cleanupErr)
 		}
@@ -1895,7 +2099,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, "reply", _cleanupErr)
 			}
@@ -1923,6 +2130,9 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	return nil
 }
 
+// ReleaseVirtualDisplay calls releaseVirtualDisplay on the remote Binder endpoint.
+//
+// Example: call ReleaseVirtualDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -1942,7 +2152,10 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, "request", _cleanupErr)
 		}
@@ -1973,7 +2186,10 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, "reply", _cleanupErr)
 			}
@@ -2001,6 +2217,9 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	return nil
 }
 
+// SetVirtualDisplayState calls setVirtualDisplayState on the remote Binder endpoint.
+//
+// Example: call SetVirtualDisplayState on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2021,7 +2240,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, "request", _cleanupErr)
 		}
@@ -2055,7 +2277,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, "reply", _cleanupErr)
 			}
@@ -2083,6 +2308,9 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	return nil
 }
 
+// GetStableDisplaySize calls getStableDisplaySize on the remote Binder endpoint.
+//
+// Example: call GetStableDisplaySize on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
 ) (_result graphics.Point, _err error) {
@@ -2102,7 +2330,10 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, "request", _cleanupErr)
 		}
@@ -2125,7 +2356,10 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, "reply", _cleanupErr)
 			}
@@ -2155,6 +2389,9 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 	return _result, nil
 }
 
+// GetBrightnessEvents calls getBrightnessEvents on the remote Binder endpoint.
+//
+// Example: call GetBrightnessEvents on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetBrightnessEvents(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2175,7 +2412,10 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, "request", _cleanupErr)
 		}
@@ -2201,7 +2441,10 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, "reply", _cleanupErr)
 			}
@@ -2231,6 +2474,9 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 	return _result, nil
 }
 
+// GetAmbientBrightnessStats calls getAmbientBrightnessStats on the remote Binder endpoint.
+//
+// Example: call GetAmbientBrightnessStats on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2250,7 +2496,10 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, "request", _cleanupErr)
 		}
@@ -2273,7 +2522,10 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, "reply", _cleanupErr)
 			}
@@ -2303,6 +2555,9 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	return _result, nil
 }
 
+// SetBrightnessConfigurationForUser calls setBrightnessConfigurationForUser on the remote Binder endpoint.
+//
+// Example: call SetBrightnessConfigurationForUser on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2325,7 +2580,10 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, "request", _cleanupErr)
 		}
@@ -2363,7 +2621,10 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, "reply", _cleanupErr)
 			}
@@ -2383,6 +2644,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	return nil
 }
 
+// SetBrightnessConfigurationForDisplay calls setBrightnessConfigurationForDisplay on the remote Binder endpoint.
+//
+// Example: call SetBrightnessConfigurationForDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2406,7 +2670,10 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, "request", _cleanupErr)
 		}
@@ -2447,7 +2714,10 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, "reply", _cleanupErr)
 			}
@@ -2467,6 +2737,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	return nil
 }
 
+// GetBrightnessConfigurationForDisplay calls getBrightnessConfigurationForDisplay on the remote Binder endpoint.
+//
+// Example: call GetBrightnessConfigurationForDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	uniqueDisplayId string,
@@ -2488,7 +2761,10 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, "request", _cleanupErr)
 		}
@@ -2517,7 +2793,10 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, "reply", _cleanupErr)
 			}
@@ -2547,6 +2826,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	return _result, nil
 }
 
+// GetBrightnessConfigurationForUser calls getBrightnessConfigurationForUser on the remote Binder endpoint.
+//
+// Example: call GetBrightnessConfigurationForUser on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2567,7 +2849,10 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, "request", _cleanupErr)
 		}
@@ -2593,7 +2878,10 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, "reply", _cleanupErr)
 			}
@@ -2623,6 +2911,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	return _result, nil
 }
 
+// GetDefaultBrightnessConfiguration calls getDefaultBrightnessConfiguration on the remote Binder endpoint.
+//
+// Example: call GetDefaultBrightnessConfiguration on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2642,7 +2933,10 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, "request", _cleanupErr)
 		}
@@ -2665,7 +2959,10 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, "reply", _cleanupErr)
 			}
@@ -2695,6 +2992,9 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	return _result, nil
 }
 
+// IsMinimalPostProcessingRequested calls isMinimalPostProcessingRequested on the remote Binder endpoint.
+//
+// Example: call IsMinimalPostProcessingRequested on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	ctx context.Context,
 	displayId int32,
@@ -2715,7 +3015,10 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, "request", _cleanupErr)
 		}
@@ -2741,7 +3044,10 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, "reply", _cleanupErr)
 			}
@@ -2766,6 +3072,9 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	return _result, nil
 }
 
+// SetTemporaryBrightness calls setTemporaryBrightness on the remote Binder endpoint.
+//
+// Example: call SetTemporaryBrightness on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -2787,7 +3096,10 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, "request", _cleanupErr)
 		}
@@ -2816,7 +3128,10 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, "reply", _cleanupErr)
 			}
@@ -2836,6 +3151,9 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	return nil
 }
 
+// SetBrightness calls setBrightness on the remote Binder endpoint.
+//
+// Example: call SetBrightness on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -2857,7 +3175,10 @@ func (p *DisplayManagerProxy) SetBrightness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, "request", _cleanupErr)
 		}
@@ -2886,7 +3207,10 @@ func (p *DisplayManagerProxy) SetBrightness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, "reply", _cleanupErr)
 			}
@@ -2906,6 +3230,9 @@ func (p *DisplayManagerProxy) SetBrightness(
 	return nil
 }
 
+// GetBrightness calls getBrightness on the remote Binder endpoint.
+//
+// Example: call GetBrightness on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -2926,7 +3253,10 @@ func (p *DisplayManagerProxy) GetBrightness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, "request", _cleanupErr)
 		}
@@ -2952,7 +3282,10 @@ func (p *DisplayManagerProxy) GetBrightness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, "reply", _cleanupErr)
 			}
@@ -2977,6 +3310,9 @@ func (p *DisplayManagerProxy) GetBrightness(
 	return _result, nil
 }
 
+// SetTemporaryAutoBrightnessAdjustment calls setTemporaryAutoBrightnessAdjustment on the remote Binder endpoint.
+//
+// Example: call SetTemporaryAutoBrightnessAdjustment on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	ctx context.Context,
 	adjustment float32,
@@ -2997,7 +3333,10 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, "request", _cleanupErr)
 		}
@@ -3023,7 +3362,10 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, "reply", _cleanupErr)
 			}
@@ -3043,6 +3385,9 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	return nil
 }
 
+// GetMinimumBrightnessCurve calls getMinimumBrightnessCurve on the remote Binder endpoint.
+//
+// Example: call GetMinimumBrightnessCurve on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	ctx context.Context,
 ) (_result Curve, _err error) {
@@ -3062,7 +3407,10 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, "request", _cleanupErr)
 		}
@@ -3085,7 +3433,10 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, "reply", _cleanupErr)
 			}
@@ -3115,6 +3466,9 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	return _result, nil
 }
 
+// GetBrightnessInfo calls getBrightnessInfo on the remote Binder endpoint.
+//
+// Example: call GetBrightnessInfo on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetBrightnessInfo(
 	ctx context.Context,
 	displayId int32,
@@ -3135,7 +3489,10 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, "request", _cleanupErr)
 		}
@@ -3161,7 +3518,10 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, "reply", _cleanupErr)
 			}
@@ -3191,6 +3551,9 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 	return _result, nil
 }
 
+// GetPreferredWideGamutColorSpaceId calls getPreferredWideGamutColorSpaceId on the remote Binder endpoint.
+//
+// Example: call GetPreferredWideGamutColorSpaceId on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3210,7 +3573,10 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, "request", _cleanupErr)
 		}
@@ -3233,7 +3599,10 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, "reply", _cleanupErr)
 			}
@@ -3258,6 +3627,9 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	return _result, nil
 }
 
+// SetUserPreferredDisplayMode calls setUserPreferredDisplayMode on the remote Binder endpoint.
+//
+// Example: call SetUserPreferredDisplayMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3279,7 +3651,10 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, "request", _cleanupErr)
 		}
@@ -3322,7 +3697,10 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, "reply", _cleanupErr)
 			}
@@ -3342,6 +3720,9 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	return nil
 }
 
+// GetUserPreferredDisplayMode calls getUserPreferredDisplayMode on the remote Binder endpoint.
+//
+// Example: call GetUserPreferredDisplayMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3362,7 +3743,10 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, "request", _cleanupErr)
 		}
@@ -3388,7 +3772,10 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, "reply", _cleanupErr)
 			}
@@ -3420,6 +3807,9 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	return _result, nil
 }
 
+// GetSystemPreferredDisplayMode calls getSystemPreferredDisplayMode on the remote Binder endpoint.
+//
+// Example: call GetSystemPreferredDisplayMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3440,7 +3830,10 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, "request", _cleanupErr)
 		}
@@ -3466,7 +3859,10 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, "reply", _cleanupErr)
 			}
@@ -3498,6 +3894,9 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	return _result, nil
 }
 
+// SetHdrConversionMode calls setHdrConversionMode on the remote Binder endpoint.
+//
+// Example: call SetHdrConversionMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetHdrConversionMode(
 	ctx context.Context,
 	hdrConversionMode HdrConversionMode,
@@ -3518,7 +3917,10 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, "request", _cleanupErr)
 		}
@@ -3550,7 +3952,10 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, "reply", _cleanupErr)
 			}
@@ -3570,6 +3975,9 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	return nil
 }
 
+// GetHdrConversionModeSetting calls getHdrConversionModeSetting on the remote Binder endpoint.
+//
+// Example: call GetHdrConversionModeSetting on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -3589,7 +3997,10 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, "request", _cleanupErr)
 		}
@@ -3612,7 +4023,10 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, "reply", _cleanupErr)
 			}
@@ -3642,6 +4056,9 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	return _result, nil
 }
 
+// GetHdrConversionMode calls getHdrConversionMode on the remote Binder endpoint.
+//
+// Example: call GetHdrConversionMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetHdrConversionMode(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -3661,7 +4078,10 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, "request", _cleanupErr)
 		}
@@ -3684,7 +4104,10 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, "reply", _cleanupErr)
 			}
@@ -3714,6 +4137,9 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 	return _result, nil
 }
 
+// GetSupportedHdrOutputTypes calls getSupportedHdrOutputTypes on the remote Binder endpoint.
+//
+// Example: call GetSupportedHdrOutputTypes on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -3733,7 +4159,10 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, "request", _cleanupErr)
 		}
@@ -3756,7 +4185,10 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, "reply", _cleanupErr)
 			}
@@ -3794,6 +4226,9 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	return _result, nil
 }
 
+// SetShouldAlwaysRespectAppRequestedMode calls setShouldAlwaysRespectAppRequestedMode on the remote Binder endpoint.
+//
+// Example: call SetShouldAlwaysRespectAppRequestedMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 	enabled bool,
@@ -3814,7 +4249,10 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
 		}
@@ -3840,7 +4278,10 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, "reply", _cleanupErr)
 			}
@@ -3860,6 +4301,9 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	return nil
 }
 
+// ShouldAlwaysRespectAppRequestedMode calls shouldAlwaysRespectAppRequestedMode on the remote Binder endpoint.
+//
+// Example: call ShouldAlwaysRespectAppRequestedMode on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3879,7 +4323,10 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
 		}
@@ -3902,7 +4349,10 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, "reply", _cleanupErr)
 			}
@@ -3927,6 +4377,9 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	return _result, nil
 }
 
+// SetRefreshRateSwitchingType calls setRefreshRateSwitchingType on the remote Binder endpoint.
+//
+// Example: call SetRefreshRateSwitchingType on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	ctx context.Context,
 	newValue int32,
@@ -3947,7 +4400,10 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, "request", _cleanupErr)
 		}
@@ -3973,7 +4429,10 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, "reply", _cleanupErr)
 			}
@@ -3993,6 +4452,9 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	return nil
 }
 
+// GetRefreshRateSwitchingType calls getRefreshRateSwitchingType on the remote Binder endpoint.
+//
+// Example: call GetRefreshRateSwitchingType on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4012,7 +4474,10 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, "request", _cleanupErr)
 		}
@@ -4035,7 +4500,10 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, "reply", _cleanupErr)
 			}
@@ -4060,6 +4528,9 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	return _result, nil
 }
 
+// GetDisplayDecorationSupport calls getDisplayDecorationSupport on the remote Binder endpoint.
+//
+// Example: call GetDisplayDecorationSupport on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayId int32,
@@ -4080,7 +4551,10 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, "request", _cleanupErr)
 		}
@@ -4106,7 +4580,10 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, "reply", _cleanupErr)
 			}
@@ -4136,6 +4613,9 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	return _result, nil
 }
 
+// SetDisplayIdToMirror calls setDisplayIdToMirror on the remote Binder endpoint.
+//
+// Example: call SetDisplayIdToMirror on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4156,7 +4636,10 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, "request", _cleanupErr)
 		}
@@ -4190,7 +4673,10 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, "reply", _cleanupErr)
 			}
@@ -4218,6 +4704,9 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	return nil
 }
 
+// GetOverlaySupport calls getOverlaySupport on the remote Binder endpoint.
+//
+// Example: call GetOverlaySupport on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result hardware.OverlayProperties, _err error) {
@@ -4237,7 +4726,10 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, "request", _cleanupErr)
 		}
@@ -4260,7 +4752,10 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, "reply", _cleanupErr)
 			}
@@ -4290,6 +4785,9 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 	return _result, nil
 }
 
+// EnableConnectedDisplay calls enableConnectedDisplay on the remote Binder endpoint.
+//
+// Example: call EnableConnectedDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -4310,7 +4808,10 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, "request", _cleanupErr)
 		}
@@ -4336,7 +4837,10 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, "reply", _cleanupErr)
 			}
@@ -4356,6 +4860,9 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	return nil
 }
 
+// DisableConnectedDisplay calls disableConnectedDisplay on the remote Binder endpoint.
+//
+// Example: call DisableConnectedDisplay on the IDisplayManager service using the caller's context.
 func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -4376,7 +4883,10 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, "request", _cleanupErr)
 		}
@@ -4402,7 +4912,10 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, "reply", _cleanupErr)
 			}

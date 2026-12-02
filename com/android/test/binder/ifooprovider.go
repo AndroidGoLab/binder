@@ -46,6 +46,9 @@ func (p *FooProviderProxy) AsBinder() binder.IBinder {
 
 var _ IFooProvider = (*FooProviderProxy)(nil)
 
+// CreateFoo calls createFoo on the remote Binder endpoint.
+//
+// Example: call CreateFoo on the IFooProvider service using the caller's context.
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
 ) (_result IFoo, _err error) {
@@ -64,7 +67,10 @@ func (p *FooProviderProxy) CreateFoo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *FooProviderProxy) CreateFoo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *FooProviderProxy) CreateFoo(
 	return _result, nil
 }
 
+// IsFooGarbageCollected calls isFooGarbageCollected on the remote Binder endpoint.
+//
+// Example: call IsFooGarbageCollected on the IFooProvider service using the caller's context.
 func (p *FooProviderProxy) IsFooGarbageCollected(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -143,7 +155,10 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	return _result, nil
 }
 
+// KillProcess calls killProcess on the remote Binder endpoint.
+//
+// Example: call KillProcess on the IFooProvider service using the caller's context.
 func (p *FooProviderProxy) KillProcess(
 	ctx context.Context,
 ) (_err error) {
@@ -210,7 +231,10 @@ func (p *FooProviderProxy) KillProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *FooProviderProxy) KillProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, "reply", _cleanupErr)
 			}

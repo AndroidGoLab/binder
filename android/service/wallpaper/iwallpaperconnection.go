@@ -54,6 +54,9 @@ func (p *WallpaperConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperConnection = (*WallpaperConnectionProxy)(nil)
 
+// AttachEngine calls attachEngine on the remote Binder endpoint.
+//
+// Example: call AttachEngine on the IWallpaperConnection service using the caller's context.
 func (p *WallpaperConnectionProxy) AttachEngine(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -74,7 +77,10 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionAttachEngine, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionAttachEngine, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	return nil
 }
 
+// EngineShown calls engineShown on the remote Binder endpoint.
+//
+// Example: call EngineShown on the IWallpaperConnection service using the caller's context.
 func (p *WallpaperConnectionProxy) EngineShown(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -155,7 +167,10 @@ func (p *WallpaperConnectionProxy) EngineShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionEngineShown, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *WallpaperConnectionProxy) EngineShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionEngineShown, "reply", _cleanupErr)
 			}
@@ -214,6 +232,9 @@ func (p *WallpaperConnectionProxy) EngineShown(
 	return nil
 }
 
+// SetWallpaper calls setWallpaper on the remote Binder endpoint.
+//
+// Example: call SetWallpaper on the IWallpaperConnection service using the caller's context.
 func (p *WallpaperConnectionProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
@@ -234,7 +255,10 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, "request", _cleanupErr)
 		}
@@ -260,7 +284,10 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, "reply", _cleanupErr)
 			}
@@ -285,6 +312,9 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 	return _result, nil
 }
 
+// OnWallpaperColorsChanged calls onWallpaperColorsChanged on the remote Binder endpoint.
+//
+// Example: call OnWallpaperColorsChanged on the IWallpaperConnection service using the caller's context.
 func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors app.WallpaperColors,
@@ -306,7 +336,10 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnWallpaperColorsChanged, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnWallpaperColorsChanged, "reply", _cleanupErr)
 			}
@@ -361,6 +397,9 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	return nil
 }
 
+// OnLocalWallpaperColorsChanged calls onLocalWallpaperColorsChanged on the remote Binder endpoint.
+//
+// Example: call OnLocalWallpaperColorsChanged on the IWallpaperConnection service using the caller's context.
 func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	ctx context.Context,
 	area graphics.RectF,
@@ -383,7 +422,10 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, "request", _cleanupErr)
 		}
@@ -427,7 +469,10 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, "reply", _cleanupErr)
 			}

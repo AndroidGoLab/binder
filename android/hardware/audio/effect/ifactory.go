@@ -50,6 +50,9 @@ func (p *FactoryProxy) AsBinder() binder.IBinder {
 
 var _ IFactory = (*FactoryProxy)(nil)
 
+// QueryEffects calls queryEffects on the remote Binder endpoint.
+//
+// Example: call QueryEffects on the IFactory service using the caller's context.
 func (p *FactoryProxy) QueryEffects(
 	ctx context.Context,
 	type_ *common.AudioUuid,
@@ -72,7 +75,10 @@ func (p *FactoryProxy) QueryEffects(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryEffects, "request", _cleanupErr)
 		}
@@ -146,7 +152,10 @@ func (p *FactoryProxy) QueryEffects(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryEffects, "reply", _cleanupErr)
 			}
@@ -189,6 +198,9 @@ func (p *FactoryProxy) QueryEffects(
 	return _result, nil
 }
 
+// QueryProcessing calls queryProcessing on the remote Binder endpoint.
+//
+// Example: call QueryProcessing on the IFactory service using the caller's context.
 func (p *FactoryProxy) QueryProcessing(
 	ctx context.Context,
 	type_ *ProcessingType,
@@ -209,7 +221,10 @@ func (p *FactoryProxy) QueryProcessing(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryProcessing, "request", _cleanupErr)
 		}
@@ -249,7 +264,10 @@ func (p *FactoryProxy) QueryProcessing(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryProcessing, "reply", _cleanupErr)
 			}
@@ -292,6 +310,9 @@ func (p *FactoryProxy) QueryProcessing(
 	return _result, nil
 }
 
+// CreateEffect calls createEffect on the remote Binder endpoint.
+//
+// Example: call CreateEffect on the IFactory service using the caller's context.
 func (p *FactoryProxy) CreateEffect(
 	ctx context.Context,
 	implUuid common.AudioUuid,
@@ -311,7 +332,10 @@ func (p *FactoryProxy) CreateEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryCreateEffect, "request", _cleanupErr)
 		}
@@ -344,7 +368,10 @@ func (p *FactoryProxy) CreateEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryCreateEffect, "reply", _cleanupErr)
 			}
@@ -380,6 +407,9 @@ func (p *FactoryProxy) CreateEffect(
 	return _result, nil
 }
 
+// DestroyEffect calls destroyEffect on the remote Binder endpoint.
+//
+// Example: call DestroyEffect on the IFactory service using the caller's context.
 func (p *FactoryProxy) DestroyEffect(
 	ctx context.Context,
 	handle IEffect,
@@ -399,7 +429,10 @@ func (p *FactoryProxy) DestroyEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryDestroyEffect, "request", _cleanupErr)
 		}
@@ -430,7 +463,10 @@ func (p *FactoryProxy) DestroyEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryDestroyEffect, "reply", _cleanupErr)
 			}

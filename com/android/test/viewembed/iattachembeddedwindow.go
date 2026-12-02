@@ -51,6 +51,9 @@ func (p *AttachEmbeddedWindowProxy) AsBinder() binder.IBinder {
 
 var _ IAttachEmbeddedWindow = (*AttachEmbeddedWindowProxy)(nil)
 
+// AttachEmbedded calls attachEmbedded on the remote Binder endpoint.
+//
+// Example: call AttachEmbedded on the IAttachEmbeddedWindow service using the caller's context.
 func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	ctx context.Context,
 	hostToken binder.IBinder,
@@ -73,7 +76,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, "reply", _cleanupErr)
 			}
@@ -145,6 +154,9 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	return nil
 }
 
+// Relayout calls relayout on the remote Binder endpoint.
+//
+// Example: call Relayout on the IAttachEmbeddedWindow service using the caller's context.
 func (p *AttachEmbeddedWindowProxy) Relayout(
 	ctx context.Context,
 	lp view.WindowManagerLayoutParams,
@@ -165,7 +177,10 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, "request", _cleanupErr)
 		}
@@ -197,7 +212,10 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	return nil
 }
 
+// AttachEmbeddedSurfaceControl calls attachEmbeddedSurfaceControl on the remote Binder endpoint.
+//
+// Example: call AttachEmbeddedSurfaceControl on the IAttachEmbeddedWindow service using the caller's context.
 func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	ctx context.Context,
 	parentSurfaceControl view.SurfaceControl,
@@ -238,7 +259,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, "request", _cleanupErr)
 		}
@@ -283,7 +307,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, "reply", _cleanupErr)
 			}
@@ -292,6 +319,9 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	return _err
 }
 
+// TearDownEmbeddedSurfaceControl calls tearDownEmbeddedSurfaceControl on the remote Binder endpoint.
+//
+// Example: call TearDownEmbeddedSurfaceControl on the IAttachEmbeddedWindow service using the caller's context.
 func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	ctx context.Context,
 ) (_err error) {
@@ -311,7 +341,10 @@ func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, "request", _cleanupErr)
 		}
@@ -334,7 +367,10 @@ func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, "reply", _cleanupErr)
 			}

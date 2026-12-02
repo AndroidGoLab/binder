@@ -62,6 +62,9 @@ func (p *BubblesProxy) AsBinder() binder.IBinder {
 
 var _ IBubbles = (*BubblesProxy)(nil)
 
+// RegisterBubbleListener calls registerBubbleListener on the remote Binder endpoint.
+//
+// Example: call RegisterBubbleListener on the IBubbles service using the caller's context.
 func (p *BubblesProxy) RegisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
@@ -81,7 +84,10 @@ func (p *BubblesProxy) RegisterBubbleListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, "request", _cleanupErr)
 		}
@@ -112,7 +118,10 @@ func (p *BubblesProxy) RegisterBubbleListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, "reply", _cleanupErr)
 			}
@@ -121,6 +130,9 @@ func (p *BubblesProxy) RegisterBubbleListener(
 	return _err
 }
 
+// UnregisterBubbleListener calls unregisterBubbleListener on the remote Binder endpoint.
+//
+// Example: call UnregisterBubbleListener on the IBubbles service using the caller's context.
 func (p *BubblesProxy) UnregisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
@@ -140,7 +152,10 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, "reply", _cleanupErr)
 			}
@@ -180,6 +198,9 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 	return _err
 }
 
+// ShowBubble calls showBubble on the remote Binder endpoint.
+//
+// Example: call ShowBubble on the IBubbles service using the caller's context.
 func (p *BubblesProxy) ShowBubble(
 	ctx context.Context,
 	key string,
@@ -201,7 +222,10 @@ func (p *BubblesProxy) ShowBubble(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowBubble, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *BubblesProxy) ShowBubble(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowBubble, "reply", _cleanupErr)
 			}
@@ -245,6 +272,9 @@ func (p *BubblesProxy) ShowBubble(
 	return _err
 }
 
+// RemoveBubble calls removeBubble on the remote Binder endpoint.
+//
+// Example: call RemoveBubble on the IBubbles service using the caller's context.
 func (p *BubblesProxy) RemoveBubble(
 	ctx context.Context,
 	key string,
@@ -265,7 +295,10 @@ func (p *BubblesProxy) RemoveBubble(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, "request", _cleanupErr)
 		}
@@ -291,7 +324,10 @@ func (p *BubblesProxy) RemoveBubble(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, "reply", _cleanupErr)
 			}
@@ -300,6 +336,9 @@ func (p *BubblesProxy) RemoveBubble(
 	return _err
 }
 
+// RemoveAllBubbles calls removeAllBubbles on the remote Binder endpoint.
+//
+// Example: call RemoveAllBubbles on the IBubbles service using the caller's context.
 func (p *BubblesProxy) RemoveAllBubbles(
 	ctx context.Context,
 ) (_err error) {
@@ -319,7 +358,10 @@ func (p *BubblesProxy) RemoveAllBubbles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, "request", _cleanupErr)
 		}
@@ -342,7 +384,10 @@ func (p *BubblesProxy) RemoveAllBubbles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, "reply", _cleanupErr)
 			}
@@ -351,6 +396,9 @@ func (p *BubblesProxy) RemoveAllBubbles(
 	return _err
 }
 
+// CollapseBubbles calls collapseBubbles on the remote Binder endpoint.
+//
+// Example: call CollapseBubbles on the IBubbles service using the caller's context.
 func (p *BubblesProxy) CollapseBubbles(
 	ctx context.Context,
 ) (_err error) {
@@ -370,7 +418,10 @@ func (p *BubblesProxy) CollapseBubbles(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, "request", _cleanupErr)
 		}
@@ -393,7 +444,10 @@ func (p *BubblesProxy) CollapseBubbles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, "reply", _cleanupErr)
 			}
@@ -402,6 +456,9 @@ func (p *BubblesProxy) CollapseBubbles(
 	return _err
 }
 
+// OnBubbleDrag calls onBubbleDrag on the remote Binder endpoint.
+//
+// Example: call OnBubbleDrag on the IBubbles service using the caller's context.
 func (p *BubblesProxy) OnBubbleDrag(
 	ctx context.Context,
 	key string,
@@ -423,7 +480,10 @@ func (p *BubblesProxy) OnBubbleDrag(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, "request", _cleanupErr)
 		}
@@ -452,7 +512,10 @@ func (p *BubblesProxy) OnBubbleDrag(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, "reply", _cleanupErr)
 			}
@@ -461,6 +524,9 @@ func (p *BubblesProxy) OnBubbleDrag(
 	return _err
 }
 
+// ShowUserEducation calls showUserEducation on the remote Binder endpoint.
+//
+// Example: call ShowUserEducation on the IBubbles service using the caller's context.
 func (p *BubblesProxy) ShowUserEducation(
 	ctx context.Context,
 	positionX int32,
@@ -482,7 +548,10 @@ func (p *BubblesProxy) ShowUserEducation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, "request", _cleanupErr)
 		}
@@ -511,7 +580,10 @@ func (p *BubblesProxy) ShowUserEducation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, "reply", _cleanupErr)
 			}

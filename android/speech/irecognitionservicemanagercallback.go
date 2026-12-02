@@ -43,6 +43,9 @@ func (p *RecognitionServiceManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionServiceManagerCallback = (*RecognitionServiceManagerCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IRecognitionServiceManagerCallback service using the caller's context.
 func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 	ctx context.Context,
 	service IRecognitionService,
@@ -62,7 +65,10 @@ func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManagerCallback+"."+MethodIRecognitionServiceManagerCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManagerCallback+"."+MethodIRecognitionServiceManagerCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IRecognitionServiceManagerCallback service using the caller's context.
 func (p *RecognitionServiceManagerCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -122,7 +134,10 @@ func (p *RecognitionServiceManagerCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManagerCallback+"."+MethodIRecognitionServiceManagerCallbackOnError, "request", _cleanupErr)
 		}
@@ -148,7 +163,10 @@ func (p *RecognitionServiceManagerCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManagerCallback+"."+MethodIRecognitionServiceManagerCallbackOnError, "reply", _cleanupErr)
 			}

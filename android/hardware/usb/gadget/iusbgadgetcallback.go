@@ -49,6 +49,9 @@ func (p *UsbGadgetCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsbGadgetCallback = (*UsbGadgetCallbackProxy)(nil)
 
+// SetCurrentUsbFunctionsCb calls setCurrentUsbFunctionsCb on the remote Binder endpoint.
+//
+// Example: call SetCurrentUsbFunctionsCb on the IUsbGadgetCallback service using the caller's context.
 func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	ctx context.Context,
 	functions int64,
@@ -71,7 +74,10 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	return _err
 }
 
+// GetCurrentUsbFunctionsCb calls getCurrentUsbFunctionsCb on the remote Binder endpoint.
+//
+// Example: call GetCurrentUsbFunctionsCb on the IUsbGadgetCallback service using the caller's context.
 func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	ctx context.Context,
 	functions int64,
@@ -134,7 +146,10 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, "reply", _cleanupErr)
 			}
@@ -175,6 +193,9 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	return _err
 }
 
+// GetUsbSpeedCb calls getUsbSpeedCb on the remote Binder endpoint.
+//
+// Example: call GetUsbSpeedCb on the IUsbGadgetCallback service using the caller's context.
 func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	ctx context.Context,
 	speed UsbSpeed,
@@ -196,7 +217,10 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, "request", _cleanupErr)
 		}
@@ -225,7 +249,10 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, "reply", _cleanupErr)
 			}
@@ -234,6 +261,9 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	return _err
 }
 
+// ResetCb calls resetCb on the remote Binder endpoint.
+//
+// Example: call ResetCb on the IUsbGadgetCallback service using the caller's context.
 func (p *UsbGadgetCallbackProxy) ResetCb(
 	ctx context.Context,
 	status Status,
@@ -255,7 +285,10 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, "request", _cleanupErr)
 		}
@@ -284,7 +317,10 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, "reply", _cleanupErr)
 			}

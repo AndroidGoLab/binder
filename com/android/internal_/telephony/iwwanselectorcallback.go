@@ -46,6 +46,9 @@ func (p *WwanSelectorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWwanSelectorCallback = (*WwanSelectorCallbackProxy)(nil)
 
+// OnRequestEmergencyNetworkScan calls onRequestEmergencyNetworkScan on the remote Binder endpoint.
+//
+// Example: call OnRequestEmergencyNetworkScan on the IWwanSelectorCallback service using the caller's context.
 func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	ctx context.Context,
 	preferredNetworks []int32,
@@ -68,7 +71,10 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	return _err
 }
 
+// OnDomainSelected calls onDomainSelected on the remote Binder endpoint.
+//
+// Example: call OnDomainSelected on the IWwanSelectorCallback service using the caller's context.
 func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	ctx context.Context,
 	domain int32,
@@ -152,7 +164,10 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, "reply", _cleanupErr)
 			}
@@ -190,6 +208,9 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	return _err
 }
 
+// OnCancel calls onCancel on the remote Binder endpoint.
+//
+// Example: call OnCancel on the IWwanSelectorCallback service using the caller's context.
 func (p *WwanSelectorCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -209,7 +230,10 @@ func (p *WwanSelectorCallbackProxy) OnCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, "request", _cleanupErr)
 		}
@@ -232,7 +256,10 @@ func (p *WwanSelectorCallbackProxy) OnCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, "reply", _cleanupErr)
 			}

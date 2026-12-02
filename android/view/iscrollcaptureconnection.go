@@ -51,6 +51,9 @@ func (p *ScrollCaptureConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IScrollCaptureConnection = (*ScrollCaptureConnectionProxy)(nil)
 
+// StartCapture calls startCapture on the remote Binder endpoint.
+//
+// Example: call StartCapture on the IScrollCaptureConnection service using the caller's context.
 func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
@@ -71,7 +74,10 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	return _result, nil
 }
 
+// RequestImage calls requestImage on the remote Binder endpoint.
+//
+// Example: call RequestImage on the IScrollCaptureConnection service using the caller's context.
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
@@ -166,7 +178,10 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, "reply", _cleanupErr)
 			}
@@ -235,6 +253,9 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	return _result, nil
 }
 
+// EndCapture calls endCapture on the remote Binder endpoint.
+//
+// Example: call EndCapture on the IScrollCaptureConnection service using the caller's context.
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
 ) (_result types.ICancellationSignal, _err error) {
@@ -253,7 +274,10 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, "request", _cleanupErr)
 		}
@@ -277,7 +301,10 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, "reply", _cleanupErr)
 			}
@@ -313,6 +340,9 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the IScrollCaptureConnection service using the caller's context.
 func (p *ScrollCaptureConnectionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -332,7 +362,10 @@ func (p *ScrollCaptureConnectionProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, "request", _cleanupErr)
 		}
@@ -355,7 +388,10 @@ func (p *ScrollCaptureConnectionProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, "reply", _cleanupErr)
 			}

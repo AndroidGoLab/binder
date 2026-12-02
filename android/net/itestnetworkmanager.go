@@ -49,6 +49,9 @@ func (p *TestNetworkManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITestNetworkManager = (*TestNetworkManagerProxy)(nil)
 
+// CreateInterface calls createInterface on the remote Binder endpoint.
+//
+// Example: call CreateInterface on the ITestNetworkManager service using the caller's context.
 func (p *TestNetworkManagerProxy) CreateInterface(
 	ctx context.Context,
 	isTun bool,
@@ -77,7 +80,10 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, "reply", _cleanupErr)
 			}
@@ -156,6 +165,9 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	return _result, nil
 }
 
+// SetCarrierEnabled calls setCarrierEnabled on the remote Binder endpoint.
+//
+// Example: call SetCarrierEnabled on the ITestNetworkManager service using the caller's context.
 func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	ctx context.Context,
 	iface *TestNetworkInterface,
@@ -180,7 +192,10 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, "request", _cleanupErr)
 		}
@@ -209,7 +224,10 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, "reply", _cleanupErr)
 			}
@@ -229,6 +247,9 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	return nil
 }
 
+// SetupTestNetwork calls setupTestNetwork on the remote Binder endpoint.
+//
+// Example: call SetupTestNetwork on the ITestNetworkManager service using the caller's context.
 func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	ctx context.Context,
 	iface string,
@@ -255,7 +276,10 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, "request", _cleanupErr)
 		}
@@ -312,7 +336,10 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, "reply", _cleanupErr)
 			}
@@ -340,6 +367,9 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	return nil
 }
 
+// TeardownTestNetwork calls teardownTestNetwork on the remote Binder endpoint.
+//
+// Example: call TeardownTestNetwork on the ITestNetworkManager service using the caller's context.
 func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	ctx context.Context,
 	netId int32,
@@ -360,7 +390,10 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, "request", _cleanupErr)
 		}
@@ -386,7 +419,10 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, "reply", _cleanupErr)
 			}

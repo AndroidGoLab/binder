@@ -65,6 +65,9 @@ func (p *OnAppsChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnAppsChangedListener = (*OnAppsChangedListenerProxy)(nil)
 
+// OnPackageRemoved calls onPackageRemoved on the remote Binder endpoint.
+//
+// Example: call OnPackageRemoved on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	ctx context.Context,
 	user os.UserHandle,
@@ -86,7 +89,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	return _err
 }
 
+// OnPackageAdded calls onPackageAdded on the remote Binder endpoint.
+//
+// Example: call OnPackageAdded on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	ctx context.Context,
 	user os.UserHandle,
@@ -151,7 +163,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	return _err
 }
 
+// OnPackageChanged calls onPackageChanged on the remote Binder endpoint.
+//
+// Example: call OnPackageChanged on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	ctx context.Context,
 	user os.UserHandle,
@@ -216,7 +237,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, "reply", _cleanupErr)
 			}
@@ -260,6 +287,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	return _err
 }
 
+// OnPackagesAvailable calls onPackagesAvailable on the remote Binder endpoint.
+//
+// Example: call OnPackagesAvailable on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	ctx context.Context,
 	user os.UserHandle,
@@ -282,7 +312,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, "request", _cleanupErr)
 		}
@@ -334,7 +367,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, "reply", _cleanupErr)
 			}
@@ -343,6 +379,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	return _err
 }
 
+// OnPackagesUnavailable calls onPackagesUnavailable on the remote Binder endpoint.
+//
+// Example: call OnPackagesUnavailable on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	ctx context.Context,
 	user os.UserHandle,
@@ -365,7 +404,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, "request", _cleanupErr)
 		}
@@ -417,7 +459,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, "reply", _cleanupErr)
 			}
@@ -426,6 +471,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	return _err
 }
 
+// OnPackagesSuspended calls onPackagesSuspended on the remote Binder endpoint.
+//
+// Example: call OnPackagesSuspended on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	ctx context.Context,
 	user os.UserHandle,
@@ -447,7 +495,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, "request", _cleanupErr)
 		}
@@ -506,7 +557,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, "reply", _cleanupErr)
 			}
@@ -515,6 +569,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	return _err
 }
 
+// OnPackagesUnsuspended calls onPackagesUnsuspended on the remote Binder endpoint.
+//
+// Example: call OnPackagesUnsuspended on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	ctx context.Context,
 	user os.UserHandle,
@@ -536,7 +593,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, "request", _cleanupErr)
 		}
@@ -585,7 +645,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, "reply", _cleanupErr)
 			}
@@ -594,6 +657,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	return _err
 }
 
+// OnShortcutChanged calls onShortcutChanged on the remote Binder endpoint.
+//
+// Example: call OnShortcutChanged on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	ctx context.Context,
 	user os.UserHandle,
@@ -616,7 +682,10 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, "request", _cleanupErr)
 		}
@@ -660,7 +729,10 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, "reply", _cleanupErr)
 			}
@@ -669,6 +741,9 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	return _err
 }
 
+// OnPackageLoadingProgressChanged calls onPackageLoadingProgressChanged on the remote Binder endpoint.
+//
+// Example: call OnPackageLoadingProgressChanged on the IOnAppsChangedListener service using the caller's context.
 func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	ctx context.Context,
 	user os.UserHandle,
@@ -691,7 +766,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, "request", _cleanupErr)
 		}
@@ -729,7 +807,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, "reply", _cleanupErr)
 			}

@@ -56,6 +56,9 @@ func (p *PrintDocumentAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IPrintDocumentAdapter = (*PrintDocumentAdapterProxy)(nil)
 
+// SetObserver calls setObserver on the remote Binder endpoint.
+//
+// Example: call SetObserver on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) SetObserver(
 	ctx context.Context,
 	observer IPrintDocumentAdapterObserver,
@@ -75,7 +78,10 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, "request", _cleanupErr)
 		}
@@ -106,7 +112,10 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, "reply", _cleanupErr)
 			}
@@ -115,6 +124,9 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 	return _err
 }
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -134,7 +146,10 @@ func (p *PrintDocumentAdapterProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *PrintDocumentAdapterProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, "reply", _cleanupErr)
 			}
@@ -166,6 +184,9 @@ func (p *PrintDocumentAdapterProxy) Start(
 	return _err
 }
 
+// Layout calls layout on the remote Binder endpoint.
+//
+// Example: call Layout on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) Layout(
 	ctx context.Context,
 	oldAttributes PrintAttributes,
@@ -189,7 +210,10 @@ func (p *PrintDocumentAdapterProxy) Layout(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, "request", _cleanupErr)
 		}
@@ -250,7 +274,10 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, "reply", _cleanupErr)
 			}
@@ -259,6 +286,9 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	return _err
 }
 
+// Write calls write on the remote Binder endpoint.
+//
+// Example: call Write on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) Write(
 	ctx context.Context,
 	pages []PageRange,
@@ -281,7 +311,10 @@ func (p *PrintDocumentAdapterProxy) Write(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *PrintDocumentAdapterProxy) Write(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, "reply", _cleanupErr)
 			}
@@ -350,6 +386,9 @@ func (p *PrintDocumentAdapterProxy) Write(
 	return _err
 }
 
+// Finish calls finish on the remote Binder endpoint.
+//
+// Example: call Finish on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {
@@ -369,7 +408,10 @@ func (p *PrintDocumentAdapterProxy) Finish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, "request", _cleanupErr)
 		}
@@ -392,7 +434,10 @@ func (p *PrintDocumentAdapterProxy) Finish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, "reply", _cleanupErr)
 			}
@@ -401,6 +446,9 @@ func (p *PrintDocumentAdapterProxy) Finish(
 	return _err
 }
 
+// Kill calls kill on the remote Binder endpoint.
+//
+// Example: call Kill on the IPrintDocumentAdapter service using the caller's context.
 func (p *PrintDocumentAdapterProxy) Kill(
 	ctx context.Context,
 	reason string,
@@ -421,7 +469,10 @@ func (p *PrintDocumentAdapterProxy) Kill(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, "request", _cleanupErr)
 		}
@@ -447,7 +498,10 @@ func (p *PrintDocumentAdapterProxy) Kill(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, "reply", _cleanupErr)
 			}

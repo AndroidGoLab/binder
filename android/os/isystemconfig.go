@@ -66,6 +66,9 @@ func (p *SystemConfigProxy) AsBinder() binder.IBinder {
 
 var _ ISystemConfig = (*SystemConfigProxy)(nil)
 
+// GetDisabledUntilUsedPreinstalledCarrierApps calls getDisabledUntilUsedPreinstalledCarrierApps on the remote Binder endpoint.
+//
+// Example: call GetDisabledUntilUsedPreinstalledCarrierApps on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -85,7 +88,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, "request", _cleanupErr)
 		}
@@ -108,7 +114,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, "reply", _cleanupErr)
 			}
@@ -146,6 +155,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	return _result, nil
 }
 
+// GetDisabledUntilUsedPreinstalledCarrierAssociatedApps calls getDisabledUntilUsedPreinstalledCarrierAssociatedApps on the remote Binder endpoint.
+//
+// Example: call GetDisabledUntilUsedPreinstalledCarrierAssociatedApps on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -165,7 +177,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, "reply", _cleanupErr)
 			}
@@ -229,6 +247,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	return _result, nil
 }
 
+// GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries calls getDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the remote Binder endpoint.
+//
+// Example: call GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -248,7 +269,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, "request", _cleanupErr)
 		}
@@ -271,7 +295,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, "reply", _cleanupErr)
 			}
@@ -312,6 +339,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	return _result, nil
 }
 
+// GetSystemPermissionUids calls getSystemPermissionUids on the remote Binder endpoint.
+//
+// Example: call GetSystemPermissionUids on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
@@ -332,7 +362,10 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, "request", _cleanupErr)
 		}
@@ -358,7 +391,10 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, "reply", _cleanupErr)
 			}
@@ -396,6 +432,9 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 	return _result, nil
 }
 
+// GetEnabledComponentOverrides calls getEnabledComponentOverrides on the remote Binder endpoint.
+//
+// Example: call GetEnabledComponentOverrides on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
@@ -416,7 +455,10 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, "request", _cleanupErr)
 		}
@@ -442,7 +484,10 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, "reply", _cleanupErr)
 			}
@@ -485,6 +530,9 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	return _result, nil
 }
 
+// GetDefaultVrComponents calls getDefaultVrComponents on the remote Binder endpoint.
+//
+// Example: call GetDefaultVrComponents on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
 ) (_result []types.ComponentName, _err error) {
@@ -504,7 +552,10 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, "request", _cleanupErr)
 		}
@@ -527,7 +578,10 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, "reply", _cleanupErr)
 			}
@@ -570,6 +624,9 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 	return _result, nil
 }
 
+// GetPreventUserDisablePackages calls getPreventUserDisablePackages on the remote Binder endpoint.
+//
+// Example: call GetPreventUserDisablePackages on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -589,7 +646,10 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, "request", _cleanupErr)
 		}
@@ -612,7 +672,10 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, "reply", _cleanupErr)
 			}
@@ -650,6 +713,9 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	return _result, nil
 }
 
+// GetEnhancedConfirmationTrustedPackages calls getEnhancedConfirmationTrustedPackages on the remote Binder endpoint.
+//
+// Example: call GetEnhancedConfirmationTrustedPackages on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
@@ -669,7 +735,10 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, "request", _cleanupErr)
 		}
@@ -692,7 +761,10 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, "reply", _cleanupErr)
 			}
@@ -735,6 +807,9 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	return _result, nil
 }
 
+// GetEnhancedConfirmationTrustedInstallers calls getEnhancedConfirmationTrustedInstallers on the remote Binder endpoint.
+//
+// Example: call GetEnhancedConfirmationTrustedInstallers on the ISystemConfig service using the caller's context.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
@@ -754,7 +829,10 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, "request", _cleanupErr)
 		}
@@ -777,7 +855,10 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, "reply", _cleanupErr)
 			}

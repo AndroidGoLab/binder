@@ -53,6 +53,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerMiddlewareService = (*SoundTriggerMiddlewareServiceProxy)(nil)
 
+// ListModulesAsOriginator calls listModulesAsOriginator on the remote Binder endpoint.
+//
+// Example: call ListModulesAsOriginator on the ISoundTriggerMiddlewareService service using the caller's context.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	ctx context.Context,
 	identity permission.Identity,
@@ -73,7 +76,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, "reply", _cleanupErr)
 			}
@@ -148,6 +157,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	return _result, nil
 }
 
+// ListModulesAsMiddleman calls listModulesAsMiddleman on the remote Binder endpoint.
+//
+// Example: call ListModulesAsMiddleman on the ISoundTriggerMiddlewareService service using the caller's context.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
@@ -169,7 +181,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, "request", _cleanupErr)
 		}
@@ -210,7 +225,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, "reply", _cleanupErr)
 			}
@@ -253,6 +271,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	return _result, nil
 }
 
+// AttachAsOriginator calls attachAsOriginator on the remote Binder endpoint.
+//
+// Example: call AttachAsOriginator on the ISoundTriggerMiddlewareService service using the caller's context.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	ctx context.Context,
 	handle int32,
@@ -274,7 +295,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, "request", _cleanupErr)
 		}
@@ -317,7 +341,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, "reply", _cleanupErr)
 			}
@@ -353,6 +380,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	return _result, nil
 }
 
+// AttachAsMiddleman calls attachAsMiddleman on the remote Binder endpoint.
+//
+// Example: call AttachAsMiddleman on the ISoundTriggerMiddlewareService service using the caller's context.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	ctx context.Context,
 	handle int32,
@@ -376,7 +406,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, "request", _cleanupErr)
 		}
@@ -431,7 +464,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, "reply", _cleanupErr)
 			}
@@ -467,6 +503,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	return _result, nil
 }
 
+// AttachFakeHalInjection calls attachFakeHalInjection on the remote Binder endpoint.
+//
+// Example: call AttachFakeHalInjection on the ISoundTriggerMiddlewareService service using the caller's context.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	ctx context.Context,
 	injection ISoundTriggerInjection,
@@ -486,7 +525,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, "request", _cleanupErr)
 		}
@@ -517,7 +559,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, "reply", _cleanupErr)
 			}

@@ -41,6 +41,9 @@ func (p *DisplayChangeWindowCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayChangeWindowCallback = (*DisplayChangeWindowCallbackProxy)(nil)
 
+// ContinueDisplayChange calls continueDisplayChange on the remote Binder endpoint.
+//
+// Example: call ContinueDisplayChange on the IDisplayChangeWindowCallback service using the caller's context.
 func (p *DisplayChangeWindowCallbackProxy) ContinueDisplayChange(
 	ctx context.Context,
 	t window.WindowContainerTransaction,
@@ -60,7 +63,10 @@ func (p *DisplayChangeWindowCallbackProxy) ContinueDisplayChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayChangeWindowCallback+"."+MethodIDisplayChangeWindowCallbackContinueDisplayChange, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *DisplayChangeWindowCallbackProxy) ContinueDisplayChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayChangeWindowCallback+"."+MethodIDisplayChangeWindowCallbackContinueDisplayChange, "reply", _cleanupErr)
 			}

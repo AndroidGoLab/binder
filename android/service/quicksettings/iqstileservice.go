@@ -55,6 +55,9 @@ func (p *QSTileServiceProxy) AsBinder() binder.IBinder {
 
 var _ IQSTileService = (*QSTileServiceProxy)(nil)
 
+// OnTileAdded calls onTileAdded on the remote Binder endpoint.
+//
+// Example: call OnTileAdded on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnTileAdded(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *QSTileServiceProxy) OnTileAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *QSTileServiceProxy) OnTileAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *QSTileServiceProxy) OnTileAdded(
 	return _err
 }
 
+// OnTileRemoved calls onTileRemoved on the remote Binder endpoint.
+//
+// Example: call OnTileRemoved on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnTileRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -125,7 +137,10 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, "request", _cleanupErr)
 		}
@@ -148,7 +163,10 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, "reply", _cleanupErr)
 			}
@@ -157,6 +175,9 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 	return _err
 }
 
+// OnStartListening calls onStartListening on the remote Binder endpoint.
+//
+// Example: call OnStartListening on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnStartListening(
 	ctx context.Context,
 ) (_err error) {
@@ -176,7 +197,10 @@ func (p *QSTileServiceProxy) OnStartListening(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, "request", _cleanupErr)
 		}
@@ -199,7 +223,10 @@ func (p *QSTileServiceProxy) OnStartListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, "reply", _cleanupErr)
 			}
@@ -208,6 +235,9 @@ func (p *QSTileServiceProxy) OnStartListening(
 	return _err
 }
 
+// OnStopListening calls onStopListening on the remote Binder endpoint.
+//
+// Example: call OnStopListening on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnStopListening(
 	ctx context.Context,
 ) (_err error) {
@@ -227,7 +257,10 @@ func (p *QSTileServiceProxy) OnStopListening(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, "request", _cleanupErr)
 		}
@@ -250,7 +283,10 @@ func (p *QSTileServiceProxy) OnStopListening(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, "reply", _cleanupErr)
 			}
@@ -259,6 +295,9 @@ func (p *QSTileServiceProxy) OnStopListening(
 	return _err
 }
 
+// OnClick calls onClick on the remote Binder endpoint.
+//
+// Example: call OnClick on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnClick(
 	ctx context.Context,
 	wtoken binder.IBinder,
@@ -278,7 +317,10 @@ func (p *QSTileServiceProxy) OnClick(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, "request", _cleanupErr)
 		}
@@ -309,7 +351,10 @@ func (p *QSTileServiceProxy) OnClick(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, "reply", _cleanupErr)
 			}
@@ -318,6 +363,9 @@ func (p *QSTileServiceProxy) OnClick(
 	return _err
 }
 
+// OnUnlockComplete calls onUnlockComplete on the remote Binder endpoint.
+//
+// Example: call OnUnlockComplete on the IQSTileService service using the caller's context.
 func (p *QSTileServiceProxy) OnUnlockComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -337,7 +385,10 @@ func (p *QSTileServiceProxy) OnUnlockComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, "request", _cleanupErr)
 		}
@@ -360,7 +411,10 @@ func (p *QSTileServiceProxy) OnUnlockComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, "reply", _cleanupErr)
 			}

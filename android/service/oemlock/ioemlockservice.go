@@ -58,6 +58,9 @@ func (p *OemLockServiceProxy) AsBinder() binder.IBinder {
 
 var _ IOemLockService = (*OemLockServiceProxy)(nil)
 
+// GetLockName calls getLockName on the remote Binder endpoint.
+//
+// Example: call GetLockName on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) GetLockName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -77,7 +80,10 @@ func (p *OemLockServiceProxy) GetLockName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceGetLockName, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *OemLockServiceProxy) GetLockName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceGetLockName, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *OemLockServiceProxy) GetLockName(
 	return _result, nil
 }
 
+// SetOemUnlockAllowedByCarrier calls setOemUnlockAllowedByCarrier on the remote Binder endpoint.
+//
+// Example: call SetOemUnlockAllowedByCarrier on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 	ctx context.Context,
 	allowed bool,
@@ -146,7 +158,10 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByCarrier, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByCarrier, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 	return nil
 }
 
+// IsOemUnlockAllowedByCarrier calls isOemUnlockAllowedByCarrier on the remote Binder endpoint.
+//
+// Example: call IsOemUnlockAllowedByCarrier on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -214,7 +235,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowedByCarrier, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowedByCarrier, "reply", _cleanupErr)
 			}
@@ -262,6 +289,9 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	return _result, nil
 }
 
+// SetOemUnlockAllowedByUser calls setOemUnlockAllowedByUser on the remote Binder endpoint.
+//
+// Example: call SetOemUnlockAllowedByUser on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 	ctx context.Context,
 	allowed bool,
@@ -282,7 +312,10 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByUser, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByUser, "reply", _cleanupErr)
 			}
@@ -328,6 +364,9 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 	return nil
 }
 
+// IsOemUnlockAllowedByUser calls isOemUnlockAllowedByUser on the remote Binder endpoint.
+//
+// Example: call IsOemUnlockAllowedByUser on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -347,7 +386,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowedByUser, "request", _cleanupErr)
 		}
@@ -370,7 +412,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowedByUser, "reply", _cleanupErr)
 			}
@@ -395,6 +440,9 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	return _result, nil
 }
 
+// IsOemUnlockAllowed calls isOemUnlockAllowed on the remote Binder endpoint.
+//
+// Example: call IsOemUnlockAllowed on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -414,7 +462,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowed, "request", _cleanupErr)
 		}
@@ -437,7 +488,10 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsOemUnlockAllowed, "reply", _cleanupErr)
 			}
@@ -462,6 +516,9 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	return _result, nil
 }
 
+// IsDeviceOemUnlocked calls isDeviceOemUnlocked on the remote Binder endpoint.
+//
+// Example: call IsDeviceOemUnlocked on the IOemLockService service using the caller's context.
 func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -481,7 +538,10 @@ func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsDeviceOemUnlocked, "request", _cleanupErr)
 		}
@@ -504,7 +564,10 @@ func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLockService+"."+MethodIOemLockServiceIsDeviceOemUnlocked, "reply", _cleanupErr)
 			}

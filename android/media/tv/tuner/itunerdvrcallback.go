@@ -44,6 +44,9 @@ func (p *TunerDvrCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerDvrCallback = (*TunerDvrCallbackProxy)(nil)
 
+// OnRecordStatus calls onRecordStatus on the remote Binder endpoint.
+//
+// Example: call OnRecordStatus on the ITunerDvrCallback service using the caller's context.
 func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status tvTuner.RecordStatus,
@@ -64,7 +67,10 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	return nil
 }
 
+// OnPlaybackStatus calls onPlaybackStatus on the remote Binder endpoint.
+//
+// Example: call OnPlaybackStatus on the ITunerDvrCallback service using the caller's context.
 func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status tvTuner.PlaybackStatus,
@@ -130,7 +142,10 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, "reply", _cleanupErr)
 			}

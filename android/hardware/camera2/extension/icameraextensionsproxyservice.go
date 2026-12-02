@@ -61,6 +61,9 @@ func (p *CameraExtensionsProxyServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICameraExtensionsProxyService = (*CameraExtensionsProxyServiceProxy)(nil)
 
+// RegisterClient calls registerClient on the remote Binder endpoint.
+//
+// Example: call RegisterClient on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	ctx context.Context,
 	token binder.IBinder,
@@ -80,7 +83,10 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, "reply", _cleanupErr)
 			}
@@ -144,6 +153,9 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	return _result, nil
 }
 
+// UnregisterClient calls unregisterClient on the remote Binder endpoint.
+//
+// Example: call UnregisterClient on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	ctx context.Context,
 	token binder.IBinder,
@@ -163,7 +175,10 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, "request", _cleanupErr)
 		}
@@ -194,7 +209,10 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, "reply", _cleanupErr)
 			}
@@ -222,6 +240,9 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	return nil
 }
 
+// AdvancedExtensionsSupported calls advancedExtensionsSupported on the remote Binder endpoint.
+//
+// Example: call AdvancedExtensionsSupported on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -241,7 +262,10 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, "request", _cleanupErr)
 		}
@@ -264,7 +288,10 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	return _result, nil
 }
 
+// InitializeSession calls initializeSession on the remote Binder endpoint.
+//
+// Example: call InitializeSession on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	ctx context.Context,
 	cb IInitializeSessionCallback,
@@ -308,7 +338,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, "reply", _cleanupErr)
 			}
@@ -367,6 +403,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	return nil
 }
 
+// ReleaseSession calls releaseSession on the remote Binder endpoint.
+//
+// Example: call ReleaseSession on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	ctx context.Context,
 ) (_err error) {
@@ -386,7 +425,10 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, "request", _cleanupErr)
 		}
@@ -409,7 +451,10 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, "reply", _cleanupErr)
 			}
@@ -429,6 +474,9 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	return nil
 }
 
+// InitializePreviewExtension calls initializePreviewExtension on the remote Binder endpoint.
+//
+// Example: call InitializePreviewExtension on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	ctx context.Context,
 	extensionType int32,
@@ -448,7 +496,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, "request", _cleanupErr)
 		}
@@ -475,7 +526,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, "reply", _cleanupErr)
 			}
@@ -511,6 +565,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	return _result, nil
 }
 
+// InitializeImageExtension calls initializeImageExtension on the remote Binder endpoint.
+//
+// Example: call InitializeImageExtension on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	ctx context.Context,
 	extensionType int32,
@@ -530,7 +587,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, "request", _cleanupErr)
 		}
@@ -557,7 +617,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, "reply", _cleanupErr)
 			}
@@ -593,6 +656,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	return _result, nil
 }
 
+// InitializeAdvancedExtension calls initializeAdvancedExtension on the remote Binder endpoint.
+//
+// Example: call InitializeAdvancedExtension on the ICameraExtensionsProxyService service using the caller's context.
 func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	ctx context.Context,
 	extensionType int32,
@@ -612,7 +678,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, "request", _cleanupErr)
 		}
@@ -639,7 +708,10 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, "reply", _cleanupErr)
 			}

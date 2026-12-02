@@ -59,6 +59,9 @@ func (p *MediaBrowserServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaBrowserService = (*MediaBrowserServiceProxy)(nil)
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) Connect(
 	ctx context.Context,
 	pkg string,
@@ -80,7 +83,10 @@ func (p *MediaBrowserServiceProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceConnect, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *MediaBrowserServiceProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceConnect, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *MediaBrowserServiceProxy) Connect(
 	return _err
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) Disconnect(
 	ctx context.Context,
 	callbacks IMediaBrowserServiceCallbacks,
@@ -151,7 +163,10 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceDisconnect, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceDisconnect, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	return _err
 }
 
+// AddSubscriptionDeprecated calls addSubscriptionDeprecated on the remote Binder endpoint.
+//
+// Example: call AddSubscriptionDeprecated on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	ctx context.Context,
 	uri string,
@@ -211,7 +232,10 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscriptionDeprecated, "request", _cleanupErr)
 		}
@@ -245,7 +269,10 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscriptionDeprecated, "reply", _cleanupErr)
 			}
@@ -254,6 +281,9 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	return _err
 }
 
+// RemoveSubscriptionDeprecated calls removeSubscriptionDeprecated on the remote Binder endpoint.
+//
+// Example: call RemoveSubscriptionDeprecated on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	ctx context.Context,
 	uri string,
@@ -274,7 +304,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, "request", _cleanupErr)
 		}
@@ -308,7 +341,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, "reply", _cleanupErr)
 			}
@@ -317,6 +353,9 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	return _err
 }
 
+// GetMediaItem calls getMediaItem on the remote Binder endpoint.
+//
+// Example: call GetMediaItem on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) GetMediaItem(
 	ctx context.Context,
 	uri string,
@@ -338,7 +377,10 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceGetMediaItem, "request", _cleanupErr)
 		}
@@ -381,7 +423,10 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceGetMediaItem, "reply", _cleanupErr)
 			}
@@ -390,6 +435,9 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	return _err
 }
 
+// AddSubscription calls addSubscription on the remote Binder endpoint.
+//
+// Example: call AddSubscription on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) AddSubscription(
 	ctx context.Context,
 	uri string,
@@ -412,7 +460,10 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscription, "request", _cleanupErr)
 		}
@@ -462,7 +513,10 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscription, "reply", _cleanupErr)
 			}
@@ -471,6 +525,9 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	return _err
 }
 
+// RemoveSubscription calls removeSubscription on the remote Binder endpoint.
+//
+// Example: call RemoveSubscription on the IMediaBrowserService service using the caller's context.
 func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	ctx context.Context,
 	uri string,
@@ -492,7 +549,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscription, "request", _cleanupErr)
 		}
@@ -533,7 +593,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscription, "reply", _cleanupErr)
 			}

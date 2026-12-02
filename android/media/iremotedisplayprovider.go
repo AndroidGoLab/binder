@@ -55,6 +55,9 @@ func (p *RemoteDisplayProviderProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteDisplayProvider = (*RemoteDisplayProviderProxy)(nil)
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) SetCallback(
 	ctx context.Context,
 	callback IRemoteDisplayCallback,
@@ -74,7 +77,10 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, "request", _cleanupErr)
 		}
@@ -105,7 +111,10 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 	return _err
 }
 
+// SetDiscoveryMode calls setDiscoveryMode on the remote Binder endpoint.
+//
+// Example: call SetDiscoveryMode on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	ctx context.Context,
 	mode int32,
@@ -134,7 +146,10 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, "reply", _cleanupErr)
 			}
@@ -169,6 +187,9 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	return _err
 }
 
+// Connect calls connect on the remote Binder endpoint.
+//
+// Example: call Connect on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) Connect(
 	ctx context.Context,
 	id string,
@@ -189,7 +210,10 @@ func (p *RemoteDisplayProviderProxy) Connect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, "request", _cleanupErr)
 		}
@@ -215,7 +239,10 @@ func (p *RemoteDisplayProviderProxy) Connect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, "reply", _cleanupErr)
 			}
@@ -224,6 +251,9 @@ func (p *RemoteDisplayProviderProxy) Connect(
 	return _err
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) Disconnect(
 	ctx context.Context,
 	id string,
@@ -244,7 +274,10 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, "request", _cleanupErr)
 		}
@@ -270,7 +303,10 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, "reply", _cleanupErr)
 			}
@@ -279,6 +315,9 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 	return _err
 }
 
+// SetVolume calls setVolume on the remote Binder endpoint.
+//
+// Example: call SetVolume on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) SetVolume(
 	ctx context.Context,
 	id string,
@@ -300,7 +339,10 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, "request", _cleanupErr)
 		}
@@ -329,7 +371,10 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, "reply", _cleanupErr)
 			}
@@ -338,6 +383,9 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 	return _err
 }
 
+// AdjustVolume calls adjustVolume on the remote Binder endpoint.
+//
+// Example: call AdjustVolume on the IRemoteDisplayProvider service using the caller's context.
 func (p *RemoteDisplayProviderProxy) AdjustVolume(
 	ctx context.Context,
 	id string,
@@ -359,7 +407,10 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, "request", _cleanupErr)
 		}
@@ -388,7 +439,10 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, "reply", _cleanupErr)
 			}

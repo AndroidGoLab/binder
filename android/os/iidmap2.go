@@ -67,6 +67,9 @@ func (p *Idmap2Proxy) AsBinder() binder.IBinder {
 
 var _ IIdmap2 = (*Idmap2Proxy)(nil)
 
+// GetIdmapPath calls getIdmapPath on the remote Binder endpoint.
+//
+// Example: call GetIdmapPath on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) GetIdmapPath(
 	ctx context.Context,
 	overlayApkPath string,
@@ -88,7 +91,10 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, "request", _cleanupErr)
 		}
@@ -117,7 +123,10 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, "reply", _cleanupErr)
 			}
@@ -142,6 +151,9 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	return _result, nil
 }
 
+// RemoveIdmap calls removeIdmap on the remote Binder endpoint.
+//
+// Example: call RemoveIdmap on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) RemoveIdmap(
 	ctx context.Context,
 	overlayApkPath string,
@@ -163,7 +175,10 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, "request", _cleanupErr)
 		}
@@ -192,7 +207,10 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	return _result, nil
 }
 
+// VerifyIdmap calls verifyIdmap on the remote Binder endpoint.
+//
+// Example: call VerifyIdmap on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) VerifyIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -242,7 +263,10 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, "request", _cleanupErr)
 		}
@@ -283,7 +307,10 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, "reply", _cleanupErr)
 			}
@@ -308,6 +335,9 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	return _result, nil
 }
 
+// CreateIdmap calls createIdmap on the remote Binder endpoint.
+//
+// Example: call CreateIdmap on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) CreateIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -333,7 +363,10 @@ func (p *Idmap2Proxy) CreateIdmap(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, "request", _cleanupErr)
 		}
@@ -374,7 +407,10 @@ func (p *Idmap2Proxy) CreateIdmap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, "reply", _cleanupErr)
 			}
@@ -399,6 +435,9 @@ func (p *Idmap2Proxy) CreateIdmap(
 	return _result, nil
 }
 
+// CreateFabricatedOverlay calls createFabricatedOverlay on the remote Binder endpoint.
+//
+// Example: call CreateFabricatedOverlay on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
@@ -419,7 +458,10 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, "request", _cleanupErr)
 		}
@@ -451,7 +493,10 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, "reply", _cleanupErr)
 			}
@@ -481,6 +526,9 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	return _result, nil
 }
 
+// DeleteFabricatedOverlay calls deleteFabricatedOverlay on the remote Binder endpoint.
+//
+// Example: call DeleteFabricatedOverlay on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	ctx context.Context,
 	path string,
@@ -501,7 +549,10 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, "request", _cleanupErr)
 		}
@@ -527,7 +578,10 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, "reply", _cleanupErr)
 			}
@@ -552,6 +606,9 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	return _result, nil
 }
 
+// AcquireFabricatedOverlayIterator calls acquireFabricatedOverlayIterator on the remote Binder endpoint.
+//
+// Example: call AcquireFabricatedOverlayIterator on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -571,7 +628,10 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, "request", _cleanupErr)
 		}
@@ -594,7 +654,10 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, "reply", _cleanupErr)
 			}
@@ -619,6 +682,9 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	return _result, nil
 }
 
+// ReleaseFabricatedOverlayIterator calls releaseFabricatedOverlayIterator on the remote Binder endpoint.
+//
+// Example: call ReleaseFabricatedOverlayIterator on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	ctx context.Context,
 	iteratorId int32,
@@ -639,7 +705,10 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, "request", _cleanupErr)
 		}
@@ -665,7 +734,10 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, "reply", _cleanupErr)
 			}
@@ -685,6 +757,9 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	return nil
 }
 
+// NextFabricatedOverlayInfos calls nextFabricatedOverlayInfos on the remote Binder endpoint.
+//
+// Example: call NextFabricatedOverlayInfos on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
@@ -705,7 +780,10 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, "request", _cleanupErr)
 		}
@@ -731,7 +809,10 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, "reply", _cleanupErr)
 			}
@@ -774,6 +855,9 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	return _result, nil
 }
 
+// DumpIdmap calls dumpIdmap on the remote Binder endpoint.
+//
+// Example: call DumpIdmap on the IIdmap2 service using the caller's context.
 func (p *Idmap2Proxy) DumpIdmap(
 	ctx context.Context,
 	overlayApkPath string,
@@ -794,7 +878,10 @@ func (p *Idmap2Proxy) DumpIdmap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, "request", _cleanupErr)
 		}
@@ -820,7 +907,10 @@ func (p *Idmap2Proxy) DumpIdmap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, "reply", _cleanupErr)
 			}

@@ -202,6 +202,9 @@ func (p *TelephonyRegistryProxy) AsBinder() binder.IBinder {
 
 var _ ITelephonyRegistry = (*TelephonyRegistryProxy)(nil)
 
+// AddOnSubscriptionsChangedListener calls addOnSubscriptionsChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnSubscriptionsChangedListener on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -223,7 +226,10 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnSubscriptionsChangedListener, "request", _cleanupErr)
 		}
@@ -260,7 +266,10 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnSubscriptionsChangedListener, "reply", _cleanupErr)
 			}
@@ -288,6 +297,9 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 	return nil
 }
 
+// AddOnOpportunisticSubscriptionsChangedListener calls addOnOpportunisticSubscriptionsChangedListener on the remote Binder endpoint.
+//
+// Example: call AddOnOpportunisticSubscriptionsChangedListener on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -309,7 +321,10 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener, "request", _cleanupErr)
 		}
@@ -346,7 +361,10 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener, "reply", _cleanupErr)
 			}
@@ -374,6 +392,9 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 	return nil
 }
 
+// RemoveOnSubscriptionsChangedListener calls removeOnSubscriptionsChangedListener on the remote Binder endpoint.
+//
+// Example: call RemoveOnSubscriptionsChangedListener on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -394,7 +415,10 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener, "request", _cleanupErr)
 		}
@@ -428,7 +452,10 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener, "reply", _cleanupErr)
 			}
@@ -456,6 +483,9 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 	return nil
 }
 
+// ListenWithEventList calls listenWithEventList on the remote Binder endpoint.
+//
+// Example: call ListenWithEventList on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) ListenWithEventList(
 	ctx context.Context,
 	renounceFineLocationAccess bool,
@@ -482,7 +512,10 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryListenWithEventList, "request", _cleanupErr)
 		}
@@ -548,7 +581,10 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryListenWithEventList, "reply", _cleanupErr)
 			}
@@ -576,6 +612,9 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 	return nil
 }
 
+// NotifyCallStateForAllSubs calls notifyCallStateForAllSubs on the remote Binder endpoint.
+//
+// Example: call NotifyCallStateForAllSubs on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 	ctx context.Context,
 	state int32,
@@ -597,7 +636,10 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallStateForAllSubs, "request", _cleanupErr)
 		}
@@ -626,7 +668,10 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallStateForAllSubs, "reply", _cleanupErr)
 			}
@@ -646,6 +691,9 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 	return nil
 }
 
+// NotifyCallState calls notifyCallState on the remote Binder endpoint.
+//
+// Example: call NotifyCallState on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallState(
 	ctx context.Context,
 	phoneId int32,
@@ -669,7 +717,10 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallState, "request", _cleanupErr)
 		}
@@ -704,7 +755,10 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallState, "reply", _cleanupErr)
 			}
@@ -724,6 +778,9 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 	return nil
 }
 
+// NotifyServiceStateForPhoneId calls notifyServiceStateForPhoneId on the remote Binder endpoint.
+//
+// Example: call NotifyServiceStateForPhoneId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -746,7 +803,10 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyServiceStateForPhoneId, "request", _cleanupErr)
 		}
@@ -784,7 +844,10 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyServiceStateForPhoneId, "reply", _cleanupErr)
 			}
@@ -804,6 +867,9 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 	return nil
 }
 
+// NotifySignalStrengthForPhoneId calls notifySignalStrengthForPhoneId on the remote Binder endpoint.
+//
+// Example: call NotifySignalStrengthForPhoneId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -826,7 +892,10 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySignalStrengthForPhoneId, "request", _cleanupErr)
 		}
@@ -864,7 +933,10 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySignalStrengthForPhoneId, "reply", _cleanupErr)
 			}
@@ -884,6 +956,9 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 	return nil
 }
 
+// NotifyMessageWaitingChangedForPhoneId calls notifyMessageWaitingChangedForPhoneId on the remote Binder endpoint.
+//
+// Example: call NotifyMessageWaitingChangedForPhoneId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -906,7 +981,10 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId, "request", _cleanupErr)
 		}
@@ -938,7 +1016,10 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId, "reply", _cleanupErr)
 			}
@@ -958,6 +1039,9 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 	return nil
 }
 
+// NotifyCallForwardingChanged calls notifyCallForwardingChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCallForwardingChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	ctx context.Context,
 	cfi bool,
@@ -978,7 +1062,10 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChanged, "request", _cleanupErr)
 		}
@@ -1004,7 +1091,10 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChanged, "reply", _cleanupErr)
 			}
@@ -1024,6 +1114,9 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	return nil
 }
 
+// NotifyCallForwardingChangedForSubscriber calls notifyCallForwardingChangedForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyCallForwardingChangedForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1045,7 +1138,10 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber, "request", _cleanupErr)
 		}
@@ -1074,7 +1170,10 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber, "reply", _cleanupErr)
 			}
@@ -1094,6 +1193,9 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 	return nil
 }
 
+// NotifyDataActivityForSubscriber calls notifyDataActivityForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyDataActivityForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1115,7 +1217,10 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriber, "request", _cleanupErr)
 		}
@@ -1144,7 +1249,10 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriber, "reply", _cleanupErr)
 			}
@@ -1164,6 +1272,9 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 	return nil
 }
 
+// NotifyDataActivityForSubscriberWithSlot calls notifyDataActivityForSubscriberWithSlot on the remote Binder endpoint.
+//
+// Example: call NotifyDataActivityForSubscriberWithSlot on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 	ctx context.Context,
 	phoneId int32,
@@ -1186,7 +1297,10 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot, "request", _cleanupErr)
 		}
@@ -1218,7 +1332,10 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot, "reply", _cleanupErr)
 			}
@@ -1238,6 +1355,9 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 	return nil
 }
 
+// NotifyDataConnectionForSubscriber calls notifyDataConnectionForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyDataConnectionForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -1260,7 +1380,10 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataConnectionForSubscriber, "request", _cleanupErr)
 		}
@@ -1298,7 +1421,10 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataConnectionForSubscriber, "reply", _cleanupErr)
 			}
@@ -1318,6 +1444,9 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 	return nil
 }
 
+// NotifyCellLocationForSubscriber calls notifyCellLocationForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyCellLocationForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1339,7 +1468,10 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellLocationForSubscriber, "request", _cleanupErr)
 		}
@@ -1374,7 +1506,10 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellLocationForSubscriber, "reply", _cleanupErr)
 			}
@@ -1394,6 +1529,9 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 	return nil
 }
 
+// NotifyCellInfo calls notifyCellInfo on the remote Binder endpoint.
+//
+// Example: call NotifyCellInfo on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	ctx context.Context,
 	cellInfo []androidTelephony.CellInfo,
@@ -1414,7 +1552,10 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfo, "request", _cleanupErr)
 		}
@@ -1460,7 +1601,10 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfo, "reply", _cleanupErr)
 			}
@@ -1480,6 +1624,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	return nil
 }
 
+// NotifyPreciseCallState calls notifyPreciseCallState on the remote Binder endpoint.
+//
+// Example: call NotifyPreciseCallState on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	ctx context.Context,
 	phoneId int32,
@@ -1505,7 +1652,10 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPreciseCallState, "request", _cleanupErr)
 		}
@@ -1602,7 +1752,10 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPreciseCallState, "reply", _cleanupErr)
 			}
@@ -1622,6 +1775,9 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	return nil
 }
 
+// NotifyDisconnectCause calls notifyDisconnectCause on the remote Binder endpoint.
+//
+// Example: call NotifyDisconnectCause on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 	ctx context.Context,
 	phoneId int32,
@@ -1645,7 +1801,10 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisconnectCause, "request", _cleanupErr)
 		}
@@ -1680,7 +1839,10 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisconnectCause, "reply", _cleanupErr)
 			}
@@ -1700,6 +1862,9 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 	return nil
 }
 
+// NotifyCellInfoForSubscriber calls notifyCellInfoForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyCellInfoForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1721,7 +1886,10 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfoForSubscriber, "request", _cleanupErr)
 		}
@@ -1770,7 +1938,10 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfoForSubscriber, "reply", _cleanupErr)
 			}
@@ -1790,6 +1961,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	return nil
 }
 
+// NotifySrvccStateChanged calls notifySrvccStateChanged on the remote Binder endpoint.
+//
+// Example: call NotifySrvccStateChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 	ctx context.Context,
 	subId int32,
@@ -1811,7 +1985,10 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySrvccStateChanged, "request", _cleanupErr)
 		}
@@ -1840,7 +2017,10 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySrvccStateChanged, "reply", _cleanupErr)
 			}
@@ -1860,6 +2040,9 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 	return nil
 }
 
+// NotifySimActivationStateChangedForPhoneId calls notifySimActivationStateChangedForPhoneId on the remote Binder endpoint.
+//
+// Example: call NotifySimActivationStateChangedForPhoneId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -1883,7 +2066,10 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId, "request", _cleanupErr)
 		}
@@ -1918,7 +2104,10 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId, "reply", _cleanupErr)
 			}
@@ -1938,6 +2127,9 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 	return nil
 }
 
+// NotifyOemHookRawEventForSubscriber calls notifyOemHookRawEventForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyOemHookRawEventForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -1960,7 +2152,10 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber, "request", _cleanupErr)
 		}
@@ -1992,7 +2187,10 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber, "reply", _cleanupErr)
 			}
@@ -2012,6 +2210,9 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	return nil
 }
 
+// NotifySubscriptionInfoChanged calls notifySubscriptionInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifySubscriptionInfoChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -2031,7 +2232,10 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySubscriptionInfoChanged, "request", _cleanupErr)
 		}
@@ -2054,7 +2258,10 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySubscriptionInfoChanged, "reply", _cleanupErr)
 			}
@@ -2074,6 +2281,9 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	return nil
 }
 
+// NotifyOpportunisticSubscriptionInfoChanged calls notifyOpportunisticSubscriptionInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifyOpportunisticSubscriptionInfoChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -2093,7 +2303,10 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged, "request", _cleanupErr)
 		}
@@ -2116,7 +2329,10 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged, "reply", _cleanupErr)
 			}
@@ -2136,6 +2352,9 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	return nil
 }
 
+// NotifyCarrierNetworkChange calls notifyCarrierNetworkChange on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierNetworkChange on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	ctx context.Context,
 	active bool,
@@ -2156,7 +2375,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChange, "request", _cleanupErr)
 		}
@@ -2182,7 +2404,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChange, "reply", _cleanupErr)
 			}
@@ -2202,6 +2427,9 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	return nil
 }
 
+// NotifyCarrierNetworkChangeWithSubId calls notifyCarrierNetworkChangeWithSubId on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierNetworkChangeWithSubId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 	ctx context.Context,
 	subId int32,
@@ -2223,7 +2451,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId, "request", _cleanupErr)
 		}
@@ -2252,7 +2483,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId, "reply", _cleanupErr)
 			}
@@ -2272,6 +2506,9 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 	return nil
 }
 
+// NotifyUserMobileDataStateChangedForPhoneId calls notifyUserMobileDataStateChangedForPhoneId on the remote Binder endpoint.
+//
+// Example: call NotifyUserMobileDataStateChangedForPhoneId on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -2294,7 +2531,10 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId, "request", _cleanupErr)
 		}
@@ -2326,7 +2566,10 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId, "reply", _cleanupErr)
 			}
@@ -2346,6 +2589,9 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 	return nil
 }
 
+// NotifyDisplayInfoChanged calls notifyDisplayInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifyDisplayInfoChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 	ctx context.Context,
 	slotIndex int32,
@@ -2368,7 +2614,10 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisplayInfoChanged, "request", _cleanupErr)
 		}
@@ -2406,7 +2655,10 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisplayInfoChanged, "reply", _cleanupErr)
 			}
@@ -2426,6 +2678,9 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 	return nil
 }
 
+// NotifyPhoneCapabilityChanged calls notifyPhoneCapabilityChanged on the remote Binder endpoint.
+//
+// Example: call NotifyPhoneCapabilityChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	ctx context.Context,
 	capability androidTelephony.PhoneCapability,
@@ -2446,7 +2701,10 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhoneCapabilityChanged, "request", _cleanupErr)
 		}
@@ -2478,7 +2736,10 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhoneCapabilityChanged, "reply", _cleanupErr)
 			}
@@ -2498,6 +2759,9 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	return nil
 }
 
+// NotifyActiveDataSubIdChanged calls notifyActiveDataSubIdChanged on the remote Binder endpoint.
+//
+// Example: call NotifyActiveDataSubIdChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	ctx context.Context,
 	activeDataSubId int32,
@@ -2518,7 +2782,10 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyActiveDataSubIdChanged, "request", _cleanupErr)
 		}
@@ -2544,7 +2811,10 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyActiveDataSubIdChanged, "reply", _cleanupErr)
 			}
@@ -2564,6 +2834,9 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	return nil
 }
 
+// NotifyRadioPowerStateChanged calls notifyRadioPowerStateChanged on the remote Binder endpoint.
+//
+// Example: call NotifyRadioPowerStateChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -2586,7 +2859,10 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRadioPowerStateChanged, "request", _cleanupErr)
 		}
@@ -2618,7 +2894,10 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRadioPowerStateChanged, "reply", _cleanupErr)
 			}
@@ -2638,6 +2917,9 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 	return nil
 }
 
+// NotifyEmergencyNumberList calls notifyEmergencyNumberList on the remote Binder endpoint.
+//
+// Example: call NotifyEmergencyNumberList on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 	ctx context.Context,
 	phoneId int32,
@@ -2659,7 +2941,10 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyEmergencyNumberList, "request", _cleanupErr)
 		}
@@ -2688,7 +2973,10 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyEmergencyNumberList, "reply", _cleanupErr)
 			}
@@ -2708,6 +2996,9 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 	return nil
 }
 
+// NotifyOutgoingEmergencyCall calls notifyOutgoingEmergencyCall on the remote Binder endpoint.
+//
+// Example: call NotifyOutgoingEmergencyCall on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 	ctx context.Context,
 	phoneId int32,
@@ -2730,7 +3021,10 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencyCall, "request", _cleanupErr)
 		}
@@ -2768,7 +3062,10 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencyCall, "reply", _cleanupErr)
 			}
@@ -2788,6 +3085,9 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 	return nil
 }
 
+// NotifyOutgoingEmergencySms calls notifyOutgoingEmergencySms on the remote Binder endpoint.
+//
+// Example: call NotifyOutgoingEmergencySms on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 	ctx context.Context,
 	phoneId int32,
@@ -2810,7 +3110,10 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencySms, "request", _cleanupErr)
 		}
@@ -2848,7 +3151,10 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencySms, "reply", _cleanupErr)
 			}
@@ -2868,6 +3174,9 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 	return nil
 }
 
+// NotifyCallQualityChanged calls notifyCallQualityChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCallQualityChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 	ctx context.Context,
 	callQuality androidTelephony.CallQuality,
@@ -2891,7 +3200,10 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallQualityChanged, "request", _cleanupErr)
 		}
@@ -2932,7 +3244,10 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallQualityChanged, "reply", _cleanupErr)
 			}
@@ -2952,6 +3267,9 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 	return nil
 }
 
+// NotifyMediaQualityStatusChanged calls notifyMediaQualityStatusChanged on the remote Binder endpoint.
+//
+// Example: call NotifyMediaQualityStatusChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -2974,7 +3292,10 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMediaQualityStatusChanged, "request", _cleanupErr)
 		}
@@ -3012,7 +3333,10 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMediaQualityStatusChanged, "reply", _cleanupErr)
 			}
@@ -3032,6 +3356,9 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 	return nil
 }
 
+// NotifyImsDisconnectCause calls notifyImsDisconnectCause on the remote Binder endpoint.
+//
+// Example: call NotifyImsDisconnectCause on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 	ctx context.Context,
 	subId int32,
@@ -3053,7 +3380,10 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyImsDisconnectCause, "request", _cleanupErr)
 		}
@@ -3088,7 +3418,10 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyImsDisconnectCause, "reply", _cleanupErr)
 			}
@@ -3108,6 +3441,9 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 	return nil
 }
 
+// NotifyRegistrationFailed calls notifyRegistrationFailed on the remote Binder endpoint.
+//
+// Example: call NotifyRegistrationFailed on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 	ctx context.Context,
 	slotIndex int32,
@@ -3134,7 +3470,10 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRegistrationFailed, "request", _cleanupErr)
 		}
@@ -3184,7 +3523,10 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRegistrationFailed, "reply", _cleanupErr)
 			}
@@ -3204,6 +3546,9 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 	return nil
 }
 
+// NotifyBarringInfoChanged calls notifyBarringInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifyBarringInfoChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 	ctx context.Context,
 	slotIndex int32,
@@ -3226,7 +3571,10 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyBarringInfoChanged, "request", _cleanupErr)
 		}
@@ -3264,7 +3612,10 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyBarringInfoChanged, "reply", _cleanupErr)
 			}
@@ -3284,6 +3635,9 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 	return nil
 }
 
+// NotifyPhysicalChannelConfigForSubscriber calls notifyPhysicalChannelConfigForSubscriber on the remote Binder endpoint.
+//
+// Example: call NotifyPhysicalChannelConfigForSubscriber on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -3306,7 +3660,10 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber, "request", _cleanupErr)
 		}
@@ -3358,7 +3715,10 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber, "reply", _cleanupErr)
 			}
@@ -3378,6 +3738,9 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	return nil
 }
 
+// NotifyDataEnabled calls notifyDataEnabled on the remote Binder endpoint.
+//
+// Example: call NotifyDataEnabled on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 	ctx context.Context,
 	phoneId int32,
@@ -3401,7 +3764,10 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataEnabled, "request", _cleanupErr)
 		}
@@ -3436,7 +3802,10 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataEnabled, "reply", _cleanupErr)
 			}
@@ -3456,6 +3825,9 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 	return nil
 }
 
+// NotifyAllowedNetworkTypesChanged calls notifyAllowedNetworkTypesChanged on the remote Binder endpoint.
+//
+// Example: call NotifyAllowedNetworkTypesChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -3479,7 +3851,10 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged, "request", _cleanupErr)
 		}
@@ -3514,7 +3889,10 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged, "reply", _cleanupErr)
 			}
@@ -3534,6 +3912,9 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 	return nil
 }
 
+// NotifyLinkCapacityEstimateChanged calls notifyLinkCapacityEstimateChanged on the remote Binder endpoint.
+//
+// Example: call NotifyLinkCapacityEstimateChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -3556,7 +3937,10 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged, "request", _cleanupErr)
 		}
@@ -3608,7 +3992,10 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged, "reply", _cleanupErr)
 			}
@@ -3628,6 +4015,9 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	return nil
 }
 
+// NotifySimultaneousCellularCallingSubscriptionsChanged calls notifySimultaneousCellularCallingSubscriptionsChanged on the remote Binder endpoint.
+//
+// Example: call NotifySimultaneousCellularCallingSubscriptionsChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsChanged(
 	ctx context.Context,
 	subIds []int32,
@@ -3648,7 +4038,10 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged, "request", _cleanupErr)
 		}
@@ -3688,7 +4081,10 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged, "reply", _cleanupErr)
 			}
@@ -3708,6 +4104,9 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 	return nil
 }
 
+// AddCarrierPrivilegesCallback calls addCarrierPrivilegesCallback on the remote Binder endpoint.
+//
+// Example: call AddCarrierPrivilegesCallback on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 	ctx context.Context,
 	phoneId int32,
@@ -3730,7 +4129,10 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierPrivilegesCallback, "request", _cleanupErr)
 		}
@@ -3770,7 +4172,10 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierPrivilegesCallback, "reply", _cleanupErr)
 			}
@@ -3798,6 +4203,9 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 	return nil
 }
 
+// RemoveCarrierPrivilegesCallback calls removeCarrierPrivilegesCallback on the remote Binder endpoint.
+//
+// Example: call RemoveCarrierPrivilegesCallback on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 	ctx context.Context,
 	callback ICarrierPrivilegesCallback,
@@ -3818,7 +4226,10 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierPrivilegesCallback, "request", _cleanupErr)
 		}
@@ -3852,7 +4263,10 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierPrivilegesCallback, "reply", _cleanupErr)
 			}
@@ -3880,6 +4294,9 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 	return nil
 }
 
+// NotifyCarrierPrivilegesChanged calls notifyCarrierPrivilegesChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierPrivilegesChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -3902,7 +4319,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierPrivilegesChanged, "request", _cleanupErr)
 		}
@@ -3962,7 +4382,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierPrivilegesChanged, "reply", _cleanupErr)
 			}
@@ -3982,6 +4405,9 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	return nil
 }
 
+// NotifyCarrierServiceChanged calls notifyCarrierServiceChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierServiceChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4004,7 +4430,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierServiceChanged, "request", _cleanupErr)
 		}
@@ -4036,7 +4465,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierServiceChanged, "reply", _cleanupErr)
 			}
@@ -4056,6 +4488,9 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 	return nil
 }
 
+// AddCarrierConfigChangeListener calls addCarrierConfigChangeListener on the remote Binder endpoint.
+//
+// Example: call AddCarrierConfigChangeListener on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 	ctx context.Context,
 	listener ICarrierConfigChangeListener,
@@ -4077,7 +4512,10 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierConfigChangeListener, "request", _cleanupErr)
 		}
@@ -4114,7 +4552,10 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierConfigChangeListener, "reply", _cleanupErr)
 			}
@@ -4142,6 +4583,9 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 	return nil
 }
 
+// RemoveCarrierConfigChangeListener calls removeCarrierConfigChangeListener on the remote Binder endpoint.
+//
+// Example: call RemoveCarrierConfigChangeListener on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 	ctx context.Context,
 	listener ICarrierConfigChangeListener,
@@ -4162,7 +4606,10 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierConfigChangeListener, "request", _cleanupErr)
 		}
@@ -4196,7 +4643,10 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierConfigChangeListener, "reply", _cleanupErr)
 			}
@@ -4224,6 +4674,9 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 	return nil
 }
 
+// NotifyCarrierConfigChanged calls notifyCarrierConfigChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierConfigChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4247,7 +4700,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierConfigChanged, "request", _cleanupErr)
 		}
@@ -4282,7 +4738,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierConfigChanged, "reply", _cleanupErr)
 			}
@@ -4302,6 +4761,9 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 	return nil
 }
 
+// NotifyCallbackModeStarted calls notifyCallbackModeStarted on the remote Binder endpoint.
+//
+// Example: call NotifyCallbackModeStarted on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 	ctx context.Context,
 	phoneId int32,
@@ -4324,7 +4786,10 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStarted, "request", _cleanupErr)
 		}
@@ -4356,7 +4821,10 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStarted, "reply", _cleanupErr)
 			}
@@ -4376,6 +4844,9 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 	return nil
 }
 
+// NotifyCallbackModeStopped calls notifyCallbackModeStopped on the remote Binder endpoint.
+//
+// Example: call NotifyCallbackModeStopped on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 	ctx context.Context,
 	phoneId int32,
@@ -4399,7 +4870,10 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStopped, "request", _cleanupErr)
 		}
@@ -4434,7 +4908,10 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStopped, "reply", _cleanupErr)
 			}
@@ -4454,6 +4931,9 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 	return nil
 }
 
+// NotifyCarrierRoamingNtnModeChanged calls notifyCarrierRoamingNtnModeChanged on the remote Binder endpoint.
+//
+// Example: call NotifyCarrierRoamingNtnModeChanged on the ITelephonyRegistry service using the caller's context.
 func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 	ctx context.Context,
 	subId int32,
@@ -4475,7 +4955,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged, "request", _cleanupErr)
 		}
@@ -4504,7 +4987,10 @@ func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged, "reply", _cleanupErr)
 			}

@@ -179,6 +179,9 @@ func (p *RadioNetworkResponseProxy) AsBinder() binder.IBinder {
 
 var _ IRadioNetworkResponse = (*RadioNetworkResponseProxy)(nil)
 
+// AcknowledgeRequest calls acknowledgeRequest on the remote Binder endpoint.
+//
+// Example: call AcknowledgeRequest on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 	ctx context.Context,
 	serial int32,
@@ -199,7 +202,10 @@ func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseAcknowledgeRequest, "request", _cleanupErr)
 		}
@@ -225,7 +231,10 @@ func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseAcknowledgeRequest, "reply", _cleanupErr)
 			}
@@ -234,6 +243,9 @@ func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 	return _err
 }
 
+// GetAllowedNetworkTypesBitmapResponse calls getAllowedNetworkTypesBitmapResponse on the remote Binder endpoint.
+//
+// Example: call GetAllowedNetworkTypesBitmapResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -255,7 +267,10 @@ func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse, "request", _cleanupErr)
 		}
@@ -290,7 +305,10 @@ func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse, "reply", _cleanupErr)
 			}
@@ -299,6 +317,9 @@ func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 	return _err
 }
 
+// GetAvailableBandModesResponse calls getAvailableBandModesResponse on the remote Binder endpoint.
+//
+// Example: call GetAvailableBandModesResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -320,7 +341,10 @@ func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAvailableBandModesResponse, "request", _cleanupErr)
 		}
@@ -365,7 +389,10 @@ func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAvailableBandModesResponse, "reply", _cleanupErr)
 			}
@@ -374,6 +401,9 @@ func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 	return _err
 }
 
+// GetAvailableNetworksResponse calls getAvailableNetworksResponse on the remote Binder endpoint.
+//
+// Example: call GetAvailableNetworksResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -395,7 +425,10 @@ func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAvailableNetworksResponse, "request", _cleanupErr)
 		}
@@ -446,7 +479,10 @@ func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetAvailableNetworksResponse, "reply", _cleanupErr)
 			}
@@ -455,6 +491,9 @@ func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 	return _err
 }
 
+// GetBarringInfoResponse calls getBarringInfoResponse on the remote Binder endpoint.
+//
+// Example: call GetBarringInfoResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -477,7 +516,10 @@ func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetBarringInfoResponse, "request", _cleanupErr)
 		}
@@ -537,7 +579,10 @@ func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetBarringInfoResponse, "reply", _cleanupErr)
 			}
@@ -546,6 +591,9 @@ func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 	return _err
 }
 
+// GetCdmaRoamingPreferenceResponse calls getCdmaRoamingPreferenceResponse on the remote Binder endpoint.
+//
+// Example: call GetCdmaRoamingPreferenceResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -567,7 +615,10 @@ func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetCdmaRoamingPreferenceResponse, "request", _cleanupErr)
 		}
@@ -602,7 +653,10 @@ func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetCdmaRoamingPreferenceResponse, "reply", _cleanupErr)
 			}
@@ -611,6 +665,9 @@ func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 	return _err
 }
 
+// GetCellInfoListResponse calls getCellInfoListResponse on the remote Binder endpoint.
+//
+// Example: call GetCellInfoListResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -632,7 +689,10 @@ func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetCellInfoListResponse, "request", _cleanupErr)
 		}
@@ -683,7 +743,10 @@ func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetCellInfoListResponse, "reply", _cleanupErr)
 			}
@@ -692,6 +755,9 @@ func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 	return _err
 }
 
+// GetDataRegistrationStateResponse calls getDataRegistrationStateResponse on the remote Binder endpoint.
+//
+// Example: call GetDataRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -713,7 +779,10 @@ func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetDataRegistrationStateResponse, "request", _cleanupErr)
 		}
@@ -754,7 +823,10 @@ func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetDataRegistrationStateResponse, "reply", _cleanupErr)
 			}
@@ -763,6 +835,9 @@ func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 	return _err
 }
 
+// GetImsRegistrationStateResponse calls getImsRegistrationStateResponse on the remote Binder endpoint.
+//
+// Example: call GetImsRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -785,7 +860,10 @@ func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetImsRegistrationStateResponse, "request", _cleanupErr)
 		}
@@ -823,7 +901,10 @@ func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetImsRegistrationStateResponse, "reply", _cleanupErr)
 			}
@@ -832,6 +913,9 @@ func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 	return _err
 }
 
+// GetNetworkSelectionModeResponse calls getNetworkSelectionModeResponse on the remote Binder endpoint.
+//
+// Example: call GetNetworkSelectionModeResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -853,7 +937,10 @@ func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetNetworkSelectionModeResponse, "request", _cleanupErr)
 		}
@@ -888,7 +975,10 @@ func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetNetworkSelectionModeResponse, "reply", _cleanupErr)
 			}
@@ -897,6 +987,9 @@ func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 	return _err
 }
 
+// GetOperatorResponse calls getOperatorResponse on the remote Binder endpoint.
+//
+// Example: call GetOperatorResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -920,7 +1013,10 @@ func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetOperatorResponse, "request", _cleanupErr)
 		}
@@ -961,7 +1057,10 @@ func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetOperatorResponse, "reply", _cleanupErr)
 			}
@@ -970,6 +1069,9 @@ func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 	return _err
 }
 
+// GetSignalStrengthResponse calls getSignalStrengthResponse on the remote Binder endpoint.
+//
+// Example: call GetSignalStrengthResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -991,7 +1093,10 @@ func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetSignalStrengthResponse, "request", _cleanupErr)
 		}
@@ -1032,7 +1137,10 @@ func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetSignalStrengthResponse, "reply", _cleanupErr)
 			}
@@ -1041,6 +1149,9 @@ func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 	return _err
 }
 
+// GetSystemSelectionChannelsResponse calls getSystemSelectionChannelsResponse on the remote Binder endpoint.
+//
+// Example: call GetSystemSelectionChannelsResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1062,7 +1173,10 @@ func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetSystemSelectionChannelsResponse, "request", _cleanupErr)
 		}
@@ -1113,7 +1227,10 @@ func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetSystemSelectionChannelsResponse, "reply", _cleanupErr)
 			}
@@ -1122,6 +1239,9 @@ func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 	return _err
 }
 
+// GetVoiceRadioTechnologyResponse calls getVoiceRadioTechnologyResponse on the remote Binder endpoint.
+//
+// Example: call GetVoiceRadioTechnologyResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1143,7 +1263,10 @@ func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetVoiceRadioTechnologyResponse, "request", _cleanupErr)
 		}
@@ -1178,7 +1301,10 @@ func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetVoiceRadioTechnologyResponse, "reply", _cleanupErr)
 			}
@@ -1187,6 +1313,9 @@ func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 	return _err
 }
 
+// GetVoiceRegistrationStateResponse calls getVoiceRegistrationStateResponse on the remote Binder endpoint.
+//
+// Example: call GetVoiceRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1208,7 +1337,10 @@ func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetVoiceRegistrationStateResponse, "request", _cleanupErr)
 		}
@@ -1249,7 +1381,10 @@ func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetVoiceRegistrationStateResponse, "reply", _cleanupErr)
 			}
@@ -1258,6 +1393,9 @@ func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 	return _err
 }
 
+// IsNrDualConnectivityEnabledResponse calls isNrDualConnectivityEnabledResponse on the remote Binder endpoint.
+//
+// Example: call IsNrDualConnectivityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1279,7 +1417,10 @@ func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsNrDualConnectivityEnabledResponse, "request", _cleanupErr)
 		}
@@ -1314,7 +1455,10 @@ func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsNrDualConnectivityEnabledResponse, "reply", _cleanupErr)
 			}
@@ -1323,6 +1467,9 @@ func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 	return _err
 }
 
+// SetAllowedNetworkTypesBitmapResponse calls setAllowedNetworkTypesBitmapResponse on the remote Binder endpoint.
+//
+// Example: call SetAllowedNetworkTypesBitmapResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1343,7 +1490,10 @@ func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse, "request", _cleanupErr)
 		}
@@ -1375,7 +1525,10 @@ func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse, "reply", _cleanupErr)
 			}
@@ -1384,6 +1537,9 @@ func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 	return _err
 }
 
+// SetBandModeResponse calls setBandModeResponse on the remote Binder endpoint.
+//
+// Example: call SetBandModeResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1404,7 +1560,10 @@ func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetBandModeResponse, "request", _cleanupErr)
 		}
@@ -1436,7 +1595,10 @@ func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetBandModeResponse, "reply", _cleanupErr)
 			}
@@ -1445,6 +1607,9 @@ func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 	return _err
 }
 
+// SetBarringPasswordResponse calls setBarringPasswordResponse on the remote Binder endpoint.
+//
+// Example: call SetBarringPasswordResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1465,7 +1630,10 @@ func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetBarringPasswordResponse, "request", _cleanupErr)
 		}
@@ -1497,7 +1665,10 @@ func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetBarringPasswordResponse, "reply", _cleanupErr)
 			}
@@ -1506,6 +1677,9 @@ func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 	return _err
 }
 
+// SetCdmaRoamingPreferenceResponse calls setCdmaRoamingPreferenceResponse on the remote Binder endpoint.
+//
+// Example: call SetCdmaRoamingPreferenceResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1526,7 +1700,10 @@ func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCdmaRoamingPreferenceResponse, "request", _cleanupErr)
 		}
@@ -1558,7 +1735,10 @@ func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCdmaRoamingPreferenceResponse, "reply", _cleanupErr)
 			}
@@ -1567,6 +1747,9 @@ func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 	return _err
 }
 
+// SetCellInfoListRateResponse calls setCellInfoListRateResponse on the remote Binder endpoint.
+//
+// Example: call SetCellInfoListRateResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1587,7 +1770,10 @@ func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCellInfoListRateResponse, "request", _cleanupErr)
 		}
@@ -1619,7 +1805,10 @@ func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCellInfoListRateResponse, "reply", _cleanupErr)
 			}
@@ -1628,6 +1817,9 @@ func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 	return _err
 }
 
+// SetIndicationFilterResponse calls setIndicationFilterResponse on the remote Binder endpoint.
+//
+// Example: call SetIndicationFilterResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1648,7 +1840,10 @@ func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetIndicationFilterResponse, "request", _cleanupErr)
 		}
@@ -1680,7 +1875,10 @@ func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetIndicationFilterResponse, "reply", _cleanupErr)
 			}
@@ -1689,6 +1887,9 @@ func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 	return _err
 }
 
+// SetLinkCapacityReportingCriteriaResponse calls setLinkCapacityReportingCriteriaResponse on the remote Binder endpoint.
+//
+// Example: call SetLinkCapacityReportingCriteriaResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1709,7 +1910,10 @@ func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse, "request", _cleanupErr)
 		}
@@ -1741,7 +1945,10 @@ func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse, "reply", _cleanupErr)
 			}
@@ -1750,6 +1957,9 @@ func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 	return _err
 }
 
+// SetLocationUpdatesResponse calls setLocationUpdatesResponse on the remote Binder endpoint.
+//
+// Example: call SetLocationUpdatesResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1770,7 +1980,10 @@ func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetLocationUpdatesResponse, "request", _cleanupErr)
 		}
@@ -1802,7 +2015,10 @@ func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetLocationUpdatesResponse, "reply", _cleanupErr)
 			}
@@ -1811,6 +2027,9 @@ func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 	return _err
 }
 
+// SetNetworkSelectionModeAutomaticResponse calls setNetworkSelectionModeAutomaticResponse on the remote Binder endpoint.
+//
+// Example: call SetNetworkSelectionModeAutomaticResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1831,7 +2050,10 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse, "request", _cleanupErr)
 		}
@@ -1863,7 +2085,10 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse, "reply", _cleanupErr)
 			}
@@ -1872,6 +2097,9 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 	return _err
 }
 
+// SetNetworkSelectionModeManualResponse calls setNetworkSelectionModeManualResponse on the remote Binder endpoint.
+//
+// Example: call SetNetworkSelectionModeManualResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1892,7 +2120,10 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNetworkSelectionModeManualResponse, "request", _cleanupErr)
 		}
@@ -1924,7 +2155,10 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNetworkSelectionModeManualResponse, "reply", _cleanupErr)
 			}
@@ -1933,6 +2167,9 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 	return _err
 }
 
+// SetNrDualConnectivityStateResponse calls setNrDualConnectivityStateResponse on the remote Binder endpoint.
+//
+// Example: call SetNrDualConnectivityStateResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1953,7 +2190,10 @@ func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNrDualConnectivityStateResponse, "request", _cleanupErr)
 		}
@@ -1985,7 +2225,10 @@ func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNrDualConnectivityStateResponse, "reply", _cleanupErr)
 			}
@@ -1994,6 +2237,9 @@ func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 	return _err
 }
 
+// SetSignalStrengthReportingCriteriaResponse calls setSignalStrengthReportingCriteriaResponse on the remote Binder endpoint.
+//
+// Example: call SetSignalStrengthReportingCriteriaResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2014,7 +2260,10 @@ func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse, "request", _cleanupErr)
 		}
@@ -2046,7 +2295,10 @@ func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse, "reply", _cleanupErr)
 			}
@@ -2055,6 +2307,9 @@ func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 	return _err
 }
 
+// SetSuppServiceNotificationsResponse calls setSuppServiceNotificationsResponse on the remote Binder endpoint.
+//
+// Example: call SetSuppServiceNotificationsResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2075,7 +2330,10 @@ func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSuppServiceNotificationsResponse, "request", _cleanupErr)
 		}
@@ -2107,7 +2365,10 @@ func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSuppServiceNotificationsResponse, "reply", _cleanupErr)
 			}
@@ -2116,6 +2377,9 @@ func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 	return _err
 }
 
+// SetSystemSelectionChannelsResponse calls setSystemSelectionChannelsResponse on the remote Binder endpoint.
+//
+// Example: call SetSystemSelectionChannelsResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2136,7 +2400,10 @@ func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSystemSelectionChannelsResponse, "request", _cleanupErr)
 		}
@@ -2168,7 +2435,10 @@ func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSystemSelectionChannelsResponse, "reply", _cleanupErr)
 			}
@@ -2177,6 +2447,9 @@ func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 	return _err
 }
 
+// StartNetworkScanResponse calls startNetworkScanResponse on the remote Binder endpoint.
+//
+// Example: call StartNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2197,7 +2470,10 @@ func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseStartNetworkScanResponse, "request", _cleanupErr)
 		}
@@ -2229,7 +2505,10 @@ func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseStartNetworkScanResponse, "reply", _cleanupErr)
 			}
@@ -2238,6 +2517,9 @@ func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 	return _err
 }
 
+// StopNetworkScanResponse calls stopNetworkScanResponse on the remote Binder endpoint.
+//
+// Example: call StopNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2258,7 +2540,10 @@ func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseStopNetworkScanResponse, "request", _cleanupErr)
 		}
@@ -2290,7 +2575,10 @@ func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseStopNetworkScanResponse, "reply", _cleanupErr)
 			}
@@ -2299,6 +2587,9 @@ func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 	return _err
 }
 
+// SupplyNetworkDepersonalizationResponse calls supplyNetworkDepersonalizationResponse on the remote Binder endpoint.
+//
+// Example: call SupplyNetworkDepersonalizationResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2320,7 +2611,10 @@ func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSupplyNetworkDepersonalizationResponse, "request", _cleanupErr)
 		}
@@ -2355,7 +2649,10 @@ func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSupplyNetworkDepersonalizationResponse, "reply", _cleanupErr)
 			}
@@ -2364,6 +2661,9 @@ func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 	return _err
 }
 
+// SetUsageSettingResponse calls setUsageSettingResponse on the remote Binder endpoint.
+//
+// Example: call SetUsageSettingResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2384,7 +2684,10 @@ func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetUsageSettingResponse, "request", _cleanupErr)
 		}
@@ -2416,7 +2719,10 @@ func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetUsageSettingResponse, "reply", _cleanupErr)
 			}
@@ -2425,6 +2731,9 @@ func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 	return _err
 }
 
+// GetUsageSettingResponse calls getUsageSettingResponse on the remote Binder endpoint.
+//
+// Example: call GetUsageSettingResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2446,7 +2755,10 @@ func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetUsageSettingResponse, "request", _cleanupErr)
 		}
@@ -2481,7 +2793,10 @@ func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseGetUsageSettingResponse, "reply", _cleanupErr)
 			}
@@ -2490,6 +2805,9 @@ func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 	return _err
 }
 
+// SetEmergencyModeResponse calls setEmergencyModeResponse on the remote Binder endpoint.
+//
+// Example: call SetEmergencyModeResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2511,7 +2829,10 @@ func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetEmergencyModeResponse, "request", _cleanupErr)
 		}
@@ -2552,7 +2873,10 @@ func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetEmergencyModeResponse, "reply", _cleanupErr)
 			}
@@ -2561,6 +2885,9 @@ func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 	return _err
 }
 
+// TriggerEmergencyNetworkScanResponse calls triggerEmergencyNetworkScanResponse on the remote Binder endpoint.
+//
+// Example: call TriggerEmergencyNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2581,7 +2908,10 @@ func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseTriggerEmergencyNetworkScanResponse, "request", _cleanupErr)
 		}
@@ -2613,7 +2943,10 @@ func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseTriggerEmergencyNetworkScanResponse, "reply", _cleanupErr)
 			}
@@ -2622,6 +2955,9 @@ func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 	return _err
 }
 
+// ExitEmergencyModeResponse calls exitEmergencyModeResponse on the remote Binder endpoint.
+//
+// Example: call ExitEmergencyModeResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2642,7 +2978,10 @@ func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseExitEmergencyModeResponse, "request", _cleanupErr)
 		}
@@ -2674,7 +3013,10 @@ func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseExitEmergencyModeResponse, "reply", _cleanupErr)
 			}
@@ -2683,6 +3025,9 @@ func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 	return _err
 }
 
+// CancelEmergencyNetworkScanResponse calls cancelEmergencyNetworkScanResponse on the remote Binder endpoint.
+//
+// Example: call CancelEmergencyNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2703,7 +3048,10 @@ func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseCancelEmergencyNetworkScanResponse, "request", _cleanupErr)
 		}
@@ -2735,7 +3083,10 @@ func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseCancelEmergencyNetworkScanResponse, "reply", _cleanupErr)
 			}
@@ -2744,6 +3095,9 @@ func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 	return _err
 }
 
+// SetNullCipherAndIntegrityEnabledResponse calls setNullCipherAndIntegrityEnabledResponse on the remote Binder endpoint.
+//
+// Example: call SetNullCipherAndIntegrityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2764,7 +3118,10 @@ func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse, "request", _cleanupErr)
 		}
@@ -2796,7 +3153,10 @@ func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse, "reply", _cleanupErr)
 			}
@@ -2805,6 +3165,9 @@ func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 	return _err
 }
 
+// IsNullCipherAndIntegrityEnabledResponse calls isNullCipherAndIntegrityEnabledResponse on the remote Binder endpoint.
+//
+// Example: call IsNullCipherAndIntegrityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2826,7 +3189,10 @@ func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse, "request", _cleanupErr)
 		}
@@ -2861,7 +3227,10 @@ func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse, "reply", _cleanupErr)
 			}
@@ -2870,6 +3239,9 @@ func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 	return _err
 }
 
+// IsN1ModeEnabledResponse calls isN1ModeEnabledResponse on the remote Binder endpoint.
+//
+// Example: call IsN1ModeEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2891,7 +3263,10 @@ func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsN1ModeEnabledResponse, "request", _cleanupErr)
 		}
@@ -2926,7 +3301,10 @@ func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsN1ModeEnabledResponse, "reply", _cleanupErr)
 			}
@@ -2935,6 +3313,9 @@ func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 	return _err
 }
 
+// SetN1ModeEnabledResponse calls setN1ModeEnabledResponse on the remote Binder endpoint.
+//
+// Example: call SetN1ModeEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2955,7 +3336,10 @@ func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetN1ModeEnabledResponse, "request", _cleanupErr)
 		}
@@ -2987,7 +3371,10 @@ func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetN1ModeEnabledResponse, "reply", _cleanupErr)
 			}
@@ -2996,6 +3383,9 @@ func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 	return _err
 }
 
+// IsCellularIdentifierTransparencyEnabledResponse calls isCellularIdentifierTransparencyEnabledResponse on the remote Binder endpoint.
+//
+// Example: call IsCellularIdentifierTransparencyEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3017,7 +3407,10 @@ func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledRespo
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse, "request", _cleanupErr)
 		}
@@ -3052,7 +3445,10 @@ func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledRespo
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse, "reply", _cleanupErr)
 			}
@@ -3061,6 +3457,9 @@ func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledRespo
 	return _err
 }
 
+// SetCellularIdentifierTransparencyEnabledResponse calls setCellularIdentifierTransparencyEnabledResponse on the remote Binder endpoint.
+//
+// Example: call SetCellularIdentifierTransparencyEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3081,7 +3480,10 @@ func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResp
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse, "request", _cleanupErr)
 		}
@@ -3113,7 +3515,10 @@ func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResp
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse, "reply", _cleanupErr)
 			}
@@ -3122,6 +3527,9 @@ func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResp
 	return _err
 }
 
+// SetSecurityAlgorithmsUpdatedEnabledResponse calls setSecurityAlgorithmsUpdatedEnabledResponse on the remote Binder endpoint.
+//
+// Example: call SetSecurityAlgorithmsUpdatedEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3142,7 +3550,10 @@ func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse, "request", _cleanupErr)
 		}
@@ -3174,7 +3585,10 @@ func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse, "reply", _cleanupErr)
 			}
@@ -3183,6 +3597,9 @@ func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 	return _err
 }
 
+// IsSecurityAlgorithmsUpdatedEnabledResponse calls isSecurityAlgorithmsUpdatedEnabledResponse on the remote Binder endpoint.
+//
+// Example: call IsSecurityAlgorithmsUpdatedEnabledResponse on the IRadioNetworkResponse service using the caller's context.
 func (p *RadioNetworkResponseProxy) IsSecurityAlgorithmsUpdatedEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3204,7 +3621,10 @@ func (p *RadioNetworkResponseProxy) IsSecurityAlgorithmsUpdatedEnabledResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse, "request", _cleanupErr)
 		}
@@ -3239,7 +3659,10 @@ func (p *RadioNetworkResponseProxy) IsSecurityAlgorithmsUpdatedEnabledResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioNetworkResponse+"."+MethodIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse, "reply", _cleanupErr)
 			}

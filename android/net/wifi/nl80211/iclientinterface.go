@@ -55,6 +55,9 @@ func (p *ClientInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IClientInterface = (*ClientInterfaceProxy)(nil)
 
+// GetPacketCounters calls getPacketCounters on the remote Binder endpoint.
+//
+// Example: call GetPacketCounters on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) GetPacketCounters(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -74,7 +77,10 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	return _result, nil
 }
 
+// SignalPoll calls signalPoll on the remote Binder endpoint.
+//
+// Example: call SignalPoll on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) SignalPoll(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -154,7 +166,10 @@ func (p *ClientInterfaceProxy) SignalPoll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, "reply", _cleanupErr)
 			}
@@ -215,6 +233,9 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	return _result, nil
 }
 
+// GetMacAddress calls getMacAddress on the remote Binder endpoint.
+//
+// Example: call GetMacAddress on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -234,7 +255,10 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, "reply", _cleanupErr)
 			}
@@ -282,6 +309,9 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	return _result, nil
 }
 
+// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+//
+// Example: call GetInterfaceName on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -301,7 +331,10 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, "request", _cleanupErr)
 		}
@@ -324,7 +357,10 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, "reply", _cleanupErr)
 			}
@@ -349,6 +385,9 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	return _result, nil
 }
 
+// GetWifiScannerImpl calls getWifiScannerImpl on the remote Binder endpoint.
+//
+// Example: call GetWifiScannerImpl on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	ctx context.Context,
 ) (_result IWifiScannerImpl, _err error) {
@@ -367,7 +406,10 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, "request", _cleanupErr)
 		}
@@ -391,7 +433,10 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, "reply", _cleanupErr)
 			}
@@ -427,6 +472,9 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	return _result, nil
 }
 
+// SendMgmtFrame calls SendMgmtFrame on the remote Binder endpoint.
+//
+// Example: call SendMgmtFrame on the IClientInterface service using the caller's context.
 func (p *ClientInterfaceProxy) SendMgmtFrame(
 	ctx context.Context,
 	frame []byte,
@@ -448,7 +496,10 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, "request", _cleanupErr)
 		}
@@ -493,7 +544,10 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, "reply", _cleanupErr)
 			}

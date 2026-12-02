@@ -60,6 +60,9 @@ func (p *UriGrantsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUriGrantsManager = (*UriGrantsManagerProxy)(nil)
 
+// TakePersistableUriPermission calls takePersistableUriPermission on the remote Binder endpoint.
+//
+// Example: call TakePersistableUriPermission on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -82,7 +85,10 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	return nil
 }
 
+// ReleasePersistableUriPermission calls releasePersistableUriPermission on the remote Binder endpoint.
+//
+// Example: call ReleasePersistableUriPermission on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -174,7 +186,10 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, "request", _cleanupErr)
 		}
@@ -216,7 +231,10 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, "reply", _cleanupErr)
 			}
@@ -244,6 +262,9 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	return nil
 }
 
+// GrantUriPermissionFromOwner calls grantUriPermissionFromOwner on the remote Binder endpoint.
+//
+// Example: call GrantUriPermissionFromOwner on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	ctx context.Context,
 	owner binder.IBinder,
@@ -269,7 +290,10 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, "request", _cleanupErr)
 		}
@@ -324,7 +348,10 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, "reply", _cleanupErr)
 			}
@@ -352,6 +379,9 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	return nil
 }
 
+// GetGrantedUriPermissions calls getGrantedUriPermissions on the remote Binder endpoint.
+//
+// Example: call GetGrantedUriPermissions on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -373,7 +403,10 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetGrantedUriPermissions, "request", _cleanupErr)
 		}
@@ -402,7 +435,10 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetGrantedUriPermissions, "reply", _cleanupErr)
 			}
@@ -432,6 +468,9 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	return _result, nil
 }
 
+// ClearGrantedUriPermissions calls clearGrantedUriPermissions on the remote Binder endpoint.
+//
+// Example: call ClearGrantedUriPermissions on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -453,7 +492,10 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerClearGrantedUriPermissions, "request", _cleanupErr)
 		}
@@ -482,7 +524,10 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerClearGrantedUriPermissions, "reply", _cleanupErr)
 			}
@@ -502,6 +547,9 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	return nil
 }
 
+// GetUriPermissions calls getUriPermissions on the remote Binder endpoint.
+//
+// Example: call GetUriPermissions on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) GetUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -524,7 +572,10 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetUriPermissions, "request", _cleanupErr)
 		}
@@ -556,7 +607,10 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetUriPermissions, "reply", _cleanupErr)
 			}
@@ -586,6 +640,9 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 	return _result, nil
 }
 
+// CheckGrantUriPermission_ignoreNonSystem calls checkGrantUriPermission_ignoreNonSystem on the remote Binder endpoint.
+//
+// Example: call CheckGrantUriPermission_ignoreNonSystem on the IUriGrantsManager service using the caller's context.
 func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	ctx context.Context,
 	sourceUid int32,
@@ -609,7 +666,10 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, "request", _cleanupErr)
 		}
@@ -654,7 +714,10 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, "reply", _cleanupErr)
 			}

@@ -40,6 +40,9 @@ func (p *GnssDebugProxy) AsBinder() binder.IBinder {
 
 var _ IGnssDebug = (*GnssDebugProxy)(nil)
 
+// GetDebugData calls getDebugData on the remote Binder endpoint.
+//
+// Example: call GetDebugData on the IGnssDebug service using the caller's context.
 func (p *GnssDebugProxy) GetDebugData(
 	ctx context.Context,
 ) (_result IGnssDebugDebugData, _err error) {
@@ -59,7 +62,10 @@ func (p *GnssDebugProxy) GetDebugData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssDebug+"."+MethodIGnssDebugGetDebugData, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *GnssDebugProxy) GetDebugData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssDebug+"."+MethodIGnssDebugGetDebugData, "reply", _cleanupErr)
 			}

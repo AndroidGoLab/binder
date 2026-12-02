@@ -143,6 +143,9 @@ func (p *InputMethodManagerProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodManager = (*InputMethodManagerProxy)(nil)
 
+// AddClient calls addClient on the remote Binder endpoint.
+//
+// Example: call AddClient on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) AddClient(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -164,7 +167,10 @@ func (p *InputMethodManagerProxy) AddClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient, "request", _cleanupErr)
 		}
@@ -205,7 +211,10 @@ func (p *InputMethodManagerProxy) AddClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient, "reply", _cleanupErr)
 			}
@@ -233,6 +242,9 @@ func (p *InputMethodManagerProxy) AddClient(
 	return nil
 }
 
+// GetCurrentInputMethodInfoAsUser calls getCurrentInputMethodInfoAsUser on the remote Binder endpoint.
+//
+// Example: call GetCurrentInputMethodInfoAsUser on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodInfo, _err error) {
@@ -252,7 +264,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, "request", _cleanupErr)
 		}
@@ -279,7 +294,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, "reply", _cleanupErr)
 			}
@@ -317,6 +335,9 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	return _result, nil
 }
 
+// GetInputMethodList calls getInputMethodList on the remote Binder endpoint.
+//
+// Example: call GetInputMethodList on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetInputMethodList(
 	ctx context.Context,
 	directBootAwareness int32,
@@ -337,7 +358,10 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, "request", _cleanupErr)
 		}
@@ -367,7 +391,10 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, "reply", _cleanupErr)
 			}
@@ -418,6 +445,9 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	return _result, nil
 }
 
+// GetEnabledInputMethodList calls getEnabledInputMethodList on the remote Binder endpoint.
+//
+// Example: call GetEnabledInputMethodList on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	ctx context.Context,
 ) (_result []viewInputmethod.InputMethodInfo, _err error) {
@@ -437,7 +467,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, "request", _cleanupErr)
 		}
@@ -464,7 +497,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, "reply", _cleanupErr)
 			}
@@ -515,6 +551,9 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	return _result, nil
 }
 
+// GetEnabledInputMethodSubtypeList calls getEnabledInputMethodSubtypeList on the remote Binder endpoint.
+//
+// Example: call GetEnabledInputMethodSubtypeList on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	ctx context.Context,
 	imiId string,
@@ -536,7 +575,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, "request", _cleanupErr)
 		}
@@ -569,7 +611,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, "reply", _cleanupErr)
 			}
@@ -620,6 +665,9 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	return _result, nil
 }
 
+// GetLastInputMethodSubtype calls getLastInputMethodSubtype on the remote Binder endpoint.
+//
+// Example: call GetLastInputMethodSubtype on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodSubtype, _err error) {
@@ -639,7 +687,10 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, "request", _cleanupErr)
 		}
@@ -666,7 +717,10 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, "reply", _cleanupErr)
 			}
@@ -704,6 +758,9 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	return _result, nil
 }
 
+// ShowSoftInput calls showSoftInput on the remote Binder endpoint.
+//
+// Example: call ShowSoftInput on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) ShowSoftInput(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -729,7 +786,10 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput, "request", _cleanupErr)
 		}
@@ -802,7 +862,10 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput, "reply", _cleanupErr)
 			}
@@ -835,6 +898,9 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	return _result, nil
 }
 
+// HideSoftInput calls hideSoftInput on the remote Binder endpoint.
+//
+// Example: call HideSoftInput on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) HideSoftInput(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -859,7 +925,10 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput, "request", _cleanupErr)
 		}
@@ -929,7 +998,10 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput, "reply", _cleanupErr)
 			}
@@ -962,6 +1034,9 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	return _result, nil
 }
 
+// HideSoftInputFromServerForTest calls hideSoftInputFromServerForTest on the remote Binder endpoint.
+//
+// Example: call HideSoftInputFromServerForTest on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	ctx context.Context,
 ) (_err error) {
@@ -981,7 +1056,10 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInputFromServerForTest, "request", _cleanupErr)
 		}
@@ -1004,7 +1082,10 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInputFromServerForTest, "reply", _cleanupErr)
 			}
@@ -1024,6 +1105,9 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	return nil
 }
 
+// StartInputOrWindowGainedFocus calls startInputOrWindowGainedFocus on the remote Binder endpoint.
+//
+// Example: call StartInputOrWindowGainedFocus on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	ctx context.Context,
 	startInputReason int32,
@@ -1054,7 +1138,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, "request", _cleanupErr)
 		}
@@ -1150,7 +1237,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, "reply", _cleanupErr)
 			}
@@ -1188,6 +1278,9 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	return _result, nil
 }
 
+// StartInputOrWindowGainedFocusAsync calls startInputOrWindowGainedFocusAsync on the remote Binder endpoint.
+//
+// Example: call StartInputOrWindowGainedFocusAsync on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	ctx context.Context,
 	startInputReason int32,
@@ -1219,7 +1312,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, "request", _cleanupErr)
 		}
@@ -1318,7 +1414,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, "reply", _cleanupErr)
 			}
@@ -1346,6 +1445,9 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	return nil
 }
 
+// ShowInputMethodPickerFromClient calls showInputMethodPickerFromClient on the remote Binder endpoint.
+//
+// Example: call ShowInputMethodPickerFromClient on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -1366,7 +1468,10 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient, "request", _cleanupErr)
 		}
@@ -1400,7 +1505,10 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient, "reply", _cleanupErr)
 			}
@@ -1428,6 +1536,9 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	return nil
 }
 
+// ShowInputMethodPickerFromSystem calls showInputMethodPickerFromSystem on the remote Binder endpoint.
+//
+// Example: call ShowInputMethodPickerFromSystem on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	ctx context.Context,
 	auxiliarySubtypeMode int32,
@@ -1449,7 +1560,10 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem, "request", _cleanupErr)
 		}
@@ -1478,7 +1592,10 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem, "reply", _cleanupErr)
 			}
@@ -1498,6 +1615,9 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	return nil
 }
 
+// IsInputMethodPickerShownForTest calls isInputMethodPickerShownForTest on the remote Binder endpoint.
+//
+// Example: call IsInputMethodPickerShownForTest on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1517,7 +1637,10 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsInputMethodPickerShownForTest, "request", _cleanupErr)
 		}
@@ -1540,7 +1663,10 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsInputMethodPickerShownForTest, "reply", _cleanupErr)
 			}
@@ -1565,6 +1691,9 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	return _result, nil
 }
 
+// GetCurrentInputMethodSubtype calls getCurrentInputMethodSubtype on the remote Binder endpoint.
+//
+// Example: call GetCurrentInputMethodSubtype on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodSubtype, _err error) {
@@ -1584,7 +1713,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, "request", _cleanupErr)
 		}
@@ -1611,7 +1743,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, "reply", _cleanupErr)
 			}
@@ -1649,6 +1784,9 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	return _result, nil
 }
 
+// SetAdditionalInputMethodSubtypes calls setAdditionalInputMethodSubtypes on the remote Binder endpoint.
+//
+// Example: call SetAdditionalInputMethodSubtypes on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	ctx context.Context,
 	id string,
@@ -1670,7 +1808,10 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, "request", _cleanupErr)
 		}
@@ -1723,7 +1864,10 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, "reply", _cleanupErr)
 			}
@@ -1751,6 +1895,9 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	return nil
 }
 
+// SetExplicitlyEnabledInputMethodSubtypes calls setExplicitlyEnabledInputMethodSubtypes on the remote Binder endpoint.
+//
+// Example: call SetExplicitlyEnabledInputMethodSubtypes on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	ctx context.Context,
 	imeId string,
@@ -1773,7 +1920,10 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, "request", _cleanupErr)
 		}
@@ -1819,7 +1969,10 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, "reply", _cleanupErr)
 			}
@@ -1839,6 +1992,9 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	return nil
 }
 
+// GetInputMethodWindowVisibleHeight calls getInputMethodWindowVisibleHeight on the remote Binder endpoint.
+//
+// Example: call GetInputMethodWindowVisibleHeight on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -1858,7 +2014,10 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, "request", _cleanupErr)
 		}
@@ -1889,7 +2048,10 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, "reply", _cleanupErr)
 			}
@@ -1922,6 +2084,9 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	return _result, nil
 }
 
+// ReportPerceptibleAsync calls reportPerceptibleAsync on the remote Binder endpoint.
+//
+// Example: call ReportPerceptibleAsync on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -1942,7 +2107,10 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerReportPerceptibleAsync, "request", _cleanupErr)
 		}
@@ -1976,7 +2144,10 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerReportPerceptibleAsync, "reply", _cleanupErr)
 			}
@@ -1985,6 +2156,9 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	return _err
 }
 
+// RemoveImeSurface calls removeImeSurface on the remote Binder endpoint.
+//
+// Example: call RemoveImeSurface on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) RemoveImeSurface(
 	ctx context.Context,
 ) (_err error) {
@@ -2004,7 +2178,10 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurface, "request", _cleanupErr)
 		}
@@ -2027,7 +2204,10 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurface, "reply", _cleanupErr)
 			}
@@ -2047,6 +2227,9 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 	return nil
 }
 
+// RemoveImeSurfaceFromWindowAsync calls removeImeSurfaceFromWindowAsync on the remote Binder endpoint.
+//
+// Example: call RemoveImeSurfaceFromWindowAsync on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2066,7 +2249,10 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, "request", _cleanupErr)
 		}
@@ -2097,7 +2283,10 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, "reply", _cleanupErr)
 			}
@@ -2106,6 +2295,9 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	return _err
 }
 
+// StartProtoDump calls startProtoDump on the remote Binder endpoint.
+//
+// Example: call StartProtoDump on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartProtoDump(
 	ctx context.Context,
 	protoDump []byte,
@@ -2128,7 +2320,10 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump, "request", _cleanupErr)
 		}
@@ -2160,7 +2355,10 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump, "reply", _cleanupErr)
 			}
@@ -2180,6 +2378,9 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 	return nil
 }
 
+// IsImeTraceEnabled calls isImeTraceEnabled on the remote Binder endpoint.
+//
+// Example: call IsImeTraceEnabled on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2199,7 +2400,10 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsImeTraceEnabled, "request", _cleanupErr)
 		}
@@ -2222,7 +2426,10 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsImeTraceEnabled, "reply", _cleanupErr)
 			}
@@ -2247,6 +2454,9 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	return _result, nil
 }
 
+// StartImeTrace calls startImeTrace on the remote Binder endpoint.
+//
+// Example: call StartImeTrace on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartImeTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -2266,7 +2476,10 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartImeTrace, "request", _cleanupErr)
 		}
@@ -2289,7 +2502,10 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartImeTrace, "reply", _cleanupErr)
 			}
@@ -2309,6 +2525,9 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 	return nil
 }
 
+// StopImeTrace calls stopImeTrace on the remote Binder endpoint.
+//
+// Example: call StopImeTrace on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StopImeTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -2328,7 +2547,10 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStopImeTrace, "request", _cleanupErr)
 		}
@@ -2351,7 +2573,10 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStopImeTrace, "reply", _cleanupErr)
 			}
@@ -2371,6 +2596,9 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 	return nil
 }
 
+// StartStylusHandwriting calls startStylusHandwriting on the remote Binder endpoint.
+//
+// Example: call StartStylusHandwriting on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2390,7 +2618,10 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting, "request", _cleanupErr)
 		}
@@ -2421,7 +2652,10 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting, "reply", _cleanupErr)
 			}
@@ -2449,6 +2683,9 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	return nil
 }
 
+// StartConnectionlessStylusHandwriting calls startConnectionlessStylusHandwriting on the remote Binder endpoint.
+//
+// Example: call StartConnectionlessStylusHandwriting on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2473,7 +2710,10 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartConnectionlessStylusHandwriting, "request", _cleanupErr)
 		}
@@ -2529,7 +2769,10 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartConnectionlessStylusHandwriting, "reply", _cleanupErr)
 			}
@@ -2538,6 +2781,9 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	return _err
 }
 
+// PrepareStylusHandwritingDelegation calls prepareStylusHandwritingDelegation on the remote Binder endpoint.
+//
+// Example: call PrepareStylusHandwritingDelegation on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2560,7 +2806,10 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation, "request", _cleanupErr)
 		}
@@ -2600,7 +2849,10 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation, "reply", _cleanupErr)
 			}
@@ -2628,6 +2880,9 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	return nil
 }
 
+// AcceptStylusHandwritingDelegation calls acceptStylusHandwritingDelegation on the remote Binder endpoint.
+//
+// Example: call AcceptStylusHandwritingDelegation on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2651,7 +2906,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation, "request", _cleanupErr)
 		}
@@ -2694,7 +2952,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation, "reply", _cleanupErr)
 			}
@@ -2727,6 +2988,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	return _result, nil
 }
 
+// AcceptStylusHandwritingDelegationAsync calls acceptStylusHandwritingDelegationAsync on the remote Binder endpoint.
+//
+// Example: call AcceptStylusHandwritingDelegationAsync on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2751,7 +3015,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, "request", _cleanupErr)
 		}
@@ -2801,7 +3068,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, "reply", _cleanupErr)
 			}
@@ -2810,6 +3080,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	return _err
 }
 
+// IsStylusHandwritingAvailableAsUser calls isStylusHandwritingAvailableAsUser on the remote Binder endpoint.
+//
+// Example: call IsStylusHandwritingAvailableAsUser on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	ctx context.Context,
 	connectionless bool,
@@ -2831,7 +3104,10 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, "request", _cleanupErr)
 		}
@@ -2860,7 +3136,10 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, "reply", _cleanupErr)
 			}
@@ -2885,6 +3164,9 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	return _result, nil
 }
 
+// AddVirtualStylusIdForTestSession calls addVirtualStylusIdForTestSession on the remote Binder endpoint.
+//
+// Example: call AddVirtualStylusIdForTestSession on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2904,7 +3186,10 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession, "request", _cleanupErr)
 		}
@@ -2935,7 +3220,10 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession, "reply", _cleanupErr)
 			}
@@ -2963,6 +3251,9 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	return nil
 }
 
+// SetStylusWindowIdleTimeoutForTest calls setStylusWindowIdleTimeoutForTest on the remote Binder endpoint.
+//
+// Example: call SetStylusWindowIdleTimeoutForTest on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2983,7 +3274,10 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, "request", _cleanupErr)
 		}
@@ -3017,7 +3311,10 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, "reply", _cleanupErr)
 			}
@@ -3045,6 +3342,9 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	return nil
 }
 
+// GetImeTrackerService calls getImeTrackerService on the remote Binder endpoint.
+//
+// Example: call GetImeTrackerService on the IInputMethodManager service using the caller's context.
 func (p *InputMethodManagerProxy) GetImeTrackerService(
 	ctx context.Context,
 ) (_result internalInputmethod.IImeTracker, _err error) {
@@ -3063,7 +3363,10 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, "request", _cleanupErr)
 		}
@@ -3087,7 +3390,10 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, "reply", _cleanupErr)
 			}

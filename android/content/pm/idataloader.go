@@ -52,6 +52,9 @@ func (p *DataLoaderProxy) AsBinder() binder.IBinder {
 
 var _ IDataLoader = (*DataLoaderProxy)(nil)
 
+// Create calls create on the remote Binder endpoint.
+//
+// Example: call Create on the IDataLoader service using the caller's context.
 func (p *DataLoaderProxy) Create(
 	ctx context.Context,
 	id int32,
@@ -74,7 +77,10 @@ func (p *DataLoaderProxy) Create(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderCreate, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *DataLoaderProxy) Create(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderCreate, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *DataLoaderProxy) Create(
 	return _err
 }
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IDataLoader service using the caller's context.
 func (p *DataLoaderProxy) Start(
 	ctx context.Context,
 	id int32,
@@ -155,7 +167,10 @@ func (p *DataLoaderProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStart, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *DataLoaderProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStart, "reply", _cleanupErr)
 			}
@@ -190,6 +208,9 @@ func (p *DataLoaderProxy) Start(
 	return _err
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IDataLoader service using the caller's context.
 func (p *DataLoaderProxy) Stop(
 	ctx context.Context,
 	id int32,
@@ -210,7 +231,10 @@ func (p *DataLoaderProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStop, "request", _cleanupErr)
 		}
@@ -236,7 +260,10 @@ func (p *DataLoaderProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStop, "reply", _cleanupErr)
 			}
@@ -245,6 +272,9 @@ func (p *DataLoaderProxy) Stop(
 	return _err
 }
 
+// Destroy calls destroy on the remote Binder endpoint.
+//
+// Example: call Destroy on the IDataLoader service using the caller's context.
 func (p *DataLoaderProxy) Destroy(
 	ctx context.Context,
 	id int32,
@@ -265,7 +295,10 @@ func (p *DataLoaderProxy) Destroy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, "request", _cleanupErr)
 		}
@@ -291,7 +324,10 @@ func (p *DataLoaderProxy) Destroy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, "reply", _cleanupErr)
 			}
@@ -300,6 +336,9 @@ func (p *DataLoaderProxy) Destroy(
 	return _err
 }
 
+// PrepareImage calls prepareImage on the remote Binder endpoint.
+//
+// Example: call PrepareImage on the IDataLoader service using the caller's context.
 func (p *DataLoaderProxy) PrepareImage(
 	ctx context.Context,
 	id int32,
@@ -322,7 +361,10 @@ func (p *DataLoaderProxy) PrepareImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, "request", _cleanupErr)
 		}
@@ -388,7 +430,10 @@ func (p *DataLoaderProxy) PrepareImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, "reply", _cleanupErr)
 			}

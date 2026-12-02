@@ -61,6 +61,9 @@ func (p *SatelliteListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteListener = (*SatelliteListenerProxy)(nil)
 
+// OnSatelliteProvisionStateChanged calls onSatelliteProvisionStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSatelliteProvisionStateChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	ctx context.Context,
 	provisioned bool,
@@ -81,7 +84,10 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	return _err
 }
 
+// OnSatelliteDatagramReceived calls onSatelliteDatagramReceived on the remote Binder endpoint.
+//
+// Example: call OnSatelliteDatagramReceived on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	ctx context.Context,
 	datagram SatelliteDatagram,
@@ -137,7 +149,10 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, "reply", _cleanupErr)
 			}
@@ -181,6 +199,9 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	return _err
 }
 
+// OnPendingDatagrams calls onPendingDatagrams on the remote Binder endpoint.
+//
+// Example: call OnPendingDatagrams on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	ctx context.Context,
 ) (_err error) {
@@ -200,7 +221,10 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnPendingDatagrams, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnPendingDatagrams, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	return _err
 }
 
+// OnSatellitePositionChanged calls onSatellitePositionChanged on the remote Binder endpoint.
+//
+// Example: call OnSatellitePositionChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	ctx context.Context,
 	pointingInfo PointingInfo,
@@ -252,7 +282,10 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, "request", _cleanupErr)
 		}
@@ -284,7 +317,10 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, "reply", _cleanupErr)
 			}
@@ -293,6 +329,9 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	return _err
 }
 
+// OnSatelliteModemStateChanged calls onSatelliteModemStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSatelliteModemStateChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	ctx context.Context,
 	state SatelliteModemState,
@@ -313,7 +352,10 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, "request", _cleanupErr)
 		}
@@ -339,7 +381,10 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, "reply", _cleanupErr)
 			}
@@ -348,6 +393,9 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	return _err
 }
 
+// OnNtnSignalStrengthChanged calls onNtnSignalStrengthChanged on the remote Binder endpoint.
+//
+// Example: call OnNtnSignalStrengthChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	ctx context.Context,
 	ntnSignalStrength NtnSignalStrength,
@@ -368,7 +416,10 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, "request", _cleanupErr)
 		}
@@ -400,7 +451,10 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, "reply", _cleanupErr)
 			}
@@ -409,6 +463,9 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	return _err
 }
 
+// OnSatelliteCapabilitiesChanged calls onSatelliteCapabilitiesChanged on the remote Binder endpoint.
+//
+// Example: call OnSatelliteCapabilitiesChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	ctx context.Context,
 	capabilities SatelliteCapabilities,
@@ -429,7 +486,10 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, "request", _cleanupErr)
 		}
@@ -461,7 +521,10 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, "reply", _cleanupErr)
 			}
@@ -470,6 +533,9 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	return _err
 }
 
+// OnSatelliteSupportedStateChanged calls onSatelliteSupportedStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSatelliteSupportedStateChanged on the ISatelliteListener service using the caller's context.
 func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 	ctx context.Context,
 	supported bool,
@@ -490,7 +556,10 @@ func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, "request", _cleanupErr)
 		}
@@ -516,7 +585,10 @@ func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, "reply", _cleanupErr)
 			}

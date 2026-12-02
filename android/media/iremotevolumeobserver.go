@@ -40,6 +40,9 @@ func (p *RemoteVolumeObserverProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteVolumeObserver = (*RemoteVolumeObserverProxy)(nil)
 
+// DispatchRemoteVolumeUpdate calls dispatchRemoteVolumeUpdate on the remote Binder endpoint.
+//
+// Example: call DispatchRemoteVolumeUpdate on the IRemoteVolumeObserver service using the caller's context.
 func (p *RemoteVolumeObserverProxy) DispatchRemoteVolumeUpdate(
 	ctx context.Context,
 	direction int32,
@@ -61,7 +64,10 @@ func (p *RemoteVolumeObserverProxy) DispatchRemoteVolumeUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteVolumeObserver+"."+MethodIRemoteVolumeObserverDispatchRemoteVolumeUpdate, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *RemoteVolumeObserverProxy) DispatchRemoteVolumeUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteVolumeObserver+"."+MethodIRemoteVolumeObserverDispatchRemoteVolumeUpdate, "reply", _cleanupErr)
 			}

@@ -85,6 +85,9 @@ func (p *IpSecServiceProxy) AsBinder() binder.IBinder {
 
 var _ IIpSecService = (*IpSecServiceProxy)(nil)
 
+// AllocateSecurityParameterIndex calls allocateSecurityParameterIndex on the remote Binder endpoint.
+//
+// Example: call AllocateSecurityParameterIndex on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	ctx context.Context,
 	destinationAddress string,
@@ -106,7 +109,10 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, "request", _cleanupErr)
 		}
@@ -143,7 +149,10 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, "reply", _cleanupErr)
 			}
@@ -181,6 +190,9 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	return _result, nil
 }
 
+// ReleaseSecurityParameterIndex calls releaseSecurityParameterIndex on the remote Binder endpoint.
+//
+// Example: call ReleaseSecurityParameterIndex on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	ctx context.Context,
 	resourceId int32,
@@ -201,7 +213,10 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, "request", _cleanupErr)
 		}
@@ -227,7 +242,10 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, "reply", _cleanupErr)
 			}
@@ -247,6 +265,9 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	return nil
 }
 
+// OpenUdpEncapsulationSocket calls openUdpEncapsulationSocket on the remote Binder endpoint.
+//
+// Example: call OpenUdpEncapsulationSocket on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	ctx context.Context,
 	port int32,
@@ -267,7 +288,10 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, "request", _cleanupErr)
 		}
@@ -301,7 +325,10 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, "reply", _cleanupErr)
 			}
@@ -339,6 +366,9 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	return _result, nil
 }
 
+// CloseUdpEncapsulationSocket calls closeUdpEncapsulationSocket on the remote Binder endpoint.
+//
+// Example: call CloseUdpEncapsulationSocket on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	ctx context.Context,
 	resourceId int32,
@@ -359,7 +389,10 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, "request", _cleanupErr)
 		}
@@ -385,7 +418,10 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, "reply", _cleanupErr)
 			}
@@ -405,6 +441,9 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	return nil
 }
 
+// CreateTunnelInterface calls createTunnelInterface on the remote Binder endpoint.
+//
+// Example: call CreateTunnelInterface on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) CreateTunnelInterface(
 	ctx context.Context,
 	localAddr string,
@@ -428,7 +467,10 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, "request", _cleanupErr)
 		}
@@ -477,7 +519,10 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, "reply", _cleanupErr)
 			}
@@ -515,6 +560,9 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	return _result, nil
 }
 
+// AddAddressToTunnelInterface calls addAddressToTunnelInterface on the remote Binder endpoint.
+//
+// Example: call AddAddressToTunnelInterface on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -540,7 +588,10 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, "request", _cleanupErr)
 		}
@@ -572,7 +623,10 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, "reply", _cleanupErr)
 			}
@@ -592,6 +646,9 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	return nil
 }
 
+// RemoveAddressFromTunnelInterface calls removeAddressFromTunnelInterface on the remote Binder endpoint.
+//
+// Example: call RemoveAddressFromTunnelInterface on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -617,7 +674,10 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, "request", _cleanupErr)
 		}
@@ -649,7 +709,10 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, "reply", _cleanupErr)
 			}
@@ -669,6 +732,9 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	return nil
 }
 
+// SetNetworkForTunnelInterface calls setNetworkForTunnelInterface on the remote Binder endpoint.
+//
+// Example: call SetNetworkForTunnelInterface on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -691,7 +757,10 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, "request", _cleanupErr)
 		}
@@ -729,7 +798,10 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, "reply", _cleanupErr)
 			}
@@ -749,6 +821,9 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	return nil
 }
 
+// DeleteTunnelInterface calls deleteTunnelInterface on the remote Binder endpoint.
+//
+// Example: call DeleteTunnelInterface on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	ctx context.Context,
 	resourceId int32,
@@ -770,7 +845,10 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, "request", _cleanupErr)
 		}
@@ -799,7 +877,10 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, "reply", _cleanupErr)
 			}
@@ -819,6 +900,9 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	return nil
 }
 
+// CreateTransform calls createTransform on the remote Binder endpoint.
+//
+// Example: call CreateTransform on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) CreateTransform(
 	ctx context.Context,
 	c *IpSecConfig,
@@ -843,7 +927,10 @@ func (p *IpSecServiceProxy) CreateTransform(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, "request", _cleanupErr)
 		}
@@ -880,7 +967,10 @@ func (p *IpSecServiceProxy) CreateTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, "reply", _cleanupErr)
 			}
@@ -918,6 +1008,9 @@ func (p *IpSecServiceProxy) CreateTransform(
 	return _result, nil
 }
 
+// MigrateTransform calls migrateTransform on the remote Binder endpoint.
+//
+// Example: call MigrateTransform on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) MigrateTransform(
 	ctx context.Context,
 	transformId int32,
@@ -941,7 +1034,10 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, "request", _cleanupErr)
 		}
@@ -976,7 +1072,10 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, "reply", _cleanupErr)
 			}
@@ -996,6 +1095,9 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	return nil
 }
 
+// DeleteTransform calls deleteTransform on the remote Binder endpoint.
+//
+// Example: call DeleteTransform on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) DeleteTransform(
 	ctx context.Context,
 	transformId int32,
@@ -1016,7 +1118,10 @@ func (p *IpSecServiceProxy) DeleteTransform(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, "request", _cleanupErr)
 		}
@@ -1042,7 +1147,10 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, "reply", _cleanupErr)
 			}
@@ -1062,6 +1170,9 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	return nil
 }
 
+// GetTransformState calls getTransformState on the remote Binder endpoint.
+//
+// Example: call GetTransformState on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
@@ -1082,7 +1193,10 @@ func (p *IpSecServiceProxy) GetTransformState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, "request", _cleanupErr)
 		}
@@ -1108,7 +1222,10 @@ func (p *IpSecServiceProxy) GetTransformState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, "reply", _cleanupErr)
 			}
@@ -1138,6 +1255,9 @@ func (p *IpSecServiceProxy) GetTransformState(
 	return _result, nil
 }
 
+// ApplyTransportModeTransform calls applyTransportModeTransform on the remote Binder endpoint.
+//
+// Example: call ApplyTransportModeTransform on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	ctx context.Context,
 	socket int32,
@@ -1160,7 +1280,10 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, "request", _cleanupErr)
 		}
@@ -1192,7 +1315,10 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, "reply", _cleanupErr)
 			}
@@ -1212,6 +1338,9 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	return nil
 }
 
+// ApplyTunnelModeTransform calls applyTunnelModeTransform on the remote Binder endpoint.
+//
+// Example: call ApplyTunnelModeTransform on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -1235,7 +1364,10 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, "request", _cleanupErr)
 		}
@@ -1270,7 +1402,10 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, "reply", _cleanupErr)
 			}
@@ -1290,6 +1425,9 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	return nil
 }
 
+// RemoveTransportModeTransforms calls removeTransportModeTransforms on the remote Binder endpoint.
+//
+// Example: call RemoveTransportModeTransforms on the IIpSecService service using the caller's context.
 func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	ctx context.Context,
 	socket int32,
@@ -1310,7 +1448,10 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, "request", _cleanupErr)
 		}
@@ -1336,7 +1477,10 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, "reply", _cleanupErr)
 			}

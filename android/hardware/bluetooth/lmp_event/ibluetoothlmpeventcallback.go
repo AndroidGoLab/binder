@@ -43,6 +43,9 @@ func (p *BluetoothLmpEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLmpEventCallback = (*BluetoothLmpEventCallbackProxy)(nil)
 
+// OnEventGenerated calls onEventGenerated on the remote Binder endpoint.
+//
+// Example: call OnEventGenerated on the IBluetoothLmpEventCallback service using the caller's context.
 func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	ctx context.Context,
 	timestamp Timestamp,
@@ -68,7 +71,10 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, "request", _cleanupErr)
 		}
@@ -123,7 +129,10 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, "reply", _cleanupErr)
 			}
@@ -143,6 +152,9 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	return nil
 }
 
+// OnRegistered calls onRegistered on the remote Binder endpoint.
+//
+// Example: call OnRegistered on the IBluetoothLmpEventCallback service using the caller's context.
 func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	ctx context.Context,
 	status bool,
@@ -163,7 +175,10 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, "request", _cleanupErr)
 		}
@@ -189,7 +204,10 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, "reply", _cleanupErr)
 			}

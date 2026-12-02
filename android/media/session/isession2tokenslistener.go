@@ -41,6 +41,9 @@ func (p *Session2TokensListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISession2TokensListener = (*Session2TokensListenerProxy)(nil)
 
+// OnSession2TokensChanged calls onSession2TokensChanged on the remote Binder endpoint.
+//
+// Example: call OnSession2TokensChanged on the ISession2TokensListener service using the caller's context.
 func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 	ctx context.Context,
 	tokens []types.Session2Token,
@@ -64,7 +67,10 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession2TokensListener+"."+MethodISession2TokensListenerOnSession2TokensChanged, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession2TokensListener+"."+MethodISession2TokensListenerOnSession2TokensChanged, "reply", _cleanupErr)
 			}

@@ -66,6 +66,9 @@ func (p *CallControlProxy) AsBinder() binder.IBinder {
 
 var _ ICallControl = (*CallControlProxy)(nil)
 
+// SetActive calls setActive on the remote Binder endpoint.
+//
+// Example: call SetActive on the ICallControl service using the caller's context.
 func (p *CallControlProxy) SetActive(
 	ctx context.Context,
 	callId string,
@@ -86,7 +89,10 @@ func (p *CallControlProxy) SetActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetActive, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *CallControlProxy) SetActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetActive, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *CallControlProxy) SetActive(
 	return _err
 }
 
+// Answer calls answer on the remote Binder endpoint.
+//
+// Example: call Answer on the ICallControl service using the caller's context.
 func (p *CallControlProxy) Answer(
 	ctx context.Context,
 	videoState int32,
@@ -152,7 +164,10 @@ func (p *CallControlProxy) Answer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlAnswer, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *CallControlProxy) Answer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlAnswer, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *CallControlProxy) Answer(
 	return _err
 }
 
+// SetInactive calls setInactive on the remote Binder endpoint.
+//
+// Example: call SetInactive on the ICallControl service using the caller's context.
 func (p *CallControlProxy) SetInactive(
 	ctx context.Context,
 	callId string,
@@ -220,7 +241,10 @@ func (p *CallControlProxy) SetInactive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetInactive, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *CallControlProxy) SetInactive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetInactive, "reply", _cleanupErr)
 			}
@@ -265,6 +292,9 @@ func (p *CallControlProxy) SetInactive(
 	return _err
 }
 
+// Disconnect calls disconnect on the remote Binder endpoint.
+//
+// Example: call Disconnect on the ICallControl service using the caller's context.
 func (p *CallControlProxy) Disconnect(
 	ctx context.Context,
 	callId string,
@@ -286,7 +316,10 @@ func (p *CallControlProxy) Disconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlDisconnect, "request", _cleanupErr)
 		}
@@ -331,7 +364,10 @@ func (p *CallControlProxy) Disconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlDisconnect, "reply", _cleanupErr)
 			}
@@ -340,6 +376,9 @@ func (p *CallControlProxy) Disconnect(
 	return _err
 }
 
+// StartCallStreaming calls startCallStreaming on the remote Binder endpoint.
+//
+// Example: call StartCallStreaming on the ICallControl service using the caller's context.
 func (p *CallControlProxy) StartCallStreaming(
 	ctx context.Context,
 	callId string,
@@ -360,7 +399,10 @@ func (p *CallControlProxy) StartCallStreaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlStartCallStreaming, "request", _cleanupErr)
 		}
@@ -396,7 +438,10 @@ func (p *CallControlProxy) StartCallStreaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlStartCallStreaming, "reply", _cleanupErr)
 			}
@@ -405,6 +450,9 @@ func (p *CallControlProxy) StartCallStreaming(
 	return _err
 }
 
+// RequestCallEndpointChange calls requestCallEndpointChange on the remote Binder endpoint.
+//
+// Example: call RequestCallEndpointChange on the ICallControl service using the caller's context.
 func (p *CallControlProxy) RequestCallEndpointChange(
 	ctx context.Context,
 	callEndpoint androidTelecom.CallEndpoint,
@@ -425,7 +473,10 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlRequestCallEndpointChange, "request", _cleanupErr)
 		}
@@ -467,7 +518,10 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlRequestCallEndpointChange, "reply", _cleanupErr)
 			}
@@ -476,6 +530,9 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	return _err
 }
 
+// SetMuteState calls setMuteState on the remote Binder endpoint.
+//
+// Example: call SetMuteState on the ICallControl service using the caller's context.
 func (p *CallControlProxy) SetMuteState(
 	ctx context.Context,
 	isMuted bool,
@@ -496,7 +553,10 @@ func (p *CallControlProxy) SetMuteState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetMuteState, "request", _cleanupErr)
 		}
@@ -532,7 +592,10 @@ func (p *CallControlProxy) SetMuteState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSetMuteState, "reply", _cleanupErr)
 			}
@@ -541,6 +604,9 @@ func (p *CallControlProxy) SetMuteState(
 	return _err
 }
 
+// SendEvent calls sendEvent on the remote Binder endpoint.
+//
+// Example: call SendEvent on the ICallControl service using the caller's context.
 func (p *CallControlProxy) SendEvent(
 	ctx context.Context,
 	callId string,
@@ -562,7 +628,10 @@ func (p *CallControlProxy) SendEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSendEvent, "request", _cleanupErr)
 		}
@@ -601,7 +670,10 @@ func (p *CallControlProxy) SendEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlSendEvent, "reply", _cleanupErr)
 			}
@@ -610,6 +682,9 @@ func (p *CallControlProxy) SendEvent(
 	return _err
 }
 
+// RequestVideoState calls requestVideoState on the remote Binder endpoint.
+//
+// Example: call RequestVideoState on the ICallControl service using the caller's context.
 func (p *CallControlProxy) RequestVideoState(
 	ctx context.Context,
 	videoState int32,
@@ -631,7 +706,10 @@ func (p *CallControlProxy) RequestVideoState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlRequestVideoState, "request", _cleanupErr)
 		}
@@ -670,7 +748,10 @@ func (p *CallControlProxy) RequestVideoState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallControl+"."+MethodICallControlRequestVideoState, "reply", _cleanupErr)
 			}

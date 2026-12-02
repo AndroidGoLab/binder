@@ -40,6 +40,9 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IStrategyNonDefaultDevicesDispatcher = (*StrategyNonDefaultDevicesDispatcherProxy)(nil)
 
+// DispatchNonDefDevicesChanged calls dispatchNonDefDevicesChanged on the remote Binder endpoint.
+//
+// Example: call DispatchNonDefDevicesChanged on the IStrategyNonDefaultDevicesDispatcher service using the caller's context.
 func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 	ctx context.Context,
 	strategyId int32,
@@ -61,7 +64,10 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrategyNonDefaultDevicesDispatcher+"."+MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrategyNonDefaultDevicesDispatcher+"."+MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, "reply", _cleanupErr)
 			}

@@ -73,6 +73,9 @@ func (p *SandboxedDetectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISandboxedDetectionService = (*SandboxedDetectionServiceProxy)(nil)
 
+// DetectFromDspSource calls detectFromDspSource on the remote Binder endpoint.
+//
+// Example: call DetectFromDspSource on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	ctx context.Context,
 	event soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -95,7 +98,10 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, "request", _cleanupErr)
 		}
@@ -147,7 +153,10 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, "reply", _cleanupErr)
 			}
@@ -156,6 +165,9 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	return _err
 }
 
+// DetectFromMicrophoneSource calls detectFromMicrophoneSource on the remote Binder endpoint.
+//
+// Example: call DetectFromMicrophoneSource on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	ctx context.Context,
 	audioStream int32,
@@ -179,7 +191,10 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, "request", _cleanupErr)
 		}
@@ -234,7 +249,10 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, "reply", _cleanupErr)
 			}
@@ -243,6 +261,9 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	return _err
 }
 
+// DetectWithVisualSignals calls detectWithVisualSignals on the remote Binder endpoint.
+//
+// Example: call DetectWithVisualSignals on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	ctx context.Context,
 	callback IDetectorSessionVisualQueryDetectionCallback,
@@ -262,7 +283,10 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, "request", _cleanupErr)
 		}
@@ -293,7 +317,10 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, "reply", _cleanupErr)
 			}
@@ -302,6 +329,9 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	return _err
 }
 
+// UpdateState calls updateState on the remote Binder endpoint.
+//
+// Example: call UpdateState on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) UpdateState(
 	ctx context.Context,
 	options os.PersistableBundle,
@@ -323,7 +353,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, "request", _cleanupErr)
 		}
@@ -372,7 +405,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, "reply", _cleanupErr)
 			}
@@ -381,6 +417,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	return _err
 }
 
+// UpdateAudioFlinger calls updateAudioFlinger on the remote Binder endpoint.
+//
+// Example: call UpdateAudioFlinger on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	ctx context.Context,
 	audioFlinger binder.IBinder,
@@ -400,7 +439,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, "request", _cleanupErr)
 		}
@@ -431,7 +473,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, "reply", _cleanupErr)
 			}
@@ -440,6 +485,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	return _err
 }
 
+// UpdateContentCaptureManager calls updateContentCaptureManager on the remote Binder endpoint.
+//
+// Example: call UpdateContentCaptureManager on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	ctx context.Context,
 	contentCaptureManager contentcapture.IContentCaptureManager,
@@ -460,7 +508,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, "request", _cleanupErr)
 		}
@@ -500,7 +551,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, "reply", _cleanupErr)
 			}
@@ -509,6 +563,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	return _err
 }
 
+// UpdateRecognitionServiceManager calls updateRecognitionServiceManager on the remote Binder endpoint.
+//
+// Example: call UpdateRecognitionServiceManager on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	ctx context.Context,
 	recognitionServiceManager speech.IRecognitionServiceManager,
@@ -528,7 +585,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, "request", _cleanupErr)
 		}
@@ -559,7 +619,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, "reply", _cleanupErr)
 			}
@@ -568,6 +631,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	return _err
 }
 
+// Ping calls ping on the remote Binder endpoint.
+//
+// Example: call Ping on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) Ping(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -587,7 +653,10 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, "request", _cleanupErr)
 		}
@@ -618,7 +687,10 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, "reply", _cleanupErr)
 			}
@@ -627,6 +699,9 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 	return _err
 }
 
+// StopDetection calls stopDetection on the remote Binder endpoint.
+//
+// Example: call StopDetection on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 ) (_err error) {
@@ -646,7 +721,10 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, "request", _cleanupErr)
 		}
@@ -669,7 +747,10 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, "reply", _cleanupErr)
 			}
@@ -678,6 +759,9 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 	return _err
 }
 
+// RegisterRemoteStorageService calls registerRemoteStorageService on the remote Binder endpoint.
+//
+// Example: call RegisterRemoteStorageService on the ISandboxedDetectionService service using the caller's context.
 func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	detectorSessionStorageService IDetectorSessionStorageService,
@@ -697,7 +781,10 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, "request", _cleanupErr)
 		}
@@ -728,7 +815,10 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *MediaCasServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaCasService = (*MediaCasServiceProxy)(nil)
 
+// CreateDescrambler calls createDescrambler on the remote Binder endpoint.
+//
+// Example: call CreateDescrambler on the IMediaCasService service using the caller's context.
 func (p *MediaCasServiceProxy) CreateDescrambler(
 	ctx context.Context,
 	CA_system_id int32,
@@ -71,7 +74,10 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 	return _result, nil
 }
 
+// CreatePlugin calls createPlugin on the remote Binder endpoint.
+//
+// Example: call CreatePlugin on the IMediaCasService service using the caller's context.
 func (p *MediaCasServiceProxy) CreatePlugin(
 	ctx context.Context,
 	CA_system_id int32,
@@ -154,7 +166,10 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, "reply", _cleanupErr)
 			}
@@ -224,6 +242,9 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	return _result, nil
 }
 
+// EnumeratePlugins calls enumeratePlugins on the remote Binder endpoint.
+//
+// Example: call EnumeratePlugins on the IMediaCasService service using the caller's context.
 func (p *MediaCasServiceProxy) EnumeratePlugins(
 	ctx context.Context,
 ) (_result []AidlCasPluginDescriptor, _err error) {
@@ -243,7 +264,10 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, "reply", _cleanupErr)
 			}
@@ -309,6 +336,9 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 	return _result, nil
 }
 
+// IsDescramblerSupported calls isDescramblerSupported on the remote Binder endpoint.
+//
+// Example: call IsDescramblerSupported on the IMediaCasService service using the caller's context.
 func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	ctx context.Context,
 	CA_system_id int32,
@@ -329,7 +359,10 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, "request", _cleanupErr)
 		}
@@ -355,7 +388,10 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, "reply", _cleanupErr)
 			}
@@ -380,6 +416,9 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	return _result, nil
 }
 
+// IsSystemIdSupported calls isSystemIdSupported on the remote Binder endpoint.
+//
+// Example: call IsSystemIdSupported on the IMediaCasService service using the caller's context.
 func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	ctx context.Context,
 	CA_system_id int32,
@@ -400,7 +439,10 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, "request", _cleanupErr)
 		}
@@ -426,7 +468,10 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, "reply", _cleanupErr)
 			}

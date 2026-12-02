@@ -87,6 +87,9 @@ func (p *StreamOutProxy) AsBinder() binder.IBinder {
 
 var _ IStreamOut = (*StreamOutProxy)(nil)
 
+// GetStreamCommon calls getStreamCommon on the remote Binder endpoint.
+//
+// Example: call GetStreamCommon on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -105,7 +108,10 @@ func (p *StreamOutProxy) GetStreamCommon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *StreamOutProxy) GetStreamCommon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, "reply", _cleanupErr)
 			}
@@ -165,6 +174,9 @@ func (p *StreamOutProxy) GetStreamCommon(
 	return _result, nil
 }
 
+// UpdateMetadata calls updateMetadata on the remote Binder endpoint.
+//
+// Example: call UpdateMetadata on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) UpdateMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -185,7 +197,10 @@ func (p *StreamOutProxy) UpdateMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, "request", _cleanupErr)
 		}
@@ -217,7 +232,10 @@ func (p *StreamOutProxy) UpdateMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, "reply", _cleanupErr)
 			}
@@ -237,6 +255,9 @@ func (p *StreamOutProxy) UpdateMetadata(
 	return nil
 }
 
+// UpdateOffloadMetadata calls updateOffloadMetadata on the remote Binder endpoint.
+//
+// Example: call UpdateOffloadMetadata on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) UpdateOffloadMetadata(
 	ctx context.Context,
 	offloadMetadata common.AudioOffloadMetadata,
@@ -257,7 +278,10 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, "request", _cleanupErr)
 		}
@@ -289,7 +313,10 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, "reply", _cleanupErr)
 			}
@@ -309,6 +336,9 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	return nil
 }
 
+// GetHwVolume calls getHwVolume on the remote Binder endpoint.
+//
+// Example: call GetHwVolume on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetHwVolume(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -328,7 +358,10 @@ func (p *StreamOutProxy) GetHwVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, "request", _cleanupErr)
 		}
@@ -351,7 +384,10 @@ func (p *StreamOutProxy) GetHwVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, "reply", _cleanupErr)
 			}
@@ -389,6 +425,9 @@ func (p *StreamOutProxy) GetHwVolume(
 	return _result, nil
 }
 
+// SetHwVolume calls setHwVolume on the remote Binder endpoint.
+//
+// Example: call SetHwVolume on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SetHwVolume(
 	ctx context.Context,
 	channelVolumes []float32,
@@ -409,7 +448,10 @@ func (p *StreamOutProxy) SetHwVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, "request", _cleanupErr)
 		}
@@ -445,7 +487,10 @@ func (p *StreamOutProxy) SetHwVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, "reply", _cleanupErr)
 			}
@@ -465,6 +510,9 @@ func (p *StreamOutProxy) SetHwVolume(
 	return nil
 }
 
+// GetAudioDescriptionMixLevel calls getAudioDescriptionMixLevel on the remote Binder endpoint.
+//
+// Example: call GetAudioDescriptionMixLevel on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -484,7 +532,10 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, "reply", _cleanupErr)
 			}
@@ -532,6 +586,9 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	return _result, nil
 }
 
+// SetAudioDescriptionMixLevel calls setAudioDescriptionMixLevel on the remote Binder endpoint.
+//
+// Example: call SetAudioDescriptionMixLevel on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
@@ -552,7 +609,10 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, "request", _cleanupErr)
 		}
@@ -578,7 +638,10 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, "reply", _cleanupErr)
 			}
@@ -598,6 +661,9 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	return nil
 }
 
+// GetDualMonoMode calls getDualMonoMode on the remote Binder endpoint.
+//
+// Example: call GetDualMonoMode on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result audioCommon.AudioDualMonoMode, _err error) {
@@ -617,7 +683,10 @@ func (p *StreamOutProxy) GetDualMonoMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, "request", _cleanupErr)
 		}
@@ -640,7 +709,10 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, "reply", _cleanupErr)
 			}
@@ -666,6 +738,9 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	return _result, nil
 }
 
+// SetDualMonoMode calls setDualMonoMode on the remote Binder endpoint.
+//
+// Example: call SetDualMonoMode on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode audioCommon.AudioDualMonoMode,
@@ -686,7 +761,10 @@ func (p *StreamOutProxy) SetDualMonoMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, "request", _cleanupErr)
 		}
@@ -712,7 +790,10 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, "reply", _cleanupErr)
 			}
@@ -732,6 +813,9 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	return nil
 }
 
+// GetRecommendedLatencyModes calls getRecommendedLatencyModes on the remote Binder endpoint.
+//
+// Example: call GetRecommendedLatencyModes on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	ctx context.Context,
 ) (_result []audioCommon.AudioLatencyMode, _err error) {
@@ -751,7 +835,10 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, "request", _cleanupErr)
 		}
@@ -774,7 +861,10 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, "reply", _cleanupErr)
 			}
@@ -813,6 +903,9 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	return _result, nil
 }
 
+// SetLatencyMode calls setLatencyMode on the remote Binder endpoint.
+//
+// Example: call SetLatencyMode on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SetLatencyMode(
 	ctx context.Context,
 	mode audioCommon.AudioLatencyMode,
@@ -833,7 +926,10 @@ func (p *StreamOutProxy) SetLatencyMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, "request", _cleanupErr)
 		}
@@ -859,7 +955,10 @@ func (p *StreamOutProxy) SetLatencyMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, "reply", _cleanupErr)
 			}
@@ -879,6 +978,9 @@ func (p *StreamOutProxy) SetLatencyMode(
 	return nil
 }
 
+// GetPlaybackRateParameters calls getPlaybackRateParameters on the remote Binder endpoint.
+//
+// Example: call GetPlaybackRateParameters on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result audioCommon.AudioPlaybackRate, _err error) {
@@ -898,7 +1000,10 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, "request", _cleanupErr)
 		}
@@ -921,7 +1026,10 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, "reply", _cleanupErr)
 			}
@@ -951,6 +1059,9 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	return _result, nil
 }
 
+// SetPlaybackRateParameters calls setPlaybackRateParameters on the remote Binder endpoint.
+//
+// Example: call SetPlaybackRateParameters on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate audioCommon.AudioPlaybackRate,
@@ -971,7 +1082,10 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, "request", _cleanupErr)
 		}
@@ -1003,7 +1117,10 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, "reply", _cleanupErr)
 			}
@@ -1023,6 +1140,9 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	return nil
 }
 
+// SelectPresentation calls selectPresentation on the remote Binder endpoint.
+//
+// Example: call SelectPresentation on the IStreamOut service using the caller's context.
 func (p *StreamOutProxy) SelectPresentation(
 	ctx context.Context,
 	presentationId int32,
@@ -1044,7 +1164,10 @@ func (p *StreamOutProxy) SelectPresentation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, "request", _cleanupErr)
 		}
@@ -1073,7 +1196,10 @@ func (p *StreamOutProxy) SelectPresentation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, "reply", _cleanupErr)
 			}

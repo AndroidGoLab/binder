@@ -47,6 +47,9 @@ func (p *ConditionProviderProxy) AsBinder() binder.IBinder {
 
 var _ IConditionProvider = (*ConditionProviderProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the IConditionProvider service using the caller's context.
 func (p *ConditionProviderProxy) OnConnected(
 	ctx context.Context,
 ) (_err error) {
@@ -66,7 +69,10 @@ func (p *ConditionProviderProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *ConditionProviderProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *ConditionProviderProxy) OnConnected(
 	return _err
 }
 
+// OnSubscribe calls onSubscribe on the remote Binder endpoint.
+//
+// Example: call OnSubscribe on the IConditionProvider service using the caller's context.
 func (p *ConditionProviderProxy) OnSubscribe(
 	ctx context.Context,
 	conditionId net.Uri,
@@ -117,7 +129,10 @@ func (p *ConditionProviderProxy) OnSubscribe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *ConditionProviderProxy) OnSubscribe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, "reply", _cleanupErr)
 			}
@@ -159,6 +177,9 @@ func (p *ConditionProviderProxy) OnSubscribe(
 	return _err
 }
 
+// OnUnsubscribe calls onUnsubscribe on the remote Binder endpoint.
+//
+// Example: call OnUnsubscribe on the IConditionProvider service using the caller's context.
 func (p *ConditionProviderProxy) OnUnsubscribe(
 	ctx context.Context,
 	conditionId net.Uri,
@@ -178,7 +199,10 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, "request", _cleanupErr)
 		}
@@ -211,7 +235,10 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, "reply", _cleanupErr)
 			}

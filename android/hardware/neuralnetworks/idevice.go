@@ -76,6 +76,9 @@ func (p *DeviceProxy) AsBinder() binder.IBinder {
 
 var _ IDevice = (*DeviceProxy)(nil)
 
+// Allocate calls allocate on the remote Binder endpoint.
+//
+// Example: call Allocate on the IDevice service using the caller's context.
 func (p *DeviceProxy) Allocate(
 	ctx context.Context,
 	desc BufferDesc,
@@ -98,7 +101,10 @@ func (p *DeviceProxy) Allocate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceAllocate, "request", _cleanupErr)
 		}
@@ -188,7 +194,10 @@ func (p *DeviceProxy) Allocate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceAllocate, "reply", _cleanupErr)
 			}
@@ -226,6 +235,9 @@ func (p *DeviceProxy) Allocate(
 	return _result, nil
 }
 
+// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+//
+// Example: call GetCapabilities on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result Capabilities, _err error) {
@@ -245,7 +257,10 @@ func (p *DeviceProxy) GetCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetCapabilities, "request", _cleanupErr)
 		}
@@ -268,7 +283,10 @@ func (p *DeviceProxy) GetCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetCapabilities, "reply", _cleanupErr)
 			}
@@ -298,6 +316,9 @@ func (p *DeviceProxy) GetCapabilities(
 	return _result, nil
 }
 
+// GetNumberOfCacheFilesNeeded calls getNumberOfCacheFilesNeeded on the remote Binder endpoint.
+//
+// Example: call GetNumberOfCacheFilesNeeded on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	ctx context.Context,
 ) (_result NumberOfCacheFiles, _err error) {
@@ -317,7 +338,10 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, "request", _cleanupErr)
 		}
@@ -340,7 +364,10 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, "reply", _cleanupErr)
 			}
@@ -370,6 +397,9 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	return _result, nil
 }
 
+// GetSupportedExtensions calls getSupportedExtensions on the remote Binder endpoint.
+//
+// Example: call GetSupportedExtensions on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetSupportedExtensions(
 	ctx context.Context,
 ) (_result []Extension, _err error) {
@@ -389,7 +419,10 @@ func (p *DeviceProxy) GetSupportedExtensions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, "request", _cleanupErr)
 		}
@@ -412,7 +445,10 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, "reply", _cleanupErr)
 			}
@@ -455,6 +491,9 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	return _result, nil
 }
 
+// GetSupportedOperations calls getSupportedOperations on the remote Binder endpoint.
+//
+// Example: call GetSupportedOperations on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetSupportedOperations(
 	ctx context.Context,
 	model Model,
@@ -475,7 +514,10 @@ func (p *DeviceProxy) GetSupportedOperations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, "request", _cleanupErr)
 		}
@@ -507,7 +549,10 @@ func (p *DeviceProxy) GetSupportedOperations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, "reply", _cleanupErr)
 			}
@@ -545,6 +590,9 @@ func (p *DeviceProxy) GetSupportedOperations(
 	return _result, nil
 }
 
+// GetType calls getType on the remote Binder endpoint.
+//
+// Example: call GetType on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetType(
 	ctx context.Context,
 ) (_result DeviceType, _err error) {
@@ -564,7 +612,10 @@ func (p *DeviceProxy) GetType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetType, "request", _cleanupErr)
 		}
@@ -587,7 +638,10 @@ func (p *DeviceProxy) GetType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetType, "reply", _cleanupErr)
 			}
@@ -613,6 +667,9 @@ func (p *DeviceProxy) GetType(
 	return _result, nil
 }
 
+// GetVersionString calls getVersionString on the remote Binder endpoint.
+//
+// Example: call GetVersionString on the IDevice service using the caller's context.
 func (p *DeviceProxy) GetVersionString(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -632,7 +689,10 @@ func (p *DeviceProxy) GetVersionString(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetVersionString, "request", _cleanupErr)
 		}
@@ -655,7 +715,10 @@ func (p *DeviceProxy) GetVersionString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetVersionString, "reply", _cleanupErr)
 			}
@@ -680,6 +743,9 @@ func (p *DeviceProxy) GetVersionString(
 	return _result, nil
 }
 
+// PrepareModel calls prepareModel on the remote Binder endpoint.
+//
+// Example: call PrepareModel on the IDevice service using the caller's context.
 func (p *DeviceProxy) PrepareModel(
 	ctx context.Context,
 	model Model,
@@ -706,7 +772,10 @@ func (p *DeviceProxy) PrepareModel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModel, "request", _cleanupErr)
 		}
@@ -792,7 +861,10 @@ func (p *DeviceProxy) PrepareModel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModel, "reply", _cleanupErr)
 			}
@@ -820,6 +892,9 @@ func (p *DeviceProxy) PrepareModel(
 	return nil
 }
 
+// PrepareModelFromCache calls prepareModelFromCache on the remote Binder endpoint.
+//
+// Example: call PrepareModelFromCache on the IDevice service using the caller's context.
 func (p *DeviceProxy) PrepareModelFromCache(
 	ctx context.Context,
 	deadlineNs int64,
@@ -843,7 +918,10 @@ func (p *DeviceProxy) PrepareModelFromCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, "request", _cleanupErr)
 		}
@@ -914,7 +992,10 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, "reply", _cleanupErr)
 			}
@@ -942,6 +1023,9 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	return nil
 }
 
+// PrepareModelWithConfig calls prepareModelWithConfig on the remote Binder endpoint.
+//
+// Example: call PrepareModelWithConfig on the IDevice service using the caller's context.
 func (p *DeviceProxy) PrepareModelWithConfig(
 	ctx context.Context,
 	model Model,
@@ -963,7 +1047,10 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, "request", _cleanupErr)
 		}
@@ -1012,7 +1099,10 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, "reply", _cleanupErr)
 			}

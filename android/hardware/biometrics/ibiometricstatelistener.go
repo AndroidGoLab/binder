@@ -46,6 +46,9 @@ func (p *BiometricStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricStateListener = (*BiometricStateListenerProxy)(nil)
 
+// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+//
+// Example: call OnStateChanged on the IBiometricStateListener service using the caller's context.
 func (p *BiometricStateListenerProxy) OnStateChanged(
 	ctx context.Context,
 	newState int32,
@@ -66,7 +69,10 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, "reply", _cleanupErr)
 			}
@@ -101,6 +110,9 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 	return _err
 }
 
+// OnBiometricAction calls onBiometricAction on the remote Binder endpoint.
+//
+// Example: call OnBiometricAction on the IBiometricStateListener service using the caller's context.
 func (p *BiometricStateListenerProxy) OnBiometricAction(
 	ctx context.Context,
 	action int32,
@@ -121,7 +133,10 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 	return _err
 }
 
+// OnEnrollmentsChanged calls onEnrollmentsChanged on the remote Binder endpoint.
+//
+// Example: call OnEnrollmentsChanged on the IBiometricStateListener service using the caller's context.
 func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	ctx context.Context,
 	sensorId int32,
@@ -178,7 +199,10 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, "request", _cleanupErr)
 		}
@@ -210,7 +234,10 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, "reply", _cleanupErr)
 			}

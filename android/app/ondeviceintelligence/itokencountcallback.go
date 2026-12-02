@@ -44,6 +44,9 @@ func (p *TokenCountCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITokenCountCallback = (*TokenCountCallbackProxy)(nil)
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the ITokenCountCallback service using the caller's context.
 func (p *TokenCountCallbackProxy) OnSuccess(
 	ctx context.Context,
 	tokenCount int64,
@@ -64,7 +67,10 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -110,6 +119,9 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 	return nil
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the ITokenCountCallback service using the caller's context.
 func (p *TokenCountCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,
@@ -132,7 +144,10 @@ func (p *TokenCountCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -170,7 +185,10 @@ func (p *TokenCountCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, "reply", _cleanupErr)
 			}

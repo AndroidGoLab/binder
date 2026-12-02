@@ -59,6 +59,9 @@ func (p *GnssBatchingProxy) AsBinder() binder.IBinder {
 
 var _ IGnssBatching = (*GnssBatchingProxy)(nil)
 
+// Init calls init on the remote Binder endpoint.
+//
+// Example: call Init on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) Init(
 	ctx context.Context,
 	callback IGnssBatchingCallback,
@@ -78,7 +81,10 @@ func (p *GnssBatchingProxy) Init(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *GnssBatchingProxy) Init(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, "reply", _cleanupErr)
 			}
@@ -137,6 +146,9 @@ func (p *GnssBatchingProxy) Init(
 	return nil
 }
 
+// GetBatchSize calls getBatchSize on the remote Binder endpoint.
+//
+// Example: call GetBatchSize on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) GetBatchSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -156,7 +168,10 @@ func (p *GnssBatchingProxy) GetBatchSize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *GnssBatchingProxy) GetBatchSize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, "reply", _cleanupErr)
 			}
@@ -204,6 +222,9 @@ func (p *GnssBatchingProxy) GetBatchSize(
 	return _result, nil
 }
 
+// Start calls start on the remote Binder endpoint.
+//
+// Example: call Start on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) Start(
 	ctx context.Context,
 	options IGnssBatchingOptions,
@@ -224,7 +245,10 @@ func (p *GnssBatchingProxy) Start(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *GnssBatchingProxy) Start(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, "reply", _cleanupErr)
 			}
@@ -276,6 +303,9 @@ func (p *GnssBatchingProxy) Start(
 	return nil
 }
 
+// Flush calls flush on the remote Binder endpoint.
+//
+// Example: call Flush on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -295,7 +325,10 @@ func (p *GnssBatchingProxy) Flush(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, "request", _cleanupErr)
 		}
@@ -318,7 +351,10 @@ func (p *GnssBatchingProxy) Flush(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, "reply", _cleanupErr)
 			}
@@ -338,6 +374,9 @@ func (p *GnssBatchingProxy) Flush(
 	return nil
 }
 
+// Stop calls stop on the remote Binder endpoint.
+//
+// Example: call Stop on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -357,7 +396,10 @@ func (p *GnssBatchingProxy) Stop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, "request", _cleanupErr)
 		}
@@ -380,7 +422,10 @@ func (p *GnssBatchingProxy) Stop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, "reply", _cleanupErr)
 			}
@@ -400,6 +445,9 @@ func (p *GnssBatchingProxy) Stop(
 	return nil
 }
 
+// Cleanup calls cleanup on the remote Binder endpoint.
+//
+// Example: call Cleanup on the IGnssBatching service using the caller's context.
 func (p *GnssBatchingProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {
@@ -419,7 +467,10 @@ func (p *GnssBatchingProxy) Cleanup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, "request", _cleanupErr)
 		}
@@ -442,7 +493,10 @@ func (p *GnssBatchingProxy) Cleanup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, "reply", _cleanupErr)
 			}

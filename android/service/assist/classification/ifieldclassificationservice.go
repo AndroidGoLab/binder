@@ -46,6 +46,9 @@ func (p *FieldClassificationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFieldClassificationService = (*FieldClassificationServiceProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the IFieldClassificationService service using the caller's context.
 func (p *FieldClassificationServiceProxy) OnConnected(
 	ctx context.Context,
 	debug bool,
@@ -67,7 +70,10 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the IFieldClassificationService service using the caller's context.
 func (p *FieldClassificationServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -124,7 +136,10 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, "reply", _cleanupErr)
 			}
@@ -156,6 +174,9 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 	return _err
 }
 
+// OnFieldClassificationRequest calls onFieldClassificationRequest on the remote Binder endpoint.
+//
+// Example: call OnFieldClassificationRequest on the IFieldClassificationService service using the caller's context.
 func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	ctx context.Context,
 	request FieldClassificationRequest,
@@ -176,7 +197,10 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, "request", _cleanupErr)
 		}
@@ -216,7 +240,10 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, "reply", _cleanupErr)
 			}

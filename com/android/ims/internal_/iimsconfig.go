@@ -65,6 +65,9 @@ func (p *ImsConfigProxy) AsBinder() binder.IBinder {
 
 var _ IImsConfig = (*ImsConfigProxy)(nil)
 
+// GetProvisionedValue calls getProvisionedValue on the remote Binder endpoint.
+//
+// Example: call GetProvisionedValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) GetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -85,7 +88,10 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedValue, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedValue, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	return _result, nil
 }
 
+// GetProvisionedStringValue calls getProvisionedStringValue on the remote Binder endpoint.
+//
+// Example: call GetProvisionedStringValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) GetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -156,7 +168,10 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedStringValue, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedStringValue, "reply", _cleanupErr)
 			}
@@ -207,6 +225,9 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	return _result, nil
 }
 
+// SetProvisionedValue calls setProvisionedValue on the remote Binder endpoint.
+//
+// Example: call SetProvisionedValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) SetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -228,7 +249,10 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedValue, "request", _cleanupErr)
 		}
@@ -257,7 +281,10 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedValue, "reply", _cleanupErr)
 			}
@@ -282,6 +309,9 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	return _result, nil
 }
 
+// SetProvisionedStringValue calls setProvisionedStringValue on the remote Binder endpoint.
+//
+// Example: call SetProvisionedStringValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) SetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -303,7 +333,10 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedStringValue, "request", _cleanupErr)
 		}
@@ -332,7 +365,10 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedStringValue, "reply", _cleanupErr)
 			}
@@ -357,6 +393,9 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	return _result, nil
 }
 
+// GetFeatureValue calls getFeatureValue on the remote Binder endpoint.
+//
+// Example: call GetFeatureValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) GetFeatureValue(
 	ctx context.Context,
 	feature int32,
@@ -378,7 +417,10 @@ func (p *ImsConfigProxy) GetFeatureValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetFeatureValue, "request", _cleanupErr)
 		}
@@ -415,7 +457,10 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetFeatureValue, "reply", _cleanupErr)
 			}
@@ -424,6 +469,9 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	return _err
 }
 
+// SetFeatureValue calls setFeatureValue on the remote Binder endpoint.
+//
+// Example: call SetFeatureValue on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) SetFeatureValue(
 	ctx context.Context,
 	feature int32,
@@ -446,7 +494,10 @@ func (p *ImsConfigProxy) SetFeatureValue(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetFeatureValue, "request", _cleanupErr)
 		}
@@ -486,7 +537,10 @@ func (p *ImsConfigProxy) SetFeatureValue(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetFeatureValue, "reply", _cleanupErr)
 			}
@@ -495,6 +549,9 @@ func (p *ImsConfigProxy) SetFeatureValue(
 	return _err
 }
 
+// GetVolteProvisioned calls getVolteProvisioned on the remote Binder endpoint.
+//
+// Example: call GetVolteProvisioned on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) GetVolteProvisioned(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -514,7 +571,10 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetVolteProvisioned, "request", _cleanupErr)
 		}
@@ -537,7 +597,10 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetVolteProvisioned, "reply", _cleanupErr)
 			}
@@ -562,6 +625,9 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	return _result, nil
 }
 
+// GetVideoQuality calls getVideoQuality on the remote Binder endpoint.
+//
+// Example: call GetVideoQuality on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) GetVideoQuality(
 	ctx context.Context,
 	listener ims.ImsConfigListener,
@@ -581,7 +647,10 @@ func (p *ImsConfigProxy) GetVideoQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetVideoQuality, "request", _cleanupErr)
 		}
@@ -612,7 +681,10 @@ func (p *ImsConfigProxy) GetVideoQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetVideoQuality, "reply", _cleanupErr)
 			}
@@ -621,6 +693,9 @@ func (p *ImsConfigProxy) GetVideoQuality(
 	return _err
 }
 
+// SetVideoQuality calls setVideoQuality on the remote Binder endpoint.
+//
+// Example: call SetVideoQuality on the IImsConfig service using the caller's context.
 func (p *ImsConfigProxy) SetVideoQuality(
 	ctx context.Context,
 	quality int32,
@@ -641,7 +716,10 @@ func (p *ImsConfigProxy) SetVideoQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetVideoQuality, "request", _cleanupErr)
 		}
@@ -675,7 +753,10 @@ func (p *ImsConfigProxy) SetVideoQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetVideoQuality, "reply", _cleanupErr)
 			}

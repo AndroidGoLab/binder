@@ -52,6 +52,9 @@ func (p *BinderWorkSourceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderWorkSourceService = (*BinderWorkSourceServiceProxy)(nil)
 
+// GetIncomingWorkSourceUid calls getIncomingWorkSourceUid on the remote Binder endpoint.
+//
+// Example: call GetIncomingWorkSourceUid on the IBinderWorkSourceService service using the caller's context.
 func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -71,7 +74,10 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	return _result, nil
 }
 
+// GetBinderCallingUid calls getBinderCallingUid on the remote Binder endpoint.
+//
+// Example: call GetBinderCallingUid on the IBinderWorkSourceService service using the caller's context.
 func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -138,7 +150,10 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	return _result, nil
 }
 
+// GetThreadLocalWorkSourceUid calls getThreadLocalWorkSourceUid on the remote Binder endpoint.
+//
+// Example: call GetThreadLocalWorkSourceUid on the IBinderWorkSourceService service using the caller's context.
 func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -205,7 +226,10 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, "reply", _cleanupErr)
 			}
@@ -253,6 +280,9 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	return _result, nil
 }
 
+// SetWorkSourceProvider calls setWorkSourceProvider on the remote Binder endpoint.
+//
+// Example: call SetWorkSourceProvider on the IBinderWorkSourceService service using the caller's context.
 func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	ctx context.Context,
 	uid int32,
@@ -273,7 +303,10 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, "reply", _cleanupErr)
 			}
@@ -319,6 +355,9 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	return nil
 }
 
+// ClearWorkSourceProvider calls clearWorkSourceProvider on the remote Binder endpoint.
+//
+// Example: call ClearWorkSourceProvider on the IBinderWorkSourceService service using the caller's context.
 func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	ctx context.Context,
 ) (_err error) {
@@ -338,7 +377,10 @@ func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, "request", _cleanupErr)
 		}
@@ -361,7 +403,10 @@ func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, "reply", _cleanupErr)
 			}

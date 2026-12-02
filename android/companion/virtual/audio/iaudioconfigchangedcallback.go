@@ -44,6 +44,9 @@ func (p *AudioConfigChangedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioConfigChangedCallback = (*AudioConfigChangedCallbackProxy)(nil)
 
+// OnPlaybackConfigChanged calls onPlaybackConfigChanged on the remote Binder endpoint.
+//
+// Example: call OnPlaybackConfigChanged on the IAudioConfigChangedCallback service using the caller's context.
 func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	ctx context.Context,
 	configs []media.AudioPlaybackConfiguration,
@@ -64,7 +67,10 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	return _err
 }
 
+// OnRecordingConfigChanged calls onRecordingConfigChanged on the remote Binder endpoint.
+//
+// Example: call OnRecordingConfigChanged on the IAudioConfigChangedCallback service using the caller's context.
 func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 	ctx context.Context,
 	configs []media.AudioRecordingConfiguration,
@@ -139,7 +151,10 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *SidefpsControllerProxy) AsBinder() binder.IBinder {
 
 var _ ISidefpsController = (*SidefpsControllerProxy)(nil)
 
+// Show calls show on the remote Binder endpoint.
+//
+// Example: call Show on the ISidefpsController service using the caller's context.
 func (p *SidefpsControllerProxy) Show(
 	ctx context.Context,
 	sensorId int32,
@@ -64,7 +67,10 @@ func (p *SidefpsControllerProxy) Show(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerShow, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *SidefpsControllerProxy) Show(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerShow, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *SidefpsControllerProxy) Show(
 	return _err
 }
 
+// Hide calls hide on the remote Binder endpoint.
+//
+// Example: call Hide on the ISidefpsController service using the caller's context.
 func (p *SidefpsControllerProxy) Hide(
 	ctx context.Context,
 	sensorId int32,
@@ -122,7 +134,10 @@ func (p *SidefpsControllerProxy) Hide(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerHide, "request", _cleanupErr)
 		}
@@ -148,7 +163,10 @@ func (p *SidefpsControllerProxy) Hide(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerHide, "reply", _cleanupErr)
 			}

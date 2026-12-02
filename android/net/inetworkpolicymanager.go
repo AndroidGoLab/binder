@@ -116,6 +116,9 @@ func (p *NetworkPolicyManagerProxy) AsBinder() binder.IBinder {
 
 var _ INetworkPolicyManager = (*NetworkPolicyManagerProxy)(nil)
 
+// SetUidPolicy calls setUidPolicy on the remote Binder endpoint.
+//
+// Example: call SetUidPolicy on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -137,7 +140,10 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetUidPolicy, "request", _cleanupErr)
 		}
@@ -166,7 +172,10 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetUidPolicy, "reply", _cleanupErr)
 			}
@@ -186,6 +195,9 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	return nil
 }
 
+// AddUidPolicy calls addUidPolicy on the remote Binder endpoint.
+//
+// Example: call AddUidPolicy on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -207,7 +219,10 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerAddUidPolicy, "request", _cleanupErr)
 		}
@@ -236,7 +251,10 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerAddUidPolicy, "reply", _cleanupErr)
 			}
@@ -256,6 +274,9 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	return nil
 }
 
+// RemoveUidPolicy calls removeUidPolicy on the remote Binder endpoint.
+//
+// Example: call RemoveUidPolicy on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -277,7 +298,10 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerRemoveUidPolicy, "request", _cleanupErr)
 		}
@@ -306,7 +330,10 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerRemoveUidPolicy, "reply", _cleanupErr)
 			}
@@ -326,6 +353,9 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	return nil
 }
 
+// GetUidPolicy calls getUidPolicy on the remote Binder endpoint.
+//
+// Example: call GetUidPolicy on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -346,7 +376,10 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidPolicy, "request", _cleanupErr)
 		}
@@ -372,7 +405,10 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidPolicy, "reply", _cleanupErr)
 			}
@@ -397,6 +433,9 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	return _result, nil
 }
 
+// GetUidsWithPolicy calls getUidsWithPolicy on the remote Binder endpoint.
+//
+// Example: call GetUidsWithPolicy on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	ctx context.Context,
 	policy int32,
@@ -417,7 +456,10 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, "request", _cleanupErr)
 		}
@@ -443,7 +485,10 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, "reply", _cleanupErr)
 			}
@@ -481,6 +526,9 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	return _result, nil
 }
 
+// RegisterListener calls registerListener on the remote Binder endpoint.
+//
+// Example: call RegisterListener on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener INetworkPolicyListener,
@@ -500,7 +548,10 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerRegisterListener, "request", _cleanupErr)
 		}
@@ -531,7 +582,10 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerRegisterListener, "reply", _cleanupErr)
 			}
@@ -559,6 +613,9 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 	return nil
 }
 
+// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+//
+// Example: call UnregisterListener on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener INetworkPolicyListener,
@@ -578,7 +635,10 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerUnregisterListener, "request", _cleanupErr)
 		}
@@ -609,7 +669,10 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerUnregisterListener, "reply", _cleanupErr)
 			}
@@ -637,6 +700,9 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	return nil
 }
 
+// SetNetworkPolicies calls setNetworkPolicies on the remote Binder endpoint.
+//
+// Example: call SetNetworkPolicies on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	ctx context.Context,
 	policies []NetworkPolicy,
@@ -657,7 +723,10 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetNetworkPolicies, "request", _cleanupErr)
 		}
@@ -703,7 +772,10 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetNetworkPolicies, "reply", _cleanupErr)
 			}
@@ -723,6 +795,9 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	return nil
 }
 
+// GetNetworkPolicies calls getNetworkPolicies on the remote Binder endpoint.
+//
+// Example: call GetNetworkPolicies on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	ctx context.Context,
 ) (_result []NetworkPolicy, _err error) {
@@ -743,7 +818,10 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, "request", _cleanupErr)
 		}
@@ -769,7 +847,10 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, "reply", _cleanupErr)
 			}
@@ -812,6 +893,9 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	return _result, nil
 }
 
+// SnoozeLimit calls snoozeLimit on the remote Binder endpoint.
+//
+// Example: call SnoozeLimit on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -835,7 +919,10 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSnoozeLimit, "request", _cleanupErr)
 		}
@@ -861,7 +948,10 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSnoozeLimit, "reply", _cleanupErr)
 			}
@@ -881,6 +971,9 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	return nil
 }
 
+// SetRestrictBackground calls setRestrictBackground on the remote Binder endpoint.
+//
+// Example: call SetRestrictBackground on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	ctx context.Context,
 	restrictBackground bool,
@@ -901,7 +994,10 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetRestrictBackground, "request", _cleanupErr)
 		}
@@ -927,7 +1023,10 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetRestrictBackground, "reply", _cleanupErr)
 			}
@@ -947,6 +1046,9 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	return nil
 }
 
+// GetRestrictBackground calls getRestrictBackground on the remote Binder endpoint.
+//
+// Example: call GetRestrictBackground on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -966,7 +1068,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackground, "request", _cleanupErr)
 		}
@@ -989,7 +1094,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackground, "reply", _cleanupErr)
 			}
@@ -1014,6 +1122,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	return _result, nil
 }
 
+// GetRestrictBackgroundByCaller calls getRestrictBackgroundByCaller on the remote Binder endpoint.
+//
+// Example: call GetRestrictBackgroundByCaller on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1033,7 +1144,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackgroundByCaller, "request", _cleanupErr)
 		}
@@ -1056,7 +1170,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackgroundByCaller, "reply", _cleanupErr)
 			}
@@ -1081,6 +1198,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	return _result, nil
 }
 
+// GetRestrictBackgroundStatus calls getRestrictBackgroundStatus on the remote Binder endpoint.
+//
+// Example: call GetRestrictBackgroundStatus on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	ctx context.Context,
 	uid int32,
@@ -1101,7 +1221,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackgroundStatus, "request", _cleanupErr)
 		}
@@ -1127,7 +1250,10 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetRestrictBackgroundStatus, "reply", _cleanupErr)
 			}
@@ -1152,6 +1278,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	return _result, nil
 }
 
+// SetDeviceIdleMode calls setDeviceIdleMode on the remote Binder endpoint.
+//
+// Example: call SetDeviceIdleMode on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	ctx context.Context,
 	enabled bool,
@@ -1172,7 +1301,10 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetDeviceIdleMode, "request", _cleanupErr)
 		}
@@ -1198,7 +1330,10 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetDeviceIdleMode, "reply", _cleanupErr)
 			}
@@ -1218,6 +1353,9 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	return nil
 }
 
+// SetWifiMeteredOverride calls setWifiMeteredOverride on the remote Binder endpoint.
+//
+// Example: call SetWifiMeteredOverride on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	ctx context.Context,
 	networkId string,
@@ -1239,7 +1377,10 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetWifiMeteredOverride, "request", _cleanupErr)
 		}
@@ -1268,7 +1409,10 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetWifiMeteredOverride, "reply", _cleanupErr)
 			}
@@ -1288,6 +1432,9 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	return nil
 }
 
+// GetMultipathPreference calls getMultipathPreference on the remote Binder endpoint.
+//
+// Example: call GetMultipathPreference on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	ctx context.Context,
 	network Network,
@@ -1308,7 +1455,10 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetMultipathPreference, "request", _cleanupErr)
 		}
@@ -1340,7 +1490,10 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetMultipathPreference, "reply", _cleanupErr)
 			}
@@ -1365,6 +1518,9 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	return _result, nil
 }
 
+// GetSubscriptionPlan calls getSubscriptionPlan on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionPlan on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -1388,7 +1544,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, "request", _cleanupErr)
 		}
@@ -1414,7 +1573,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, "reply", _cleanupErr)
 			}
@@ -1444,6 +1606,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	return _result, nil
 }
 
+// NotifyStatsProviderWarningOrLimitReached calls notifyStatsProviderWarningOrLimitReached on the remote Binder endpoint.
+//
+// Example: call NotifyStatsProviderWarningOrLimitReached on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	ctx context.Context,
 ) (_err error) {
@@ -1463,7 +1628,10 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached, "request", _cleanupErr)
 		}
@@ -1486,7 +1654,10 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached, "reply", _cleanupErr)
 			}
@@ -1506,6 +1677,9 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	return nil
 }
 
+// GetSubscriptionPlans calls getSubscriptionPlans on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionPlans on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	ctx context.Context,
 	subId int32,
@@ -1527,7 +1701,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, "request", _cleanupErr)
 		}
@@ -1556,7 +1733,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, "reply", _cleanupErr)
 			}
@@ -1599,6 +1779,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	return _result, nil
 }
 
+// SetSubscriptionPlans calls setSubscriptionPlans on the remote Binder endpoint.
+//
+// Example: call SetSubscriptionPlans on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	ctx context.Context,
 	subId int32,
@@ -1622,7 +1805,10 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetSubscriptionPlans, "request", _cleanupErr)
 		}
@@ -1677,7 +1863,10 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetSubscriptionPlans, "reply", _cleanupErr)
 			}
@@ -1697,6 +1886,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	return nil
 }
 
+// GetSubscriptionPlansOwner calls getSubscriptionPlansOwner on the remote Binder endpoint.
+//
+// Example: call GetSubscriptionPlansOwner on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	ctx context.Context,
 	subId int32,
@@ -1717,7 +1909,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlansOwner, "request", _cleanupErr)
 		}
@@ -1743,7 +1938,10 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlansOwner, "reply", _cleanupErr)
 			}
@@ -1768,6 +1966,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	return _result, nil
 }
 
+// SetSubscriptionOverride calls setSubscriptionOverride on the remote Binder endpoint.
+//
+// Example: call SetSubscriptionOverride on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	ctx context.Context,
 	subId int32,
@@ -1793,7 +1994,10 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetSubscriptionOverride, "request", _cleanupErr)
 		}
@@ -1848,7 +2052,10 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerSetSubscriptionOverride, "reply", _cleanupErr)
 			}
@@ -1868,6 +2075,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	return nil
 }
 
+// FactoryReset calls factoryReset on the remote Binder endpoint.
+//
+// Example: call FactoryReset on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) FactoryReset(
 	ctx context.Context,
 	subscriber string,
@@ -1888,7 +2098,10 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerFactoryReset, "request", _cleanupErr)
 		}
@@ -1914,7 +2127,10 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerFactoryReset, "reply", _cleanupErr)
 			}
@@ -1934,6 +2150,9 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 	return nil
 }
 
+// IsUidNetworkingBlocked calls isUidNetworkingBlocked on the remote Binder endpoint.
+//
+// Example: call IsUidNetworkingBlocked on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	ctx context.Context,
 	uid int32,
@@ -1955,7 +2174,10 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerIsUidNetworkingBlocked, "request", _cleanupErr)
 		}
@@ -1984,7 +2206,10 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerIsUidNetworkingBlocked, "reply", _cleanupErr)
 			}
@@ -2009,6 +2234,9 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	return _result, nil
 }
 
+// IsUidRestrictedOnMeteredNetworks calls isUidRestrictedOnMeteredNetworks on the remote Binder endpoint.
+//
+// Example: call IsUidRestrictedOnMeteredNetworks on the INetworkPolicyManager service using the caller's context.
 func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 	ctx context.Context,
 	uid int32,
@@ -2029,7 +2257,10 @@ func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks, "request", _cleanupErr)
 		}
@@ -2055,7 +2286,10 @@ func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks, "reply", _cleanupErr)
 			}

@@ -49,6 +49,9 @@ func (p *HintManagerProxy) AsBinder() binder.IBinder {
 
 var _ IHintManager = (*HintManagerProxy)(nil)
 
+// CreateHintSession calls createHintSession on the remote Binder endpoint.
+//
+// Example: call CreateHintSession on the IHintManager service using the caller's context.
 func (p *HintManagerProxy) CreateHintSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -70,7 +73,10 @@ func (p *HintManagerProxy) CreateHintSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, "request", _cleanupErr)
 		}
@@ -121,7 +127,10 @@ func (p *HintManagerProxy) CreateHintSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *HintManagerProxy) CreateHintSession(
 	return _result, nil
 }
 
+// GetHintSessionPreferredRate calls getHintSessionPreferredRate on the remote Binder endpoint.
+//
+// Example: call GetHintSessionPreferredRate on the IHintManager service using the caller's context.
 func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -176,7 +188,10 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, "reply", _cleanupErr)
 			}
@@ -224,6 +242,9 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	return _result, nil
 }
 
+// SetHintSessionThreads calls setHintSessionThreads on the remote Binder endpoint.
+//
+// Example: call SetHintSessionThreads on the IHintManager service using the caller's context.
 func (p *HintManagerProxy) SetHintSessionThreads(
 	ctx context.Context,
 	hintSession IHintSession,
@@ -244,7 +265,10 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, "request", _cleanupErr)
 		}
@@ -292,7 +316,10 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, "reply", _cleanupErr)
 			}
@@ -320,6 +347,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	return nil
 }
 
+// GetHintSessionThreadIds calls getHintSessionThreadIds on the remote Binder endpoint.
+//
+// Example: call GetHintSessionThreadIds on the IHintManager service using the caller's context.
 func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,
@@ -339,7 +369,10 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, "request", _cleanupErr)
 		}
@@ -370,7 +403,10 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, "reply", _cleanupErr)
 			}

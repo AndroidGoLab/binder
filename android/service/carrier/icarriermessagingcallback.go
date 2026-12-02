@@ -52,6 +52,9 @@ func (p *CarrierMessagingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierMessagingCallback = (*CarrierMessagingCallbackProxy)(nil)
 
+// OnFilterComplete calls onFilterComplete on the remote Binder endpoint.
+//
+// Example: call OnFilterComplete on the ICarrierMessagingCallback service using the caller's context.
 func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	ctx context.Context,
 	result int32,
@@ -72,7 +75,10 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, "reply", _cleanupErr)
 			}
@@ -107,6 +116,9 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	return _err
 }
 
+// OnSendSmsComplete calls onSendSmsComplete on the remote Binder endpoint.
+//
+// Example: call OnSendSmsComplete on the ICarrierMessagingCallback service using the caller's context.
 func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	ctx context.Context,
 	result int32,
@@ -128,7 +140,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, "reply", _cleanupErr)
 			}
@@ -166,6 +184,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	return _err
 }
 
+// OnSendMultipartSmsComplete calls onSendMultipartSmsComplete on the remote Binder endpoint.
+//
+// Example: call OnSendMultipartSmsComplete on the ICarrierMessagingCallback service using the caller's context.
 func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	ctx context.Context,
 	result int32,
@@ -187,7 +208,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, "request", _cleanupErr)
 		}
@@ -230,7 +254,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, "reply", _cleanupErr)
 			}
@@ -239,6 +266,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	return _err
 }
 
+// OnSendMmsComplete calls onSendMmsComplete on the remote Binder endpoint.
+//
+// Example: call OnSendMmsComplete on the ICarrierMessagingCallback service using the caller's context.
 func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	ctx context.Context,
 	result int32,
@@ -260,7 +290,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, "request", _cleanupErr)
 		}
@@ -289,7 +322,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, "reply", _cleanupErr)
 			}
@@ -298,6 +334,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	return _err
 }
 
+// OnDownloadMmsComplete calls onDownloadMmsComplete on the remote Binder endpoint.
+//
+// Example: call OnDownloadMmsComplete on the ICarrierMessagingCallback service using the caller's context.
 func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	ctx context.Context,
 	result int32,
@@ -318,7 +357,10 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, "request", _cleanupErr)
 		}
@@ -344,7 +386,10 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *FrontendCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFrontendCallback = (*FrontendCallbackProxy)(nil)
 
+// OnEvent calls onEvent on the remote Binder endpoint.
+//
+// Example: call OnEvent on the IFrontendCallback service using the caller's context.
 func (p *FrontendCallbackProxy) OnEvent(
 	ctx context.Context,
 	frontendEventType FrontendEventType,
@@ -63,7 +66,10 @@ func (p *FrontendCallbackProxy) OnEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnEvent, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *FrontendCallbackProxy) OnEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnEvent, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *FrontendCallbackProxy) OnEvent(
 	return _err
 }
 
+// OnScanMessage calls onScanMessage on the remote Binder endpoint.
+//
+// Example: call OnScanMessage on the IFrontendCallback service using the caller's context.
 func (p *FrontendCallbackProxy) OnScanMessage(
 	ctx context.Context,
 	type_ FrontendScanMessageType,
@@ -119,7 +131,10 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnScanMessage, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnScanMessage, "reply", _cleanupErr)
 			}

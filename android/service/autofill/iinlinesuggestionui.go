@@ -43,6 +43,9 @@ func (p *InlineSuggestionUiProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionUi = (*InlineSuggestionUiProxy)(nil)
 
+// GetSurfacePackage calls getSurfacePackage on the remote Binder endpoint.
+//
+// Example: call GetSurfacePackage on the IInlineSuggestionUi service using the caller's context.
 func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 	ctx context.Context,
 	callback ISurfacePackageResultCallback,
@@ -62,7 +65,10 @@ func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUi+"."+MethodIInlineSuggestionUiGetSurfacePackage, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUi+"."+MethodIInlineSuggestionUiGetSurfacePackage, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 	return _err
 }
 
+// ReleaseSurfaceControlViewHost calls releaseSurfaceControlViewHost on the remote Binder endpoint.
+//
+// Example: call ReleaseSurfaceControlViewHost on the IInlineSuggestionUi service using the caller's context.
 func (p *InlineSuggestionUiProxy) ReleaseSurfaceControlViewHost(
 	ctx context.Context,
 ) (_err error) {
@@ -121,7 +133,10 @@ func (p *InlineSuggestionUiProxy) ReleaseSurfaceControlViewHost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUi+"."+MethodIInlineSuggestionUiReleaseSurfaceControlViewHost, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *InlineSuggestionUiProxy) ReleaseSurfaceControlViewHost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUi+"."+MethodIInlineSuggestionUiReleaseSurfaceControlViewHost, "reply", _cleanupErr)
 			}

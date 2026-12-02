@@ -49,6 +49,9 @@ func (p *InterfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInterfaceEventCallback = (*InterfaceEventCallbackProxy)(nil)
 
+// OnClientInterfaceReady calls OnClientInterfaceReady on the remote Binder endpoint.
+//
+// Example: call OnClientInterfaceReady on the IInterfaceEventCallback service using the caller's context.
 func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	ctx context.Context,
 	network_interface IClientInterface,
@@ -68,7 +71,10 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, "reply", _cleanupErr)
 			}
@@ -108,6 +117,9 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	return _err
 }
 
+// OnApInterfaceReady calls OnApInterfaceReady on the remote Binder endpoint.
+//
+// Example: call OnApInterfaceReady on the IInterfaceEventCallback service using the caller's context.
 func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	ctx context.Context,
 	network_interface IApInterface,
@@ -127,7 +139,10 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, "reply", _cleanupErr)
 			}
@@ -167,6 +185,9 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	return _err
 }
 
+// OnClientTorndownEvent calls OnClientTorndownEvent on the remote Binder endpoint.
+//
+// Example: call OnClientTorndownEvent on the IInterfaceEventCallback service using the caller's context.
 func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	ctx context.Context,
 	network_interface IClientInterface,
@@ -186,7 +207,10 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, "request", _cleanupErr)
 		}
@@ -217,7 +241,10 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, "reply", _cleanupErr)
 			}
@@ -226,6 +253,9 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	return _err
 }
 
+// OnApTorndownEvent calls OnApTorndownEvent on the remote Binder endpoint.
+//
+// Example: call OnApTorndownEvent on the IInterfaceEventCallback service using the caller's context.
 func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	ctx context.Context,
 	network_interface IApInterface,
@@ -245,7 +275,10 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, "request", _cleanupErr)
 		}
@@ -276,7 +309,10 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, "reply", _cleanupErr)
 			}

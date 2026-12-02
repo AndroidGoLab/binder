@@ -67,6 +67,9 @@ func (p *WifiRttControllerProxy) AsBinder() binder.IBinder {
 
 var _ IWifiRttController = (*WifiRttControllerProxy)(nil)
 
+// DisableResponder calls disableResponder on the remote Binder endpoint.
+//
+// Example: call DisableResponder on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) DisableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -87,7 +90,10 @@ func (p *WifiRttControllerProxy) DisableResponder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	return nil
 }
 
+// EnableResponder calls enableResponder on the remote Binder endpoint.
+//
+// Example: call EnableResponder on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) EnableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -156,7 +168,10 @@ func (p *WifiRttControllerProxy) EnableResponder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	return nil
 }
 
+// GetBoundIface calls getBoundIface on the remote Binder endpoint.
+//
+// Example: call GetBoundIface on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) GetBoundIface(
 	ctx context.Context,
 ) (_result IWifiStaIface, _err error) {
@@ -241,7 +262,10 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, "request", _cleanupErr)
 		}
@@ -265,7 +289,10 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, "reply", _cleanupErr)
 			}
@@ -301,6 +328,9 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	return _result, nil
 }
 
+// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+//
+// Example: call GetCapabilities on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result RttCapabilities, _err error) {
@@ -320,7 +350,10 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, "request", _cleanupErr)
 		}
@@ -343,7 +376,10 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, "reply", _cleanupErr)
 			}
@@ -373,6 +409,9 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 	return _result, nil
 }
 
+// GetResponderInfo calls getResponderInfo on the remote Binder endpoint.
+//
+// Example: call GetResponderInfo on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) GetResponderInfo(
 	ctx context.Context,
 ) (_result RttResponder, _err error) {
@@ -392,7 +431,10 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, "request", _cleanupErr)
 		}
@@ -415,7 +457,10 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, "reply", _cleanupErr)
 			}
@@ -445,6 +490,9 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 	return _result, nil
 }
 
+// RangeCancel calls rangeCancel on the remote Binder endpoint.
+//
+// Example: call RangeCancel on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) RangeCancel(
 	ctx context.Context,
 	cmdId int32,
@@ -466,7 +514,10 @@ func (p *WifiRttControllerProxy) RangeCancel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel, "request", _cleanupErr)
 		}
@@ -511,7 +562,10 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel, "reply", _cleanupErr)
 			}
@@ -531,6 +585,9 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	return nil
 }
 
+// RangeRequest calls rangeRequest on the remote Binder endpoint.
+//
+// Example: call RangeRequest on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) RangeRequest(
 	ctx context.Context,
 	cmdId int32,
@@ -552,7 +609,10 @@ func (p *WifiRttControllerProxy) RangeRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest, "request", _cleanupErr)
 		}
@@ -597,7 +657,10 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest, "reply", _cleanupErr)
 			}
@@ -617,6 +680,9 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	return nil
 }
 
+// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+//
+// Example: call RegisterEventCallback on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiRttControllerEventCallback,
@@ -636,7 +702,10 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback, "request", _cleanupErr)
 		}
@@ -667,7 +736,10 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback, "reply", _cleanupErr)
 			}
@@ -695,6 +767,9 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	return nil
 }
 
+// SetLci calls setLci on the remote Binder endpoint.
+//
+// Example: call SetLci on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) SetLci(
 	ctx context.Context,
 	cmdId int32,
@@ -716,7 +791,10 @@ func (p *WifiRttControllerProxy) SetLci(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci, "request", _cleanupErr)
 		}
@@ -751,7 +829,10 @@ func (p *WifiRttControllerProxy) SetLci(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci, "reply", _cleanupErr)
 			}
@@ -771,6 +852,9 @@ func (p *WifiRttControllerProxy) SetLci(
 	return nil
 }
 
+// SetLcr calls setLcr on the remote Binder endpoint.
+//
+// Example: call SetLcr on the IWifiRttController service using the caller's context.
 func (p *WifiRttControllerProxy) SetLcr(
 	ctx context.Context,
 	cmdId int32,
@@ -792,7 +876,10 @@ func (p *WifiRttControllerProxy) SetLcr(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr, "request", _cleanupErr)
 		}
@@ -827,7 +914,10 @@ func (p *WifiRttControllerProxy) SetLcr(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr, "reply", _cleanupErr)
 			}

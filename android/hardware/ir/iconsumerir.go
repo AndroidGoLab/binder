@@ -43,6 +43,9 @@ func (p *ConsumerIrProxy) AsBinder() binder.IBinder {
 
 var _ IConsumerIr = (*ConsumerIrProxy)(nil)
 
+// GetCarrierFreqs calls getCarrierFreqs on the remote Binder endpoint.
+//
+// Example: call GetCarrierFreqs on the IConsumerIr service using the caller's context.
 func (p *ConsumerIrProxy) GetCarrierFreqs(
 	ctx context.Context,
 ) (_result []ConsumerIrFreqRange, _err error) {
@@ -62,7 +65,10 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, "reply", _cleanupErr)
 			}
@@ -128,6 +137,9 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 	return _result, nil
 }
 
+// Transmit calls transmit on the remote Binder endpoint.
+//
+// Example: call Transmit on the IConsumerIr service using the caller's context.
 func (p *ConsumerIrProxy) Transmit(
 	ctx context.Context,
 	carrierFreqHz int32,
@@ -149,7 +161,10 @@ func (p *ConsumerIrProxy) Transmit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, "request", _cleanupErr)
 		}
@@ -188,7 +203,10 @@ func (p *ConsumerIrProxy) Transmit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, "reply", _cleanupErr)
 			}

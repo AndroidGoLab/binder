@@ -12,6 +12,8 @@ import (
 //
 // The original Android 14 contract uses a flat cpp_header parcelable. Verified
 // newer builds use AIDL-sized CaptureArgs and a sized, non-null ARect.
+//
+// Example: set PixelFormat and frame scale for a by-ID display capture.
 type CaptureArgs struct {
 	PixelFormat               int32
 	SourceCrop                ARect
@@ -26,6 +28,9 @@ type CaptureArgs struct {
 	HintForSeamlessTransition bool
 }
 
+// Require CaptureArgs to implement request parcel serialization.
+//
+// Example: use the compiled binding for flat Android 14 capture arguments.
 var _ parcel.Parcelable = (*CaptureArgs)(nil)
 
 // structuredCaptureArgs identifies capture profiles using sized AIDL arguments.

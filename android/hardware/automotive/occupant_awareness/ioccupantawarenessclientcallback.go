@@ -43,6 +43,9 @@ func (p *OccupantAwarenessClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOccupantAwarenessClientCallback = (*OccupantAwarenessClientCallbackProxy)(nil)
 
+// OnSystemStatusChanged calls onSystemStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnSystemStatusChanged on the IOccupantAwarenessClientCallback service using the caller's context.
 func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 	ctx context.Context,
 	detectionFlags int32,
@@ -64,7 +67,10 @@ func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwarenessClientCallback+"."+MethodIOccupantAwarenessClientCallbackOnSystemStatusChanged, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwarenessClientCallback+"."+MethodIOccupantAwarenessClientCallbackOnSystemStatusChanged, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 	return _err
 }
 
+// OnDetectionEvent calls onDetectionEvent on the remote Binder endpoint.
+//
+// Example: call OnDetectionEvent on the IOccupantAwarenessClientCallback service using the caller's context.
 func (p *OccupantAwarenessClientCallbackProxy) OnDetectionEvent(
 	ctx context.Context,
 	detections OccupantDetections,
@@ -122,7 +134,10 @@ func (p *OccupantAwarenessClientCallbackProxy) OnDetectionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwarenessClientCallback+"."+MethodIOccupantAwarenessClientCallbackOnDetectionEvent, "request", _cleanupErr)
 		}
@@ -154,7 +169,10 @@ func (p *OccupantAwarenessClientCallbackProxy) OnDetectionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwarenessClientCallback+"."+MethodIOccupantAwarenessClientCallbackOnDetectionEvent, "reply", _cleanupErr)
 			}

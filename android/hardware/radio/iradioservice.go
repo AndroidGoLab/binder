@@ -46,6 +46,9 @@ func (p *RadioServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRadioService = (*RadioServiceProxy)(nil)
 
+// ListModules calls listModules on the remote Binder endpoint.
+//
+// Example: call ListModules on the IRadioService service using the caller's context.
 func (p *RadioServiceProxy) ListModules(
 	ctx context.Context,
 ) (_result []RadioManagerModuleProperties, _err error) {
@@ -65,7 +68,10 @@ func (p *RadioServiceProxy) ListModules(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceListModules, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *RadioServiceProxy) ListModules(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceListModules, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *RadioServiceProxy) ListModules(
 	return _result, nil
 }
 
+// OpenTuner calls openTuner on the remote Binder endpoint.
+//
+// Example: call OpenTuner on the IRadioService service using the caller's context.
 func (p *RadioServiceProxy) OpenTuner(
 	ctx context.Context,
 	moduleId int32,
@@ -153,7 +165,10 @@ func (p *RadioServiceProxy) OpenTuner(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceOpenTuner, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *RadioServiceProxy) OpenTuner(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceOpenTuner, "reply", _cleanupErr)
 			}
@@ -235,6 +253,9 @@ func (p *RadioServiceProxy) OpenTuner(
 	return _result, nil
 }
 
+// AddAnnouncementListener calls addAnnouncementListener on the remote Binder endpoint.
+//
+// Example: call AddAnnouncementListener on the IRadioService service using the caller's context.
 func (p *RadioServiceProxy) AddAnnouncementListener(
 	ctx context.Context,
 	enabledTypes []int32,
@@ -255,7 +276,10 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceAddAnnouncementListener, "request", _cleanupErr)
 		}
@@ -303,7 +327,10 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceAddAnnouncementListener, "reply", _cleanupErr)
 			}

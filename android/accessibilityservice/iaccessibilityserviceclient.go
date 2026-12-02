@@ -105,6 +105,9 @@ func (p *AccessibilityServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityServiceClient = (*AccessibilityServiceClientProxy)(nil)
 
+// Init calls init on the remote Binder endpoint.
+//
+// Example: call Init on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) Init(
 	ctx context.Context,
 	connection IAccessibilityServiceConnection,
@@ -126,7 +129,10 @@ func (p *AccessibilityServiceClientProxy) Init(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, "request", _cleanupErr)
 		}
@@ -167,7 +173,10 @@ func (p *AccessibilityServiceClientProxy) Init(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, "reply", _cleanupErr)
 			}
@@ -176,6 +185,9 @@ func (p *AccessibilityServiceClientProxy) Init(
 	return _err
 }
 
+// OnAccessibilityEvent calls onAccessibilityEvent on the remote Binder endpoint.
+//
+// Example: call OnAccessibilityEvent on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	ctx context.Context,
 	event accessibility.AccessibilityEvent,
@@ -196,7 +208,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, "request", _cleanupErr)
 		}
@@ -232,7 +247,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, "reply", _cleanupErr)
 			}
@@ -241,6 +259,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	return _err
 }
 
+// OnInterrupt calls onInterrupt on the remote Binder endpoint.
+//
+// Example: call OnInterrupt on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	ctx context.Context,
 ) (_err error) {
@@ -260,7 +281,10 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnInterrupt, "request", _cleanupErr)
 		}
@@ -283,7 +307,10 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnInterrupt, "reply", _cleanupErr)
 			}
@@ -292,6 +319,9 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	return _err
 }
 
+// OnGesture calls onGesture on the remote Binder endpoint.
+//
+// Example: call OnGesture on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnGesture(
 	ctx context.Context,
 	gestureEvent AccessibilityGestureEvent,
@@ -312,7 +342,10 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnGesture, "request", _cleanupErr)
 		}
@@ -344,7 +377,10 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnGesture, "reply", _cleanupErr)
 			}
@@ -353,6 +389,9 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 	return _err
 }
 
+// ClearAccessibilityCache calls clearAccessibilityCache on the remote Binder endpoint.
+//
+// Example: call ClearAccessibilityCache on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	ctx context.Context,
 ) (_err error) {
@@ -372,7 +411,10 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientClearAccessibilityCache, "request", _cleanupErr)
 		}
@@ -395,7 +437,10 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientClearAccessibilityCache, "reply", _cleanupErr)
 			}
@@ -404,6 +449,9 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	return _err
 }
 
+// OnKeyEvent calls onKeyEvent on the remote Binder endpoint.
+//
+// Example: call OnKeyEvent on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	ctx context.Context,
 	event view.KeyEvent,
@@ -425,7 +473,10 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnKeyEvent, "request", _cleanupErr)
 		}
@@ -460,7 +511,10 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnKeyEvent, "reply", _cleanupErr)
 			}
@@ -469,6 +523,9 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	return _err
 }
 
+// OnMagnificationChanged calls onMagnificationChanged on the remote Binder endpoint.
+//
+// Example: call OnMagnificationChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	ctx context.Context,
 	displayId int32,
@@ -491,7 +548,10 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMagnificationChanged, "request", _cleanupErr)
 		}
@@ -535,7 +595,10 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMagnificationChanged, "reply", _cleanupErr)
 			}
@@ -544,6 +607,9 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	return _err
 }
 
+// OnMotionEvent calls onMotionEvent on the remote Binder endpoint.
+//
+// Example: call OnMotionEvent on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	ctx context.Context,
 	event view.MotionEvent,
@@ -564,7 +630,10 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMotionEvent, "request", _cleanupErr)
 		}
@@ -596,7 +665,10 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMotionEvent, "reply", _cleanupErr)
 			}
@@ -605,6 +677,9 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	return _err
 }
 
+// OnTouchStateChanged calls onTouchStateChanged on the remote Binder endpoint.
+//
+// Example: call OnTouchStateChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	ctx context.Context,
 	displayId int32,
@@ -626,7 +701,10 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnTouchStateChanged, "request", _cleanupErr)
 		}
@@ -655,7 +733,10 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnTouchStateChanged, "reply", _cleanupErr)
 			}
@@ -664,6 +745,9 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	return _err
 }
 
+// OnSoftKeyboardShowModeChanged calls onSoftKeyboardShowModeChanged on the remote Binder endpoint.
+//
+// Example: call OnSoftKeyboardShowModeChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	ctx context.Context,
 	showMode int32,
@@ -684,7 +768,10 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, "request", _cleanupErr)
 		}
@@ -710,7 +797,10 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, "reply", _cleanupErr)
 			}
@@ -719,6 +809,9 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	return _err
 }
 
+// OnPerformGestureResult calls onPerformGestureResult on the remote Binder endpoint.
+//
+// Example: call OnPerformGestureResult on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	ctx context.Context,
 	sequence int32,
@@ -740,7 +833,10 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnPerformGestureResult, "request", _cleanupErr)
 		}
@@ -769,7 +865,10 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnPerformGestureResult, "reply", _cleanupErr)
 			}
@@ -778,6 +877,9 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	return _err
 }
 
+// OnFingerprintCapturingGesturesChanged calls onFingerprintCapturingGesturesChanged on the remote Binder endpoint.
+//
+// Example: call OnFingerprintCapturingGesturesChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	ctx context.Context,
 	capturing bool,
@@ -798,7 +900,10 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, "request", _cleanupErr)
 		}
@@ -824,7 +929,10 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, "reply", _cleanupErr)
 			}
@@ -833,6 +941,9 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	return _err
 }
 
+// OnFingerprintGesture calls onFingerprintGesture on the remote Binder endpoint.
+//
+// Example: call OnFingerprintGesture on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	ctx context.Context,
 	gesture int32,
@@ -853,7 +964,10 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintGesture, "request", _cleanupErr)
 		}
@@ -879,7 +993,10 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintGesture, "reply", _cleanupErr)
 			}
@@ -888,6 +1005,9 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	return _err
 }
 
+// OnAccessibilityButtonClicked calls onAccessibilityButtonClicked on the remote Binder endpoint.
+//
+// Example: call OnAccessibilityButtonClicked on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
@@ -908,7 +1028,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, "request", _cleanupErr)
 		}
@@ -934,7 +1057,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, "reply", _cleanupErr)
 			}
@@ -943,6 +1069,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	return _err
 }
 
+// OnAccessibilityButtonAvailabilityChanged calls onAccessibilityButtonAvailabilityChanged on the remote Binder endpoint.
+//
+// Example: call OnAccessibilityButtonAvailabilityChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChanged(
 	ctx context.Context,
 	available bool,
@@ -963,7 +1092,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, "request", _cleanupErr)
 		}
@@ -989,7 +1121,10 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, "reply", _cleanupErr)
 			}
@@ -998,6 +1133,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 	return _err
 }
 
+// OnSystemActionsChanged calls onSystemActionsChanged on the remote Binder endpoint.
+//
+// Example: call OnSystemActionsChanged on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1017,7 +1155,10 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSystemActionsChanged, "request", _cleanupErr)
 		}
@@ -1040,7 +1181,10 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSystemActionsChanged, "reply", _cleanupErr)
 			}
@@ -1049,6 +1193,9 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	return _err
 }
 
+// CreateImeSession calls createImeSession on the remote Binder endpoint.
+//
+// Example: call CreateImeSession on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	ctx context.Context,
 	callback inputmethod.IAccessibilityInputMethodSessionCallback,
@@ -1068,7 +1215,10 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, "request", _cleanupErr)
 		}
@@ -1099,7 +1249,10 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, "reply", _cleanupErr)
 			}
@@ -1108,6 +1261,9 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	return _err
 }
 
+// SetImeSessionEnabled calls setImeSessionEnabled on the remote Binder endpoint.
+//
+// Example: call SetImeSessionEnabled on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	ctx context.Context,
 	session inputmethod.IAccessibilityInputMethodSession,
@@ -1128,7 +1284,10 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, "request", _cleanupErr)
 		}
@@ -1162,7 +1321,10 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, "reply", _cleanupErr)
 			}
@@ -1171,6 +1333,9 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	return _err
 }
 
+// BindInput calls bindInput on the remote Binder endpoint.
+//
+// Example: call BindInput on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) BindInput(
 	ctx context.Context,
 ) (_err error) {
@@ -1190,7 +1355,10 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientBindInput, "request", _cleanupErr)
 		}
@@ -1213,7 +1381,10 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientBindInput, "reply", _cleanupErr)
 			}
@@ -1222,6 +1393,9 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 	return _err
 }
 
+// UnbindInput calls unbindInput on the remote Binder endpoint.
+//
+// Example: call UnbindInput on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) UnbindInput(
 	ctx context.Context,
 ) (_err error) {
@@ -1241,7 +1415,10 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientUnbindInput, "request", _cleanupErr)
 		}
@@ -1264,7 +1441,10 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientUnbindInput, "reply", _cleanupErr)
 			}
@@ -1273,6 +1453,9 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 	return _err
 }
 
+// StartInput calls startInput on the remote Binder endpoint.
+//
+// Example: call StartInput on the IAccessibilityServiceClient service using the caller's context.
 func (p *AccessibilityServiceClientProxy) StartInput(
 	ctx context.Context,
 	connection inputmethod.IRemoteAccessibilityInputConnection,
@@ -1294,7 +1477,10 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, "request", _cleanupErr)
 		}
@@ -1337,7 +1523,10 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, "reply", _cleanupErr)
 			}

@@ -68,6 +68,9 @@ func (p *GnssConfigurationProxy) AsBinder() binder.IBinder {
 
 var _ IGnssConfiguration = (*GnssConfigurationProxy)(nil)
 
+// SetSuplVersion calls setSuplVersion on the remote Binder endpoint.
+//
+// Example: call SetSuplVersion on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetSuplVersion(
 	ctx context.Context,
 	version int32,
@@ -88,7 +91,10 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	return nil
 }
 
+// SetSuplMode calls setSuplMode on the remote Binder endpoint.
+//
+// Example: call SetSuplMode on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetSuplMode(
 	ctx context.Context,
 	mode int32,
@@ -154,7 +166,10 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	return nil
 }
 
+// SetLppProfile calls setLppProfile on the remote Binder endpoint.
+//
+// Example: call SetLppProfile on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetLppProfile(
 	ctx context.Context,
 	lppProfile int32,
@@ -220,7 +241,10 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, "request", _cleanupErr)
 		}
@@ -246,7 +270,10 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, "reply", _cleanupErr)
 			}
@@ -266,6 +293,9 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	return nil
 }
 
+// SetGlonassPositioningProtocol calls setGlonassPositioningProtocol on the remote Binder endpoint.
+//
+// Example: call SetGlonassPositioningProtocol on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	ctx context.Context,
 	protocol int32,
@@ -286,7 +316,10 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, "request", _cleanupErr)
 		}
@@ -312,7 +345,10 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, "reply", _cleanupErr)
 			}
@@ -332,6 +368,9 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	return nil
 }
 
+// SetEmergencySuplPdn calls setEmergencySuplPdn on the remote Binder endpoint.
+//
+// Example: call SetEmergencySuplPdn on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	ctx context.Context,
 	enable bool,
@@ -352,7 +391,10 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, "request", _cleanupErr)
 		}
@@ -378,7 +420,10 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, "reply", _cleanupErr)
 			}
@@ -398,6 +443,9 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	return nil
 }
 
+// SetEsExtensionSec calls setEsExtensionSec on the remote Binder endpoint.
+//
+// Example: call SetEsExtensionSec on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	ctx context.Context,
 	emergencyExtensionSeconds int32,
@@ -418,7 +466,10 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, "request", _cleanupErr)
 		}
@@ -444,7 +495,10 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, "reply", _cleanupErr)
 			}
@@ -464,6 +518,9 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	return nil
 }
 
+// SetBlocklist calls setBlocklist on the remote Binder endpoint.
+//
+// Example: call SetBlocklist on the IGnssConfiguration service using the caller's context.
 func (p *GnssConfigurationProxy) SetBlocklist(
 	ctx context.Context,
 	blocklist []BlocklistedSource,
@@ -484,7 +541,10 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, "request", _cleanupErr)
 		}
@@ -526,7 +586,10 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, "reply", _cleanupErr)
 			}

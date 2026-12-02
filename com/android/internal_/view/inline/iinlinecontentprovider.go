@@ -46,6 +46,9 @@ func (p *InlineContentProviderProxy) AsBinder() binder.IBinder {
 
 var _ IInlineContentProvider = (*InlineContentProviderProxy)(nil)
 
+// ProvideContent calls provideContent on the remote Binder endpoint.
+//
+// Example: call ProvideContent on the IInlineContentProvider service using the caller's context.
 func (p *InlineContentProviderProxy) ProvideContent(
 	ctx context.Context,
 	width int32,
@@ -67,7 +70,10 @@ func (p *InlineContentProviderProxy) ProvideContent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderProvideContent, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *InlineContentProviderProxy) ProvideContent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderProvideContent, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *InlineContentProviderProxy) ProvideContent(
 	return _err
 }
 
+// RequestSurfacePackage calls requestSurfacePackage on the remote Binder endpoint.
+//
+// Example: call RequestSurfacePackage on the IInlineContentProvider service using the caller's context.
 func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	ctx context.Context,
 ) (_err error) {
@@ -132,7 +144,10 @@ func (p *InlineContentProviderProxy) RequestSurfacePackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderRequestSurfacePackage, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderRequestSurfacePackage, "reply", _cleanupErr)
 			}
@@ -164,6 +182,9 @@ func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	return _err
 }
 
+// OnSurfacePackageReleased calls onSurfacePackageReleased on the remote Binder endpoint.
+//
+// Example: call OnSurfacePackageReleased on the IInlineContentProvider service using the caller's context.
 func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 	ctx context.Context,
 ) (_err error) {
@@ -183,7 +204,10 @@ func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderOnSurfacePackageReleased, "request", _cleanupErr)
 		}
@@ -206,7 +230,10 @@ func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderOnSurfacePackageReleased, "reply", _cleanupErr)
 			}

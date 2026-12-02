@@ -55,6 +55,9 @@ func (p *ProcessStatsProxy) AsBinder() binder.IBinder {
 
 var _ IProcessStats = (*ProcessStatsProxy)(nil)
 
+// GetCurrentStats calls getCurrentStats on the remote Binder endpoint.
+//
+// Example: call GetCurrentStats on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
 ) (_result []byte, _outHistoric []int32, _err error) {
@@ -74,7 +77,10 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, "reply", _cleanupErr)
 			}
@@ -167,6 +176,9 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	return _result, _outHistoric, nil
 }
 
+// GetStatsOverTime calls getStatsOverTime on the remote Binder endpoint.
+//
+// Example: call GetStatsOverTime on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
@@ -187,7 +199,10 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, "request", _cleanupErr)
 		}
@@ -213,7 +228,10 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, "reply", _cleanupErr)
 			}
@@ -238,6 +256,9 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	return _result, nil
 }
 
+// GetCurrentMemoryState calls getCurrentMemoryState on the remote Binder endpoint.
+//
+// Example: call GetCurrentMemoryState on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -257,7 +278,10 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, "request", _cleanupErr)
 		}
@@ -280,7 +304,10 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, "reply", _cleanupErr)
 			}
@@ -305,6 +332,9 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	return _result, nil
 }
 
+// GetCommittedStats calls getCommittedStats on the remote Binder endpoint.
+//
+// Example: call GetCommittedStats on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetCommittedStats(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -327,7 +357,10 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, "request", _cleanupErr)
 		}
@@ -360,7 +393,10 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, "reply", _cleanupErr)
 			}
@@ -429,6 +465,9 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	return _result, _outCommittedStats, nil
 }
 
+// GetCommittedStatsMerged calls getCommittedStatsMerged on the remote Binder endpoint.
+//
+// Example: call GetCommittedStatsMerged on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -451,7 +490,10 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, "request", _cleanupErr)
 		}
@@ -485,7 +527,10 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, "reply", _cleanupErr)
 			}
@@ -577,6 +622,9 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	return _result, _outCommittedStats, _outMergedStats, nil
 }
 
+// GetMinAssociationDumpDuration calls getMinAssociationDumpDuration on the remote Binder endpoint.
+//
+// Example: call GetMinAssociationDumpDuration on the IProcessStats service using the caller's context.
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -596,7 +644,10 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, "request", _cleanupErr)
 		}
@@ -619,7 +670,10 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, "reply", _cleanupErr)
 			}

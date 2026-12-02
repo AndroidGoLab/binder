@@ -43,6 +43,9 @@ func (p *SystemDataTransferCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISystemDataTransferCallback = (*SystemDataTransferCallbackProxy)(nil)
 
+// OnResult calls onResult on the remote Binder endpoint.
+//
+// Example: call OnResult on the ISystemDataTransferCallback service using the caller's context.
 func (p *SystemDataTransferCallbackProxy) OnResult(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 	return _err
 }
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the ISystemDataTransferCallback service using the caller's context.
 func (p *SystemDataTransferCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
@@ -114,7 +126,10 @@ func (p *SystemDataTransferCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, "request", _cleanupErr)
 		}
@@ -140,7 +155,10 @@ func (p *SystemDataTransferCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, "reply", _cleanupErr)
 			}

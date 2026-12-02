@@ -54,6 +54,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IOnDeviceTrustedInferenceService = (*OnDeviceTrustedInferenceServiceProxy)(nil)
 
+// RegisterRemoteStorageService calls registerRemoteStorageService on the remote Binder endpoint.
+//
+// Example: call RegisterRemoteStorageService on the IOnDeviceTrustedInferenceService service using the caller's context.
 func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	storageService IRemoteStorageService,
@@ -73,7 +76,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	return _err
 }
 
+// RequestTokenCount calls requestTokenCount on the remote Binder endpoint.
+//
+// Example: call RequestTokenCount on the IOnDeviceTrustedInferenceService service using the caller's context.
 func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -135,7 +147,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	return _err
 }
 
+// ProcessRequest calls processRequest on the remote Binder endpoint.
+//
+// Example: call ProcessRequest on the IOnDeviceTrustedInferenceService service using the caller's context.
 func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -224,7 +245,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, "request", _cleanupErr)
 		}
@@ -290,7 +314,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	return _err
 }
 
+// ProcessRequestStreaming calls processRequestStreaming on the remote Binder endpoint.
+//
+// Example: call ProcessRequestStreaming on the IOnDeviceTrustedInferenceService service using the caller's context.
 func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -323,7 +353,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, "request", _cleanupErr)
 		}
@@ -389,7 +422,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, "reply", _cleanupErr)
 			}
@@ -398,6 +434,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	return _err
 }
 
+// UpdateProcessingState calls updateProcessingState on the remote Binder endpoint.
+//
+// Example: call UpdateProcessingState on the IOnDeviceTrustedInferenceService service using the caller's context.
 func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 	ctx context.Context,
 	processingState os.Bundle,
@@ -418,7 +457,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, "request", _cleanupErr)
 		}
@@ -458,7 +500,10 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, "reply", _cleanupErr)
 			}

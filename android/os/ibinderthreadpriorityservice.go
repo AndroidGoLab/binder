@@ -49,6 +49,9 @@ func (p *BinderThreadPriorityServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderThreadPriorityService = (*BinderThreadPriorityServiceProxy)(nil)
 
+// GetThreadPriority calls getThreadPriority on the remote Binder endpoint.
+//
+// Example: call GetThreadPriority on the IBinderThreadPriorityService service using the caller's context.
 func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -68,7 +71,10 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	return _result, nil
 }
 
+// GetThreadSchedulerGroup calls getThreadSchedulerGroup on the remote Binder endpoint.
+//
+// Example: call GetThreadSchedulerGroup on the IBinderThreadPriorityService service using the caller's context.
 func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -135,7 +147,10 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, "request", _cleanupErr)
 		}
@@ -158,7 +173,10 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	return _result, nil
 }
 
+// CallBack calls callBack on the remote Binder endpoint.
+//
+// Example: call CallBack on the IBinderThreadPriorityService service using the caller's context.
 func (p *BinderThreadPriorityServiceProxy) CallBack(
 	ctx context.Context,
 	recurse IBinderThreadPriorityService,
@@ -202,7 +223,10 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, "reply", _cleanupErr)
 			}
@@ -261,6 +288,9 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 	return nil
 }
 
+// SetPriorityAndCallBack calls setPriorityAndCallBack on the remote Binder endpoint.
+//
+// Example: call SetPriorityAndCallBack on the IBinderThreadPriorityService service using the caller's context.
 func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	ctx context.Context,
 	priority int32,
@@ -281,7 +311,10 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, "request", _cleanupErr)
 		}
@@ -315,7 +348,10 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, "reply", _cleanupErr)
 			}

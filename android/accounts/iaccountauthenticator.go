@@ -80,6 +80,9 @@ func (p *AccountAuthenticatorProxy) AsBinder() binder.IBinder {
 
 var _ IAccountAuthenticator = (*AccountAuthenticatorProxy)(nil)
 
+// AddAccount calls addAccount on the remote Binder endpoint.
+//
+// Example: call AddAccount on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) AddAccount(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -103,7 +106,10 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, "request", _cleanupErr)
 		}
@@ -166,7 +172,10 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, "reply", _cleanupErr)
 			}
@@ -175,6 +184,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	return _err
 }
 
+// ConfirmCredentials calls confirmCredentials on the remote Binder endpoint.
+//
+// Example: call ConfirmCredentials on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -196,7 +208,10 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, "request", _cleanupErr)
 		}
@@ -245,7 +260,10 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, "reply", _cleanupErr)
 			}
@@ -254,6 +272,9 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	return _err
 }
 
+// GetAuthToken calls getAuthToken on the remote Binder endpoint.
+//
+// Example: call GetAuthToken on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) GetAuthToken(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -276,7 +297,10 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, "request", _cleanupErr)
 		}
@@ -328,7 +352,10 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, "reply", _cleanupErr)
 			}
@@ -337,6 +364,9 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	return _err
 }
 
+// GetAuthTokenLabel calls getAuthTokenLabel on the remote Binder endpoint.
+//
+// Example: call GetAuthTokenLabel on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -357,7 +387,10 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, "request", _cleanupErr)
 		}
@@ -391,7 +424,10 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, "reply", _cleanupErr)
 			}
@@ -400,6 +436,9 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	return _err
 }
 
+// UpdateCredentials calls updateCredentials on the remote Binder endpoint.
+//
+// Example: call UpdateCredentials on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -422,7 +461,10 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, "request", _cleanupErr)
 		}
@@ -474,7 +516,10 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, "reply", _cleanupErr)
 			}
@@ -483,6 +528,9 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	return _err
 }
 
+// EditProperties calls editProperties on the remote Binder endpoint.
+//
+// Example: call EditProperties on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) EditProperties(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -503,7 +551,10 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, "request", _cleanupErr)
 		}
@@ -537,7 +588,10 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, "reply", _cleanupErr)
 			}
@@ -546,6 +600,9 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	return _err
 }
 
+// HasFeatures calls hasFeatures on the remote Binder endpoint.
+//
+// Example: call HasFeatures on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) HasFeatures(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -567,7 +624,10 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, "request", _cleanupErr)
 		}
@@ -624,7 +684,10 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, "reply", _cleanupErr)
 			}
@@ -633,6 +696,9 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	return _err
 }
 
+// GetAccountRemovalAllowed calls getAccountRemovalAllowed on the remote Binder endpoint.
+//
+// Example: call GetAccountRemovalAllowed on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -653,7 +719,10 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, "request", _cleanupErr)
 		}
@@ -693,7 +762,10 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, "reply", _cleanupErr)
 			}
@@ -702,6 +774,9 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	return _err
 }
 
+// GetAccountCredentialsForCloning calls getAccountCredentialsForCloning on the remote Binder endpoint.
+//
+// Example: call GetAccountCredentialsForCloning on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -722,7 +797,10 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, "request", _cleanupErr)
 		}
@@ -762,7 +840,10 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, "reply", _cleanupErr)
 			}
@@ -771,6 +852,9 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	return _err
 }
 
+// AddAccountFromCredentials calls addAccountFromCredentials on the remote Binder endpoint.
+//
+// Example: call AddAccountFromCredentials on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -792,7 +876,10 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, "request", _cleanupErr)
 		}
@@ -841,7 +928,10 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, "reply", _cleanupErr)
 			}
@@ -850,6 +940,9 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	return _err
 }
 
+// StartAddAccountSession calls startAddAccountSession on the remote Binder endpoint.
+//
+// Example: call StartAddAccountSession on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -873,7 +966,10 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, "request", _cleanupErr)
 		}
@@ -936,7 +1032,10 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, "reply", _cleanupErr)
 			}
@@ -945,6 +1044,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	return _err
 }
 
+// StartUpdateCredentialsSession calls startUpdateCredentialsSession on the remote Binder endpoint.
+//
+// Example: call StartUpdateCredentialsSession on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -967,7 +1069,10 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, "request", _cleanupErr)
 		}
@@ -1019,7 +1124,10 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, "reply", _cleanupErr)
 			}
@@ -1028,6 +1136,9 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	return _err
 }
 
+// FinishSession calls finishSession on the remote Binder endpoint.
+//
+// Example: call FinishSession on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) FinishSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -1049,7 +1160,10 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, "request", _cleanupErr)
 		}
@@ -1092,7 +1206,10 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, "reply", _cleanupErr)
 			}
@@ -1101,6 +1218,9 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	return _err
 }
 
+// IsCredentialsUpdateSuggested calls isCredentialsUpdateSuggested on the remote Binder endpoint.
+//
+// Example: call IsCredentialsUpdateSuggested on the IAccountAuthenticator service using the caller's context.
 func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -1122,7 +1242,10 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, "request", _cleanupErr)
 		}
@@ -1165,7 +1288,10 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, "reply", _cleanupErr)
 			}

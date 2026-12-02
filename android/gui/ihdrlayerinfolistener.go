@@ -40,6 +40,9 @@ func (p *HdrLayerInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdrLayerInfoListener = (*HdrLayerInfoListenerProxy)(nil)
 
+// OnHdrLayerInfoChanged calls onHdrLayerInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnHdrLayerInfoChanged on the IHdrLayerInfoListener service using the caller's context.
 func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 	ctx context.Context,
 	numberOfHdrLayers int32,
@@ -64,7 +67,10 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdrLayerInfoListener+"."+MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdrLayerInfoListener+"."+MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, "reply", _cleanupErr)
 			}

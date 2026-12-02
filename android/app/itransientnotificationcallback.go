@@ -43,6 +43,9 @@ func (p *TransientNotificationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransientNotificationCallback = (*TransientNotificationCallbackProxy)(nil)
 
+// OnToastShown calls onToastShown on the remote Binder endpoint.
+//
+// Example: call OnToastShown on the ITransientNotificationCallback service using the caller's context.
 func (p *TransientNotificationCallbackProxy) OnToastShown(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 	return _err
 }
 
+// OnToastHidden calls onToastHidden on the remote Binder endpoint.
+//
+// Example: call OnToastHidden on the ITransientNotificationCallback service using the caller's context.
 func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *TransientNotificationCallbackProxy) OnToastHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, "reply", _cleanupErr)
 			}

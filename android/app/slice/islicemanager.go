@@ -71,6 +71,9 @@ func (p *SliceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISliceManager = (*SliceManagerProxy)(nil)
 
+// PinSlice calls pinSlice on the remote Binder endpoint.
+//
+// Example: call PinSlice on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) PinSlice(
 	ctx context.Context,
 	pkg string,
@@ -93,7 +96,10 @@ func (p *SliceManagerProxy) PinSlice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerPinSlice, "request", _cleanupErr)
 		}
@@ -159,7 +165,10 @@ func (p *SliceManagerProxy) PinSlice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerPinSlice, "reply", _cleanupErr)
 			}
@@ -187,6 +196,9 @@ func (p *SliceManagerProxy) PinSlice(
 	return nil
 }
 
+// UnpinSlice calls unpinSlice on the remote Binder endpoint.
+//
+// Example: call UnpinSlice on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) UnpinSlice(
 	ctx context.Context,
 	pkg string,
@@ -208,7 +220,10 @@ func (p *SliceManagerProxy) UnpinSlice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, "request", _cleanupErr)
 		}
@@ -251,7 +266,10 @@ func (p *SliceManagerProxy) UnpinSlice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, "reply", _cleanupErr)
 			}
@@ -279,6 +297,9 @@ func (p *SliceManagerProxy) UnpinSlice(
 	return nil
 }
 
+// HasSliceAccess calls hasSliceAccess on the remote Binder endpoint.
+//
+// Example: call HasSliceAccess on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) HasSliceAccess(
 	ctx context.Context,
 	pkg string,
@@ -299,7 +320,10 @@ func (p *SliceManagerProxy) HasSliceAccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, "request", _cleanupErr)
 		}
@@ -325,7 +349,10 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, "reply", _cleanupErr)
 			}
@@ -350,6 +377,9 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	return _result, nil
 }
 
+// GetPinnedSpecs calls getPinnedSpecs on the remote Binder endpoint.
+//
+// Example: call GetPinnedSpecs on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) GetPinnedSpecs(
 	ctx context.Context,
 	uri net.Uri,
@@ -370,7 +400,10 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "request", _cleanupErr)
 		}
@@ -406,7 +439,10 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "reply", _cleanupErr)
 			}
@@ -457,6 +493,9 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	return _result, nil
 }
 
+// GetPinnedSlices calls getPinnedSlices on the remote Binder endpoint.
+//
+// Example: call GetPinnedSlices on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
@@ -476,7 +515,10 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "request", _cleanupErr)
 		}
@@ -503,7 +545,10 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "reply", _cleanupErr)
 			}
@@ -554,6 +599,9 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	return _result, nil
 }
 
+// GetBackupPayload calls getBackupPayload on the remote Binder endpoint.
+//
+// Example: call GetBackupPayload on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -574,7 +622,10 @@ func (p *SliceManagerProxy) GetBackupPayload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, "request", _cleanupErr)
 		}
@@ -600,7 +651,10 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, "reply", _cleanupErr)
 			}
@@ -625,6 +679,9 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	return _result, nil
 }
 
+// ApplyRestore calls applyRestore on the remote Binder endpoint.
+//
+// Example: call ApplyRestore on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -646,7 +703,10 @@ func (p *SliceManagerProxy) ApplyRestore(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, "request", _cleanupErr)
 		}
@@ -675,7 +735,10 @@ func (p *SliceManagerProxy) ApplyRestore(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, "reply", _cleanupErr)
 			}
@@ -695,6 +758,9 @@ func (p *SliceManagerProxy) ApplyRestore(
 	return nil
 }
 
+// GrantSlicePermission calls grantSlicePermission on the remote Binder endpoint.
+//
+// Example: call GrantSlicePermission on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) GrantSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -716,7 +782,10 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "request", _cleanupErr)
 		}
@@ -755,7 +824,10 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "reply", _cleanupErr)
 			}
@@ -783,6 +855,9 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	return nil
 }
 
+// RevokeSlicePermission calls revokeSlicePermission on the remote Binder endpoint.
+//
+// Example: call RevokeSlicePermission on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) RevokeSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -804,7 +879,10 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "request", _cleanupErr)
 		}
@@ -843,7 +921,10 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "reply", _cleanupErr)
 			}
@@ -871,6 +952,9 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	return nil
 }
 
+// CheckSlicePermission calls checkSlicePermission on the remote Binder endpoint.
+//
+// Example: call CheckSlicePermission on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) CheckSlicePermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -894,7 +978,10 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "request", _cleanupErr)
 		}
@@ -953,7 +1040,10 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "reply", _cleanupErr)
 			}
@@ -986,6 +1076,9 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	return _result, nil
 }
 
+// GrantPermissionFromUser calls grantPermissionFromUser on the remote Binder endpoint.
+//
+// Example: call GrantPermissionFromUser on the ISliceManager service using the caller's context.
 func (p *SliceManagerProxy) GrantPermissionFromUser(
 	ctx context.Context,
 	uri net.Uri,
@@ -1008,7 +1101,10 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "request", _cleanupErr)
 		}
@@ -1050,7 +1146,10 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "reply", _cleanupErr)
 			}

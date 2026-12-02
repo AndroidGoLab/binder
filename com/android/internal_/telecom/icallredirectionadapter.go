@@ -48,6 +48,9 @@ func (p *CallRedirectionAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ICallRedirectionAdapter = (*CallRedirectionAdapterProxy)(nil)
 
+// CancelCall calls cancelCall on the remote Binder endpoint.
+//
+// Example: call CancelCall on the ICallRedirectionAdapter service using the caller's context.
 func (p *CallRedirectionAdapterProxy) CancelCall(
 	ctx context.Context,
 ) (_err error) {
@@ -67,7 +70,10 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, "reply", _cleanupErr)
 			}
@@ -99,6 +108,9 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 	return _err
 }
 
+// PlaceCallUnmodified calls placeCallUnmodified on the remote Binder endpoint.
+//
+// Example: call PlaceCallUnmodified on the ICallRedirectionAdapter service using the caller's context.
 func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	ctx context.Context,
 ) (_err error) {
@@ -118,7 +130,10 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, "request", _cleanupErr)
 		}
@@ -141,7 +156,10 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, "reply", _cleanupErr)
 			}
@@ -150,6 +168,9 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	return _err
 }
 
+// RedirectCall calls redirectCall on the remote Binder endpoint.
+//
+// Example: call RedirectCall on the ICallRedirectionAdapter service using the caller's context.
 func (p *CallRedirectionAdapterProxy) RedirectCall(
 	ctx context.Context,
 	handle net.Uri,
@@ -171,7 +192,10 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, "request", _cleanupErr)
 		}
@@ -216,7 +240,10 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, "reply", _cleanupErr)
 			}

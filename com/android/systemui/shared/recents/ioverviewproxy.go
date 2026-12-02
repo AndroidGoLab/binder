@@ -87,6 +87,9 @@ func (p *OverviewProxyProxy) AsBinder() binder.IBinder {
 
 var _ IOverviewProxy = (*OverviewProxyProxy)(nil)
 
+// OnActiveNavBarRegionChanges calls onActiveNavBarRegionChanges on the remote Binder endpoint.
+//
+// Example: call OnActiveNavBarRegionChanges on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	ctx context.Context,
 	activeRegion graphics.Region,
@@ -107,7 +110,10 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnActiveNavBarRegionChanges, "request", _cleanupErr)
 		}
@@ -139,7 +145,10 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnActiveNavBarRegionChanges, "reply", _cleanupErr)
 			}
@@ -148,6 +157,9 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	return _err
 }
 
+// OnInitialize calls onInitialize on the remote Binder endpoint.
+//
+// Example: call OnInitialize on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnInitialize(
 	ctx context.Context,
 	params os.Bundle,
@@ -167,7 +179,10 @@ func (p *OverviewProxyProxy) OnInitialize(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, "request", _cleanupErr)
 		}
@@ -200,7 +215,10 @@ func (p *OverviewProxyProxy) OnInitialize(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, "reply", _cleanupErr)
 			}
@@ -209,6 +227,9 @@ func (p *OverviewProxyProxy) OnInitialize(
 	return _err
 }
 
+// OnOverviewToggle calls onOverviewToggle on the remote Binder endpoint.
+//
+// Example: call OnOverviewToggle on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnOverviewToggle(
 	ctx context.Context,
 ) (_err error) {
@@ -228,7 +249,10 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewToggle, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewToggle, "reply", _cleanupErr)
 			}
@@ -260,6 +287,9 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 	return _err
 }
 
+// OnOverviewShown calls onOverviewShown on the remote Binder endpoint.
+//
+// Example: call OnOverviewShown on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnOverviewShown(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -280,7 +310,10 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewShown, "request", _cleanupErr)
 		}
@@ -306,7 +339,10 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewShown, "reply", _cleanupErr)
 			}
@@ -315,6 +351,9 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 	return _err
 }
 
+// OnOverviewHidden calls onOverviewHidden on the remote Binder endpoint.
+//
+// Example: call OnOverviewHidden on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnOverviewHidden(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -336,7 +375,10 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewHidden, "request", _cleanupErr)
 		}
@@ -365,7 +407,10 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewHidden, "reply", _cleanupErr)
 			}
@@ -374,6 +419,9 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 	return _err
 }
 
+// OnAssistantAvailable calls onAssistantAvailable on the remote Binder endpoint.
+//
+// Example: call OnAssistantAvailable on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnAssistantAvailable(
 	ctx context.Context,
 	available bool,
@@ -395,7 +443,10 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantAvailable, "request", _cleanupErr)
 		}
@@ -424,7 +475,10 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantAvailable, "reply", _cleanupErr)
 			}
@@ -433,6 +487,9 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 	return _err
 }
 
+// OnAssistantVisibilityChanged calls onAssistantVisibilityChanged on the remote Binder endpoint.
+//
+// Example: call OnAssistantVisibilityChanged on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	ctx context.Context,
 	visibility float32,
@@ -453,7 +510,10 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantVisibilityChanged, "request", _cleanupErr)
 		}
@@ -479,7 +539,10 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantVisibilityChanged, "reply", _cleanupErr)
 			}
@@ -488,6 +551,9 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	return _err
 }
 
+// OnAssistantOverrideInvoked calls onAssistantOverrideInvoked on the remote Binder endpoint.
+//
+// Example: call OnAssistantOverrideInvoked on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	ctx context.Context,
 	invocationType int32,
@@ -508,7 +574,10 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantOverrideInvoked, "request", _cleanupErr)
 		}
@@ -534,7 +603,10 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantOverrideInvoked, "reply", _cleanupErr)
 			}
@@ -543,6 +615,9 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	return _err
 }
 
+// OnSystemUiStateChanged calls onSystemUiStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSystemUiStateChanged on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	ctx context.Context,
 	stateFlags int32,
@@ -563,7 +638,10 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemUiStateChanged, "request", _cleanupErr)
 		}
@@ -589,7 +667,10 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemUiStateChanged, "reply", _cleanupErr)
 			}
@@ -598,6 +679,9 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	return _err
 }
 
+// OnRotationProposal calls onRotationProposal on the remote Binder endpoint.
+//
+// Example: call OnRotationProposal on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnRotationProposal(
 	ctx context.Context,
 	rotation int32,
@@ -619,7 +703,10 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnRotationProposal, "request", _cleanupErr)
 		}
@@ -648,7 +735,10 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnRotationProposal, "reply", _cleanupErr)
 			}
@@ -657,6 +747,9 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 	return _err
 }
 
+// Disable calls disable on the remote Binder endpoint.
+//
+// Example: call Disable on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) Disable(
 	ctx context.Context,
 	displayId int32,
@@ -680,7 +773,10 @@ func (p *OverviewProxyProxy) Disable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyDisable, "request", _cleanupErr)
 		}
@@ -715,7 +811,10 @@ func (p *OverviewProxyProxy) Disable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyDisable, "reply", _cleanupErr)
 			}
@@ -724,6 +823,9 @@ func (p *OverviewProxyProxy) Disable(
 	return _err
 }
 
+// OnSystemBarAttributesChanged calls onSystemBarAttributesChanged on the remote Binder endpoint.
+//
+// Example: call OnSystemBarAttributesChanged on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	ctx context.Context,
 	displayId int32,
@@ -745,7 +847,10 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemBarAttributesChanged, "request", _cleanupErr)
 		}
@@ -774,7 +879,10 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemBarAttributesChanged, "reply", _cleanupErr)
 			}
@@ -783,6 +891,9 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	return _err
 }
 
+// OnNavButtonsDarkIntensityChanged calls onNavButtonsDarkIntensityChanged on the remote Binder endpoint.
+//
+// Example: call OnNavButtonsDarkIntensityChanged on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	ctx context.Context,
 	darkIntensity float32,
@@ -803,7 +914,10 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, "request", _cleanupErr)
 		}
@@ -829,7 +943,10 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, "reply", _cleanupErr)
 			}
@@ -838,6 +955,9 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	return _err
 }
 
+// OnNavigationBarLumaSamplingEnabled calls onNavigationBarLumaSamplingEnabled on the remote Binder endpoint.
+//
+// Example: call OnNavigationBarLumaSamplingEnabled on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	ctx context.Context,
 	displayId int32,
@@ -859,7 +979,10 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, "request", _cleanupErr)
 		}
@@ -888,7 +1011,10 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, "reply", _cleanupErr)
 			}
@@ -897,6 +1023,9 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	return _err
 }
 
+// EnterStageSplitFromRunningApp calls enterStageSplitFromRunningApp on the remote Binder endpoint.
+//
+// Example: call EnterStageSplitFromRunningApp on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	ctx context.Context,
 	leftOrTop bool,
@@ -917,7 +1046,10 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyEnterStageSplitFromRunningApp, "request", _cleanupErr)
 		}
@@ -943,7 +1075,10 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyEnterStageSplitFromRunningApp, "reply", _cleanupErr)
 			}
@@ -952,6 +1087,9 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	return _err
 }
 
+// OnTaskbarToggled calls onTaskbarToggled on the remote Binder endpoint.
+//
+// Example: call OnTaskbarToggled on the IOverviewProxy service using the caller's context.
 func (p *OverviewProxyProxy) OnTaskbarToggled(
 	ctx context.Context,
 ) (_err error) {
@@ -971,7 +1109,10 @@ func (p *OverviewProxyProxy) OnTaskbarToggled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnTaskbarToggled, "request", _cleanupErr)
 		}
@@ -994,7 +1135,10 @@ func (p *OverviewProxyProxy) OnTaskbarToggled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnTaskbarToggled, "reply", _cleanupErr)
 			}

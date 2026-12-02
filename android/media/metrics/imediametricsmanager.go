@@ -77,6 +77,9 @@ func (p *MediaMetricsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMediaMetricsManager = (*MediaMetricsManagerProxy)(nil)
 
+// ReportPlaybackMetrics calls reportPlaybackMetrics on the remote Binder endpoint.
+//
+// Example: call ReportPlaybackMetrics on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -99,7 +102,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, "request", _cleanupErr)
 		}
@@ -137,7 +143,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, "reply", _cleanupErr)
 			}
@@ -157,6 +166,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	return nil
 }
 
+// GetPlaybackSessionId calls getPlaybackSessionId on the remote Binder endpoint.
+//
+// Example: call GetPlaybackSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -177,7 +189,10 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, "reply", _cleanupErr)
 			}
@@ -228,6 +246,9 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	return _result, nil
 }
 
+// GetRecordingSessionId calls getRecordingSessionId on the remote Binder endpoint.
+//
+// Example: call GetRecordingSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -248,7 +269,10 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, "request", _cleanupErr)
 		}
@@ -274,7 +298,10 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	return _result, nil
 }
 
+// ReportNetworkEvent calls reportNetworkEvent on the remote Binder endpoint.
+//
+// Example: call ReportNetworkEvent on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	ctx context.Context,
 	sessionId string,
@@ -321,7 +351,10 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, "request", _cleanupErr)
 		}
@@ -359,7 +392,10 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, "reply", _cleanupErr)
 			}
@@ -379,6 +415,9 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	return nil
 }
 
+// ReportPlaybackErrorEvent calls reportPlaybackErrorEvent on the remote Binder endpoint.
+//
+// Example: call ReportPlaybackErrorEvent on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	ctx context.Context,
 	sessionId string,
@@ -401,7 +440,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, "request", _cleanupErr)
 		}
@@ -439,7 +481,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, "reply", _cleanupErr)
 			}
@@ -459,6 +504,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	return nil
 }
 
+// ReportPlaybackStateEvent calls reportPlaybackStateEvent on the remote Binder endpoint.
+//
+// Example: call ReportPlaybackStateEvent on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	ctx context.Context,
 	sessionId string,
@@ -481,7 +529,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, "request", _cleanupErr)
 		}
@@ -519,7 +570,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, "reply", _cleanupErr)
 			}
@@ -539,6 +593,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	return nil
 }
 
+// ReportTrackChangeEvent calls reportTrackChangeEvent on the remote Binder endpoint.
+//
+// Example: call ReportTrackChangeEvent on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	ctx context.Context,
 	sessionId string,
@@ -561,7 +618,10 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, "request", _cleanupErr)
 		}
@@ -599,7 +659,10 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, "reply", _cleanupErr)
 			}
@@ -619,6 +682,9 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	return nil
 }
 
+// ReportEditingEndedEvent calls reportEditingEndedEvent on the remote Binder endpoint.
+//
+// Example: call ReportEditingEndedEvent on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	ctx context.Context,
 	sessionId string,
@@ -641,7 +707,10 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, "request", _cleanupErr)
 		}
@@ -679,7 +748,10 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, "reply", _cleanupErr)
 			}
@@ -699,6 +771,9 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	return nil
 }
 
+// GetTranscodingSessionId calls getTranscodingSessionId on the remote Binder endpoint.
+//
+// Example: call GetTranscodingSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -719,7 +794,10 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, "request", _cleanupErr)
 		}
@@ -745,7 +823,10 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, "reply", _cleanupErr)
 			}
@@ -770,6 +851,9 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	return _result, nil
 }
 
+// GetEditingSessionId calls getEditingSessionId on the remote Binder endpoint.
+//
+// Example: call GetEditingSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -790,7 +874,10 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, "request", _cleanupErr)
 		}
@@ -816,7 +903,10 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, "reply", _cleanupErr)
 			}
@@ -841,6 +931,9 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	return _result, nil
 }
 
+// GetBundleSessionId calls getBundleSessionId on the remote Binder endpoint.
+//
+// Example: call GetBundleSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -861,7 +954,10 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, "request", _cleanupErr)
 		}
@@ -887,7 +983,10 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, "reply", _cleanupErr)
 			}
@@ -912,6 +1011,9 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	return _result, nil
 }
 
+// ReportBundleMetrics calls reportBundleMetrics on the remote Binder endpoint.
+//
+// Example: call ReportBundleMetrics on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -934,7 +1036,10 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, "request", _cleanupErr)
 		}
@@ -972,7 +1077,10 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, "reply", _cleanupErr)
 			}
@@ -992,6 +1100,9 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	return nil
 }
 
+// ReleaseSessionId calls releaseSessionId on the remote Binder endpoint.
+//
+// Example: call ReleaseSessionId on the IMediaMetricsManager service using the caller's context.
 func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	ctx context.Context,
 	sessionId string,
@@ -1013,7 +1124,10 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, "request", _cleanupErr)
 		}
@@ -1042,7 +1156,10 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, "reply", _cleanupErr)
 			}

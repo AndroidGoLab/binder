@@ -83,6 +83,9 @@ func (p *TrustManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITrustManager = (*TrustManagerProxy)(nil)
 
+// ReportUnlockAttempt calls reportUnlockAttempt on the remote Binder endpoint.
+//
+// Example: call ReportUnlockAttempt on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportUnlockAttempt(
 	ctx context.Context,
 	successful bool,
@@ -104,7 +107,10 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, "request", _cleanupErr)
 		}
@@ -133,7 +139,10 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 	return nil
 }
 
+// ReportUserRequestedUnlock calls reportUserRequestedUnlock on the remote Binder endpoint.
+//
+// Example: call ReportUserRequestedUnlock on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	ctx context.Context,
 	dismissKeyguard bool,
@@ -174,7 +186,10 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, "reply", _cleanupErr)
 			}
@@ -223,6 +241,9 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	return nil
 }
 
+// ReportUserMayRequestUnlock calls reportUserMayRequestUnlock on the remote Binder endpoint.
+//
+// Example: call ReportUserMayRequestUnlock on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	ctx context.Context,
 ) (_err error) {
@@ -243,7 +264,10 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, "request", _cleanupErr)
 		}
@@ -269,7 +293,10 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	return nil
 }
 
+// ReportUnlockLockout calls reportUnlockLockout on the remote Binder endpoint.
+//
+// Example: call ReportUnlockLockout on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportUnlockLockout(
 	ctx context.Context,
 	timeoutMs int32,
@@ -310,7 +340,10 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, "request", _cleanupErr)
 		}
@@ -339,7 +372,10 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, "reply", _cleanupErr)
 			}
@@ -359,6 +395,9 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 	return nil
 }
 
+// ReportEnabledTrustAgentsChanged calls reportEnabledTrustAgentsChanged on the remote Binder endpoint.
+//
+// Example: call ReportEnabledTrustAgentsChanged on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -379,7 +418,10 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, "request", _cleanupErr)
 		}
@@ -405,7 +447,10 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, "reply", _cleanupErr)
 			}
@@ -425,6 +470,9 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	return nil
 }
 
+// RegisterTrustListener calls registerTrustListener on the remote Binder endpoint.
+//
+// Example: call RegisterTrustListener on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) RegisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
@@ -444,7 +492,10 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, "request", _cleanupErr)
 		}
@@ -475,7 +526,10 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, "reply", _cleanupErr)
 			}
@@ -503,6 +557,9 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 	return nil
 }
 
+// UnregisterTrustListener calls unregisterTrustListener on the remote Binder endpoint.
+//
+// Example: call UnregisterTrustListener on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) UnregisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
@@ -522,7 +579,10 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, "request", _cleanupErr)
 		}
@@ -553,7 +613,10 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, "reply", _cleanupErr)
 			}
@@ -581,6 +644,9 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 	return nil
 }
 
+// ReportKeyguardShowingChanged calls reportKeyguardShowingChanged on the remote Binder endpoint.
+//
+// Example: call ReportKeyguardShowingChanged on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -600,7 +666,10 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, "request", _cleanupErr)
 		}
@@ -623,7 +692,10 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, "reply", _cleanupErr)
 			}
@@ -643,6 +715,9 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	return nil
 }
 
+// SetDeviceLockedForUser calls setDeviceLockedForUser on the remote Binder endpoint.
+//
+// Example: call SetDeviceLockedForUser on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	ctx context.Context,
 	locked bool,
@@ -664,7 +739,10 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, "request", _cleanupErr)
 		}
@@ -693,7 +771,10 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, "reply", _cleanupErr)
 			}
@@ -713,6 +794,9 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	return nil
 }
 
+// IsDeviceLocked calls isDeviceLocked on the remote Binder endpoint.
+//
+// Example: call IsDeviceLocked on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) IsDeviceLocked(
 	ctx context.Context,
 	deviceId int32,
@@ -734,7 +818,10 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, "request", _cleanupErr)
 		}
@@ -763,7 +850,10 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, "reply", _cleanupErr)
 			}
@@ -788,6 +878,9 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 	return _result, nil
 }
 
+// IsDeviceSecure calls isDeviceSecure on the remote Binder endpoint.
+//
+// Example: call IsDeviceSecure on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) IsDeviceSecure(
 	ctx context.Context,
 	deviceId int32,
@@ -809,7 +902,10 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, "request", _cleanupErr)
 		}
@@ -838,7 +934,10 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, "reply", _cleanupErr)
 			}
@@ -863,6 +962,9 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 	return _result, nil
 }
 
+// IsTrustUsuallyManaged calls isTrustUsuallyManaged on the remote Binder endpoint.
+//
+// Example: call IsTrustUsuallyManaged on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -883,7 +985,10 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, "request", _cleanupErr)
 		}
@@ -909,7 +1014,10 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, "reply", _cleanupErr)
 			}
@@ -934,6 +1042,9 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	return _result, nil
 }
 
+// UnlockedByBiometricForUser calls unlockedByBiometricForUser on the remote Binder endpoint.
+//
+// Example: call UnlockedByBiometricForUser on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	ctx context.Context,
 	source biometrics.BiometricSourceType,
@@ -955,7 +1066,10 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, "request", _cleanupErr)
 		}
@@ -990,7 +1104,10 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, "reply", _cleanupErr)
 			}
@@ -1010,6 +1127,9 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	return nil
 }
 
+// ClearAllBiometricRecognized calls clearAllBiometricRecognized on the remote Binder endpoint.
+//
+// Example: call ClearAllBiometricRecognized on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	ctx context.Context,
 	target biometrics.BiometricSourceType,
@@ -1031,7 +1151,10 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, "request", _cleanupErr)
 		}
@@ -1066,7 +1189,10 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, "reply", _cleanupErr)
 			}
@@ -1086,6 +1212,9 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	return nil
 }
 
+// IsActiveUnlockRunning calls isActiveUnlockRunning on the remote Binder endpoint.
+//
+// Example: call IsActiveUnlockRunning on the ITrustManager service using the caller's context.
 func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1106,7 +1235,10 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, "request", _cleanupErr)
 		}
@@ -1132,7 +1264,10 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, "reply", _cleanupErr)
 			}

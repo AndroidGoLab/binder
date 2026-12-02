@@ -104,6 +104,9 @@ func (p *PlatformCompatProxy) AsBinder() binder.IBinder {
 
 var _ IPlatformCompat = (*PlatformCompatProxy)(nil)
 
+// ReportChange calls reportChange on the remote Binder endpoint.
+//
+// Example: call ReportChange on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ReportChange(
 	ctx context.Context,
 	changeId int64,
@@ -125,7 +128,10 @@ func (p *PlatformCompatProxy) ReportChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, "request", _cleanupErr)
 		}
@@ -160,7 +166,10 @@ func (p *PlatformCompatProxy) ReportChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, "reply", _cleanupErr)
 			}
@@ -180,6 +189,9 @@ func (p *PlatformCompatProxy) ReportChange(
 	return nil
 }
 
+// ReportChangeByPackageName calls reportChangeByPackageName on the remote Binder endpoint.
+//
+// Example: call ReportChangeByPackageName on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -202,7 +214,10 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, "request", _cleanupErr)
 		}
@@ -234,7 +249,10 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, "reply", _cleanupErr)
 			}
@@ -254,6 +272,9 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	return nil
 }
 
+// ReportChangeByUid calls reportChangeByUid on the remote Binder endpoint.
+//
+// Example: call ReportChangeByUid on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
@@ -275,7 +296,10 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, "request", _cleanupErr)
 		}
@@ -304,7 +328,10 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, "reply", _cleanupErr)
 			}
@@ -324,6 +351,9 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	return nil
 }
 
+// IsChangeEnabled calls isChangeEnabled on the remote Binder endpoint.
+//
+// Example: call IsChangeEnabled on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) IsChangeEnabled(
 	ctx context.Context,
 	changeId int64,
@@ -345,7 +375,10 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, "request", _cleanupErr)
 		}
@@ -380,7 +413,10 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, "reply", _cleanupErr)
 			}
@@ -405,6 +441,9 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	return _result, nil
 }
 
+// IsChangeEnabledByPackageName calls isChangeEnabledByPackageName on the remote Binder endpoint.
+//
+// Example: call IsChangeEnabledByPackageName on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -427,7 +466,10 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, "request", _cleanupErr)
 		}
@@ -459,7 +501,10 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, "reply", _cleanupErr)
 			}
@@ -484,6 +529,9 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	return _result, nil
 }
 
+// IsChangeEnabledByUid calls isChangeEnabledByUid on the remote Binder endpoint.
+//
+// Example: call IsChangeEnabledByUid on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,
@@ -505,7 +553,10 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, "request", _cleanupErr)
 		}
@@ -534,7 +585,10 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, "reply", _cleanupErr)
 			}
@@ -559,6 +613,9 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	return _result, nil
 }
 
+// SetOverrides calls setOverrides on the remote Binder endpoint.
+//
+// Example: call SetOverrides on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) SetOverrides(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
@@ -580,7 +637,10 @@ func (p *PlatformCompatProxy) SetOverrides(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, "request", _cleanupErr)
 		}
@@ -615,7 +675,10 @@ func (p *PlatformCompatProxy) SetOverrides(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, "reply", _cleanupErr)
 			}
@@ -635,6 +698,9 @@ func (p *PlatformCompatProxy) SetOverrides(
 	return nil
 }
 
+// PutAllOverridesOnReleaseBuilds calls putAllOverridesOnReleaseBuilds on the remote Binder endpoint.
+//
+// Example: call PutAllOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesByPackage CompatibilityOverridesByPackageConfig,
@@ -655,7 +721,10 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
@@ -687,7 +756,10 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, "reply", _cleanupErr)
 			}
@@ -707,6 +779,9 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	return nil
 }
 
+// PutOverridesOnReleaseBuilds calls putOverridesOnReleaseBuilds on the remote Binder endpoint.
+//
+// Example: call PutOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overrides CompatibilityOverrideConfig,
@@ -728,7 +803,10 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
@@ -763,7 +841,10 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, "reply", _cleanupErr)
 			}
@@ -783,6 +864,9 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	return nil
 }
 
+// SetOverridesForTest calls setOverridesForTest on the remote Binder endpoint.
+//
+// Example: call SetOverridesForTest on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) SetOverridesForTest(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
@@ -804,7 +888,10 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, "request", _cleanupErr)
 		}
@@ -839,7 +926,10 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, "reply", _cleanupErr)
 			}
@@ -859,6 +949,9 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	return nil
 }
 
+// ClearOverride calls clearOverride on the remote Binder endpoint.
+//
+// Example: call ClearOverride on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ClearOverride(
 	ctx context.Context,
 	changeId int64,
@@ -880,7 +973,10 @@ func (p *PlatformCompatProxy) ClearOverride(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, "request", _cleanupErr)
 		}
@@ -909,7 +1005,10 @@ func (p *PlatformCompatProxy) ClearOverride(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, "reply", _cleanupErr)
 			}
@@ -934,6 +1033,9 @@ func (p *PlatformCompatProxy) ClearOverride(
 	return _result, nil
 }
 
+// ClearOverrideForTest calls clearOverrideForTest on the remote Binder endpoint.
+//
+// Example: call ClearOverrideForTest on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ClearOverrideForTest(
 	ctx context.Context,
 	changeId int64,
@@ -955,7 +1057,10 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, "request", _cleanupErr)
 		}
@@ -984,7 +1089,10 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, "reply", _cleanupErr)
 			}
@@ -1009,6 +1117,9 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	return _result, nil
 }
 
+// RemoveAllOverridesOnReleaseBuilds calls removeAllOverridesOnReleaseBuilds on the remote Binder endpoint.
+//
+// Example: call RemoveAllOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemoveByPackage CompatibilityOverridesToRemoveByPackageConfig,
@@ -1029,7 +1140,10 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
@@ -1061,7 +1175,10 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, "reply", _cleanupErr)
 			}
@@ -1081,6 +1198,9 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	return nil
 }
 
+// RemoveOverridesOnReleaseBuilds calls removeOverridesOnReleaseBuilds on the remote Binder endpoint.
+//
+// Example: call RemoveOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemove CompatibilityOverridesToRemoveConfig,
@@ -1102,7 +1222,10 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
@@ -1137,7 +1260,10 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, "reply", _cleanupErr)
 			}
@@ -1157,6 +1283,9 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	return nil
 }
 
+// EnableTargetSdkChanges calls enableTargetSdkChanges on the remote Binder endpoint.
+//
+// Example: call EnableTargetSdkChanges on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
@@ -1178,7 +1307,10 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, "request", _cleanupErr)
 		}
@@ -1207,7 +1339,10 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, "reply", _cleanupErr)
 			}
@@ -1232,6 +1367,9 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	return _result, nil
 }
 
+// DisableTargetSdkChanges calls disableTargetSdkChanges on the remote Binder endpoint.
+//
+// Example: call DisableTargetSdkChanges on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
@@ -1253,7 +1391,10 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, "request", _cleanupErr)
 		}
@@ -1282,7 +1423,10 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, "reply", _cleanupErr)
 			}
@@ -1307,6 +1451,9 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	return _result, nil
 }
 
+// ClearOverrides calls clearOverrides on the remote Binder endpoint.
+//
+// Example: call ClearOverrides on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ClearOverrides(
 	ctx context.Context,
 	packageName string,
@@ -1327,7 +1474,10 @@ func (p *PlatformCompatProxy) ClearOverrides(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, "request", _cleanupErr)
 		}
@@ -1353,7 +1503,10 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, "reply", _cleanupErr)
 			}
@@ -1373,6 +1526,9 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	return nil
 }
 
+// ClearOverridesForTest calls clearOverridesForTest on the remote Binder endpoint.
+//
+// Example: call ClearOverridesForTest on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ClearOverridesForTest(
 	ctx context.Context,
 	packageName string,
@@ -1393,7 +1549,10 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, "request", _cleanupErr)
 		}
@@ -1419,7 +1578,10 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, "reply", _cleanupErr)
 			}
@@ -1439,6 +1601,9 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	return nil
 }
 
+// GetAppConfig calls getAppConfig on the remote Binder endpoint.
+//
+// Example: call GetAppConfig on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) GetAppConfig(
 	ctx context.Context,
 	appInfo pm.ApplicationInfo,
@@ -1459,7 +1624,10 @@ func (p *PlatformCompatProxy) GetAppConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, "request", _cleanupErr)
 		}
@@ -1491,7 +1659,10 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, "reply", _cleanupErr)
 			}
@@ -1521,6 +1692,9 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	return _result, nil
 }
 
+// ListAllChanges calls listAllChanges on the remote Binder endpoint.
+//
+// Example: call ListAllChanges on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ListAllChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
@@ -1540,7 +1714,10 @@ func (p *PlatformCompatProxy) ListAllChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, "request", _cleanupErr)
 		}
@@ -1563,7 +1740,10 @@ func (p *PlatformCompatProxy) ListAllChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, "reply", _cleanupErr)
 			}
@@ -1606,6 +1786,9 @@ func (p *PlatformCompatProxy) ListAllChanges(
 	return _result, nil
 }
 
+// ListUIChanges calls listUIChanges on the remote Binder endpoint.
+//
+// Example: call ListUIChanges on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) ListUIChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
@@ -1625,7 +1808,10 @@ func (p *PlatformCompatProxy) ListUIChanges(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, "request", _cleanupErr)
 		}
@@ -1648,7 +1834,10 @@ func (p *PlatformCompatProxy) ListUIChanges(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, "reply", _cleanupErr)
 			}
@@ -1691,6 +1880,9 @@ func (p *PlatformCompatProxy) ListUIChanges(
 	return _result, nil
 }
 
+// GetOverrideValidator calls getOverrideValidator on the remote Binder endpoint.
+//
+// Example: call GetOverrideValidator on the IPlatformCompat service using the caller's context.
 func (p *PlatformCompatProxy) GetOverrideValidator(
 	ctx context.Context,
 ) (_result IOverrideValidator, _err error) {
@@ -1709,7 +1901,10 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, "request", _cleanupErr)
 		}
@@ -1733,7 +1928,10 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, "reply", _cleanupErr)
 			}

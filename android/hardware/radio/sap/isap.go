@@ -64,6 +64,9 @@ func (p *SapProxy) AsBinder() binder.IBinder {
 
 var _ ISap = (*SapProxy)(nil)
 
+// ApduReq calls apduReq on the remote Binder endpoint.
+//
+// Example: call ApduReq on the ISap service using the caller's context.
 func (p *SapProxy) ApduReq(
 	ctx context.Context,
 	serial int32,
@@ -86,7 +89,10 @@ func (p *SapProxy) ApduReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapApduReq, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *SapProxy) ApduReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapApduReq, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *SapProxy) ApduReq(
 	return _err
 }
 
+// ConnectReq calls connectReq on the remote Binder endpoint.
+//
+// Example: call ConnectReq on the ISap service using the caller's context.
 func (p *SapProxy) ConnectReq(
 	ctx context.Context,
 	serial int32,
@@ -156,7 +168,10 @@ func (p *SapProxy) ConnectReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapConnectReq, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *SapProxy) ConnectReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapConnectReq, "reply", _cleanupErr)
 			}
@@ -194,6 +212,9 @@ func (p *SapProxy) ConnectReq(
 	return _err
 }
 
+// DisconnectReq calls disconnectReq on the remote Binder endpoint.
+//
+// Example: call DisconnectReq on the ISap service using the caller's context.
 func (p *SapProxy) DisconnectReq(
 	ctx context.Context,
 	serial int32,
@@ -214,7 +235,10 @@ func (p *SapProxy) DisconnectReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapDisconnectReq, "request", _cleanupErr)
 		}
@@ -240,7 +264,10 @@ func (p *SapProxy) DisconnectReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapDisconnectReq, "reply", _cleanupErr)
 			}
@@ -249,6 +276,9 @@ func (p *SapProxy) DisconnectReq(
 	return _err
 }
 
+// PowerReq calls powerReq on the remote Binder endpoint.
+//
+// Example: call PowerReq on the ISap service using the caller's context.
 func (p *SapProxy) PowerReq(
 	ctx context.Context,
 	serial int32,
@@ -270,7 +300,10 @@ func (p *SapProxy) PowerReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapPowerReq, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *SapProxy) PowerReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapPowerReq, "reply", _cleanupErr)
 			}
@@ -308,6 +344,9 @@ func (p *SapProxy) PowerReq(
 	return _err
 }
 
+// ResetSimReq calls resetSimReq on the remote Binder endpoint.
+//
+// Example: call ResetSimReq on the ISap service using the caller's context.
 func (p *SapProxy) ResetSimReq(
 	ctx context.Context,
 	serial int32,
@@ -328,7 +367,10 @@ func (p *SapProxy) ResetSimReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapResetSimReq, "request", _cleanupErr)
 		}
@@ -354,7 +396,10 @@ func (p *SapProxy) ResetSimReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapResetSimReq, "reply", _cleanupErr)
 			}
@@ -363,6 +408,9 @@ func (p *SapProxy) ResetSimReq(
 	return _err
 }
 
+// SetCallback calls setCallback on the remote Binder endpoint.
+//
+// Example: call SetCallback on the ISap service using the caller's context.
 func (p *SapProxy) SetCallback(
 	ctx context.Context,
 	sapCallback ISapCallback,
@@ -382,7 +430,10 @@ func (p *SapProxy) SetCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapSetCallback, "request", _cleanupErr)
 		}
@@ -413,7 +464,10 @@ func (p *SapProxy) SetCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapSetCallback, "reply", _cleanupErr)
 			}
@@ -422,6 +476,9 @@ func (p *SapProxy) SetCallback(
 	return _err
 }
 
+// SetTransferProtocolReq calls setTransferProtocolReq on the remote Binder endpoint.
+//
+// Example: call SetTransferProtocolReq on the ISap service using the caller's context.
 func (p *SapProxy) SetTransferProtocolReq(
 	ctx context.Context,
 	serial int32,
@@ -443,7 +500,10 @@ func (p *SapProxy) SetTransferProtocolReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapSetTransferProtocolReq, "request", _cleanupErr)
 		}
@@ -472,7 +532,10 @@ func (p *SapProxy) SetTransferProtocolReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapSetTransferProtocolReq, "reply", _cleanupErr)
 			}
@@ -481,6 +544,9 @@ func (p *SapProxy) SetTransferProtocolReq(
 	return _err
 }
 
+// TransferAtrReq calls transferAtrReq on the remote Binder endpoint.
+//
+// Example: call TransferAtrReq on the ISap service using the caller's context.
 func (p *SapProxy) TransferAtrReq(
 	ctx context.Context,
 	serial int32,
@@ -501,7 +567,10 @@ func (p *SapProxy) TransferAtrReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapTransferAtrReq, "request", _cleanupErr)
 		}
@@ -527,7 +596,10 @@ func (p *SapProxy) TransferAtrReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapTransferAtrReq, "reply", _cleanupErr)
 			}
@@ -536,6 +608,9 @@ func (p *SapProxy) TransferAtrReq(
 	return _err
 }
 
+// TransferCardReaderStatusReq calls transferCardReaderStatusReq on the remote Binder endpoint.
+//
+// Example: call TransferCardReaderStatusReq on the ISap service using the caller's context.
 func (p *SapProxy) TransferCardReaderStatusReq(
 	ctx context.Context,
 	serial int32,
@@ -556,7 +631,10 @@ func (p *SapProxy) TransferCardReaderStatusReq(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapTransferCardReaderStatusReq, "request", _cleanupErr)
 		}
@@ -582,7 +660,10 @@ func (p *SapProxy) TransferCardReaderStatusReq(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapTransferCardReaderStatusReq, "reply", _cleanupErr)
 			}

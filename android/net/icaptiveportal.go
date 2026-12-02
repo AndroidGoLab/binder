@@ -43,6 +43,9 @@ func (p *CaptivePortalProxy) AsBinder() binder.IBinder {
 
 var _ ICaptivePortal = (*CaptivePortalProxy)(nil)
 
+// AppRequest calls appRequest on the remote Binder endpoint.
+//
+// Example: call AppRequest on the ICaptivePortal service using the caller's context.
 func (p *CaptivePortalProxy) AppRequest(
 	ctx context.Context,
 	request int32,
@@ -63,7 +66,10 @@ func (p *CaptivePortalProxy) AppRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppRequest, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *CaptivePortalProxy) AppRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppRequest, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *CaptivePortalProxy) AppRequest(
 	return _err
 }
 
+// AppResponse calls appResponse on the remote Binder endpoint.
+//
+// Example: call AppResponse on the ICaptivePortal service using the caller's context.
 func (p *CaptivePortalProxy) AppResponse(
 	ctx context.Context,
 	response int32,
@@ -118,7 +130,10 @@ func (p *CaptivePortalProxy) AppResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppResponse, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *CaptivePortalProxy) AppResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppResponse, "reply", _cleanupErr)
 			}

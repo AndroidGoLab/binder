@@ -50,6 +50,9 @@ func (p *AccessibilityInputMethodSessionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityInputMethodSession = (*AccessibilityInputMethodSessionProxy)(nil)
 
+// UpdateSelection calls updateSelection on the remote Binder endpoint.
+//
+// Example: call UpdateSelection on the IAccessibilityInputMethodSession service using the caller's context.
 func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	ctx context.Context,
 	oldSelStart int32,
@@ -75,7 +78,10 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	return _err
 }
 
+// FinishInput calls finishInput on the remote Binder endpoint.
+//
+// Example: call FinishInput on the IAccessibilityInputMethodSession service using the caller's context.
 func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	ctx context.Context,
 ) (_err error) {
@@ -144,7 +156,10 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishInput, "request", _cleanupErr)
 		}
@@ -167,7 +182,10 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishInput, "reply", _cleanupErr)
 			}
@@ -176,6 +194,9 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	return _err
 }
 
+// FinishSession calls finishSession on the remote Binder endpoint.
+//
+// Example: call FinishSession on the IAccessibilityInputMethodSession service using the caller's context.
 func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	ctx context.Context,
 ) (_err error) {
@@ -195,7 +216,10 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishSession, "request", _cleanupErr)
 		}
@@ -218,7 +242,10 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishSession, "reply", _cleanupErr)
 			}
@@ -227,6 +254,9 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	return _err
 }
 
+// InvalidateInput calls invalidateInput on the remote Binder endpoint.
+//
+// Example: call InvalidateInput on the IAccessibilityInputMethodSession service using the caller's context.
 func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	ctx context.Context,
 	editorInfo viewInputmethod.EditorInfo,
@@ -248,7 +278,10 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionInvalidateInput, "request", _cleanupErr)
 		}
@@ -291,7 +324,10 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionInvalidateInput, "reply", _cleanupErr)
 			}

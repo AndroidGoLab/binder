@@ -53,6 +53,9 @@ func (p *PeriodicAdvertisingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPeriodicAdvertisingCallback = (*PeriodicAdvertisingCallbackProxy)(nil)
 
+// OnSyncEstablished calls onSyncEstablished on the remote Binder endpoint.
+//
+// Example: call OnSyncEstablished on the IPeriodicAdvertisingCallback service using the caller's context.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	ctx context.Context,
 	syncHandle int32,
@@ -78,7 +81,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, "request", _cleanupErr)
 		}
@@ -125,7 +131,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	return _err
 }
 
+// OnPeriodicAdvertisingReport calls onPeriodicAdvertisingReport on the remote Binder endpoint.
+//
+// Example: call OnPeriodicAdvertisingReport on the IPeriodicAdvertisingCallback service using the caller's context.
 func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	ctx context.Context,
 	report PeriodicAdvertisingReport,
@@ -154,7 +166,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, "request", _cleanupErr)
 		}
@@ -186,7 +201,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, "reply", _cleanupErr)
 			}
@@ -195,6 +213,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	return _err
 }
 
+// OnSyncLost calls onSyncLost on the remote Binder endpoint.
+//
+// Example: call OnSyncLost on the IPeriodicAdvertisingCallback service using the caller's context.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	ctx context.Context,
 	syncHandle int32,
@@ -215,7 +236,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, "request", _cleanupErr)
 		}
@@ -241,7 +265,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, "reply", _cleanupErr)
 			}
@@ -250,6 +277,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	return _err
 }
 
+// OnSyncTransferred calls onSyncTransferred on the remote Binder endpoint.
+//
+// Example: call OnSyncTransferred on the IPeriodicAdvertisingCallback service using the caller's context.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -271,7 +301,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, "request", _cleanupErr)
 		}
@@ -306,7 +339,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, "reply", _cleanupErr)
 			}
@@ -315,6 +351,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	return _err
 }
 
+// OnBigInfoAdvertisingReport calls onBigInfoAdvertisingReport on the remote Binder endpoint.
+//
+// Example: call OnBigInfoAdvertisingReport on the IPeriodicAdvertisingCallback service using the caller's context.
 func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 	ctx context.Context,
 	syncHandle int32,
@@ -336,7 +375,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, "request", _cleanupErr)
 		}
@@ -365,7 +407,10 @@ func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, "reply", _cleanupErr)
 			}

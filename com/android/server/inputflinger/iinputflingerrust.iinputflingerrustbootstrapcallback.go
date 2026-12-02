@@ -40,6 +40,9 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) AsBinder() bin
 
 var _ IInputFlingerRustIInputFlingerRustBootstrapCallback = (*InputFlingerRustIInputFlingerRustBootstrapCallbackProxy)(nil)
 
+// OnProvideInputFlingerRust calls onProvideInputFlingerRust on the remote Binder endpoint.
+//
+// Example: call OnProvideInputFlingerRust on the IInputFlingerRustIInputFlingerRustBootstrapCallback service using the caller's context.
 func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInputFlingerRust(
 	ctx context.Context,
 	inputFlingerRust IInputFlingerRust,
@@ -59,7 +62,10 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, "reply", _cleanupErr)
 			}

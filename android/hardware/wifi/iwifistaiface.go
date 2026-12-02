@@ -142,6 +142,9 @@ func (p *WifiStaIfaceProxy) AsBinder() binder.IBinder {
 
 var _ IWifiStaIface = (*WifiStaIfaceProxy)(nil)
 
+// GetName calls getName on the remote Binder endpoint.
+//
+// Example: call GetName on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -161,7 +164,10 @@ func (p *WifiStaIfaceProxy) GetName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetName, "request", _cleanupErr)
 		}
@@ -184,7 +190,10 @@ func (p *WifiStaIfaceProxy) GetName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetName, "reply", _cleanupErr)
 			}
@@ -209,6 +218,9 @@ func (p *WifiStaIfaceProxy) GetName(
 	return _result, nil
 }
 
+// ConfigureRoaming calls configureRoaming on the remote Binder endpoint.
+//
+// Example: call ConfigureRoaming on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	ctx context.Context,
 	config StaRoamingConfig,
@@ -229,7 +241,10 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceConfigureRoaming, "request", _cleanupErr)
 		}
@@ -261,7 +276,10 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceConfigureRoaming, "reply", _cleanupErr)
 			}
@@ -281,6 +299,9 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	return nil
 }
 
+// DisableLinkLayerStatsCollection calls disableLinkLayerStatsCollection on the remote Binder endpoint.
+//
+// Example: call DisableLinkLayerStatsCollection on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	ctx context.Context,
 ) (_err error) {
@@ -300,7 +321,10 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceDisableLinkLayerStatsCollection, "request", _cleanupErr)
 		}
@@ -323,7 +347,10 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceDisableLinkLayerStatsCollection, "reply", _cleanupErr)
 			}
@@ -343,6 +370,9 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	return nil
 }
 
+// EnableLinkLayerStatsCollection calls enableLinkLayerStatsCollection on the remote Binder endpoint.
+//
+// Example: call EnableLinkLayerStatsCollection on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	ctx context.Context,
 	debug bool,
@@ -363,7 +393,10 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableLinkLayerStatsCollection, "request", _cleanupErr)
 		}
@@ -389,7 +422,10 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableLinkLayerStatsCollection, "reply", _cleanupErr)
 			}
@@ -409,6 +445,9 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	return nil
 }
 
+// EnableNdOffload calls enableNdOffload on the remote Binder endpoint.
+//
+// Example: call EnableNdOffload on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) EnableNdOffload(
 	ctx context.Context,
 	enable bool,
@@ -429,7 +468,10 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableNdOffload, "request", _cleanupErr)
 		}
@@ -455,7 +497,10 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableNdOffload, "reply", _cleanupErr)
 			}
@@ -475,6 +520,9 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 	return nil
 }
 
+// GetApfPacketFilterCapabilities calls getApfPacketFilterCapabilities on the remote Binder endpoint.
+//
+// Example: call GetApfPacketFilterCapabilities on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	ctx context.Context,
 ) (_result StaApfPacketFilterCapabilities, _err error) {
@@ -494,7 +542,10 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetApfPacketFilterCapabilities, "request", _cleanupErr)
 		}
@@ -517,7 +568,10 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetApfPacketFilterCapabilities, "reply", _cleanupErr)
 			}
@@ -547,6 +601,9 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	return _result, nil
 }
 
+// GetBackgroundScanCapabilities calls getBackgroundScanCapabilities on the remote Binder endpoint.
+//
+// Example: call GetBackgroundScanCapabilities on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	ctx context.Context,
 ) (_result StaBackgroundScanCapabilities, _err error) {
@@ -566,7 +623,10 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetBackgroundScanCapabilities, "request", _cleanupErr)
 		}
@@ -589,7 +649,10 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetBackgroundScanCapabilities, "reply", _cleanupErr)
 			}
@@ -619,6 +682,9 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	return _result, nil
 }
 
+// GetFeatureSet calls getFeatureSet on the remote Binder endpoint.
+//
+// Example: call GetFeatureSet on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetFeatureSet(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -638,7 +704,10 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFeatureSet, "request", _cleanupErr)
 		}
@@ -661,7 +730,10 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFeatureSet, "reply", _cleanupErr)
 			}
@@ -686,6 +758,9 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 	return _result, nil
 }
 
+// GetDebugRxPacketFates calls getDebugRxPacketFates on the remote Binder endpoint.
+//
+// Example: call GetDebugRxPacketFates on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugRxPacketFateReport, _err error) {
@@ -705,7 +780,10 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugRxPacketFates, "request", _cleanupErr)
 		}
@@ -728,7 +806,10 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugRxPacketFates, "reply", _cleanupErr)
 			}
@@ -771,6 +852,9 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	return _result, nil
 }
 
+// GetDebugTxPacketFates calls getDebugTxPacketFates on the remote Binder endpoint.
+//
+// Example: call GetDebugTxPacketFates on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugTxPacketFateReport, _err error) {
@@ -790,7 +874,10 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugTxPacketFates, "request", _cleanupErr)
 		}
@@ -813,7 +900,10 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugTxPacketFates, "reply", _cleanupErr)
 			}
@@ -856,6 +946,9 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	return _result, nil
 }
 
+// GetFactoryMacAddress calls getFactoryMacAddress on the remote Binder endpoint.
+//
+// Example: call GetFactoryMacAddress on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -875,7 +968,10 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFactoryMacAddress, "request", _cleanupErr)
 		}
@@ -898,7 +994,10 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFactoryMacAddress, "reply", _cleanupErr)
 			}
@@ -923,6 +1022,9 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	return _result, nil
 }
 
+// GetLinkLayerStats calls getLinkLayerStats on the remote Binder endpoint.
+//
+// Example: call GetLinkLayerStats on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	ctx context.Context,
 ) (_result StaLinkLayerStats, _err error) {
@@ -942,7 +1044,10 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetLinkLayerStats, "request", _cleanupErr)
 		}
@@ -965,7 +1070,10 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetLinkLayerStats, "reply", _cleanupErr)
 			}
@@ -995,6 +1103,9 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	return _result, nil
 }
 
+// GetRoamingCapabilities calls getRoamingCapabilities on the remote Binder endpoint.
+//
+// Example: call GetRoamingCapabilities on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	ctx context.Context,
 ) (_result StaRoamingCapabilities, _err error) {
@@ -1014,7 +1125,10 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetRoamingCapabilities, "request", _cleanupErr)
 		}
@@ -1037,7 +1151,10 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetRoamingCapabilities, "reply", _cleanupErr)
 			}
@@ -1067,6 +1184,9 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	return _result, nil
 }
 
+// InstallApfPacketFilter calls installApfPacketFilter on the remote Binder endpoint.
+//
+// Example: call InstallApfPacketFilter on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	ctx context.Context,
 	program []byte,
@@ -1087,7 +1207,10 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceInstallApfPacketFilter, "request", _cleanupErr)
 		}
@@ -1121,7 +1244,10 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceInstallApfPacketFilter, "reply", _cleanupErr)
 			}
@@ -1141,6 +1267,9 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	return nil
 }
 
+// ReadApfPacketFilterData calls readApfPacketFilterData on the remote Binder endpoint.
+//
+// Example: call ReadApfPacketFilterData on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1160,7 +1289,10 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceReadApfPacketFilterData, "request", _cleanupErr)
 		}
@@ -1183,7 +1315,10 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceReadApfPacketFilterData, "reply", _cleanupErr)
 			}
@@ -1208,6 +1343,9 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	return _result, nil
 }
 
+// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+//
+// Example: call RegisterEventCallback on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiStaIfaceEventCallback,
@@ -1227,7 +1365,10 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, "request", _cleanupErr)
 		}
@@ -1258,7 +1399,10 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, "reply", _cleanupErr)
 			}
@@ -1286,6 +1430,9 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	return nil
 }
 
+// SetMacAddress calls setMacAddress on the remote Binder endpoint.
+//
+// Example: call SetMacAddress on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) SetMacAddress(
 	ctx context.Context,
 	mac []byte,
@@ -1306,7 +1453,10 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetMacAddress, "request", _cleanupErr)
 		}
@@ -1340,7 +1490,10 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetMacAddress, "reply", _cleanupErr)
 			}
@@ -1360,6 +1513,9 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 	return nil
 }
 
+// SetRoamingState calls setRoamingState on the remote Binder endpoint.
+//
+// Example: call SetRoamingState on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) SetRoamingState(
 	ctx context.Context,
 	state StaRoamingState,
@@ -1380,7 +1536,10 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetRoamingState, "request", _cleanupErr)
 		}
@@ -1406,7 +1565,10 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetRoamingState, "reply", _cleanupErr)
 			}
@@ -1426,6 +1588,9 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 	return nil
 }
 
+// SetScanMode calls setScanMode on the remote Binder endpoint.
+//
+// Example: call SetScanMode on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) SetScanMode(
 	ctx context.Context,
 	enable bool,
@@ -1446,7 +1611,10 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetScanMode, "request", _cleanupErr)
 		}
@@ -1472,7 +1640,10 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetScanMode, "reply", _cleanupErr)
 			}
@@ -1492,6 +1663,9 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 	return nil
 }
 
+// StartBackgroundScan calls startBackgroundScan on the remote Binder endpoint.
+//
+// Example: call StartBackgroundScan on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	ctx context.Context,
 	cmdId int32,
@@ -1513,7 +1687,10 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartBackgroundScan, "request", _cleanupErr)
 		}
@@ -1548,7 +1725,10 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartBackgroundScan, "reply", _cleanupErr)
 			}
@@ -1568,6 +1748,9 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	return nil
 }
 
+// StartDebugPacketFateMonitoring calls startDebugPacketFateMonitoring on the remote Binder endpoint.
+//
+// Example: call StartDebugPacketFateMonitoring on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	ctx context.Context,
 ) (_err error) {
@@ -1587,7 +1770,10 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartDebugPacketFateMonitoring, "request", _cleanupErr)
 		}
@@ -1610,7 +1796,10 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartDebugPacketFateMonitoring, "reply", _cleanupErr)
 			}
@@ -1630,6 +1819,9 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	return nil
 }
 
+// StartRssiMonitoring calls startRssiMonitoring on the remote Binder endpoint.
+//
+// Example: call StartRssiMonitoring on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	ctx context.Context,
 	cmdId int32,
@@ -1652,7 +1844,10 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartRssiMonitoring, "request", _cleanupErr)
 		}
@@ -1684,7 +1879,10 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartRssiMonitoring, "reply", _cleanupErr)
 			}
@@ -1704,6 +1902,9 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	return nil
 }
 
+// StartSendingKeepAlivePackets calls startSendingKeepAlivePackets on the remote Binder endpoint.
+//
+// Example: call StartSendingKeepAlivePackets on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	ctx context.Context,
 	cmdId int32,
@@ -1729,7 +1930,10 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartSendingKeepAlivePackets, "request", _cleanupErr)
 		}
@@ -1794,7 +1998,10 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartSendingKeepAlivePackets, "reply", _cleanupErr)
 			}
@@ -1814,6 +2021,9 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	return nil
 }
 
+// StopBackgroundScan calls stopBackgroundScan on the remote Binder endpoint.
+//
+// Example: call StopBackgroundScan on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	ctx context.Context,
 	cmdId int32,
@@ -1834,7 +2044,10 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopBackgroundScan, "request", _cleanupErr)
 		}
@@ -1860,7 +2073,10 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopBackgroundScan, "reply", _cleanupErr)
 			}
@@ -1880,6 +2096,9 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	return nil
 }
 
+// StopRssiMonitoring calls stopRssiMonitoring on the remote Binder endpoint.
+//
+// Example: call StopRssiMonitoring on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	ctx context.Context,
 	cmdId int32,
@@ -1900,7 +2119,10 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopRssiMonitoring, "request", _cleanupErr)
 		}
@@ -1926,7 +2148,10 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopRssiMonitoring, "reply", _cleanupErr)
 			}
@@ -1946,6 +2171,9 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	return nil
 }
 
+// StopSendingKeepAlivePackets calls stopSendingKeepAlivePackets on the remote Binder endpoint.
+//
+// Example: call StopSendingKeepAlivePackets on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	ctx context.Context,
 	cmdId int32,
@@ -1966,7 +2194,10 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopSendingKeepAlivePackets, "request", _cleanupErr)
 		}
@@ -1992,7 +2223,10 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopSendingKeepAlivePackets, "reply", _cleanupErr)
 			}
@@ -2012,6 +2246,9 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	return nil
 }
 
+// SetDtimMultiplier calls setDtimMultiplier on the remote Binder endpoint.
+//
+// Example: call SetDtimMultiplier on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	ctx context.Context,
 	multiplier int32,
@@ -2032,7 +2269,10 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetDtimMultiplier, "request", _cleanupErr)
 		}
@@ -2058,7 +2298,10 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetDtimMultiplier, "reply", _cleanupErr)
 			}
@@ -2078,6 +2321,9 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	return nil
 }
 
+// GetCachedScanData calls getCachedScanData on the remote Binder endpoint.
+//
+// Example: call GetCachedScanData on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) GetCachedScanData(
 	ctx context.Context,
 ) (_result CachedScanData, _err error) {
@@ -2097,7 +2343,10 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetCachedScanData, "request", _cleanupErr)
 		}
@@ -2120,7 +2369,10 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetCachedScanData, "reply", _cleanupErr)
 			}
@@ -2150,6 +2402,9 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 	return _result, nil
 }
 
+// TwtGetCapabilities calls twtGetCapabilities on the remote Binder endpoint.
+//
+// Example: call TwtGetCapabilities on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	ctx context.Context,
 ) (_result TwtCapabilities, _err error) {
@@ -2169,7 +2424,10 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtGetCapabilities, "request", _cleanupErr)
 		}
@@ -2192,7 +2450,10 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtGetCapabilities, "reply", _cleanupErr)
 			}
@@ -2222,6 +2483,9 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	return _result, nil
 }
 
+// TwtSessionSetup calls twtSessionSetup on the remote Binder endpoint.
+//
+// Example: call TwtSessionSetup on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	ctx context.Context,
 	cmdId int32,
@@ -2243,7 +2507,10 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSetup, "request", _cleanupErr)
 		}
@@ -2278,7 +2545,10 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSetup, "reply", _cleanupErr)
 			}
@@ -2298,6 +2568,9 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	return nil
 }
 
+// TwtSessionUpdate calls twtSessionUpdate on the remote Binder endpoint.
+//
+// Example: call TwtSessionUpdate on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	ctx context.Context,
 	cmdId int32,
@@ -2320,7 +2593,10 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionUpdate, "request", _cleanupErr)
 		}
@@ -2358,7 +2634,10 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionUpdate, "reply", _cleanupErr)
 			}
@@ -2378,6 +2657,9 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	return nil
 }
 
+// TwtSessionSuspend calls twtSessionSuspend on the remote Binder endpoint.
+//
+// Example: call TwtSessionSuspend on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	ctx context.Context,
 	cmdId int32,
@@ -2399,7 +2681,10 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSuspend, "request", _cleanupErr)
 		}
@@ -2428,7 +2713,10 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSuspend, "reply", _cleanupErr)
 			}
@@ -2448,6 +2736,9 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	return nil
 }
 
+// TwtSessionResume calls twtSessionResume on the remote Binder endpoint.
+//
+// Example: call TwtSessionResume on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionResume(
 	ctx context.Context,
 	cmdId int32,
@@ -2469,7 +2760,10 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionResume, "request", _cleanupErr)
 		}
@@ -2498,7 +2792,10 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionResume, "reply", _cleanupErr)
 			}
@@ -2518,6 +2815,9 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 	return nil
 }
 
+// TwtSessionTeardown calls twtSessionTeardown on the remote Binder endpoint.
+//
+// Example: call TwtSessionTeardown on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	ctx context.Context,
 	cmdId int32,
@@ -2539,7 +2839,10 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionTeardown, "request", _cleanupErr)
 		}
@@ -2568,7 +2871,10 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionTeardown, "reply", _cleanupErr)
 			}
@@ -2588,6 +2894,9 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	return nil
 }
 
+// TwtSessionGetStats calls twtSessionGetStats on the remote Binder endpoint.
+//
+// Example: call TwtSessionGetStats on the IWifiStaIface service using the caller's context.
 func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 	ctx context.Context,
 	cmdId int32,
@@ -2609,7 +2918,10 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionGetStats, "request", _cleanupErr)
 		}
@@ -2638,7 +2950,10 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionGetStats, "reply", _cleanupErr)
 			}

@@ -49,6 +49,9 @@ func (p *InputFilterProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilter = (*InputFilterProxy)(nil)
 
+// IsEnabled calls isEnabled on the remote Binder endpoint.
+//
+// Example: call IsEnabled on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -68,7 +71,10 @@ func (p *InputFilterProxy) IsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *InputFilterProxy) IsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *InputFilterProxy) IsEnabled(
 	return _result, nil
 }
 
+// NotifyKey calls notifyKey on the remote Binder endpoint.
+//
+// Example: call NotifyKey on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) NotifyKey(
 	ctx context.Context,
 	event KeyEvent,
@@ -136,7 +148,10 @@ func (p *InputFilterProxy) NotifyKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *InputFilterProxy) NotifyKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *InputFilterProxy) NotifyKey(
 	return nil
 }
 
+// NotifyInputDevicesChanged calls notifyInputDevicesChanged on the remote Binder endpoint.
+//
+// Example: call NotifyInputDevicesChanged on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	ctx context.Context,
 	deviceInfos []DeviceInfo,
@@ -208,7 +229,10 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, "request", _cleanupErr)
 		}
@@ -250,7 +274,10 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, "reply", _cleanupErr)
 			}
@@ -270,6 +297,9 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	return nil
 }
 
+// NotifyConfigurationChanged calls notifyConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call NotifyConfigurationChanged on the IInputFilter service using the caller's context.
 func (p *InputFilterProxy) NotifyConfigurationChanged(
 	ctx context.Context,
 	config InputFilterConfiguration,
@@ -290,7 +320,10 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, "request", _cleanupErr)
 		}
@@ -322,7 +355,10 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, "reply", _cleanupErr)
 			}

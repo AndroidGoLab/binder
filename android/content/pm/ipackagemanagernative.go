@@ -85,6 +85,9 @@ func (p *PackageManagerNativeProxy) AsBinder() binder.IBinder {
 
 var _ IPackageManagerNative = (*PackageManagerNativeProxy)(nil)
 
+// GetNamesForUids calls getNamesForUids on the remote Binder endpoint.
+//
+// Example: call GetNamesForUids on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetNamesForUids(
 	ctx context.Context,
 	uids []int32,
@@ -105,7 +108,10 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetNamesForUids, "request", _cleanupErr)
 		}
@@ -145,7 +151,10 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetNamesForUids, "reply", _cleanupErr)
 			}
@@ -183,6 +192,9 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 	return _result, nil
 }
 
+// GetInstallerForPackage calls getInstallerForPackage on the remote Binder endpoint.
+//
+// Example: call GetInstallerForPackage on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	ctx context.Context,
 	packageName string,
@@ -203,7 +215,10 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetInstallerForPackage, "request", _cleanupErr)
 		}
@@ -229,7 +244,10 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetInstallerForPackage, "reply", _cleanupErr)
 			}
@@ -254,6 +272,9 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	return _result, nil
 }
 
+// GetVersionCodeForPackage calls getVersionCodeForPackage on the remote Binder endpoint.
+//
+// Example: call GetVersionCodeForPackage on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	ctx context.Context,
 	packageName string,
@@ -274,7 +295,10 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetVersionCodeForPackage, "request", _cleanupErr)
 		}
@@ -300,7 +324,10 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetVersionCodeForPackage, "reply", _cleanupErr)
 			}
@@ -325,6 +352,9 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	return _result, nil
 }
 
+// IsAudioPlaybackCaptureAllowed calls isAudioPlaybackCaptureAllowed on the remote Binder endpoint.
+//
+// Example: call IsAudioPlaybackCaptureAllowed on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	ctx context.Context,
 	packageNames []string,
@@ -345,7 +375,10 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, "request", _cleanupErr)
 		}
@@ -385,7 +418,10 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, "reply", _cleanupErr)
 			}
@@ -423,6 +459,9 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	return _result, nil
 }
 
+// GetLocationFlags calls getLocationFlags on the remote Binder endpoint.
+//
+// Example: call GetLocationFlags on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetLocationFlags(
 	ctx context.Context,
 	packageName string,
@@ -443,7 +482,10 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetLocationFlags, "request", _cleanupErr)
 		}
@@ -469,7 +511,10 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetLocationFlags, "reply", _cleanupErr)
 			}
@@ -494,6 +539,9 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 	return _result, nil
 }
 
+// GetTargetSdkVersionForPackage calls getTargetSdkVersionForPackage on the remote Binder endpoint.
+//
+// Example: call GetTargetSdkVersionForPackage on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	ctx context.Context,
 	packageName string,
@@ -514,7 +562,10 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetTargetSdkVersionForPackage, "request", _cleanupErr)
 		}
@@ -540,7 +591,10 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetTargetSdkVersionForPackage, "reply", _cleanupErr)
 			}
@@ -565,6 +619,9 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	return _result, nil
 }
 
+// GetModuleMetadataPackageName calls getModuleMetadataPackageName on the remote Binder endpoint.
+//
+// Example: call GetModuleMetadataPackageName on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -584,7 +641,10 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetModuleMetadataPackageName, "request", _cleanupErr)
 		}
@@ -607,7 +667,10 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetModuleMetadataPackageName, "reply", _cleanupErr)
 			}
@@ -632,6 +695,9 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	return _result, nil
 }
 
+// HasSha256SigningCertificate calls hasSha256SigningCertificate on the remote Binder endpoint.
+//
+// Example: call HasSha256SigningCertificate on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	ctx context.Context,
 	packageName string,
@@ -653,7 +719,10 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSha256SigningCertificate, "request", _cleanupErr)
 		}
@@ -682,7 +751,10 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSha256SigningCertificate, "reply", _cleanupErr)
 			}
@@ -707,6 +779,9 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	return _result, nil
 }
 
+// IsPackageDebuggable calls isPackageDebuggable on the remote Binder endpoint.
+//
+// Example: call IsPackageDebuggable on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	ctx context.Context,
 	packageName string,
@@ -727,7 +802,10 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsPackageDebuggable, "request", _cleanupErr)
 		}
@@ -753,7 +831,10 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsPackageDebuggable, "reply", _cleanupErr)
 			}
@@ -778,6 +859,9 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	return _result, nil
 }
 
+// HasSystemFeature calls hasSystemFeature on the remote Binder endpoint.
+//
+// Example: call HasSystemFeature on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) HasSystemFeature(
 	ctx context.Context,
 	featureName string,
@@ -799,7 +883,10 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSystemFeature, "request", _cleanupErr)
 		}
@@ -828,7 +915,10 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSystemFeature, "reply", _cleanupErr)
 			}
@@ -853,6 +943,9 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 	return _result, nil
 }
 
+// RegisterStagedApexObserver calls registerStagedApexObserver on the remote Binder endpoint.
+//
+// Example: call RegisterStagedApexObserver on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
@@ -872,7 +965,10 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeRegisterStagedApexObserver, "request", _cleanupErr)
 		}
@@ -903,7 +999,10 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeRegisterStagedApexObserver, "reply", _cleanupErr)
 			}
@@ -931,6 +1030,9 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	return nil
 }
 
+// UnregisterStagedApexObserver calls unregisterStagedApexObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterStagedApexObserver on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
@@ -950,7 +1052,10 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeUnregisterStagedApexObserver, "request", _cleanupErr)
 		}
@@ -981,7 +1086,10 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeUnregisterStagedApexObserver, "reply", _cleanupErr)
 			}
@@ -1009,6 +1117,9 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	return nil
 }
 
+// GetStagedApexModuleNames calls getStagedApexModuleNames on the remote Binder endpoint.
+//
+// Example: call GetStagedApexModuleNames on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1028,7 +1139,10 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexModuleNames, "request", _cleanupErr)
 		}
@@ -1051,7 +1165,10 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexModuleNames, "reply", _cleanupErr)
 			}
@@ -1089,6 +1206,9 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	return _result, nil
 }
 
+// GetStagedApexInfo calls getStagedApexInfo on the remote Binder endpoint.
+//
+// Example: call GetStagedApexInfo on the IPackageManagerNative service using the caller's context.
 func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 	ctx context.Context,
 	moduleName string,
@@ -1109,7 +1229,10 @@ func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexInfo, "request", _cleanupErr)
 		}
@@ -1135,7 +1258,10 @@ func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexInfo, "reply", _cleanupErr)
 			}

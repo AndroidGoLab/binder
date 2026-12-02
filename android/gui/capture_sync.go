@@ -103,7 +103,7 @@ func (c *captureListener) OnTransaction(
 ) (*parcel.Parcel, error) {
 	result, err := decodeCaptureReply(code, p, c.profile)
 	if !c.deliver(captureReply{result: result, err: err}) {
-		closeLateCapture(ctx, result)
+		discardCaptureReply(ctx, captureReply{result: result, err: err})
 	}
 	return nil, nil
 }
@@ -123,18 +123,19 @@ func (c *CaptureOperation) deliver(reply captureReply) bool {
 	return true
 }
 
-// closeLateCapture reports cleanup failures for an abandoned callback.
+// discardCaptureReply closes a rejected result and reports decode or cleanup errors.
 //
-// Example: a canceled request releases a result that arrived too late.
-func closeLateCapture(
+// Example: observe a late compositor failure without replacing the accepted frame.
+func discardCaptureReply(
 	ctx context.Context,
-	result *ScreenCaptureResults,
+	reply captureReply,
 ) {
-	if result == nil {
-		return
+	err := reply.err
+	if reply.result != nil {
+		err = errors.Join(err, reply.result.Close())
 	}
-	if err := result.Close(); err != nil {
-		logger.Warnf(ctx, "closing late capture result: %v", err)
+	if err != nil {
+		logger.Warnf(ctx, "discarding late or duplicate capture callback: %v", err)
 	}
 }
 

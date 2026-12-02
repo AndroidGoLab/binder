@@ -44,6 +44,9 @@ func (p *GeocodeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGeocodeCallback = (*GeocodeCallbackProxy)(nil)
 
+// OnError calls onError on the remote Binder endpoint.
+//
+// Example: call OnError on the IGeocodeCallback service using the caller's context.
 func (p *GeocodeCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
@@ -64,7 +67,10 @@ func (p *GeocodeCallbackProxy) OnError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnError, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *GeocodeCallbackProxy) OnError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnError, "reply", _cleanupErr)
 			}
@@ -99,6 +108,9 @@ func (p *GeocodeCallbackProxy) OnError(
 	return _err
 }
 
+// OnResults calls onResults on the remote Binder endpoint.
+//
+// Example: call OnResults on the IGeocodeCallback service using the caller's context.
 func (p *GeocodeCallbackProxy) OnResults(
 	ctx context.Context,
 	results []types.Address,
@@ -119,7 +131,10 @@ func (p *GeocodeCallbackProxy) OnResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnResults, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *GeocodeCallbackProxy) OnResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnResults, "reply", _cleanupErr)
 			}

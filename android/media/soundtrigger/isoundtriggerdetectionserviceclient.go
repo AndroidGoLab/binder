@@ -40,6 +40,9 @@ func (p *SoundTriggerDetectionServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerDetectionServiceClient = (*SoundTriggerDetectionServiceClientProxy)(nil)
 
+// OnOpFinished calls onOpFinished on the remote Binder endpoint.
+//
+// Example: call OnOpFinished on the ISoundTriggerDetectionServiceClient service using the caller's context.
 func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 	ctx context.Context,
 	opId int32,
@@ -60,7 +63,10 @@ func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerDetectionServiceClient+"."+MethodISoundTriggerDetectionServiceClientOnOpFinished, "request", _cleanupErr)
 		}
@@ -86,7 +92,10 @@ func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerDetectionServiceClient+"."+MethodISoundTriggerDetectionServiceClientOnOpFinished, "reply", _cleanupErr)
 			}

@@ -78,6 +78,9 @@ func (p *WearableSensingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWearableSensingService = (*WearableSensingServiceProxy)(nil)
 
+// ProvideSecureConnection calls provideSecureConnection on the remote Binder endpoint.
+//
+// Example: call ProvideSecureConnection on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -98,7 +101,10 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, "request", _cleanupErr)
 		}
@@ -134,7 +140,10 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, "reply", _cleanupErr)
 			}
@@ -143,6 +152,9 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	return _err
 }
 
+// ProvideDataStream calls provideDataStream on the remote Binder endpoint.
+//
+// Example: call ProvideDataStream on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) ProvideDataStream(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -163,7 +175,10 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, "request", _cleanupErr)
 		}
@@ -199,7 +214,10 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 	return _err
 }
 
+// ProvideData calls provideData on the remote Binder endpoint.
+//
+// Example: call ProvideData on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) ProvideData(
 	ctx context.Context,
 	data os.PersistableBundle,
@@ -229,7 +250,10 @@ func (p *WearableSensingServiceProxy) ProvideData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, "request", _cleanupErr)
 		}
@@ -280,7 +304,10 @@ func (p *WearableSensingServiceProxy) ProvideData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *WearableSensingServiceProxy) ProvideData(
 	return _err
 }
 
+// RegisterDataRequestObserver calls registerDataRequestObserver on the remote Binder endpoint.
+//
+// Example: call RegisterDataRequestObserver on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -312,7 +342,10 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, "request", _cleanupErr)
 		}
@@ -363,7 +396,10 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, "reply", _cleanupErr)
 			}
@@ -372,6 +408,9 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	return _err
 }
 
+// UnregisterDataRequestObserver calls unregisterDataRequestObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterDataRequestObserver on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -394,7 +433,10 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, "request", _cleanupErr)
 		}
@@ -436,7 +478,10 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, "reply", _cleanupErr)
 			}
@@ -445,6 +490,9 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	return _err
 }
 
+// StartHotwordRecognition calls startHotwordRecognition on the remote Binder endpoint.
+//
+// Example: call StartHotwordRecognition on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	ctx context.Context,
 	wearableHotwordCallback os.RemoteCallback,
@@ -465,7 +513,10 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, "request", _cleanupErr)
 		}
@@ -507,7 +558,10 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, "reply", _cleanupErr)
 			}
@@ -516,6 +570,9 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	return _err
 }
 
+// StopHotwordRecognition calls stopHotwordRecognition on the remote Binder endpoint.
+//
+// Example: call StopHotwordRecognition on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,
@@ -535,7 +592,10 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, "request", _cleanupErr)
 		}
@@ -568,7 +628,10 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, "reply", _cleanupErr)
 			}
@@ -577,6 +640,9 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	return _err
 }
 
+// OnValidatedByHotwordDetectionService calls onValidatedByHotwordDetectionService on the remote Binder endpoint.
+//
+// Example: call OnValidatedByHotwordDetectionService on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	ctx context.Context,
 ) (_err error) {
@@ -596,7 +662,10 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, "request", _cleanupErr)
 		}
@@ -619,7 +688,10 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, "reply", _cleanupErr)
 			}
@@ -628,6 +700,9 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	return _err
 }
 
+// StopActiveHotwordAudio calls stopActiveHotwordAudio on the remote Binder endpoint.
+//
+// Example: call StopActiveHotwordAudio on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	ctx context.Context,
 ) (_err error) {
@@ -647,7 +722,10 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, "request", _cleanupErr)
 		}
@@ -670,7 +748,10 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, "reply", _cleanupErr)
 			}
@@ -679,6 +760,9 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	return _err
 }
 
+// StartDetection calls startDetection on the remote Binder endpoint.
+//
+// Example: call StartDetection on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) StartDetection(
 	ctx context.Context,
 	request ambientcontext.AmbientContextEventRequest,
@@ -701,7 +785,10 @@ func (p *WearableSensingServiceProxy) StartDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, "request", _cleanupErr)
 		}
@@ -755,7 +842,10 @@ func (p *WearableSensingServiceProxy) StartDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, "reply", _cleanupErr)
 			}
@@ -764,6 +854,9 @@ func (p *WearableSensingServiceProxy) StartDetection(
 	return _err
 }
 
+// StopDetection calls stopDetection on the remote Binder endpoint.
+//
+// Example: call StopDetection on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
@@ -784,7 +877,10 @@ func (p *WearableSensingServiceProxy) StopDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, "request", _cleanupErr)
 		}
@@ -810,7 +906,10 @@ func (p *WearableSensingServiceProxy) StopDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, "reply", _cleanupErr)
 			}
@@ -819,6 +918,9 @@ func (p *WearableSensingServiceProxy) StopDetection(
 	return _err
 }
 
+// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+//
+// Example: call QueryServiceStatus on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -840,7 +942,10 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, "request", _cleanupErr)
 		}
@@ -893,7 +998,10 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, "reply", _cleanupErr)
 			}
@@ -902,6 +1010,9 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	return _err
 }
 
+// KillProcess calls killProcess on the remote Binder endpoint.
+//
+// Example: call KillProcess on the IWearableSensingService service using the caller's context.
 func (p *WearableSensingServiceProxy) KillProcess(
 	ctx context.Context,
 ) (_err error) {
@@ -921,7 +1032,10 @@ func (p *WearableSensingServiceProxy) KillProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, "request", _cleanupErr)
 		}
@@ -944,7 +1058,10 @@ func (p *WearableSensingServiceProxy) KillProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, "reply", _cleanupErr)
 			}

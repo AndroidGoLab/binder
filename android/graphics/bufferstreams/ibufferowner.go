@@ -40,6 +40,9 @@ func (p *BufferOwnerProxy) AsBinder() binder.IBinder {
 
 var _ IBufferOwner = (*BufferOwnerProxy)(nil)
 
+// OnBufferReleased calls onBufferReleased on the remote Binder endpoint.
+//
+// Example: call OnBufferReleased on the IBufferOwner service using the caller's context.
 func (p *BufferOwnerProxy) OnBufferReleased(
 	ctx context.Context,
 	bufferId int64,
@@ -61,7 +64,10 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferOwner+"."+MethodIBufferOwnerOnBufferReleased, "request", _cleanupErr)
 		}
@@ -98,7 +104,10 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferOwner+"."+MethodIBufferOwnerOnBufferReleased, "reply", _cleanupErr)
 			}

@@ -55,6 +55,9 @@ func (p *OtaDexoptProxy) AsBinder() binder.IBinder {
 
 var _ IOtaDexopt = (*OtaDexoptProxy)(nil)
 
+// Prepare calls prepare on the remote Binder endpoint.
+//
+// Example: call Prepare on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) Prepare(
 	ctx context.Context,
 ) (_err error) {
@@ -74,7 +77,10 @@ func (p *OtaDexoptProxy) Prepare(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *OtaDexoptProxy) Prepare(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *OtaDexoptProxy) Prepare(
 	return nil
 }
 
+// Cleanup calls cleanup on the remote Binder endpoint.
+//
+// Example: call Cleanup on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {
@@ -136,7 +148,10 @@ func (p *OtaDexoptProxy) Cleanup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *OtaDexoptProxy) Cleanup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, "reply", _cleanupErr)
 			}
@@ -179,6 +197,9 @@ func (p *OtaDexoptProxy) Cleanup(
 	return nil
 }
 
+// IsDone calls isDone on the remote Binder endpoint.
+//
+// Example: call IsDone on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) IsDone(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -198,7 +219,10 @@ func (p *OtaDexoptProxy) IsDone(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, "request", _cleanupErr)
 		}
@@ -221,7 +245,10 @@ func (p *OtaDexoptProxy) IsDone(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, "reply", _cleanupErr)
 			}
@@ -246,6 +273,9 @@ func (p *OtaDexoptProxy) IsDone(
 	return _result, nil
 }
 
+// GetProgress calls getProgress on the remote Binder endpoint.
+//
+// Example: call GetProgress on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) GetProgress(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -265,7 +295,10 @@ func (p *OtaDexoptProxy) GetProgress(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, "request", _cleanupErr)
 		}
@@ -288,7 +321,10 @@ func (p *OtaDexoptProxy) GetProgress(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, "reply", _cleanupErr)
 			}
@@ -313,6 +349,9 @@ func (p *OtaDexoptProxy) GetProgress(
 	return _result, nil
 }
 
+// DexoptNextPackage calls dexoptNextPackage on the remote Binder endpoint.
+//
+// Example: call DexoptNextPackage on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) DexoptNextPackage(
 	ctx context.Context,
 ) (_err error) {
@@ -332,7 +371,10 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, "request", _cleanupErr)
 		}
@@ -355,7 +397,10 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, "reply", _cleanupErr)
 			}
@@ -375,6 +420,9 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 	return nil
 }
 
+// NextDexoptCommand calls nextDexoptCommand on the remote Binder endpoint.
+//
+// Example: call NextDexoptCommand on the IOtaDexopt service using the caller's context.
 func (p *OtaDexoptProxy) NextDexoptCommand(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -394,7 +442,10 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, "request", _cleanupErr)
 		}
@@ -417,7 +468,10 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, "reply", _cleanupErr)
 			}

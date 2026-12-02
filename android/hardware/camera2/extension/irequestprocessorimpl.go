@@ -55,6 +55,9 @@ func (p *RequestProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ IRequestProcessorImpl = (*RequestProcessorImplProxy)(nil)
 
+// SetImageProcessor calls setImageProcessor on the remote Binder endpoint.
+//
+// Example: call SetImageProcessor on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) SetImageProcessor(
 	ctx context.Context,
 	outputConfigId OutputConfigId,
@@ -75,7 +78,10 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetImageProcessor, "request", _cleanupErr)
 		}
@@ -115,7 +121,10 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetImageProcessor, "reply", _cleanupErr)
 			}
@@ -143,6 +152,9 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 	return nil
 }
 
+// Submit calls submit on the remote Binder endpoint.
+//
+// Example: call Submit on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) Submit(
 	ctx context.Context,
 	request Request,
@@ -163,7 +175,10 @@ func (p *RequestProcessorImplProxy) Submit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmit, "request", _cleanupErr)
 		}
@@ -203,7 +218,10 @@ func (p *RequestProcessorImplProxy) Submit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmit, "reply", _cleanupErr)
 			}
@@ -236,6 +254,9 @@ func (p *RequestProcessorImplProxy) Submit(
 	return _result, nil
 }
 
+// SubmitBurst calls submitBurst on the remote Binder endpoint.
+//
+// Example: call SubmitBurst on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) SubmitBurst(
 	ctx context.Context,
 	requests []Request,
@@ -256,7 +277,10 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmitBurst, "request", _cleanupErr)
 		}
@@ -310,7 +334,10 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmitBurst, "reply", _cleanupErr)
 			}
@@ -343,6 +370,9 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 	return _result, nil
 }
 
+// SetRepeating calls setRepeating on the remote Binder endpoint.
+//
+// Example: call SetRepeating on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) SetRepeating(
 	ctx context.Context,
 	request Request,
@@ -363,7 +393,10 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetRepeating, "request", _cleanupErr)
 		}
@@ -403,7 +436,10 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetRepeating, "reply", _cleanupErr)
 			}
@@ -436,6 +472,9 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 	return _result, nil
 }
 
+// AbortCaptures calls abortCaptures on the remote Binder endpoint.
+//
+// Example: call AbortCaptures on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) AbortCaptures(
 	ctx context.Context,
 ) (_err error) {
@@ -455,7 +494,10 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplAbortCaptures, "request", _cleanupErr)
 		}
@@ -478,7 +520,10 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplAbortCaptures, "reply", _cleanupErr)
 			}
@@ -498,6 +543,9 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	return nil
 }
 
+// StopRepeating calls stopRepeating on the remote Binder endpoint.
+//
+// Example: call StopRepeating on the IRequestProcessorImpl service using the caller's context.
 func (p *RequestProcessorImplProxy) StopRepeating(
 	ctx context.Context,
 ) (_err error) {
@@ -517,7 +565,10 @@ func (p *RequestProcessorImplProxy) StopRepeating(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplStopRepeating, "request", _cleanupErr)
 		}
@@ -540,7 +591,10 @@ func (p *RequestProcessorImplProxy) StopRepeating(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplStopRepeating, "reply", _cleanupErr)
 			}

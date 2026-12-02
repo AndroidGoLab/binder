@@ -55,6 +55,9 @@ func (p *CarPowerPolicyServerProxy) AsBinder() binder.IBinder {
 
 var _ ICarPowerPolicyServer = (*CarPowerPolicyServerProxy)(nil)
 
+// GetCurrentPowerPolicy calls getCurrentPowerPolicy on the remote Binder endpoint.
+//
+// Example: call GetCurrentPowerPolicy on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	ctx context.Context,
 ) (_result CarPowerPolicy, _err error) {
@@ -74,7 +77,10 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetCurrentPowerPolicy, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetCurrentPowerPolicy, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	return _result, nil
 }
 
+// GetPowerComponentState calls getPowerComponentState on the remote Binder endpoint.
+//
+// Example: call GetPowerComponentState on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	ctx context.Context,
 	componentId PowerComponent,
@@ -147,7 +159,10 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState, "request", _cleanupErr)
 		}
@@ -173,7 +188,10 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState, "reply", _cleanupErr)
 			}
@@ -198,6 +216,9 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	return _result, nil
 }
 
+// RegisterPowerPolicyChangeCallback calls registerPowerPolicyChangeCallback on the remote Binder endpoint.
+//
+// Example: call RegisterPowerPolicyChangeCallback on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
@@ -218,7 +239,10 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, "request", _cleanupErr)
 		}
@@ -258,7 +282,10 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, "reply", _cleanupErr)
 			}
@@ -286,6 +313,9 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	return nil
 }
 
+// UnregisterPowerPolicyChangeCallback calls unregisterPowerPolicyChangeCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterPowerPolicyChangeCallback on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
@@ -305,7 +335,10 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, "request", _cleanupErr)
 		}
@@ -336,7 +369,10 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, "reply", _cleanupErr)
 			}
@@ -364,6 +400,9 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	return nil
 }
 
+// ApplyPowerPolicy calls applyPowerPolicy on the remote Binder endpoint.
+//
+// Example: call ApplyPowerPolicy on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	ctx context.Context,
 	policyId string,
@@ -384,7 +423,10 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy, "request", _cleanupErr)
 		}
@@ -410,7 +452,10 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy, "reply", _cleanupErr)
 			}
@@ -430,6 +475,9 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	return nil
 }
 
+// SetPowerPolicyGroup calls setPowerPolicyGroup on the remote Binder endpoint.
+//
+// Example: call SetPowerPolicyGroup on the ICarPowerPolicyServer service using the caller's context.
 func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	ctx context.Context,
 	policyGroupId string,
@@ -450,7 +498,10 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup, "request", _cleanupErr)
 		}
@@ -476,7 +527,10 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup, "reply", _cleanupErr)
 			}

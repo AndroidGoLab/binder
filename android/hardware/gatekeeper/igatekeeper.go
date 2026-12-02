@@ -57,6 +57,9 @@ func (p *GatekeeperProxy) AsBinder() binder.IBinder {
 
 var _ IGatekeeper = (*GatekeeperProxy)(nil)
 
+// DeleteAllUsers calls deleteAllUsers on the remote Binder endpoint.
+//
+// Example: call DeleteAllUsers on the IGatekeeper service using the caller's context.
 func (p *GatekeeperProxy) DeleteAllUsers(
 	ctx context.Context,
 ) (_err error) {
@@ -76,7 +79,10 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	return nil
 }
 
+// DeleteUser calls deleteUser on the remote Binder endpoint.
+//
+// Example: call DeleteUser on the IGatekeeper service using the caller's context.
 func (p *GatekeeperProxy) DeleteUser(
 	ctx context.Context,
 	uid int32,
@@ -139,7 +151,10 @@ func (p *GatekeeperProxy) DeleteUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *GatekeeperProxy) DeleteUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *GatekeeperProxy) DeleteUser(
 	return nil
 }
 
+// Enroll calls enroll on the remote Binder endpoint.
+//
+// Example: call Enroll on the IGatekeeper service using the caller's context.
 func (p *GatekeeperProxy) Enroll(
 	ctx context.Context,
 	uid int32,
@@ -208,7 +229,10 @@ func (p *GatekeeperProxy) Enroll(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, "request", _cleanupErr)
 		}
@@ -267,7 +291,10 @@ func (p *GatekeeperProxy) Enroll(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, "reply", _cleanupErr)
 			}
@@ -297,6 +324,9 @@ func (p *GatekeeperProxy) Enroll(
 	return _result, nil
 }
 
+// Verify calls verify on the remote Binder endpoint.
+//
+// Example: call Verify on the IGatekeeper service using the caller's context.
 func (p *GatekeeperProxy) Verify(
 	ctx context.Context,
 	uid int32,
@@ -320,7 +350,10 @@ func (p *GatekeeperProxy) Verify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, "request", _cleanupErr)
 		}
@@ -371,7 +404,10 @@ func (p *GatekeeperProxy) Verify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, "reply", _cleanupErr)
 			}

@@ -117,6 +117,9 @@ func (p *PrintManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintManager = (*PrintManagerProxy)(nil)
 
+// GetPrintJobInfos calls getPrintJobInfos on the remote Binder endpoint.
+//
+// Example: call GetPrintJobInfos on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
@@ -138,7 +141,10 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, "request", _cleanupErr)
 		}
@@ -167,7 +173,10 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, "reply", _cleanupErr)
 			}
@@ -210,6 +219,9 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 	return _result, nil
 }
 
+// GetPrintJobInfo calls getPrintJobInfo on the remote Binder endpoint.
+//
+// Example: call GetPrintJobInfo on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -232,7 +244,10 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, "request", _cleanupErr)
 		}
@@ -270,7 +285,10 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, "reply", _cleanupErr)
 			}
@@ -300,6 +318,9 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	return _result, nil
 }
 
+// Print calls print on the remote Binder endpoint.
+//
+// Example: call Print on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) Print(
 	ctx context.Context,
 	printJobName string,
@@ -324,7 +345,10 @@ func (p *PrintManagerProxy) Print(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerPrint, "request", _cleanupErr)
 		}
@@ -376,7 +400,10 @@ func (p *PrintManagerProxy) Print(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerPrint, "reply", _cleanupErr)
 			}
@@ -414,6 +441,9 @@ func (p *PrintManagerProxy) Print(
 	return _result, nil
 }
 
+// CancelPrintJob calls cancelPrintJob on the remote Binder endpoint.
+//
+// Example: call CancelPrintJob on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) CancelPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -436,7 +466,10 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, "request", _cleanupErr)
 		}
@@ -474,7 +507,10 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, "reply", _cleanupErr)
 			}
@@ -494,6 +530,9 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	return nil
 }
 
+// RestartPrintJob calls restartPrintJob on the remote Binder endpoint.
+//
+// Example: call RestartPrintJob on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) RestartPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -516,7 +555,10 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, "request", _cleanupErr)
 		}
@@ -554,7 +596,10 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, "reply", _cleanupErr)
 			}
@@ -574,6 +619,9 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	return nil
 }
 
+// AddPrintJobStateChangeListener calls addPrintJobStateChangeListener on the remote Binder endpoint.
+//
+// Example: call AddPrintJobStateChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -595,7 +643,10 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, "request", _cleanupErr)
 		}
@@ -632,7 +683,10 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, "reply", _cleanupErr)
 			}
@@ -660,6 +714,9 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	return nil
 }
 
+// RemovePrintJobStateChangeListener calls removePrintJobStateChangeListener on the remote Binder endpoint.
+//
+// Example: call RemovePrintJobStateChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -680,7 +737,10 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, "request", _cleanupErr)
 		}
@@ -714,7 +774,10 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, "reply", _cleanupErr)
 			}
@@ -742,6 +805,9 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	return nil
 }
 
+// AddPrintServicesChangeListener calls addPrintServicesChangeListener on the remote Binder endpoint.
+//
+// Example: call AddPrintServicesChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -762,7 +828,10 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, "request", _cleanupErr)
 		}
@@ -796,7 +865,10 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, "reply", _cleanupErr)
 			}
@@ -824,6 +896,9 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	return nil
 }
 
+// RemovePrintServicesChangeListener calls removePrintServicesChangeListener on the remote Binder endpoint.
+//
+// Example: call RemovePrintServicesChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -844,7 +919,10 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, "request", _cleanupErr)
 		}
@@ -878,7 +956,10 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, "reply", _cleanupErr)
 			}
@@ -906,6 +987,9 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	return nil
 }
 
+// GetPrintServices calls getPrintServices on the remote Binder endpoint.
+//
+// Example: call GetPrintServices on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
@@ -926,7 +1010,10 @@ func (p *PrintManagerProxy) GetPrintServices(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, "request", _cleanupErr)
 		}
@@ -956,7 +1043,10 @@ func (p *PrintManagerProxy) GetPrintServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, "reply", _cleanupErr)
 			}
@@ -1007,6 +1097,9 @@ func (p *PrintManagerProxy) GetPrintServices(
 	return _result, nil
 }
 
+// SetPrintServiceEnabled calls setPrintServiceEnabled on the remote Binder endpoint.
+//
+// Example: call SetPrintServiceEnabled on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1029,7 +1122,10 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, "request", _cleanupErr)
 		}
@@ -1067,7 +1163,10 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, "reply", _cleanupErr)
 			}
@@ -1087,6 +1186,9 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	return nil
 }
 
+// IsPrintServiceEnabled calls isPrintServiceEnabled on the remote Binder endpoint.
+//
+// Example: call IsPrintServiceEnabled on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1108,7 +1210,10 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, "request", _cleanupErr)
 		}
@@ -1143,7 +1248,10 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, "reply", _cleanupErr)
 			}
@@ -1168,6 +1276,9 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	return _result, nil
 }
 
+// AddPrintServiceRecommendationsChangeListener calls addPrintServiceRecommendationsChangeListener on the remote Binder endpoint.
+//
+// Example: call AddPrintServiceRecommendationsChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1188,7 +1299,10 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, "request", _cleanupErr)
 		}
@@ -1222,7 +1336,10 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, "reply", _cleanupErr)
 			}
@@ -1250,6 +1367,9 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	return nil
 }
 
+// RemovePrintServiceRecommendationsChangeListener calls removePrintServiceRecommendationsChangeListener on the remote Binder endpoint.
+//
+// Example: call RemovePrintServiceRecommendationsChangeListener on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1270,7 +1390,10 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, "request", _cleanupErr)
 		}
@@ -1304,7 +1427,10 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, "reply", _cleanupErr)
 			}
@@ -1332,6 +1458,9 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	return nil
 }
 
+// GetPrintServiceRecommendations calls getPrintServiceRecommendations on the remote Binder endpoint.
+//
+// Example: call GetPrintServiceRecommendations on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
 ) (_result []recommendation.RecommendationInfo, _err error) {
@@ -1352,7 +1481,10 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, "request", _cleanupErr)
 		}
@@ -1378,7 +1510,10 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, "reply", _cleanupErr)
 			}
@@ -1421,6 +1556,9 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	return _result, nil
 }
 
+// CreatePrinterDiscoverySession calls createPrinterDiscoverySession on the remote Binder endpoint.
+//
+// Example: call CreatePrinterDiscoverySession on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1441,7 +1579,10 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, "request", _cleanupErr)
 		}
@@ -1475,7 +1616,10 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, "reply", _cleanupErr)
 			}
@@ -1503,6 +1647,9 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	return nil
 }
 
+// StartPrinterDiscovery calls startPrinterDiscovery on the remote Binder endpoint.
+//
+// Example: call StartPrinterDiscovery on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) StartPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1524,7 +1671,10 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, "request", _cleanupErr)
 		}
@@ -1581,7 +1731,10 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, "reply", _cleanupErr)
 			}
@@ -1609,6 +1762,9 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	return nil
 }
 
+// StopPrinterDiscovery calls stopPrinterDiscovery on the remote Binder endpoint.
+//
+// Example: call StopPrinterDiscovery on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) StopPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1629,7 +1785,10 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, "request", _cleanupErr)
 		}
@@ -1663,7 +1822,10 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, "reply", _cleanupErr)
 			}
@@ -1691,6 +1853,9 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	return nil
 }
 
+// ValidatePrinters calls validatePrinters on the remote Binder endpoint.
+//
+// Example: call ValidatePrinters on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []PrinterId,
@@ -1712,7 +1877,10 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, "request", _cleanupErr)
 		}
@@ -1761,7 +1929,10 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, "reply", _cleanupErr)
 			}
@@ -1781,6 +1952,9 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	return nil
 }
 
+// StartPrinterStateTracking calls startPrinterStateTracking on the remote Binder endpoint.
+//
+// Example: call StartPrinterStateTracking on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -1802,7 +1976,10 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, "request", _cleanupErr)
 		}
@@ -1837,7 +2014,10 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, "reply", _cleanupErr)
 			}
@@ -1857,6 +2037,9 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	return nil
 }
 
+// GetCustomPrinterIcon calls getCustomPrinterIcon on the remote Binder endpoint.
+//
+// Example: call GetCustomPrinterIcon on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
@@ -1878,7 +2061,10 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, "request", _cleanupErr)
 		}
@@ -1913,7 +2099,10 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, "reply", _cleanupErr)
 			}
@@ -1943,6 +2132,9 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	return _result, nil
 }
 
+// StopPrinterStateTracking calls stopPrinterStateTracking on the remote Binder endpoint.
+//
+// Example: call StopPrinterStateTracking on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -1964,7 +2156,10 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, "request", _cleanupErr)
 		}
@@ -1999,7 +2194,10 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, "reply", _cleanupErr)
 			}
@@ -2019,6 +2217,9 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	return nil
 }
 
+// DestroyPrinterDiscoverySession calls destroyPrinterDiscoverySession on the remote Binder endpoint.
+//
+// Example: call DestroyPrinterDiscoverySession on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -2039,7 +2240,10 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, "request", _cleanupErr)
 		}
@@ -2073,7 +2277,10 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, "reply", _cleanupErr)
 			}
@@ -2101,6 +2308,9 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	return nil
 }
 
+// GetBindInstantServiceAllowed calls getBindInstantServiceAllowed on the remote Binder endpoint.
+//
+// Example: call GetBindInstantServiceAllowed on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2121,7 +2331,10 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, "request", _cleanupErr)
 		}
@@ -2147,7 +2360,10 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, "reply", _cleanupErr)
 			}
@@ -2172,6 +2388,9 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	return _result, nil
 }
 
+// SetBindInstantServiceAllowed calls setBindInstantServiceAllowed on the remote Binder endpoint.
+//
+// Example: call SetBindInstantServiceAllowed on the IPrintManager service using the caller's context.
 func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	ctx context.Context,
 	allowed bool,
@@ -2193,7 +2412,10 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, "request", _cleanupErr)
 		}
@@ -2222,7 +2444,10 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, "reply", _cleanupErr)
 			}

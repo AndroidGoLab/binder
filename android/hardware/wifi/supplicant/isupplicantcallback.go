@@ -43,6 +43,9 @@ func (p *SupplicantCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantCallback = (*SupplicantCallbackProxy)(nil)
 
+// OnInterfaceCreated calls onInterfaceCreated on the remote Binder endpoint.
+//
+// Example: call OnInterfaceCreated on the ISupplicantCallback service using the caller's context.
 func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	ctx context.Context,
 	ifaceName string,
@@ -63,7 +66,10 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceCreated, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceCreated, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	return _err
 }
 
+// OnInterfaceRemoved calls onInterfaceRemoved on the remote Binder endpoint.
+//
+// Example: call OnInterfaceRemoved on the ISupplicantCallback service using the caller's context.
 func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 	ctx context.Context,
 	ifaceName string,
@@ -118,7 +130,10 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceRemoved, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceRemoved, "reply", _cleanupErr)
 			}

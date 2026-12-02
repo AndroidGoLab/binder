@@ -49,6 +49,9 @@ func (p *CallDiagnosticServiceAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ICallDiagnosticServiceAdapter = (*CallDiagnosticServiceAdapterProxy)(nil)
 
+// DisplayDiagnosticMessage calls displayDiagnosticMessage on the remote Binder endpoint.
+//
+// Example: call DisplayDiagnosticMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
 func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	ctx context.Context,
 	callId string,
@@ -70,7 +73,10 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	return _err
 }
 
+// ClearDiagnosticMessage calls clearDiagnosticMessage on the remote Binder endpoint.
+//
+// Example: call ClearDiagnosticMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
 func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 	ctx context.Context,
 	callId string,
@@ -133,7 +145,10 @@ func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterClearDiagnosticMessage, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterClearDiagnosticMessage, "reply", _cleanupErr)
 			}
@@ -171,6 +189,9 @@ func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 	return _err
 }
 
+// SendDeviceToDeviceMessage calls sendDeviceToDeviceMessage on the remote Binder endpoint.
+//
+// Example: call SendDeviceToDeviceMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
 func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 	ctx context.Context,
 	callId string,
@@ -193,7 +214,10 @@ func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterSendDeviceToDeviceMessage, "request", _cleanupErr)
 		}
@@ -225,7 +249,10 @@ func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterSendDeviceToDeviceMessage, "reply", _cleanupErr)
 			}
@@ -234,6 +261,9 @@ func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 	return _err
 }
 
+// OverrideDisconnectMessage calls overrideDisconnectMessage on the remote Binder endpoint.
+//
+// Example: call OverrideDisconnectMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
 func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 	ctx context.Context,
 	callId string,
@@ -254,7 +284,10 @@ func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage, "request", _cleanupErr)
 		}
@@ -284,7 +317,10 @@ func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticServiceAdapter+"."+MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage, "reply", _cleanupErr)
 			}

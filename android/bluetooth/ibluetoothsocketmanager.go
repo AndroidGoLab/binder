@@ -60,6 +60,9 @@ func (p *BluetoothSocketManagerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothSocketManager = (*BluetoothSocketManagerProxy)(nil)
 
+// ConnectSocket calls connectSocket on the remote Binder endpoint.
+//
+// Example: call ConnectSocket on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -84,7 +87,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerConnectSocket, "request", _cleanupErr)
 		}
@@ -152,7 +158,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerConnectSocket, "reply", _cleanupErr)
 			}
@@ -185,6 +194,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	return _result, nil
 }
 
+// ConnectSocketWithOffload calls connectSocketWithOffload on the remote Binder endpoint.
+//
+// Example: call ConnectSocketWithOffload on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -214,7 +226,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerConnectSocketWithOffload, "request", _cleanupErr)
 		}
@@ -297,7 +312,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerConnectSocketWithOffload, "reply", _cleanupErr)
 			}
@@ -330,6 +348,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	return _result, nil
 }
 
+// CreateSocketChannel calls createSocketChannel on the remote Binder endpoint.
+//
+// Example: call CreateSocketChannel on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	ctx context.Context,
 	type_ int32,
@@ -354,7 +375,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerCreateSocketChannel, "request", _cleanupErr)
 		}
@@ -416,7 +440,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerCreateSocketChannel, "reply", _cleanupErr)
 			}
@@ -449,6 +476,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	return _result, nil
 }
 
+// CreateSocketChannelWithOffload calls createSocketChannelWithOffload on the remote Binder endpoint.
+//
+// Example: call CreateSocketChannelWithOffload on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	ctx context.Context,
 	type_ int32,
@@ -478,7 +508,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerCreateSocketChannelWithOffload, "request", _cleanupErr)
 		}
@@ -555,7 +588,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerCreateSocketChannelWithOffload, "reply", _cleanupErr)
 			}
@@ -588,6 +624,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	return _result, nil
 }
 
+// RequestMaximumTxDataLength calls requestMaximumTxDataLength on the remote Binder endpoint.
+//
+// Example: call RequestMaximumTxDataLength on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -608,7 +647,10 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerRequestMaximumTxDataLength, "request", _cleanupErr)
 		}
@@ -650,7 +692,10 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerRequestMaximumTxDataLength, "reply", _cleanupErr)
 			}
@@ -678,6 +723,9 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	return nil
 }
 
+// GetL2capLocalChannelId calls getL2capLocalChannelId on the remote Binder endpoint.
+//
+// Example: call GetL2capLocalChannelId on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,
@@ -698,7 +746,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerGetL2capLocalChannelId, "request", _cleanupErr)
 		}
@@ -740,7 +791,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerGetL2capLocalChannelId, "reply", _cleanupErr)
 			}
@@ -773,6 +827,9 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	return _result, nil
 }
 
+// GetL2capRemoteChannelId calls getL2capRemoteChannelId on the remote Binder endpoint.
+//
+// Example: call GetL2capRemoteChannelId on the IBluetoothSocketManager service using the caller's context.
 func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,
@@ -793,7 +850,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerGetL2capRemoteChannelId, "request", _cleanupErr)
 		}
@@ -835,7 +895,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothSocketManager+"."+MethodIBluetoothSocketManagerGetL2capRemoteChannelId, "reply", _cleanupErr)
 			}

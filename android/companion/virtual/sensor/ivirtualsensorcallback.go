@@ -50,6 +50,9 @@ func (p *VirtualSensorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualSensorCallback = (*VirtualSensorCallbackProxy)(nil)
 
+// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call OnConfigurationChanged on the IVirtualSensorCallback service using the caller's context.
 func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	sensor VirtualSensor,
@@ -72,7 +75,10 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
+// OnDirectChannelCreated calls onDirectChannelCreated on the remote Binder endpoint.
+//
+// Example: call OnDirectChannelCreated on the IVirtualSensorCallback service using the caller's context.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	ctx context.Context,
 	channelHandle int32,
@@ -144,7 +156,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	return _err
 }
 
+// OnDirectChannelDestroyed calls onDirectChannelDestroyed on the remote Binder endpoint.
+//
+// Example: call OnDirectChannelDestroyed on the IVirtualSensorCallback service using the caller's context.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	ctx context.Context,
 	channelHandle int32,
@@ -208,7 +229,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, "request", _cleanupErr)
 		}
@@ -234,7 +258,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, "reply", _cleanupErr)
 			}
@@ -243,6 +270,9 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	return _err
 }
 
+// OnDirectChannelConfigured calls onDirectChannelConfigured on the remote Binder endpoint.
+//
+// Example: call OnDirectChannelConfigured on the IVirtualSensorCallback service using the caller's context.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	ctx context.Context,
 	channelHandle int32,
@@ -265,7 +295,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, "request", _cleanupErr)
 		}
@@ -307,7 +340,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, "reply", _cleanupErr)
 			}

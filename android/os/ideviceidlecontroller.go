@@ -103,6 +103,9 @@ func (p *DeviceIdleControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceIdleController = (*DeviceIdleControllerProxy)(nil)
 
+// AddPowerSaveWhitelistApp calls addPowerSaveWhitelistApp on the remote Binder endpoint.
+//
+// Example: call AddPowerSaveWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -123,7 +126,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, "request", _cleanupErr)
 		}
@@ -149,7 +155,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, "reply", _cleanupErr)
 			}
@@ -169,6 +178,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	return nil
 }
 
+// AddPowerSaveWhitelistApps calls addPowerSaveWhitelistApps on the remote Binder endpoint.
+//
+// Example: call AddPowerSaveWhitelistApps on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	ctx context.Context,
 	packageNames []string,
@@ -189,7 +201,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, "request", _cleanupErr)
 		}
@@ -229,7 +244,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, "reply", _cleanupErr)
 			}
@@ -254,6 +272,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	return _result, nil
 }
 
+// RemovePowerSaveWhitelistApp calls removePowerSaveWhitelistApp on the remote Binder endpoint.
+//
+// Example: call RemovePowerSaveWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -274,7 +295,10 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, "request", _cleanupErr)
 		}
@@ -300,7 +324,10 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, "reply", _cleanupErr)
 			}
@@ -320,6 +347,9 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	return nil
 }
 
+// RemoveSystemPowerWhitelistApp calls removeSystemPowerWhitelistApp on the remote Binder endpoint.
+//
+// Example: call RemoveSystemPowerWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -340,7 +370,10 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, "request", _cleanupErr)
 		}
@@ -366,7 +399,10 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, "reply", _cleanupErr)
 			}
@@ -386,6 +422,9 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	return nil
 }
 
+// RestoreSystemPowerWhitelistApp calls restoreSystemPowerWhitelistApp on the remote Binder endpoint.
+//
+// Example: call RestoreSystemPowerWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -406,7 +445,10 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, "request", _cleanupErr)
 		}
@@ -432,7 +474,10 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, "reply", _cleanupErr)
 			}
@@ -452,6 +497,9 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	return nil
 }
 
+// GetRemovedSystemPowerWhitelistApps calls getRemovedSystemPowerWhitelistApps on the remote Binder endpoint.
+//
+// Example: call GetRemovedSystemPowerWhitelistApps on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -471,7 +519,10 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, "request", _cleanupErr)
 		}
@@ -494,7 +545,10 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, "reply", _cleanupErr)
 			}
@@ -532,6 +586,9 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	return _result, nil
 }
 
+// GetSystemPowerWhitelistExceptIdle calls getSystemPowerWhitelistExceptIdle on the remote Binder endpoint.
+//
+// Example: call GetSystemPowerWhitelistExceptIdle on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -551,7 +608,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, "request", _cleanupErr)
 		}
@@ -574,7 +634,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, "reply", _cleanupErr)
 			}
@@ -612,6 +675,9 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	return _result, nil
 }
 
+// GetSystemPowerWhitelist calls getSystemPowerWhitelist on the remote Binder endpoint.
+//
+// Example: call GetSystemPowerWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -631,7 +697,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, "request", _cleanupErr)
 		}
@@ -654,7 +723,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, "reply", _cleanupErr)
 			}
@@ -692,6 +764,9 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	return _result, nil
 }
 
+// GetUserPowerWhitelist calls getUserPowerWhitelist on the remote Binder endpoint.
+//
+// Example: call GetUserPowerWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -711,7 +786,10 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, "request", _cleanupErr)
 		}
@@ -734,7 +812,10 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, "reply", _cleanupErr)
 			}
@@ -772,6 +853,9 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	return _result, nil
 }
 
+// GetFullPowerWhitelistExceptIdle calls getFullPowerWhitelistExceptIdle on the remote Binder endpoint.
+//
+// Example: call GetFullPowerWhitelistExceptIdle on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -791,7 +875,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, "request", _cleanupErr)
 		}
@@ -814,7 +901,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, "reply", _cleanupErr)
 			}
@@ -852,6 +942,9 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	return _result, nil
 }
 
+// GetFullPowerWhitelist calls getFullPowerWhitelist on the remote Binder endpoint.
+//
+// Example: call GetFullPowerWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -871,7 +964,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, "request", _cleanupErr)
 		}
@@ -894,7 +990,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, "reply", _cleanupErr)
 			}
@@ -932,6 +1031,9 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	return _result, nil
 }
 
+// GetAppIdWhitelistExceptIdle calls getAppIdWhitelistExceptIdle on the remote Binder endpoint.
+//
+// Example: call GetAppIdWhitelistExceptIdle on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -951,7 +1053,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, "request", _cleanupErr)
 		}
@@ -974,7 +1079,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, "reply", _cleanupErr)
 			}
@@ -1012,6 +1120,9 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	return _result, nil
 }
 
+// GetAppIdWhitelist calls getAppIdWhitelist on the remote Binder endpoint.
+//
+// Example: call GetAppIdWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1031,7 +1142,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, "request", _cleanupErr)
 		}
@@ -1054,7 +1168,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, "reply", _cleanupErr)
 			}
@@ -1092,6 +1209,9 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	return _result, nil
 }
 
+// GetAppIdUserWhitelist calls getAppIdUserWhitelist on the remote Binder endpoint.
+//
+// Example: call GetAppIdUserWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1111,7 +1231,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, "request", _cleanupErr)
 		}
@@ -1134,7 +1257,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, "reply", _cleanupErr)
 			}
@@ -1172,6 +1298,9 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	return _result, nil
 }
 
+// GetAppIdTempWhitelist calls getAppIdTempWhitelist on the remote Binder endpoint.
+//
+// Example: call GetAppIdTempWhitelist on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1191,7 +1320,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, "request", _cleanupErr)
 		}
@@ -1214,7 +1346,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, "reply", _cleanupErr)
 			}
@@ -1252,6 +1387,9 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	return _result, nil
 }
 
+// IsPowerSaveWhitelistExceptIdleApp calls isPowerSaveWhitelistExceptIdleApp on the remote Binder endpoint.
+//
+// Example: call IsPowerSaveWhitelistExceptIdleApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	ctx context.Context,
 	name string,
@@ -1272,7 +1410,10 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, "request", _cleanupErr)
 		}
@@ -1298,7 +1439,10 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, "reply", _cleanupErr)
 			}
@@ -1323,6 +1467,9 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	return _result, nil
 }
 
+// IsPowerSaveWhitelistApp calls isPowerSaveWhitelistApp on the remote Binder endpoint.
+//
+// Example: call IsPowerSaveWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -1343,7 +1490,10 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, "request", _cleanupErr)
 		}
@@ -1369,7 +1519,10 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, "reply", _cleanupErr)
 			}
@@ -1394,6 +1547,9 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	return _result, nil
 }
 
+// AddPowerSaveTempWhitelistApp calls addPowerSaveTempWhitelistApp on the remote Binder endpoint.
+//
+// Example: call AddPowerSaveTempWhitelistApp on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -1418,7 +1574,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, "request", _cleanupErr)
 		}
@@ -1456,7 +1615,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, "reply", _cleanupErr)
 			}
@@ -1476,6 +1638,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	return nil
 }
 
+// AddPowerSaveTempWhitelistAppForMms calls addPowerSaveTempWhitelistAppForMms on the remote Binder endpoint.
+//
+// Example: call AddPowerSaveTempWhitelistAppForMms on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	ctx context.Context,
 	name string,
@@ -1499,7 +1664,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, "request", _cleanupErr)
 		}
@@ -1534,7 +1702,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, "reply", _cleanupErr)
 			}
@@ -1559,6 +1730,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	return _result, nil
 }
 
+// AddPowerSaveTempWhitelistAppForSms calls addPowerSaveTempWhitelistAppForSms on the remote Binder endpoint.
+//
+// Example: call AddPowerSaveTempWhitelistAppForSms on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	ctx context.Context,
 	name string,
@@ -1582,7 +1756,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, "request", _cleanupErr)
 		}
@@ -1617,7 +1794,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, "reply", _cleanupErr)
 			}
@@ -1642,6 +1822,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	return _result, nil
 }
 
+// WhitelistAppTemporarily calls whitelistAppTemporarily on the remote Binder endpoint.
+//
+// Example: call WhitelistAppTemporarily on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	ctx context.Context,
 	name string,
@@ -1665,7 +1848,10 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, "request", _cleanupErr)
 		}
@@ -1700,7 +1886,10 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, "reply", _cleanupErr)
 			}
@@ -1725,6 +1914,9 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	return _result, nil
 }
 
+// ExitIdle calls exitIdle on the remote Binder endpoint.
+//
+// Example: call ExitIdle on the IDeviceIdleController service using the caller's context.
 func (p *DeviceIdleControllerProxy) ExitIdle(
 	ctx context.Context,
 	reason string,
@@ -1745,7 +1937,10 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, "request", _cleanupErr)
 		}
@@ -1771,7 +1966,10 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, "reply", _cleanupErr)
 			}

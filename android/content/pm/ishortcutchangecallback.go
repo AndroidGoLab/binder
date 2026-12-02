@@ -44,6 +44,9 @@ func (p *ShortcutChangeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IShortcutChangeCallback = (*ShortcutChangeCallbackProxy)(nil)
 
+// OnShortcutsAddedOrUpdated calls onShortcutsAddedOrUpdated on the remote Binder endpoint.
+//
+// Example: call OnShortcutsAddedOrUpdated on the IShortcutChangeCallback service using the caller's context.
 func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	ctx context.Context,
 	packageName string,
@@ -66,7 +69,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	return _err
 }
 
+// OnShortcutsRemoved calls onShortcutsRemoved on the remote Binder endpoint.
+//
+// Example: call OnShortcutsRemoved on the IShortcutChangeCallback service using the caller's context.
 func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	ctx context.Context,
 	packageName string,
@@ -155,7 +167,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, "request", _cleanupErr)
 		}
@@ -213,7 +228,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, "reply", _cleanupErr)
 			}

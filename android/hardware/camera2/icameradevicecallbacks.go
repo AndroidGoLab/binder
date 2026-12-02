@@ -70,6 +70,9 @@ func (p *CameraDeviceCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ ICameraDeviceCallbacks = (*CameraDeviceCallbacksProxy)(nil)
 
+// OnDeviceError calls onDeviceError on the remote Binder endpoint.
+//
+// Example: call OnDeviceError on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 	ctx context.Context,
 	errorCode int32,
@@ -91,7 +94,10 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnDeviceError, "request", _cleanupErr)
 		}
@@ -126,7 +132,10 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnDeviceError, "reply", _cleanupErr)
 			}
@@ -135,6 +144,9 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 	return _err
 }
 
+// OnDeviceIdle calls onDeviceIdle on the remote Binder endpoint.
+//
+// Example: call OnDeviceIdle on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnDeviceIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -154,7 +166,10 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceIdle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnDeviceIdle, "request", _cleanupErr)
 		}
@@ -177,7 +192,10 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceIdle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnDeviceIdle, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceIdle(
 	return _err
 }
 
+// OnCaptureStarted calls onCaptureStarted on the remote Binder endpoint.
+//
+// Example: call OnCaptureStarted on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 	ctx context.Context,
 	resultExtras impl.CaptureResultExtras,
@@ -207,7 +228,10 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnCaptureStarted, "request", _cleanupErr)
 		}
@@ -242,7 +266,10 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnCaptureStarted, "reply", _cleanupErr)
 			}
@@ -251,6 +278,9 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 	return _err
 }
 
+// OnResultReceived calls onResultReceived on the remote Binder endpoint.
+//
+// Example: call OnResultReceived on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 	ctx context.Context,
 	result impl.CameraMetadataNative,
@@ -273,7 +303,10 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnResultReceived, "request", _cleanupErr)
 		}
@@ -337,7 +370,10 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnResultReceived, "reply", _cleanupErr)
 			}
@@ -346,6 +382,9 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 	return _err
 }
 
+// OnPrepared calls onPrepared on the remote Binder endpoint.
+//
+// Example: call OnPrepared on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnPrepared(
 	ctx context.Context,
 	streamId int32,
@@ -366,7 +405,10 @@ func (p *CameraDeviceCallbacksProxy) OnPrepared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnPrepared, "request", _cleanupErr)
 		}
@@ -392,7 +434,10 @@ func (p *CameraDeviceCallbacksProxy) OnPrepared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnPrepared, "reply", _cleanupErr)
 			}
@@ -401,6 +446,9 @@ func (p *CameraDeviceCallbacksProxy) OnPrepared(
 	return _err
 }
 
+// OnRepeatingRequestError calls onRepeatingRequestError on the remote Binder endpoint.
+//
+// Example: call OnRepeatingRequestError on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnRepeatingRequestError(
 	ctx context.Context,
 	lastFrameNumber int64,
@@ -422,7 +470,10 @@ func (p *CameraDeviceCallbacksProxy) OnRepeatingRequestError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnRepeatingRequestError, "request", _cleanupErr)
 		}
@@ -451,7 +502,10 @@ func (p *CameraDeviceCallbacksProxy) OnRepeatingRequestError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnRepeatingRequestError, "reply", _cleanupErr)
 			}
@@ -460,6 +514,9 @@ func (p *CameraDeviceCallbacksProxy) OnRepeatingRequestError(
 	return _err
 }
 
+// OnRequestQueueEmpty calls onRequestQueueEmpty on the remote Binder endpoint.
+//
+// Example: call OnRequestQueueEmpty on the ICameraDeviceCallbacks service using the caller's context.
 func (p *CameraDeviceCallbacksProxy) OnRequestQueueEmpty(
 	ctx context.Context,
 ) (_err error) {
@@ -479,7 +536,10 @@ func (p *CameraDeviceCallbacksProxy) OnRequestQueueEmpty(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnRequestQueueEmpty, "request", _cleanupErr)
 		}
@@ -502,7 +562,10 @@ func (p *CameraDeviceCallbacksProxy) OnRequestQueueEmpty(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnRequestQueueEmpty, "reply", _cleanupErr)
 			}

@@ -82,6 +82,9 @@ func (p *UceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IUceService = (*UceServiceProxy)(nil)
 
+// StartService calls startService on the remote Binder endpoint.
+//
+// Example: call StartService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) StartService(
 	ctx context.Context,
 	uceListener IUceListener,
@@ -101,7 +104,10 @@ func (p *UceServiceProxy) StartService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStartService, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *UceServiceProxy) StartService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStartService, "reply", _cleanupErr)
 			}
@@ -165,6 +174,9 @@ func (p *UceServiceProxy) StartService(
 	return _result, nil
 }
 
+// StopService calls stopService on the remote Binder endpoint.
+//
+// Example: call StopService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) StopService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -184,7 +196,10 @@ func (p *UceServiceProxy) StopService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStopService, "request", _cleanupErr)
 		}
@@ -207,7 +222,10 @@ func (p *UceServiceProxy) StopService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStopService, "reply", _cleanupErr)
 			}
@@ -232,6 +250,9 @@ func (p *UceServiceProxy) StopService(
 	return _result, nil
 }
 
+// IsServiceStarted calls isServiceStarted on the remote Binder endpoint.
+//
+// Example: call IsServiceStarted on the IUceService service using the caller's context.
 func (p *UceServiceProxy) IsServiceStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -251,7 +272,10 @@ func (p *UceServiceProxy) IsServiceStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, "request", _cleanupErr)
 		}
@@ -274,7 +298,10 @@ func (p *UceServiceProxy) IsServiceStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, "reply", _cleanupErr)
 			}
@@ -299,6 +326,9 @@ func (p *UceServiceProxy) IsServiceStarted(
 	return _result, nil
 }
 
+// CreateOptionsService calls createOptionsService on the remote Binder endpoint.
+//
+// Example: call CreateOptionsService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -320,7 +350,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, "request", _cleanupErr)
 		}
@@ -360,7 +393,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, "reply", _cleanupErr)
 			}
@@ -423,6 +459,9 @@ func (p *UceServiceProxy) CreateOptionsService(
 	return _result, _outOptionsServiceListenerHdl, nil
 }
 
+// CreateOptionsServiceForSubscription calls createOptionsServiceForSubscription on the remote Binder endpoint.
+//
+// Example: call CreateOptionsServiceForSubscription on the IUceService service using the caller's context.
 func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -445,7 +484,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, "request", _cleanupErr)
 		}
@@ -488,7 +530,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, "reply", _cleanupErr)
 			}
@@ -551,6 +596,9 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	return _result, _outOptionsServiceListenerHdl, nil
 }
 
+// DestroyOptionsService calls destroyOptionsService on the remote Binder endpoint.
+//
+// Example: call DestroyOptionsService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) DestroyOptionsService(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -571,7 +619,10 @@ func (p *UceServiceProxy) DestroyOptionsService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, "request", _cleanupErr)
 		}
@@ -597,7 +648,10 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, "reply", _cleanupErr)
 			}
@@ -617,6 +671,9 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	return nil
 }
 
+// CreatePresenceService calls createPresenceService on the remote Binder endpoint.
+//
+// Example: call CreatePresenceService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -638,7 +695,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, "request", _cleanupErr)
 		}
@@ -678,7 +738,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, "reply", _cleanupErr)
 			}
@@ -741,6 +804,9 @@ func (p *UceServiceProxy) CreatePresenceService(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
+// CreatePresenceServiceForSubscription calls createPresenceServiceForSubscription on the remote Binder endpoint.
+//
+// Example: call CreatePresenceServiceForSubscription on the IUceService service using the caller's context.
 func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -763,7 +829,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, "request", _cleanupErr)
 		}
@@ -806,7 +875,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, "reply", _cleanupErr)
 			}
@@ -869,6 +941,9 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
+// DestroyPresenceService calls destroyPresenceService on the remote Binder endpoint.
+//
+// Example: call DestroyPresenceService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) DestroyPresenceService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -889,7 +964,10 @@ func (p *UceServiceProxy) DestroyPresenceService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, "request", _cleanupErr)
 		}
@@ -915,7 +993,10 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, "reply", _cleanupErr)
 			}
@@ -935,6 +1016,9 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	return nil
 }
 
+// GetServiceStatus calls getServiceStatus on the remote Binder endpoint.
+//
+// Example: call GetServiceStatus on the IUceService service using the caller's context.
 func (p *UceServiceProxy) GetServiceStatus(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -954,7 +1038,10 @@ func (p *UceServiceProxy) GetServiceStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, "request", _cleanupErr)
 		}
@@ -977,7 +1064,10 @@ func (p *UceServiceProxy) GetServiceStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, "reply", _cleanupErr)
 			}
@@ -1002,6 +1092,9 @@ func (p *UceServiceProxy) GetServiceStatus(
 	return _result, nil
 }
 
+// GetPresenceService calls getPresenceService on the remote Binder endpoint.
+//
+// Example: call GetPresenceService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) GetPresenceService(
 	ctx context.Context,
 ) (_result presence.IPresenceService, _err error) {
@@ -1020,7 +1113,10 @@ func (p *UceServiceProxy) GetPresenceService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, "request", _cleanupErr)
 		}
@@ -1044,7 +1140,10 @@ func (p *UceServiceProxy) GetPresenceService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, "reply", _cleanupErr)
 			}
@@ -1080,6 +1179,9 @@ func (p *UceServiceProxy) GetPresenceService(
 	return _result, nil
 }
 
+// GetPresenceServiceForSubscription calls getPresenceServiceForSubscription on the remote Binder endpoint.
+//
+// Example: call GetPresenceServiceForSubscription on the IUceService service using the caller's context.
 func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	ctx context.Context,
 	iccId string,
@@ -1099,7 +1201,10 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, "request", _cleanupErr)
 		}
@@ -1126,7 +1231,10 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, "reply", _cleanupErr)
 			}
@@ -1162,6 +1270,9 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	return _result, nil
 }
 
+// GetOptionsService calls getOptionsService on the remote Binder endpoint.
+//
+// Example: call GetOptionsService on the IUceService service using the caller's context.
 func (p *UceServiceProxy) GetOptionsService(
 	ctx context.Context,
 ) (_result options.IOptionsService, _err error) {
@@ -1180,7 +1291,10 @@ func (p *UceServiceProxy) GetOptionsService(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, "request", _cleanupErr)
 		}
@@ -1204,7 +1318,10 @@ func (p *UceServiceProxy) GetOptionsService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, "reply", _cleanupErr)
 			}
@@ -1240,6 +1357,9 @@ func (p *UceServiceProxy) GetOptionsService(
 	return _result, nil
 }
 
+// GetOptionsServiceForSubscription calls getOptionsServiceForSubscription on the remote Binder endpoint.
+//
+// Example: call GetOptionsServiceForSubscription on the IUceService service using the caller's context.
 func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	ctx context.Context,
 	iccId string,
@@ -1259,7 +1379,10 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, "request", _cleanupErr)
 		}
@@ -1286,7 +1409,10 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, "reply", _cleanupErr)
 			}

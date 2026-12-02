@@ -41,6 +41,9 @@ func (p *DirectReportChannelProxy) AsBinder() binder.IBinder {
 
 var _ IDirectReportChannel = (*DirectReportChannelProxy)(nil)
 
+// Configure calls configure on the remote Binder endpoint.
+//
+// Example: call Configure on the IDirectReportChannel service using the caller's context.
 func (p *DirectReportChannelProxy) Configure(
 	ctx context.Context,
 	sensorHandle int32,
@@ -62,7 +65,10 @@ func (p *DirectReportChannelProxy) Configure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, "request", _cleanupErr)
 		}
@@ -91,7 +97,10 @@ func (p *DirectReportChannelProxy) Configure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, "reply", _cleanupErr)
 			}

@@ -73,6 +73,9 @@ func (p *BiometricAuthenticatorProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricAuthenticator = (*BiometricAuthenticatorProxy)(nil)
 
+// CreateTestSession calls createTestSession on the remote Binder endpoint.
+//
+// Example: call CreateTestSession on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	ctx context.Context,
 	callback ITestSessionCallback,
@@ -93,7 +96,10 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, "reply", _cleanupErr)
 			}
@@ -163,6 +172,9 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	return _result, nil
 }
 
+// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+//
+// Example: call GetSensorProperties on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	ctx context.Context,
 ) (_result SensorPropertiesInternal, _err error) {
@@ -183,7 +195,10 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, "request", _cleanupErr)
 		}
@@ -209,7 +224,10 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, "reply", _cleanupErr)
 			}
@@ -239,6 +257,9 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	return _result, nil
 }
 
+// DumpSensorServiceStateProto calls dumpSensorServiceStateProto on the remote Binder endpoint.
+//
+// Example: call DumpSensorServiceStateProto on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	clearSchedulerBuffer bool,
@@ -259,7 +280,10 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, "request", _cleanupErr)
 		}
@@ -285,7 +309,10 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, "reply", _cleanupErr)
 			}
@@ -310,6 +337,9 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	return _result, nil
 }
 
+// PrepareForAuthentication calls prepareForAuthentication on the remote Binder endpoint.
+//
+// Example: call PrepareForAuthentication on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	ctx context.Context,
 	requireConfirmation bool,
@@ -337,7 +367,10 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, "request", _cleanupErr)
 		}
@@ -399,7 +432,10 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, "reply", _cleanupErr)
 			}
@@ -427,6 +463,9 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	return nil
 }
 
+// StartPreparedClient calls startPreparedClient on the remote Binder endpoint.
+//
+// Example: call StartPreparedClient on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	ctx context.Context,
 	cookie int32,
@@ -447,7 +486,10 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, "request", _cleanupErr)
 		}
@@ -473,7 +515,10 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, "reply", _cleanupErr)
 			}
@@ -493,6 +538,9 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	return nil
 }
 
+// CancelAuthenticationFromService calls cancelAuthenticationFromService on the remote Binder endpoint.
+//
+// Example: call CancelAuthenticationFromService on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -514,7 +562,10 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, "request", _cleanupErr)
 		}
@@ -551,7 +602,10 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, "reply", _cleanupErr)
 			}
@@ -579,6 +633,9 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	return nil
 }
 
+// IsHardwareDetected calls isHardwareDetected on the remote Binder endpoint.
+//
+// Example: call IsHardwareDetected on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -599,7 +656,10 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, "request", _cleanupErr)
 		}
@@ -625,7 +685,10 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, "reply", _cleanupErr)
 			}
@@ -650,6 +713,9 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	return _result, nil
 }
 
+// HasEnrolledTemplates calls hasEnrolledTemplates on the remote Binder endpoint.
+//
+// Example: call HasEnrolledTemplates on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -670,7 +736,10 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, "request", _cleanupErr)
 		}
@@ -699,7 +768,10 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, "reply", _cleanupErr)
 			}
@@ -724,6 +796,9 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	return _result, nil
 }
 
+// GetLockoutModeForUser calls getLockoutModeForUser on the remote Binder endpoint.
+//
+// Example: call GetLockoutModeForUser on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -744,7 +819,10 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, "request", _cleanupErr)
 		}
@@ -770,7 +848,10 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, "reply", _cleanupErr)
 			}
@@ -795,6 +876,9 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	return _result, nil
 }
 
+// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+//
+// Example: call InvalidateAuthenticatorId on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	callback IInvalidationCallback,
@@ -815,7 +899,10 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, "request", _cleanupErr)
 		}
@@ -849,7 +936,10 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, "reply", _cleanupErr)
 			}
@@ -877,6 +967,9 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
+// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+//
+// Example: call GetAuthenticatorId on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -897,7 +990,10 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, "request", _cleanupErr)
 		}
@@ -923,7 +1019,10 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, "reply", _cleanupErr)
 			}
@@ -948,6 +1047,9 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	return _result, nil
 }
 
+// ResetLockout calls resetLockout on the remote Binder endpoint.
+//
+// Example: call ResetLockout on the IBiometricAuthenticator service using the caller's context.
 func (p *BiometricAuthenticatorProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
@@ -969,7 +1071,10 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, "request", _cleanupErr)
 		}
@@ -1009,7 +1114,10 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, "reply", _cleanupErr)
 			}

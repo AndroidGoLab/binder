@@ -40,6 +40,9 @@ func (p *PackageDeleteObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageDeleteObserver = (*PackageDeleteObserverProxy)(nil)
 
+// PackageDeleted calls packageDeleted on the remote Binder endpoint.
+//
+// Example: call PackageDeleted on the IPackageDeleteObserver service using the caller's context.
 func (p *PackageDeleteObserverProxy) PackageDeleted(
 	ctx context.Context,
 	packageName string,
@@ -61,7 +64,10 @@ func (p *PackageDeleteObserverProxy) PackageDeleted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDeleteObserver+"."+MethodIPackageDeleteObserverPackageDeleted, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *PackageDeleteObserverProxy) PackageDeleted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDeleteObserver+"."+MethodIPackageDeleteObserverPackageDeleted, "reply", _cleanupErr)
 			}

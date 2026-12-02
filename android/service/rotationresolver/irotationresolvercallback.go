@@ -47,6 +47,9 @@ func (p *RotationResolverCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRotationResolverCallback = (*RotationResolverCallbackProxy)(nil)
 
+// OnCancellable calls onCancellable on the remote Binder endpoint.
+//
+// Example: call OnCancellable on the IRotationResolverCallback service using the caller's context.
 func (p *RotationResolverCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -66,7 +69,10 @@ func (p *RotationResolverCallbackProxy) OnCancellable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnCancellable, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *RotationResolverCallbackProxy) OnCancellable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnCancellable, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *RotationResolverCallbackProxy) OnCancellable(
 	return _err
 }
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IRotationResolverCallback service using the caller's context.
 func (p *RotationResolverCallbackProxy) OnSuccess(
 	ctx context.Context,
 	recommendedRotation int32,
@@ -126,7 +138,10 @@ func (p *RotationResolverCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *RotationResolverCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -161,6 +179,9 @@ func (p *RotationResolverCallbackProxy) OnSuccess(
 	return _err
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IRotationResolverCallback service using the caller's context.
 func (p *RotationResolverCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ int32,
@@ -181,7 +202,10 @@ func (p *RotationResolverCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -207,7 +231,10 @@ func (p *RotationResolverCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverCallback+"."+MethodIRotationResolverCallbackOnFailure, "reply", _cleanupErr)
 			}

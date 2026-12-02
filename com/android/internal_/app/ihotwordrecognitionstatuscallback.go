@@ -79,6 +79,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHotwordRecognitionStatusCallback = (*HotwordRecognitionStatusCallbackProxy)(nil)
 
+// OnKeyphraseDetected calls onKeyphraseDetected on the remote Binder endpoint.
+//
+// Example: call OnKeyphraseDetected on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -100,7 +103,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, "request", _cleanupErr)
 		}
@@ -141,7 +147,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, "reply", _cleanupErr)
 			}
@@ -150,6 +159,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	return _err
 }
 
+// OnKeyphraseDetectedFromExternalSource calls onKeyphraseDetectedFromExternalSource on the remote Binder endpoint.
+//
+// Example: call OnKeyphraseDetectedFromExternalSource on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalSource(
 	ctx context.Context,
 	result types.HotwordDetectedResult,
@@ -170,7 +182,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, "request", _cleanupErr)
 		}
@@ -202,7 +217,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, "reply", _cleanupErr)
 			}
@@ -211,6 +229,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	return _err
 }
 
+// OnGenericSoundTriggerDetected calls onGenericSoundTriggerDetected on the remote Binder endpoint.
+//
+// Example: call OnGenericSoundTriggerDetected on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent,
@@ -231,7 +252,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, "request", _cleanupErr)
 		}
@@ -263,7 +287,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, "reply", _cleanupErr)
 			}
@@ -272,6 +299,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	return _err
 }
 
+// OnRejected calls onRejected on the remote Binder endpoint.
+//
+// Example: call OnRejected on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	ctx context.Context,
 	result types.HotwordRejectedResult,
@@ -292,7 +322,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, "request", _cleanupErr)
 		}
@@ -324,7 +357,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, "reply", _cleanupErr)
 			}
@@ -333,6 +369,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	return _err
 }
 
+// OnHotwordDetectionServiceFailure calls onHotwordDetectionServiceFailure on the remote Binder endpoint.
+//
+// Example: call OnHotwordDetectionServiceFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure,
@@ -353,7 +392,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, "request", _cleanupErr)
 		}
@@ -385,7 +427,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, "reply", _cleanupErr)
 			}
@@ -394,6 +439,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	return _err
 }
 
+// OnVisualQueryDetectionServiceFailure calls onVisualQueryDetectionServiceFailure on the remote Binder endpoint.
+//
+// Example: call OnVisualQueryDetectionServiceFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFailure(
 	ctx context.Context,
 	visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure,
@@ -414,7 +462,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, "request", _cleanupErr)
 		}
@@ -446,7 +497,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, "reply", _cleanupErr)
 			}
@@ -455,6 +509,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	return _err
 }
 
+// OnSoundTriggerFailure calls onSoundTriggerFailure on the remote Binder endpoint.
+//
+// Example: call OnSoundTriggerFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	ctx context.Context,
 	soundTriggerFailure types.SoundTriggerFailure,
@@ -475,7 +532,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, "request", _cleanupErr)
 		}
@@ -507,7 +567,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, "reply", _cleanupErr)
 			}
@@ -516,6 +579,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	return _err
 }
 
+// OnUnknownFailure calls onUnknownFailure on the remote Binder endpoint.
+//
+// Example: call OnUnknownFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	ctx context.Context,
 	errorMessage string,
@@ -536,7 +602,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, "request", _cleanupErr)
 		}
@@ -562,7 +631,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, "reply", _cleanupErr)
 			}
@@ -571,6 +643,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	return _err
 }
 
+// OnRecognitionPaused calls onRecognitionPaused on the remote Binder endpoint.
+//
+// Example: call OnRecognitionPaused on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -590,7 +665,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, "request", _cleanupErr)
 		}
@@ -613,7 +691,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, "reply", _cleanupErr)
 			}
@@ -622,6 +703,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	return _err
 }
 
+// OnRecognitionResumed calls onRecognitionResumed on the remote Binder endpoint.
+//
+// Example: call OnRecognitionResumed on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -641,7 +725,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, "request", _cleanupErr)
 		}
@@ -664,7 +751,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, "reply", _cleanupErr)
 			}
@@ -673,6 +763,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	return _err
 }
 
+// OnStatusReported calls onStatusReported on the remote Binder endpoint.
+//
+// Example: call OnStatusReported on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	ctx context.Context,
 	status int32,
@@ -693,7 +786,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, "request", _cleanupErr)
 		}
@@ -719,7 +815,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, "reply", _cleanupErr)
 			}
@@ -728,6 +827,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	return _err
 }
 
+// OnProcessRestarted calls onProcessRestarted on the remote Binder endpoint.
+//
+// Example: call OnProcessRestarted on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	ctx context.Context,
 ) (_err error) {
@@ -747,7 +849,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, "request", _cleanupErr)
 		}
@@ -770,7 +875,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, "reply", _cleanupErr)
 			}
@@ -779,6 +887,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	return _err
 }
 
+// OnOpenFile calls onOpenFile on the remote Binder endpoint.
+//
+// Example: call OnOpenFile on the IHotwordRecognitionStatusCallback service using the caller's context.
 func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	ctx context.Context,
 	filename string,
@@ -800,7 +911,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, "request", _cleanupErr)
 		}
@@ -835,7 +949,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, "reply", _cleanupErr)
 			}

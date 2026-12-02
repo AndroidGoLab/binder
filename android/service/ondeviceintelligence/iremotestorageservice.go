@@ -46,6 +46,9 @@ func (p *RemoteStorageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteStorageService = (*RemoteStorageServiceProxy)(nil)
 
+// GetReadOnlyFileDescriptor calls getReadOnlyFileDescriptor on the remote Binder endpoint.
+//
+// Example: call GetReadOnlyFileDescriptor on the IRemoteStorageService service using the caller's context.
 func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	ctx context.Context,
 	filePath string,
@@ -67,7 +70,10 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	return _err
 }
 
+// GetReadOnlyFeatureFileDescriptorMap calls getReadOnlyFeatureFileDescriptorMap on the remote Binder endpoint.
+//
+// Example: call GetReadOnlyFeatureFileDescriptorMap on the IRemoteStorageService service using the caller's context.
 func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -131,7 +143,10 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, "request", _cleanupErr)
 		}
@@ -173,7 +188,10 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, "reply", _cleanupErr)
 			}

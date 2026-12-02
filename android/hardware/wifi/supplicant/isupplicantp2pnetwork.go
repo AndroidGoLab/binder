@@ -67,6 +67,9 @@ func (p *SupplicantP2pNetworkProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantP2pNetwork = (*SupplicantP2pNetworkProxy)(nil)
 
+// GetBssid calls getBssid on the remote Binder endpoint.
+//
+// Example: call GetBssid on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetBssid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -86,7 +89,10 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	return _result, nil
 }
 
+// GetClientList calls getClientList on the remote Binder endpoint.
+//
+// Example: call GetClientList on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetClientList(
 	ctx context.Context,
 ) (_result []MacAddress, _err error) {
@@ -153,7 +165,10 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, "reply", _cleanupErr)
 			}
@@ -219,6 +237,9 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 	return _result, nil
 }
 
+// GetId calls getId on the remote Binder endpoint.
+//
+// Example: call GetId on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -238,7 +259,10 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, "request", _cleanupErr)
 		}
@@ -261,7 +285,10 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, "reply", _cleanupErr)
 			}
@@ -286,6 +313,9 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	return _result, nil
 }
 
+// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+//
+// Example: call GetInterfaceName on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -305,7 +335,10 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, "request", _cleanupErr)
 		}
@@ -328,7 +361,10 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, "reply", _cleanupErr)
 			}
@@ -353,6 +389,9 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	return _result, nil
 }
 
+// GetSsid calls getSsid on the remote Binder endpoint.
+//
+// Example: call GetSsid on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetSsid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -372,7 +411,10 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, "request", _cleanupErr)
 		}
@@ -395,7 +437,10 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, "reply", _cleanupErr)
 			}
@@ -420,6 +465,9 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	return _result, nil
 }
 
+// GetType calls getType on the remote Binder endpoint.
+//
+// Example: call GetType on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -439,7 +487,10 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, "request", _cleanupErr)
 		}
@@ -462,7 +513,10 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, "reply", _cleanupErr)
 			}
@@ -488,6 +542,9 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 	return _result, nil
 }
 
+// IsCurrent calls isCurrent on the remote Binder endpoint.
+//
+// Example: call IsCurrent on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -507,7 +564,10 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, "request", _cleanupErr)
 		}
@@ -530,7 +590,10 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, "reply", _cleanupErr)
 			}
@@ -555,6 +618,9 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	return _result, nil
 }
 
+// IsGroupOwner calls isGroupOwner on the remote Binder endpoint.
+//
+// Example: call IsGroupOwner on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -574,7 +640,10 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, "request", _cleanupErr)
 		}
@@ -597,7 +666,10 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, "reply", _cleanupErr)
 			}
@@ -622,6 +694,9 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	return _result, nil
 }
 
+// IsPersistent calls isPersistent on the remote Binder endpoint.
+//
+// Example: call IsPersistent on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -641,7 +716,10 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, "request", _cleanupErr)
 		}
@@ -664,7 +742,10 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, "reply", _cleanupErr)
 			}
@@ -689,6 +770,9 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	return _result, nil
 }
 
+// SetClientList calls setClientList on the remote Binder endpoint.
+//
+// Example: call SetClientList on the ISupplicantP2pNetwork service using the caller's context.
 func (p *SupplicantP2pNetworkProxy) SetClientList(
 	ctx context.Context,
 	clients []MacAddress,
@@ -709,7 +793,10 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, "request", _cleanupErr)
 		}
@@ -751,7 +838,10 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, "reply", _cleanupErr)
 			}

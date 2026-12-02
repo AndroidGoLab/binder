@@ -46,6 +46,9 @@ func (p *ScanEventProxy) AsBinder() binder.IBinder {
 
 var _ IScanEvent = (*ScanEventProxy)(nil)
 
+// OnScanResultReady calls OnScanResultReady on the remote Binder endpoint.
+//
+// Example: call OnScanResultReady on the IScanEvent service using the caller's context.
 func (p *ScanEventProxy) OnScanResultReady(
 	ctx context.Context,
 ) (_err error) {
@@ -65,7 +68,10 @@ func (p *ScanEventProxy) OnScanResultReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *ScanEventProxy) OnScanResultReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, "reply", _cleanupErr)
 			}
@@ -97,6 +106,9 @@ func (p *ScanEventProxy) OnScanResultReady(
 	return _err
 }
 
+// OnScanFailed calls OnScanFailed on the remote Binder endpoint.
+//
+// Example: call OnScanFailed on the IScanEvent service using the caller's context.
 func (p *ScanEventProxy) OnScanFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -116,7 +128,10 @@ func (p *ScanEventProxy) OnScanFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, "request", _cleanupErr)
 		}
@@ -139,7 +154,10 @@ func (p *ScanEventProxy) OnScanFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, "reply", _cleanupErr)
 			}
@@ -148,6 +166,9 @@ func (p *ScanEventProxy) OnScanFailed(
 	return _err
 }
 
+// OnScanRequestFailed calls OnScanRequestFailed on the remote Binder endpoint.
+//
+// Example: call OnScanRequestFailed on the IScanEvent service using the caller's context.
 func (p *ScanEventProxy) OnScanRequestFailed(
 	ctx context.Context,
 	errorCode int32,
@@ -168,7 +189,10 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, "request", _cleanupErr)
 		}
@@ -194,7 +218,10 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, "reply", _cleanupErr)
 			}

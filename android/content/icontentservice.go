@@ -164,6 +164,9 @@ func (p *ContentServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentService = (*ContentServiceProxy)(nil)
 
+// UnregisterContentObserver calls unregisterContentObserver on the remote Binder endpoint.
+//
+// Example: call UnregisterContentObserver on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) UnregisterContentObserver(
 	ctx context.Context,
 	observer database.IContentObserver,
@@ -183,7 +186,10 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, "request", _cleanupErr)
 		}
@@ -214,7 +220,10 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, "reply", _cleanupErr)
 			}
@@ -242,6 +251,9 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	return nil
 }
 
+// RegisterContentObserver calls registerContentObserver on the remote Binder endpoint.
+//
+// Example: call RegisterContentObserver on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) RegisterContentObserver(
 	ctx context.Context,
 	uri net.Uri,
@@ -265,7 +277,10 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, "request", _cleanupErr)
 		}
@@ -314,7 +329,10 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, "reply", _cleanupErr)
 			}
@@ -342,6 +360,9 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	return nil
 }
 
+// NotifyChange calls notifyChange on the remote Binder endpoint.
+//
+// Example: call NotifyChange on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) NotifyChange(
 	ctx context.Context,
 	uris []net.Uri,
@@ -366,7 +387,10 @@ func (p *ContentServiceProxy) NotifyChange(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceNotifyChange, "request", _cleanupErr)
 		}
@@ -435,7 +459,10 @@ func (p *ContentServiceProxy) NotifyChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceNotifyChange, "reply", _cleanupErr)
 			}
@@ -463,6 +490,9 @@ func (p *ContentServiceProxy) NotifyChange(
 	return nil
 }
 
+// RequestSync calls requestSync on the remote Binder endpoint.
+//
+// Example: call RequestSync on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) RequestSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -485,7 +515,10 @@ func (p *ContentServiceProxy) RequestSync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRequestSync, "request", _cleanupErr)
 		}
@@ -533,7 +566,10 @@ func (p *ContentServiceProxy) RequestSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRequestSync, "reply", _cleanupErr)
 			}
@@ -561,6 +597,9 @@ func (p *ContentServiceProxy) RequestSync(
 	return nil
 }
 
+// Sync calls sync on the remote Binder endpoint.
+//
+// Example: call Sync on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) Sync(
 	ctx context.Context,
 	request SyncRequest,
@@ -582,7 +621,10 @@ func (p *ContentServiceProxy) Sync(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSync, "request", _cleanupErr)
 		}
@@ -617,7 +659,10 @@ func (p *ContentServiceProxy) Sync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSync, "reply", _cleanupErr)
 			}
@@ -637,6 +682,9 @@ func (p *ContentServiceProxy) Sync(
 	return nil
 }
 
+// SyncAsUser calls syncAsUser on the remote Binder endpoint.
+//
+// Example: call SyncAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SyncAsUser(
 	ctx context.Context,
 	request SyncRequest,
@@ -658,7 +706,10 @@ func (p *ContentServiceProxy) SyncAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, "request", _cleanupErr)
 		}
@@ -696,7 +747,10 @@ func (p *ContentServiceProxy) SyncAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, "reply", _cleanupErr)
 			}
@@ -716,6 +770,9 @@ func (p *ContentServiceProxy) SyncAsUser(
 	return nil
 }
 
+// CancelSync calls cancelSync on the remote Binder endpoint.
+//
+// Example: call CancelSync on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) CancelSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -738,7 +795,10 @@ func (p *ContentServiceProxy) CancelSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSync, "request", _cleanupErr)
 		}
@@ -782,7 +842,10 @@ func (p *ContentServiceProxy) CancelSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSync, "reply", _cleanupErr)
 			}
@@ -802,6 +865,9 @@ func (p *ContentServiceProxy) CancelSync(
 	return nil
 }
 
+// CancelSyncAsUser calls cancelSyncAsUser on the remote Binder endpoint.
+//
+// Example: call CancelSyncAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) CancelSyncAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -825,7 +891,10 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, "request", _cleanupErr)
 		}
@@ -872,7 +941,10 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, "reply", _cleanupErr)
 			}
@@ -892,6 +964,9 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	return nil
 }
 
+// CancelRequest calls cancelRequest on the remote Binder endpoint.
+//
+// Example: call CancelRequest on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) CancelRequest(
 	ctx context.Context,
 	request SyncRequest,
@@ -912,7 +987,10 @@ func (p *ContentServiceProxy) CancelRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelRequest, "request", _cleanupErr)
 		}
@@ -944,7 +1022,10 @@ func (p *ContentServiceProxy) CancelRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelRequest, "reply", _cleanupErr)
 			}
@@ -964,6 +1045,9 @@ func (p *ContentServiceProxy) CancelRequest(
 	return nil
 }
 
+// GetSyncAutomatically calls getSyncAutomatically on the remote Binder endpoint.
+//
+// Example: call GetSyncAutomatically on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -985,7 +1069,10 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, "request", _cleanupErr)
 		}
@@ -1020,7 +1107,10 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, "reply", _cleanupErr)
 			}
@@ -1045,6 +1135,9 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	return _result, nil
 }
 
+// GetSyncAutomaticallyAsUser calls getSyncAutomaticallyAsUser on the remote Binder endpoint.
+//
+// Example: call GetSyncAutomaticallyAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1067,7 +1160,10 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
@@ -1105,7 +1201,10 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, "reply", _cleanupErr)
 			}
@@ -1130,6 +1229,9 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	return _result, nil
 }
 
+// SetSyncAutomatically calls setSyncAutomatically on the remote Binder endpoint.
+//
+// Example: call SetSyncAutomatically on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -1152,7 +1254,10 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, "request", _cleanupErr)
 		}
@@ -1190,7 +1295,10 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, "reply", _cleanupErr)
 			}
@@ -1210,6 +1318,9 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	return nil
 }
 
+// SetSyncAutomaticallyAsUser calls setSyncAutomaticallyAsUser on the remote Binder endpoint.
+//
+// Example: call SetSyncAutomaticallyAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1233,7 +1344,10 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
@@ -1274,7 +1388,10 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, "reply", _cleanupErr)
 			}
@@ -1294,6 +1411,9 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	return nil
 }
 
+// GetPeriodicSyncs calls getPeriodicSyncs on the remote Binder endpoint.
+//
+// Example: call GetPeriodicSyncs on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetPeriodicSyncs(
 	ctx context.Context,
 	account accounts.Account,
@@ -1316,7 +1436,10 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, "request", _cleanupErr)
 		}
@@ -1360,7 +1483,10 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, "reply", _cleanupErr)
 			}
@@ -1403,6 +1529,9 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	return _result, nil
 }
 
+// AddPeriodicSync calls addPeriodicSync on the remote Binder endpoint.
+//
+// Example: call AddPeriodicSync on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) AddPeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1425,7 +1554,10 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, "request", _cleanupErr)
 		}
@@ -1473,7 +1605,10 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, "reply", _cleanupErr)
 			}
@@ -1501,6 +1636,9 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	return nil
 }
 
+// RemovePeriodicSync calls removePeriodicSync on the remote Binder endpoint.
+//
+// Example: call RemovePeriodicSync on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) RemovePeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1522,7 +1660,10 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, "request", _cleanupErr)
 		}
@@ -1567,7 +1708,10 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, "reply", _cleanupErr)
 			}
@@ -1595,6 +1739,9 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	return nil
 }
 
+// GetIsSyncable calls getIsSyncable on the remote Binder endpoint.
+//
+// Example: call GetIsSyncable on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -1616,7 +1763,10 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, "request", _cleanupErr)
 		}
@@ -1651,7 +1801,10 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, "reply", _cleanupErr)
 			}
@@ -1676,6 +1829,9 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	return _result, nil
 }
 
+// GetIsSyncableAsUser calls getIsSyncableAsUser on the remote Binder endpoint.
+//
+// Example: call GetIsSyncableAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1698,7 +1854,10 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, "request", _cleanupErr)
 		}
@@ -1736,7 +1895,10 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, "reply", _cleanupErr)
 			}
@@ -1761,6 +1923,9 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	return _result, nil
 }
 
+// SetIsSyncable calls setIsSyncable on the remote Binder endpoint.
+//
+// Example: call SetIsSyncable on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -1783,7 +1948,10 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, "request", _cleanupErr)
 		}
@@ -1821,7 +1989,10 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, "reply", _cleanupErr)
 			}
@@ -1841,6 +2012,9 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	return nil
 }
 
+// SetIsSyncableAsUser calls setIsSyncableAsUser on the remote Binder endpoint.
+//
+// Example: call SetIsSyncableAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1864,7 +2038,10 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, "request", _cleanupErr)
 		}
@@ -1905,7 +2082,10 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, "reply", _cleanupErr)
 			}
@@ -1925,6 +2105,9 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	return nil
 }
 
+// SetMasterSyncAutomatically calls setMasterSyncAutomatically on the remote Binder endpoint.
+//
+// Example: call SetMasterSyncAutomatically on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	ctx context.Context,
 	flag bool,
@@ -1945,7 +2128,10 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, "request", _cleanupErr)
 		}
@@ -1971,7 +2157,10 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, "reply", _cleanupErr)
 			}
@@ -1991,6 +2180,9 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	return nil
 }
 
+// SetMasterSyncAutomaticallyAsUser calls setMasterSyncAutomaticallyAsUser on the remote Binder endpoint.
+//
+// Example: call SetMasterSyncAutomaticallyAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 	flag bool,
@@ -2012,7 +2204,10 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
@@ -2041,7 +2236,10 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, "reply", _cleanupErr)
 			}
@@ -2061,6 +2259,9 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	return nil
 }
 
+// GetMasterSyncAutomatically calls getMasterSyncAutomatically on the remote Binder endpoint.
+//
+// Example: call GetMasterSyncAutomatically on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2080,7 +2281,10 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, "request", _cleanupErr)
 		}
@@ -2103,7 +2307,10 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, "reply", _cleanupErr)
 			}
@@ -2128,6 +2335,9 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	return _result, nil
 }
 
+// GetMasterSyncAutomaticallyAsUser calls getMasterSyncAutomaticallyAsUser on the remote Binder endpoint.
+//
+// Example: call GetMasterSyncAutomaticallyAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2148,7 +2358,10 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
@@ -2174,7 +2387,10 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, "reply", _cleanupErr)
 			}
@@ -2199,6 +2415,9 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	return _result, nil
 }
 
+// GetCurrentSyncs calls getCurrentSyncs on the remote Binder endpoint.
+//
+// Example: call GetCurrentSyncs on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2218,7 +2437,10 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, "request", _cleanupErr)
 		}
@@ -2241,7 +2463,10 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, "reply", _cleanupErr)
 			}
@@ -2284,6 +2509,9 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 	return _result, nil
 }
 
+// GetCurrentSyncsAsUser calls getCurrentSyncsAsUser on the remote Binder endpoint.
+//
+// Example: call GetCurrentSyncsAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2304,7 +2532,10 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, "request", _cleanupErr)
 		}
@@ -2330,7 +2561,10 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, "reply", _cleanupErr)
 			}
@@ -2373,6 +2607,9 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	return _result, nil
 }
 
+// GetSyncAdapterTypes calls getSyncAdapterTypes on the remote Binder endpoint.
+//
+// Example: call GetSyncAdapterTypes on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2392,7 +2629,10 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, "request", _cleanupErr)
 		}
@@ -2415,7 +2655,10 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, "reply", _cleanupErr)
 			}
@@ -2458,6 +2701,9 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	return _result, nil
 }
 
+// GetSyncAdapterTypesAsUser calls getSyncAdapterTypesAsUser on the remote Binder endpoint.
+//
+// Example: call GetSyncAdapterTypesAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2478,7 +2724,10 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, "request", _cleanupErr)
 		}
@@ -2504,7 +2753,10 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, "reply", _cleanupErr)
 			}
@@ -2547,6 +2799,9 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	return _result, nil
 }
 
+// GetSyncAdapterPackagesForAuthorityAsUser calls getSyncAdapterPackagesForAuthorityAsUser on the remote Binder endpoint.
+//
+// Example: call GetSyncAdapterPackagesForAuthorityAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
@@ -2568,7 +2823,10 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, "request", _cleanupErr)
 		}
@@ -2597,7 +2855,10 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, "reply", _cleanupErr)
 			}
@@ -2635,6 +2896,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	return _result, nil
 }
 
+// GetSyncAdapterPackageAsUser calls getSyncAdapterPackageAsUser on the remote Binder endpoint.
+//
+// Example: call GetSyncAdapterPackageAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	ctx context.Context,
 	accountType string,
@@ -2657,7 +2921,10 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, "request", _cleanupErr)
 		}
@@ -2689,7 +2956,10 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, "reply", _cleanupErr)
 			}
@@ -2714,6 +2984,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	return _result, nil
 }
 
+// IsSyncActive calls isSyncActive on the remote Binder endpoint.
+//
+// Example: call IsSyncActive on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) IsSyncActive(
 	ctx context.Context,
 	account accounts.Account,
@@ -2736,7 +3009,10 @@ func (p *ContentServiceProxy) IsSyncActive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, "request", _cleanupErr)
 		}
@@ -2780,7 +3056,10 @@ func (p *ContentServiceProxy) IsSyncActive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, "reply", _cleanupErr)
 			}
@@ -2805,6 +3084,9 @@ func (p *ContentServiceProxy) IsSyncActive(
 	return _result, nil
 }
 
+// GetSyncStatus calls getSyncStatus on the remote Binder endpoint.
+//
+// Example: call GetSyncStatus on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncStatus(
 	ctx context.Context,
 	account accounts.Account,
@@ -2827,7 +3109,10 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, "request", _cleanupErr)
 		}
@@ -2871,7 +3156,10 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, "reply", _cleanupErr)
 			}
@@ -2901,6 +3189,9 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	return _result, nil
 }
 
+// GetSyncStatusAsUser calls getSyncStatusAsUser on the remote Binder endpoint.
+//
+// Example: call GetSyncStatusAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -2924,7 +3215,10 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, "request", _cleanupErr)
 		}
@@ -2971,7 +3265,10 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, "reply", _cleanupErr)
 			}
@@ -3001,6 +3298,9 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	return _result, nil
 }
 
+// IsSyncPending calls isSyncPending on the remote Binder endpoint.
+//
+// Example: call IsSyncPending on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) IsSyncPending(
 	ctx context.Context,
 	account accounts.Account,
@@ -3023,7 +3323,10 @@ func (p *ContentServiceProxy) IsSyncPending(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, "request", _cleanupErr)
 		}
@@ -3067,7 +3370,10 @@ func (p *ContentServiceProxy) IsSyncPending(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, "reply", _cleanupErr)
 			}
@@ -3092,6 +3398,9 @@ func (p *ContentServiceProxy) IsSyncPending(
 	return _result, nil
 }
 
+// IsSyncPendingAsUser calls isSyncPendingAsUser on the remote Binder endpoint.
+//
+// Example: call IsSyncPendingAsUser on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -3115,7 +3424,10 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, "request", _cleanupErr)
 		}
@@ -3162,7 +3474,10 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, "reply", _cleanupErr)
 			}
@@ -3187,6 +3502,9 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	return _result, nil
 }
 
+// AddStatusChangeListener calls addStatusChangeListener on the remote Binder endpoint.
+//
+// Example: call AddStatusChangeListener on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) AddStatusChangeListener(
 	ctx context.Context,
 	mask int32,
@@ -3207,7 +3525,10 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, "request", _cleanupErr)
 		}
@@ -3241,7 +3562,10 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, "reply", _cleanupErr)
 			}
@@ -3269,6 +3593,9 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	return nil
 }
 
+// RemoveStatusChangeListener calls removeStatusChangeListener on the remote Binder endpoint.
+//
+// Example: call RemoveStatusChangeListener on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	ctx context.Context,
 	callback ISyncStatusObserver,
@@ -3288,7 +3615,10 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, "request", _cleanupErr)
 		}
@@ -3319,7 +3649,10 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, "reply", _cleanupErr)
 			}
@@ -3347,6 +3680,9 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	return nil
 }
 
+// PutCache calls putCache on the remote Binder endpoint.
+//
+// Example: call PutCache on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) PutCache(
 	ctx context.Context,
 	packageName string,
@@ -3369,7 +3705,10 @@ func (p *ContentServiceProxy) PutCache(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServicePutCache, "request", _cleanupErr)
 		}
@@ -3417,7 +3756,10 @@ func (p *ContentServiceProxy) PutCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServicePutCache, "reply", _cleanupErr)
 			}
@@ -3445,6 +3787,9 @@ func (p *ContentServiceProxy) PutCache(
 	return nil
 }
 
+// GetCache calls getCache on the remote Binder endpoint.
+//
+// Example: call GetCache on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) GetCache(
 	ctx context.Context,
 	packageName string,
@@ -3466,7 +3811,10 @@ func (p *ContentServiceProxy) GetCache(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCache, "request", _cleanupErr)
 		}
@@ -3505,7 +3853,10 @@ func (p *ContentServiceProxy) GetCache(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCache, "reply", _cleanupErr)
 			}
@@ -3543,6 +3894,9 @@ func (p *ContentServiceProxy) GetCache(
 	return _result, nil
 }
 
+// ResetTodayStats calls resetTodayStats on the remote Binder endpoint.
+//
+// Example: call ResetTodayStats on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) ResetTodayStats(
 	ctx context.Context,
 ) (_err error) {
@@ -3562,7 +3916,10 @@ func (p *ContentServiceProxy) ResetTodayStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, "request", _cleanupErr)
 		}
@@ -3585,7 +3942,10 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, "reply", _cleanupErr)
 			}
@@ -3605,6 +3965,9 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	return nil
 }
 
+// OnDbCorruption calls onDbCorruption on the remote Binder endpoint.
+//
+// Example: call OnDbCorruption on the IContentService service using the caller's context.
 func (p *ContentServiceProxy) OnDbCorruption(
 	ctx context.Context,
 	tag string,
@@ -3627,7 +3990,10 @@ func (p *ContentServiceProxy) OnDbCorruption(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, "request", _cleanupErr)
 		}
@@ -3659,7 +4025,10 @@ func (p *ContentServiceProxy) OnDbCorruption(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, "reply", _cleanupErr)
 			}

@@ -59,6 +59,9 @@ func (p *NfcAdapterExtrasProxy) AsBinder() binder.IBinder {
 
 var _ INfcAdapterExtras = (*NfcAdapterExtrasProxy)(nil)
 
+// Open calls open on the remote Binder endpoint.
+//
+// Example: call Open on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) Open(
 	ctx context.Context,
 	pkg string,
@@ -79,7 +82,10 @@ func (p *NfcAdapterExtrasProxy) Open(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *NfcAdapterExtrasProxy) Open(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen, "reply", _cleanupErr)
 			}
@@ -151,6 +160,9 @@ func (p *NfcAdapterExtrasProxy) Open(
 	return _result, nil
 }
 
+// Close calls close on the remote Binder endpoint.
+//
+// Example: call Close on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) Close(
 	ctx context.Context,
 	pkg string,
@@ -171,7 +183,10 @@ func (p *NfcAdapterExtrasProxy) Close(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose, "request", _cleanupErr)
 		}
@@ -205,7 +220,10 @@ func (p *NfcAdapterExtrasProxy) Close(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose, "reply", _cleanupErr)
 			}
@@ -243,6 +261,9 @@ func (p *NfcAdapterExtrasProxy) Close(
 	return _result, nil
 }
 
+// Transceive calls transceive on the remote Binder endpoint.
+//
+// Example: call Transceive on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) Transceive(
 	ctx context.Context,
 	pkg string,
@@ -263,7 +284,10 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive, "request", _cleanupErr)
 		}
@@ -293,7 +317,10 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive, "reply", _cleanupErr)
 			}
@@ -331,6 +358,9 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	return _result, nil
 }
 
+// GetCardEmulationRoute calls getCardEmulationRoute on the remote Binder endpoint.
+//
+// Example: call GetCardEmulationRoute on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -351,7 +381,10 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute, "request", _cleanupErr)
 		}
@@ -377,7 +410,10 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute, "reply", _cleanupErr)
 			}
@@ -402,6 +438,9 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	return _result, nil
 }
 
+// SetCardEmulationRoute calls setCardEmulationRoute on the remote Binder endpoint.
+//
+// Example: call SetCardEmulationRoute on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -423,7 +462,10 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute, "request", _cleanupErr)
 		}
@@ -452,7 +494,10 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute, "reply", _cleanupErr)
 			}
@@ -472,6 +517,9 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	return nil
 }
 
+// Authenticate calls authenticate on the remote Binder endpoint.
+//
+// Example: call Authenticate on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) Authenticate(
 	ctx context.Context,
 	pkg string,
@@ -493,7 +541,10 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate, "request", _cleanupErr)
 		}
@@ -522,7 +573,10 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate, "reply", _cleanupErr)
 			}
@@ -542,6 +596,9 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	return nil
 }
 
+// GetDriverName calls getDriverName on the remote Binder endpoint.
+//
+// Example: call GetDriverName on the INfcAdapterExtras service using the caller's context.
 func (p *NfcAdapterExtrasProxy) GetDriverName(
 	ctx context.Context,
 	pkg string,
@@ -562,7 +619,10 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName, "request", _cleanupErr)
 		}
@@ -588,7 +648,10 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName, "reply", _cleanupErr)
 			}

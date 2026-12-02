@@ -53,6 +53,9 @@ func (p *NetworkStatsProviderCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetworkStatsProviderCallback = (*NetworkStatsProviderCallbackProxy)(nil)
 
+// NotifyStatsUpdated calls notifyStatsUpdated on the remote Binder endpoint.
+//
+// Example: call NotifyStatsUpdated on the INetworkStatsProviderCallback service using the caller's context.
 func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	ctx context.Context,
 	token int32,
@@ -81,7 +84,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyStatsUpdated, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyStatsUpdated, "reply", _cleanupErr)
 			}
@@ -122,6 +131,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	return _err
 }
 
+// NotifyAlertReached calls notifyAlertReached on the remote Binder endpoint.
+//
+// Example: call NotifyAlertReached on the INetworkStatsProviderCallback service using the caller's context.
 func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	ctx context.Context,
 ) (_err error) {
@@ -141,7 +153,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyAlertReached, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyAlertReached, "reply", _cleanupErr)
 			}
@@ -173,6 +191,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	return _err
 }
 
+// NotifyWarningReached calls notifyWarningReached on the remote Binder endpoint.
+//
+// Example: call NotifyWarningReached on the INetworkStatsProviderCallback service using the caller's context.
 func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	ctx context.Context,
 ) (_err error) {
@@ -192,7 +213,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyWarningReached, "request", _cleanupErr)
 		}
@@ -215,7 +239,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyWarningReached, "reply", _cleanupErr)
 			}
@@ -224,6 +251,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	return _err
 }
 
+// NotifyLimitReached calls notifyLimitReached on the remote Binder endpoint.
+//
+// Example: call NotifyLimitReached on the INetworkStatsProviderCallback service using the caller's context.
 func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	ctx context.Context,
 ) (_err error) {
@@ -243,7 +273,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyLimitReached, "request", _cleanupErr)
 		}
@@ -266,7 +299,10 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyLimitReached, "reply", _cleanupErr)
 			}
@@ -275,6 +311,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	return _err
 }
 
+// Unregister calls unregister on the remote Binder endpoint.
+//
+// Example: call Unregister on the INetworkStatsProviderCallback service using the caller's context.
 func (p *NetworkStatsProviderCallbackProxy) Unregister(
 	ctx context.Context,
 ) (_err error) {
@@ -294,7 +333,10 @@ func (p *NetworkStatsProviderCallbackProxy) Unregister(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackUnregister, "request", _cleanupErr)
 		}
@@ -317,7 +359,10 @@ func (p *NetworkStatsProviderCallbackProxy) Unregister(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackUnregister, "reply", _cleanupErr)
 			}

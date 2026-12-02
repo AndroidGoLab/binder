@@ -48,6 +48,9 @@ func (p *AmbientContextDetectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAmbientContextDetectionService = (*AmbientContextDetectionServiceProxy)(nil)
 
+// StartDetection calls startDetection on the remote Binder endpoint.
+//
+// Example: call StartDetection on the IAmbientContextDetectionService service using the caller's context.
 func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	ctx context.Context,
 	request appAmbientcontext.AmbientContextEventRequest,
@@ -70,7 +73,10 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, "request", _cleanupErr)
 		}
@@ -124,7 +130,10 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	return _err
 }
 
+// StopDetection calls stopDetection on the remote Binder endpoint.
+//
+// Example: call StopDetection on the IAmbientContextDetectionService service using the caller's context.
 func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
@@ -153,7 +165,10 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, "request", _cleanupErr)
 		}
@@ -179,7 +194,10 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, "reply", _cleanupErr)
 			}
@@ -188,6 +206,9 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	return _err
 }
 
+// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+//
+// Example: call QueryServiceStatus on the IAmbientContextDetectionService service using the caller's context.
 func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -209,7 +230,10 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, "request", _cleanupErr)
 		}
@@ -262,7 +286,10 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, "reply", _cleanupErr)
 			}

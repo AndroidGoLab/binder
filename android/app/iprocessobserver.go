@@ -49,6 +49,9 @@ func (p *ProcessObserverProxy) AsBinder() binder.IBinder {
 
 var _ IProcessObserver = (*ProcessObserverProxy)(nil)
 
+// OnProcessStarted calls onProcessStarted on the remote Binder endpoint.
+//
+// Example: call OnProcessStarted on the IProcessObserver service using the caller's context.
 func (p *ProcessObserverProxy) OnProcessStarted(
 	ctx context.Context,
 	pid int32,
@@ -73,7 +76,10 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 	return _err
 }
 
+// OnForegroundActivitiesChanged calls onForegroundActivitiesChanged on the remote Binder endpoint.
+//
+// Example: call OnForegroundActivitiesChanged on the IProcessObserver service using the caller's context.
 func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	ctx context.Context,
 	pid int32,
@@ -142,7 +154,10 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	return _err
 }
 
+// OnForegroundServicesChanged calls onForegroundServicesChanged on the remote Binder endpoint.
+//
+// Example: call OnForegroundServicesChanged on the IProcessObserver service using the caller's context.
 func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	ctx context.Context,
 	pid int32,
@@ -205,7 +226,10 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, "request", _cleanupErr)
 		}
@@ -237,7 +261,10 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, "reply", _cleanupErr)
 			}
@@ -246,6 +273,9 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	return _err
 }
 
+// OnProcessDied calls onProcessDied on the remote Binder endpoint.
+//
+// Example: call OnProcessDied on the IProcessObserver service using the caller's context.
 func (p *ProcessObserverProxy) OnProcessDied(
 	ctx context.Context,
 	pid int32,
@@ -267,7 +297,10 @@ func (p *ProcessObserverProxy) OnProcessDied(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, "request", _cleanupErr)
 		}
@@ -296,7 +329,10 @@ func (p *ProcessObserverProxy) OnProcessDied(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, "reply", _cleanupErr)
 			}

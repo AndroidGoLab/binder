@@ -40,6 +40,9 @@ func (p *DecorViewGestureListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDecorViewGestureListener = (*DecorViewGestureListenerProxy)(nil)
 
+// OnInterceptionChanged calls onInterceptionChanged on the remote Binder endpoint.
+//
+// Example: call OnInterceptionChanged on the IDecorViewGestureListener service using the caller's context.
 func (p *DecorViewGestureListenerProxy) OnInterceptionChanged(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -60,7 +63,10 @@ func (p *DecorViewGestureListenerProxy) OnInterceptionChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDecorViewGestureListener+"."+MethodIDecorViewGestureListenerOnInterceptionChanged, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *DecorViewGestureListenerProxy) OnInterceptionChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDecorViewGestureListener+"."+MethodIDecorViewGestureListenerOnInterceptionChanged, "reply", _cleanupErr)
 			}

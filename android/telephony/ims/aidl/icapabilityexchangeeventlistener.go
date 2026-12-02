@@ -51,6 +51,9 @@ func (p *CapabilityExchangeEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICapabilityExchangeEventListener = (*CapabilityExchangeEventListenerProxy)(nil)
 
+// OnRequestPublishCapabilities calls onRequestPublishCapabilities on the remote Binder endpoint.
+//
+// Example: call OnRequestPublishCapabilities on the ICapabilityExchangeEventListener service using the caller's context.
 func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	ctx context.Context,
 	publishTriggerType int32,
@@ -71,7 +74,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	return _err
 }
 
+// OnUnpublish calls onUnpublish on the remote Binder endpoint.
+//
+// Example: call OnUnpublish on the ICapabilityExchangeEventListener service using the caller's context.
 func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	ctx context.Context,
 ) (_err error) {
@@ -125,7 +137,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, "request", _cleanupErr)
 		}
@@ -148,7 +163,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, "reply", _cleanupErr)
 			}
@@ -157,6 +175,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	return _err
 }
 
+// OnPublishUpdated calls onPublishUpdated on the remote Binder endpoint.
+//
+// Example: call OnPublishUpdated on the ICapabilityExchangeEventListener service using the caller's context.
 func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	ctx context.Context,
 	details ims.SipDetails,
@@ -177,7 +198,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, "request", _cleanupErr)
 		}
@@ -209,7 +233,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, "reply", _cleanupErr)
 			}
@@ -218,6 +245,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	return _err
 }
 
+// OnRemoteCapabilityRequest calls onRemoteCapabilityRequest on the remote Binder endpoint.
+//
+// Example: call OnRemoteCapabilityRequest on the ICapabilityExchangeEventListener service using the caller's context.
 func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	ctx context.Context,
 	contactUri types.Uri,
@@ -239,7 +269,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, "request", _cleanupErr)
 		}
@@ -296,7 +329,10 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, "reply", _cleanupErr)
 			}

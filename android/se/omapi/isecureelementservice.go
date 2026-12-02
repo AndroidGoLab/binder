@@ -46,6 +46,9 @@ func (p *SecureElementServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISecureElementService = (*SecureElementServiceProxy)(nil)
 
+// GetReaders calls getReaders on the remote Binder endpoint.
+//
+// Example: call GetReaders on the ISecureElementService service using the caller's context.
 func (p *SecureElementServiceProxy) GetReaders(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -65,7 +68,10 @@ func (p *SecureElementServiceProxy) GetReaders(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, "request", _cleanupErr)
 		}
@@ -88,7 +94,10 @@ func (p *SecureElementServiceProxy) GetReaders(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, "reply", _cleanupErr)
 			}
@@ -126,6 +135,9 @@ func (p *SecureElementServiceProxy) GetReaders(
 	return _result, nil
 }
 
+// GetReader calls getReader on the remote Binder endpoint.
+//
+// Example: call GetReader on the ISecureElementService service using the caller's context.
 func (p *SecureElementServiceProxy) GetReader(
 	ctx context.Context,
 	reader string,
@@ -145,7 +157,10 @@ func (p *SecureElementServiceProxy) GetReader(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, "request", _cleanupErr)
 		}
@@ -172,7 +187,10 @@ func (p *SecureElementServiceProxy) GetReader(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *SecureElementServiceProxy) GetReader(
 	return _result, nil
 }
 
+// IsNfcEventAllowed calls isNfcEventAllowed on the remote Binder endpoint.
+//
+// Example: call IsNfcEventAllowed on the ISecureElementService service using the caller's context.
 func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	ctx context.Context,
 	reader string,
@@ -231,7 +252,10 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, "request", _cleanupErr)
 		}
@@ -284,7 +308,10 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, "reply", _cleanupErr)
 			}

@@ -52,6 +52,9 @@ func (p *ContentSuggestionsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentSuggestionsService = (*ContentSuggestionsServiceProxy)(nil)
 
+// ProvideContextImage calls provideContextImage on the remote Binder endpoint.
+//
+// Example: call ProvideContextImage on the IContentSuggestionsService service using the caller's context.
 func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
@@ -74,7 +77,10 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceProvideContextImage, "request", _cleanupErr)
 		}
@@ -122,7 +128,10 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceProvideContextImage, "reply", _cleanupErr)
 			}
@@ -131,6 +140,9 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	return _err
 }
 
+// SuggestContentSelections calls suggestContentSelections on the remote Binder endpoint.
+//
+// Example: call SuggestContentSelections on the IContentSuggestionsService service using the caller's context.
 func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	ctx context.Context,
 	request appContentsuggestions.SelectionsRequest,
@@ -151,7 +163,10 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceSuggestContentSelections, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceSuggestContentSelections, "reply", _cleanupErr)
 			}
@@ -200,6 +218,9 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	return _err
 }
 
+// ClassifyContentSelections calls classifyContentSelections on the remote Binder endpoint.
+//
+// Example: call ClassifyContentSelections on the IContentSuggestionsService service using the caller's context.
 func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	ctx context.Context,
 	request appContentsuggestions.ClassificationsRequest,
@@ -220,7 +241,10 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceClassifyContentSelections, "request", _cleanupErr)
 		}
@@ -260,7 +284,10 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceClassifyContentSelections, "reply", _cleanupErr)
 			}
@@ -269,6 +296,9 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	return _err
 }
 
+// NotifyInteraction calls notifyInteraction on the remote Binder endpoint.
+//
+// Example: call NotifyInteraction on the IContentSuggestionsService service using the caller's context.
 func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 	ctx context.Context,
 	requestId string,
@@ -289,7 +319,10 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceNotifyInteraction, "request", _cleanupErr)
 		}
@@ -325,7 +358,10 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceNotifyInteraction, "reply", _cleanupErr)
 			}

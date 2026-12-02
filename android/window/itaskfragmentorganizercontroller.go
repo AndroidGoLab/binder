@@ -59,6 +59,9 @@ func (p *TaskFragmentOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskFragmentOrganizerController = (*TaskFragmentOrganizerControllerProxy)(nil)
 
+// RegisterOrganizer calls registerOrganizer on the remote Binder endpoint.
+//
+// Example: call RegisterOrganizer on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -79,7 +82,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterOrganizer, "request", _cleanupErr)
 		}
@@ -113,7 +119,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterOrganizer, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	return nil
 }
 
+// UnregisterOrganizer calls unregisterOrganizer on the remote Binder endpoint.
+//
+// Example: call UnregisterOrganizer on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -160,7 +172,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterOrganizer, "request", _cleanupErr)
 		}
@@ -191,7 +206,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterOrganizer, "reply", _cleanupErr)
 			}
@@ -219,6 +237,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	return nil
 }
 
+// RegisterRemoteAnimations calls registerRemoteAnimations on the remote Binder endpoint.
+//
+// Example: call RegisterRemoteAnimations on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -239,7 +260,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, "request", _cleanupErr)
 		}
@@ -279,7 +303,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, "reply", _cleanupErr)
 			}
@@ -307,6 +334,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	return nil
 }
 
+// UnregisterRemoteAnimations calls unregisterRemoteAnimations on the remote Binder endpoint.
+//
+// Example: call UnregisterRemoteAnimations on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -326,7 +356,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, "request", _cleanupErr)
 		}
@@ -357,7 +390,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, "reply", _cleanupErr)
 			}
@@ -385,6 +421,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	return nil
 }
 
+// IsActivityEmbedded calls isActivityEmbedded on the remote Binder endpoint.
+//
+// Example: call IsActivityEmbedded on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -404,7 +443,10 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerIsActivityEmbedded, "request", _cleanupErr)
 		}
@@ -435,7 +477,10 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerIsActivityEmbedded, "reply", _cleanupErr)
 			}
@@ -468,6 +513,9 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	return _result, nil
 }
 
+// OnTransactionHandled calls onTransactionHandled on the remote Binder endpoint.
+//
+// Example: call OnTransactionHandled on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	ctx context.Context,
 	transactionToken binder.IBinder,
@@ -490,7 +538,10 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerOnTransactionHandled, "request", _cleanupErr)
 		}
@@ -536,7 +587,10 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerOnTransactionHandled, "reply", _cleanupErr)
 			}
@@ -564,6 +618,9 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	return nil
 }
 
+// ApplyTransaction calls applyTransaction on the remote Binder endpoint.
+//
+// Example: call ApplyTransaction on the ITaskFragmentOrganizerController service using the caller's context.
 func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	ctx context.Context,
 	wct WindowContainerTransaction,
@@ -586,7 +643,10 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerApplyTransaction, "request", _cleanupErr)
 		}
@@ -634,7 +694,10 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerApplyTransaction, "reply", _cleanupErr)
 			}

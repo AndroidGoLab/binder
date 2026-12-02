@@ -55,6 +55,9 @@ func (p *CryptoPluginProxy) AsBinder() binder.IBinder {
 
 var _ ICryptoPlugin = (*CryptoPluginProxy)(nil)
 
+// Decrypt calls decrypt on the remote Binder endpoint.
+//
+// Example: call Decrypt on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) Decrypt(
 	ctx context.Context,
 	args DecryptArgs,
@@ -75,7 +78,10 @@ func (p *CryptoPluginProxy) Decrypt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *CryptoPluginProxy) Decrypt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, "reply", _cleanupErr)
 			}
@@ -132,6 +141,9 @@ func (p *CryptoPluginProxy) Decrypt(
 	return _result, nil
 }
 
+// GetLogMessages calls getLogMessages on the remote Binder endpoint.
+//
+// Example: call GetLogMessages on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -151,7 +163,10 @@ func (p *CryptoPluginProxy) GetLogMessages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *CryptoPluginProxy) GetLogMessages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, "reply", _cleanupErr)
 			}
@@ -217,6 +235,9 @@ func (p *CryptoPluginProxy) GetLogMessages(
 	return _result, nil
 }
 
+// NotifyResolution calls notifyResolution on the remote Binder endpoint.
+//
+// Example: call NotifyResolution on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) NotifyResolution(
 	ctx context.Context,
 	width int32,
@@ -238,7 +259,10 @@ func (p *CryptoPluginProxy) NotifyResolution(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, "request", _cleanupErr)
 		}
@@ -267,7 +291,10 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, "reply", _cleanupErr)
 			}
@@ -287,6 +314,9 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	return nil
 }
 
+// RequiresSecureDecoderComponent calls requiresSecureDecoderComponent on the remote Binder endpoint.
+//
+// Example: call RequiresSecureDecoderComponent on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
@@ -307,7 +337,10 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, "request", _cleanupErr)
 		}
@@ -333,7 +366,10 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, "reply", _cleanupErr)
 			}
@@ -358,6 +394,9 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	return _result, nil
 }
 
+// SetMediaDrmSession calls setMediaDrmSession on the remote Binder endpoint.
+//
+// Example: call SetMediaDrmSession on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) SetMediaDrmSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -378,7 +417,10 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, "request", _cleanupErr)
 		}
@@ -412,7 +454,10 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, "reply", _cleanupErr)
 			}
@@ -432,6 +477,9 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	return nil
 }
 
+// SetSharedBufferBase calls setSharedBufferBase on the remote Binder endpoint.
+//
+// Example: call SetSharedBufferBase on the ICryptoPlugin service using the caller's context.
 func (p *CryptoPluginProxy) SetSharedBufferBase(
 	ctx context.Context,
 	base SharedBuffer,
@@ -452,7 +500,10 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, "reply", _cleanupErr)
 			}

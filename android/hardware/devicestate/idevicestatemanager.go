@@ -58,6 +58,9 @@ func (p *DeviceStateManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceStateManager = (*DeviceStateManagerProxy)(nil)
 
+// GetDeviceStateInfo calls getDeviceStateInfo on the remote Binder endpoint.
+//
+// Example: call GetDeviceStateInfo on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	ctx context.Context,
 ) (_result DeviceStateInfo, _err error) {
@@ -77,7 +80,10 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, "reply", _cleanupErr)
 			}
@@ -130,6 +139,9 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	return _result, nil
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDeviceStateManagerCallback,
@@ -149,7 +161,10 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRegisterCallback, "request", _cleanupErr)
 		}
@@ -180,7 +195,10 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRegisterCallback, "reply", _cleanupErr)
 			}
@@ -208,6 +226,9 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	return nil
 }
 
+// RequestState calls requestState on the remote Binder endpoint.
+//
+// Example: call RequestState on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) RequestState(
 	ctx context.Context,
 	token binder.IBinder,
@@ -229,7 +250,10 @@ func (p *DeviceStateManagerProxy) RequestState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestState, "request", _cleanupErr)
 		}
@@ -266,7 +290,10 @@ func (p *DeviceStateManagerProxy) RequestState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestState, "reply", _cleanupErr)
 			}
@@ -294,6 +321,9 @@ func (p *DeviceStateManagerProxy) RequestState(
 	return nil
 }
 
+// CancelStateRequest calls cancelStateRequest on the remote Binder endpoint.
+//
+// Example: call CancelStateRequest on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) CancelStateRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -313,7 +343,10 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelStateRequest, "request", _cleanupErr)
 		}
@@ -336,7 +369,10 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelStateRequest, "reply", _cleanupErr)
 			}
@@ -356,6 +392,9 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	return nil
 }
 
+// RequestBaseStateOverride calls requestBaseStateOverride on the remote Binder endpoint.
+//
+// Example: call RequestBaseStateOverride on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	ctx context.Context,
 	token binder.IBinder,
@@ -377,7 +416,10 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestBaseStateOverride, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestBaseStateOverride, "reply", _cleanupErr)
 			}
@@ -442,6 +487,9 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	return nil
 }
 
+// CancelBaseStateOverride calls cancelBaseStateOverride on the remote Binder endpoint.
+//
+// Example: call CancelBaseStateOverride on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	ctx context.Context,
 ) (_err error) {
@@ -461,7 +509,10 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelBaseStateOverride, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelBaseStateOverride, "reply", _cleanupErr)
 			}
@@ -504,6 +558,9 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	return nil
 }
 
+// OnStateRequestOverlayDismissed calls onStateRequestOverlayDismissed on the remote Binder endpoint.
+//
+// Example: call OnStateRequestOverlayDismissed on the IDeviceStateManager service using the caller's context.
 func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	ctx context.Context,
 	shouldCancelRequest bool,
@@ -524,7 +581,10 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerOnStateRequestOverlayDismissed, "request", _cleanupErr)
 		}
@@ -550,7 +610,10 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerOnStateRequestOverlayDismissed, "reply", _cleanupErr)
 			}

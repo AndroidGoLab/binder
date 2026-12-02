@@ -44,6 +44,9 @@ func (p *InjectRecognitionEventProxy) AsBinder() binder.IBinder {
 
 var _ IInjectRecognitionEvent = (*InjectRecognitionEventProxy)(nil)
 
+// TriggerRecognitionEvent calls triggerRecognitionEvent on the remote Binder endpoint.
+//
+// Example: call TriggerRecognitionEvent on the IInjectRecognitionEvent service using the caller's context.
 func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	ctx context.Context,
 	data []byte,
@@ -65,7 +68,10 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerRecognitionEvent, "request", _cleanupErr)
 		}
@@ -114,7 +120,10 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerRecognitionEvent, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	return _err
 }
 
+// TriggerAbortRecognition calls triggerAbortRecognition on the remote Binder endpoint.
+//
+// Example: call TriggerAbortRecognition on the IInjectRecognitionEvent service using the caller's context.
 func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 	ctx context.Context,
 ) (_err error) {
@@ -142,7 +154,10 @@ func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerAbortRecognition, "request", _cleanupErr)
 		}
@@ -165,7 +180,10 @@ func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerAbortRecognition, "reply", _cleanupErr)
 			}

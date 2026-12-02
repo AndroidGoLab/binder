@@ -47,6 +47,9 @@ func (p *StreamingResponseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IStreamingResponseCallback = (*StreamingResponseCallbackProxy)(nil)
 
+// OnNewContent calls onNewContent on the remote Binder endpoint.
+//
+// Example: call OnNewContent on the IStreamingResponseCallback service using the caller's context.
 func (p *StreamingResponseCallbackProxy) OnNewContent(
 	ctx context.Context,
 	result Content,
@@ -67,7 +70,10 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnNewContent, "request", _cleanupErr)
 		}
@@ -99,7 +105,10 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnNewContent, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 	return nil
 }
 
+// OnSuccess calls onSuccess on the remote Binder endpoint.
+//
+// Example: call OnSuccess on the IStreamingResponseCallback service using the caller's context.
 func (p *StreamingResponseCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Content,
@@ -139,7 +151,10 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnSuccess, "request", _cleanupErr)
 		}
@@ -171,7 +186,10 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnSuccess, "reply", _cleanupErr)
 			}
@@ -191,6 +209,9 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 	return nil
 }
 
+// OnFailure calls onFailure on the remote Binder endpoint.
+//
+// Example: call OnFailure on the IStreamingResponseCallback service using the caller's context.
 func (p *StreamingResponseCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,
@@ -213,7 +234,10 @@ func (p *StreamingResponseCallbackProxy) OnFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnFailure, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *StreamingResponseCallbackProxy) OnFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnFailure, "reply", _cleanupErr)
 			}

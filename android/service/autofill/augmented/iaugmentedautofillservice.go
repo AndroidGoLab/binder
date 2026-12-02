@@ -52,6 +52,9 @@ func (p *AugmentedAutofillServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAugmentedAutofillService = (*AugmentedAutofillServiceProxy)(nil)
 
+// OnConnected calls onConnected on the remote Binder endpoint.
+//
+// Example: call OnConnected on the IAugmentedAutofillService service using the caller's context.
 func (p *AugmentedAutofillServiceProxy) OnConnected(
 	ctx context.Context,
 	debug bool,
@@ -73,7 +76,10 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the IAugmentedAutofillService service using the caller's context.
 func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -130,7 +142,10 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, "request", _cleanupErr)
 		}
@@ -153,7 +168,10 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, "reply", _cleanupErr)
 			}
@@ -162,6 +180,9 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	return _err
 }
 
+// OnFillRequest calls onFillRequest on the remote Binder endpoint.
+//
+// Example: call OnFillRequest on the IAugmentedAutofillService service using the caller's context.
 func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	ctx context.Context,
 	sessionId int32,
@@ -189,7 +210,10 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, "request", _cleanupErr)
 		}
@@ -272,7 +296,10 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, "reply", _cleanupErr)
 			}
@@ -281,6 +308,9 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	return _err
 }
 
+// OnDestroyAllFillWindowsRequest calls onDestroyAllFillWindowsRequest on the remote Binder endpoint.
+//
+// Example: call OnDestroyAllFillWindowsRequest on the IAugmentedAutofillService service using the caller's context.
 func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -300,7 +330,10 @@ func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, "request", _cleanupErr)
 		}
@@ -323,7 +356,10 @@ func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, "reply", _cleanupErr)
 			}

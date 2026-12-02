@@ -73,6 +73,9 @@ func (p *CasProxy) AsBinder() binder.IBinder {
 
 var _ ICas = (*CasProxy)(nil)
 
+// CloseSession calls closeSession on the remote Binder endpoint.
+//
+// Example: call CloseSession on the ICas service using the caller's context.
 func (p *CasProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -93,7 +96,10 @@ func (p *CasProxy) CloseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasCloseSession, "request", _cleanupErr)
 		}
@@ -127,7 +133,10 @@ func (p *CasProxy) CloseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasCloseSession, "reply", _cleanupErr)
 			}
@@ -147,6 +156,9 @@ func (p *CasProxy) CloseSession(
 	return nil
 }
 
+// OpenSessionDefault calls openSessionDefault on the remote Binder endpoint.
+//
+// Example: call OpenSessionDefault on the ICas service using the caller's context.
 func (p *CasProxy) OpenSessionDefault(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -166,7 +178,10 @@ func (p *CasProxy) OpenSessionDefault(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSessionDefault, "request", _cleanupErr)
 		}
@@ -189,7 +204,10 @@ func (p *CasProxy) OpenSessionDefault(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSessionDefault, "reply", _cleanupErr)
 			}
@@ -214,6 +232,9 @@ func (p *CasProxy) OpenSessionDefault(
 	return _result, nil
 }
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the ICas service using the caller's context.
 func (p *CasProxy) OpenSession(
 	ctx context.Context,
 	intent SessionIntent,
@@ -235,7 +256,10 @@ func (p *CasProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSession, "request", _cleanupErr)
 		}
@@ -264,7 +288,10 @@ func (p *CasProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSession, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *CasProxy) OpenSession(
 	return _result, nil
 }
 
+// ProcessEcm calls processEcm on the remote Binder endpoint.
+//
+// Example: call ProcessEcm on the ICas service using the caller's context.
 func (p *CasProxy) ProcessEcm(
 	ctx context.Context,
 	sessionId []byte,
@@ -310,7 +340,10 @@ func (p *CasProxy) ProcessEcm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEcm, "request", _cleanupErr)
 		}
@@ -355,7 +388,10 @@ func (p *CasProxy) ProcessEcm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEcm, "reply", _cleanupErr)
 			}
@@ -375,6 +411,9 @@ func (p *CasProxy) ProcessEcm(
 	return nil
 }
 
+// ProcessEmm calls processEmm on the remote Binder endpoint.
+//
+// Example: call ProcessEmm on the ICas service using the caller's context.
 func (p *CasProxy) ProcessEmm(
 	ctx context.Context,
 	emm []byte,
@@ -395,7 +434,10 @@ func (p *CasProxy) ProcessEmm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEmm, "request", _cleanupErr)
 		}
@@ -429,7 +471,10 @@ func (p *CasProxy) ProcessEmm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEmm, "reply", _cleanupErr)
 			}
@@ -449,6 +494,9 @@ func (p *CasProxy) ProcessEmm(
 	return nil
 }
 
+// Provision calls provision on the remote Binder endpoint.
+//
+// Example: call Provision on the ICas service using the caller's context.
 func (p *CasProxy) Provision(
 	ctx context.Context,
 	provisionString string,
@@ -469,7 +517,10 @@ func (p *CasProxy) Provision(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProvision, "request", _cleanupErr)
 		}
@@ -495,7 +546,10 @@ func (p *CasProxy) Provision(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProvision, "reply", _cleanupErr)
 			}
@@ -515,6 +569,9 @@ func (p *CasProxy) Provision(
 	return nil
 }
 
+// RefreshEntitlements calls refreshEntitlements on the remote Binder endpoint.
+//
+// Example: call RefreshEntitlements on the ICas service using the caller's context.
 func (p *CasProxy) RefreshEntitlements(
 	ctx context.Context,
 	refreshType int32,
@@ -536,7 +593,10 @@ func (p *CasProxy) RefreshEntitlements(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRefreshEntitlements, "request", _cleanupErr)
 		}
@@ -573,7 +633,10 @@ func (p *CasProxy) RefreshEntitlements(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRefreshEntitlements, "reply", _cleanupErr)
 			}
@@ -593,6 +656,9 @@ func (p *CasProxy) RefreshEntitlements(
 	return nil
 }
 
+// Release calls release on the remote Binder endpoint.
+//
+// Example: call Release on the ICas service using the caller's context.
 func (p *CasProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -612,7 +678,10 @@ func (p *CasProxy) Release(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRelease, "request", _cleanupErr)
 		}
@@ -635,7 +704,10 @@ func (p *CasProxy) Release(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRelease, "reply", _cleanupErr)
 			}
@@ -655,6 +727,9 @@ func (p *CasProxy) Release(
 	return nil
 }
 
+// SendEvent calls sendEvent on the remote Binder endpoint.
+//
+// Example: call SendEvent on the ICas service using the caller's context.
 func (p *CasProxy) SendEvent(
 	ctx context.Context,
 	event int32,
@@ -677,7 +752,10 @@ func (p *CasProxy) SendEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendEvent, "request", _cleanupErr)
 		}
@@ -717,7 +795,10 @@ func (p *CasProxy) SendEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendEvent, "reply", _cleanupErr)
 			}
@@ -737,6 +818,9 @@ func (p *CasProxy) SendEvent(
 	return nil
 }
 
+// SendSessionEvent calls sendSessionEvent on the remote Binder endpoint.
+//
+// Example: call SendSessionEvent on the ICas service using the caller's context.
 func (p *CasProxy) SendSessionEvent(
 	ctx context.Context,
 	sessionId []byte,
@@ -760,7 +844,10 @@ func (p *CasProxy) SendSessionEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendSessionEvent, "request", _cleanupErr)
 		}
@@ -811,7 +898,10 @@ func (p *CasProxy) SendSessionEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendSessionEvent, "reply", _cleanupErr)
 			}
@@ -831,6 +921,9 @@ func (p *CasProxy) SendSessionEvent(
 	return nil
 }
 
+// SetPrivateData calls setPrivateData on the remote Binder endpoint.
+//
+// Example: call SetPrivateData on the ICas service using the caller's context.
 func (p *CasProxy) SetPrivateData(
 	ctx context.Context,
 	pvtData []byte,
@@ -851,7 +944,10 @@ func (p *CasProxy) SetPrivateData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetPrivateData, "request", _cleanupErr)
 		}
@@ -885,7 +981,10 @@ func (p *CasProxy) SetPrivateData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetPrivateData, "reply", _cleanupErr)
 			}
@@ -905,6 +1004,9 @@ func (p *CasProxy) SetPrivateData(
 	return nil
 }
 
+// SetSessionPrivateData calls setSessionPrivateData on the remote Binder endpoint.
+//
+// Example: call SetSessionPrivateData on the ICas service using the caller's context.
 func (p *CasProxy) SetSessionPrivateData(
 	ctx context.Context,
 	sessionId []byte,
@@ -926,7 +1028,10 @@ func (p *CasProxy) SetSessionPrivateData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetSessionPrivateData, "request", _cleanupErr)
 		}
@@ -971,7 +1076,10 @@ func (p *CasProxy) SetSessionPrivateData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetSessionPrivateData, "reply", _cleanupErr)
 			}

@@ -346,6 +346,9 @@ func (p *UserManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUserManager = (*UserManagerProxy)(nil)
 
+// GetCredentialOwnerProfile calls getCredentialOwnerProfile on the remote Binder endpoint.
+//
+// Example: call GetCredentialOwnerProfile on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -366,7 +369,10 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, "request", _cleanupErr)
 		}
@@ -392,7 +398,10 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, "reply", _cleanupErr)
 			}
@@ -417,6 +426,9 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	return _result, nil
 }
 
+// GetProfileParentId calls getProfileParentId on the remote Binder endpoint.
+//
+// Example: call GetProfileParentId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileParentId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -437,7 +449,10 @@ func (p *UserManagerProxy) GetProfileParentId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, "request", _cleanupErr)
 		}
@@ -463,7 +478,10 @@ func (p *UserManagerProxy) GetProfileParentId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, "reply", _cleanupErr)
 			}
@@ -488,6 +506,9 @@ func (p *UserManagerProxy) GetProfileParentId(
 	return _result, nil
 }
 
+// CreateUserWithThrow calls createUserWithThrow on the remote Binder endpoint.
+//
+// Example: call CreateUserWithThrow on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CreateUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -510,7 +531,10 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, "request", _cleanupErr)
 		}
@@ -542,7 +566,10 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, "reply", _cleanupErr)
 			}
@@ -572,6 +599,9 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	return _result, nil
 }
 
+// PreCreateUserWithThrow calls preCreateUserWithThrow on the remote Binder endpoint.
+//
+// Example: call PreCreateUserWithThrow on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) PreCreateUserWithThrow(
 	ctx context.Context,
 	userType string,
@@ -592,7 +622,10 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, "request", _cleanupErr)
 		}
@@ -618,7 +651,10 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, "reply", _cleanupErr)
 			}
@@ -648,6 +684,9 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 	return _result, nil
 }
 
+// CreateProfileForUserWithThrow calls createProfileForUserWithThrow on the remote Binder endpoint.
+//
+// Example: call CreateProfileForUserWithThrow on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -672,7 +711,10 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, "request", _cleanupErr)
 		}
@@ -724,7 +766,10 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, "reply", _cleanupErr)
 			}
@@ -754,6 +799,9 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	return _result, nil
 }
 
+// CreateRestrictedProfileWithThrow calls createRestrictedProfileWithThrow on the remote Binder endpoint.
+//
+// Example: call CreateRestrictedProfileWithThrow on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	ctx context.Context,
 	name string,
@@ -775,7 +823,10 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, "request", _cleanupErr)
 		}
@@ -804,7 +855,10 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, "reply", _cleanupErr)
 			}
@@ -834,6 +888,9 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	return _result, nil
 }
 
+// GetPreInstallableSystemPackages calls getPreInstallableSystemPackages on the remote Binder endpoint.
+//
+// Example: call GetPreInstallableSystemPackages on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	ctx context.Context,
 	userType string,
@@ -854,7 +911,10 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, "request", _cleanupErr)
 		}
@@ -880,7 +940,10 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, "reply", _cleanupErr)
 			}
@@ -918,6 +981,9 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	return _result, nil
 }
 
+// SetUserEnabled calls setUserEnabled on the remote Binder endpoint.
+//
+// Example: call SetUserEnabled on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserEnabled(
 	ctx context.Context,
 ) (_err error) {
@@ -938,7 +1004,10 @@ func (p *UserManagerProxy) SetUserEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, "request", _cleanupErr)
 		}
@@ -964,7 +1033,10 @@ func (p *UserManagerProxy) SetUserEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, "reply", _cleanupErr)
 			}
@@ -984,6 +1056,9 @@ func (p *UserManagerProxy) SetUserEnabled(
 	return nil
 }
 
+// SetUserAdmin calls setUserAdmin on the remote Binder endpoint.
+//
+// Example: call SetUserAdmin on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1004,7 +1079,10 @@ func (p *UserManagerProxy) SetUserAdmin(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, "request", _cleanupErr)
 		}
@@ -1030,7 +1108,10 @@ func (p *UserManagerProxy) SetUserAdmin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, "reply", _cleanupErr)
 			}
@@ -1050,6 +1131,9 @@ func (p *UserManagerProxy) SetUserAdmin(
 	return nil
 }
 
+// RevokeUserAdmin calls revokeUserAdmin on the remote Binder endpoint.
+//
+// Example: call RevokeUserAdmin on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) RevokeUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1070,7 +1154,10 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, "request", _cleanupErr)
 		}
@@ -1096,7 +1183,10 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, "reply", _cleanupErr)
 			}
@@ -1116,6 +1206,9 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	return nil
 }
 
+// EvictCredentialEncryptionKey calls evictCredentialEncryptionKey on the remote Binder endpoint.
+//
+// Example: call EvictCredentialEncryptionKey on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	ctx context.Context,
 ) (_err error) {
@@ -1136,7 +1229,10 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, "request", _cleanupErr)
 		}
@@ -1162,7 +1258,10 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, "reply", _cleanupErr)
 			}
@@ -1182,6 +1281,9 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	return nil
 }
 
+// RemoveUser calls removeUser on the remote Binder endpoint.
+//
+// Example: call RemoveUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) RemoveUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1202,7 +1304,10 @@ func (p *UserManagerProxy) RemoveUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, "request", _cleanupErr)
 		}
@@ -1228,7 +1333,10 @@ func (p *UserManagerProxy) RemoveUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, "reply", _cleanupErr)
 			}
@@ -1253,6 +1361,9 @@ func (p *UserManagerProxy) RemoveUser(
 	return _result, nil
 }
 
+// RemoveUserEvenWhenDisallowed calls removeUserEvenWhenDisallowed on the remote Binder endpoint.
+//
+// Example: call RemoveUserEvenWhenDisallowed on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1273,7 +1384,10 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, "request", _cleanupErr)
 		}
@@ -1299,7 +1413,10 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, "reply", _cleanupErr)
 			}
@@ -1324,6 +1441,9 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	return _result, nil
 }
 
+// SetUserName calls setUserName on the remote Binder endpoint.
+//
+// Example: call SetUserName on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserName(
 	ctx context.Context,
 	name string,
@@ -1345,7 +1465,10 @@ func (p *UserManagerProxy) SetUserName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserName, "request", _cleanupErr)
 		}
@@ -1374,7 +1497,10 @@ func (p *UserManagerProxy) SetUserName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserName, "reply", _cleanupErr)
 			}
@@ -1394,6 +1520,9 @@ func (p *UserManagerProxy) SetUserName(
 	return nil
 }
 
+// SetUserIcon calls setUserIcon on the remote Binder endpoint.
+//
+// Example: call SetUserIcon on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
@@ -1418,7 +1547,10 @@ func (p *UserManagerProxy) SetUserIcon(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, "request", _cleanupErr)
 		}
@@ -1447,7 +1579,10 @@ func (p *UserManagerProxy) SetUserIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, "reply", _cleanupErr)
 			}
@@ -1467,6 +1602,9 @@ func (p *UserManagerProxy) SetUserIcon(
 	return nil
 }
 
+// GetUserIcon calls getUserIcon on the remote Binder endpoint.
+//
+// Example: call GetUserIcon on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserIcon(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1487,7 +1625,10 @@ func (p *UserManagerProxy) GetUserIcon(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, "request", _cleanupErr)
 		}
@@ -1513,7 +1654,10 @@ func (p *UserManagerProxy) GetUserIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, "reply", _cleanupErr)
 			}
@@ -1538,6 +1682,9 @@ func (p *UserManagerProxy) GetUserIcon(
 	return _result, nil
 }
 
+// GetPrimaryUser calls getPrimaryUser on the remote Binder endpoint.
+//
+// Example: call GetPrimaryUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetPrimaryUser(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -1557,7 +1704,10 @@ func (p *UserManagerProxy) GetPrimaryUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, "request", _cleanupErr)
 		}
@@ -1580,7 +1730,10 @@ func (p *UserManagerProxy) GetPrimaryUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, "reply", _cleanupErr)
 			}
@@ -1610,6 +1763,9 @@ func (p *UserManagerProxy) GetPrimaryUser(
 	return _result, nil
 }
 
+// GetMainUserId calls getMainUserId on the remote Binder endpoint.
+//
+// Example: call GetMainUserId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetMainUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1629,7 +1785,10 @@ func (p *UserManagerProxy) GetMainUserId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, "request", _cleanupErr)
 		}
@@ -1652,7 +1811,10 @@ func (p *UserManagerProxy) GetMainUserId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, "reply", _cleanupErr)
 			}
@@ -1677,6 +1839,9 @@ func (p *UserManagerProxy) GetMainUserId(
 	return _result, nil
 }
 
+// GetCommunalProfileId calls getCommunalProfileId on the remote Binder endpoint.
+//
+// Example: call GetCommunalProfileId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetCommunalProfileId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1696,7 +1861,10 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, "request", _cleanupErr)
 		}
@@ -1719,7 +1887,10 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, "reply", _cleanupErr)
 			}
@@ -1744,6 +1915,9 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	return _result, nil
 }
 
+// GetPreviousFullUserToEnterForeground calls getPreviousFullUserToEnterForeground on the remote Binder endpoint.
+//
+// Example: call GetPreviousFullUserToEnterForeground on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1763,7 +1937,10 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, "request", _cleanupErr)
 		}
@@ -1786,7 +1963,10 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, "reply", _cleanupErr)
 			}
@@ -1811,6 +1991,9 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	return _result, nil
 }
 
+// GetUsers calls getUsers on the remote Binder endpoint.
+//
+// Example: call GetUsers on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUsers(
 	ctx context.Context,
 	excludePartial bool,
@@ -1833,7 +2016,10 @@ func (p *UserManagerProxy) GetUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUsers, "request", _cleanupErr)
 		}
@@ -1865,7 +2051,10 @@ func (p *UserManagerProxy) GetUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUsers, "reply", _cleanupErr)
 			}
@@ -1908,6 +2097,9 @@ func (p *UserManagerProxy) GetUsers(
 	return _result, nil
 }
 
+// GetProfiles calls getProfiles on the remote Binder endpoint.
+//
+// Example: call GetProfiles on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfiles(
 	ctx context.Context,
 	enabledOnly bool,
@@ -1929,7 +2121,10 @@ func (p *UserManagerProxy) GetProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, "request", _cleanupErr)
 		}
@@ -1958,7 +2153,10 @@ func (p *UserManagerProxy) GetProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, "reply", _cleanupErr)
 			}
@@ -2001,6 +2199,9 @@ func (p *UserManagerProxy) GetProfiles(
 	return _result, nil
 }
 
+// GetProfileIds calls getProfileIds on the remote Binder endpoint.
+//
+// Example: call GetProfileIds on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileIds(
 	ctx context.Context,
 	enabledOnly bool,
@@ -2022,7 +2223,10 @@ func (p *UserManagerProxy) GetProfileIds(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, "request", _cleanupErr)
 		}
@@ -2051,7 +2255,10 @@ func (p *UserManagerProxy) GetProfileIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, "reply", _cleanupErr)
 			}
@@ -2089,6 +2296,9 @@ func (p *UserManagerProxy) GetProfileIds(
 	return _result, nil
 }
 
+// IsUserTypeEnabled calls isUserTypeEnabled on the remote Binder endpoint.
+//
+// Example: call IsUserTypeEnabled on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserTypeEnabled(
 	ctx context.Context,
 	userType string,
@@ -2109,7 +2319,10 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, "request", _cleanupErr)
 		}
@@ -2135,7 +2348,10 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, "reply", _cleanupErr)
 			}
@@ -2160,6 +2376,9 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	return _result, nil
 }
 
+// CanAddMoreUsersOfType calls canAddMoreUsersOfType on the remote Binder endpoint.
+//
+// Example: call CanAddMoreUsersOfType on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	ctx context.Context,
 	userType string,
@@ -2180,7 +2399,10 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, "request", _cleanupErr)
 		}
@@ -2206,7 +2428,10 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, "reply", _cleanupErr)
 			}
@@ -2231,6 +2456,9 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	return _result, nil
 }
 
+// GetRemainingCreatableUserCount calls getRemainingCreatableUserCount on the remote Binder endpoint.
+//
+// Example: call GetRemainingCreatableUserCount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	ctx context.Context,
 	userType string,
@@ -2251,7 +2479,10 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, "request", _cleanupErr)
 		}
@@ -2277,7 +2508,10 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, "reply", _cleanupErr)
 			}
@@ -2302,6 +2536,9 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	return _result, nil
 }
 
+// GetRemainingCreatableProfileCount calls getRemainingCreatableProfileCount on the remote Binder endpoint.
+//
+// Example: call GetRemainingCreatableProfileCount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	ctx context.Context,
 	userType string,
@@ -2323,7 +2560,10 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, "request", _cleanupErr)
 		}
@@ -2352,7 +2592,10 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, "reply", _cleanupErr)
 			}
@@ -2377,6 +2620,9 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	return _result, nil
 }
 
+// CanAddMoreProfilesToUser calls canAddMoreProfilesToUser on the remote Binder endpoint.
+//
+// Example: call CanAddMoreProfilesToUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	ctx context.Context,
 	userType string,
@@ -2399,7 +2645,10 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, "request", _cleanupErr)
 		}
@@ -2431,7 +2680,10 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, "reply", _cleanupErr)
 			}
@@ -2456,6 +2708,9 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	return _result, nil
 }
 
+// CanAddMoreManagedProfiles calls canAddMoreManagedProfiles on the remote Binder endpoint.
+//
+// Example: call CanAddMoreManagedProfiles on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	ctx context.Context,
 	allowedToRemoveOne bool,
@@ -2477,7 +2732,10 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, "request", _cleanupErr)
 		}
@@ -2506,7 +2764,10 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, "reply", _cleanupErr)
 			}
@@ -2531,6 +2792,9 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	return _result, nil
 }
 
+// GetProfileParent calls getProfileParent on the remote Binder endpoint.
+//
+// Example: call GetProfileParent on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileParent(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -2551,7 +2815,10 @@ func (p *UserManagerProxy) GetProfileParent(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, "request", _cleanupErr)
 		}
@@ -2577,7 +2844,10 @@ func (p *UserManagerProxy) GetProfileParent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, "reply", _cleanupErr)
 			}
@@ -2607,6 +2877,9 @@ func (p *UserManagerProxy) GetProfileParent(
 	return _result, nil
 }
 
+// IsSameProfileGroup calls isSameProfileGroup on the remote Binder endpoint.
+//
+// Example: call IsSameProfileGroup on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsSameProfileGroup(
 	ctx context.Context,
 	otherUserHandle int32,
@@ -2628,7 +2901,10 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, "request", _cleanupErr)
 		}
@@ -2657,7 +2933,10 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, "reply", _cleanupErr)
 			}
@@ -2682,6 +2961,9 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	return _result, nil
 }
 
+// IsHeadlessSystemUserMode calls isHeadlessSystemUserMode on the remote Binder endpoint.
+//
+// Example: call IsHeadlessSystemUserMode on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2701,7 +2983,10 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, "request", _cleanupErr)
 		}
@@ -2724,7 +3009,10 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, "reply", _cleanupErr)
 			}
@@ -2749,6 +3037,9 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	return _result, nil
 }
 
+// IsUserOfType calls isUserOfType on the remote Binder endpoint.
+//
+// Example: call IsUserOfType on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserOfType(
 	ctx context.Context,
 	userType string,
@@ -2770,7 +3061,10 @@ func (p *UserManagerProxy) IsUserOfType(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, "request", _cleanupErr)
 		}
@@ -2799,7 +3093,10 @@ func (p *UserManagerProxy) IsUserOfType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, "reply", _cleanupErr)
 			}
@@ -2824,6 +3121,9 @@ func (p *UserManagerProxy) IsUserOfType(
 	return _result, nil
 }
 
+// GetUserInfo calls getUserInfo on the remote Binder endpoint.
+//
+// Example: call GetUserInfo on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserInfo(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -2844,7 +3144,10 @@ func (p *UserManagerProxy) GetUserInfo(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, "request", _cleanupErr)
 		}
@@ -2870,7 +3173,10 @@ func (p *UserManagerProxy) GetUserInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, "reply", _cleanupErr)
 			}
@@ -2900,6 +3206,9 @@ func (p *UserManagerProxy) GetUserInfo(
 	return _result, nil
 }
 
+// GetUserPropertiesCopy calls getUserPropertiesCopy on the remote Binder endpoint.
+//
+// Example: call GetUserPropertiesCopy on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserPropertiesCopy(
 	ctx context.Context,
 ) (_result types.UserProperties, _err error) {
@@ -2920,7 +3229,10 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, "request", _cleanupErr)
 		}
@@ -2946,7 +3258,10 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, "reply", _cleanupErr)
 			}
@@ -2976,6 +3291,9 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 	return _result, nil
 }
 
+// GetUserAccount calls getUserAccount on the remote Binder endpoint.
+//
+// Example: call GetUserAccount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserAccount(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2996,7 +3314,10 @@ func (p *UserManagerProxy) GetUserAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, "request", _cleanupErr)
 		}
@@ -3022,7 +3343,10 @@ func (p *UserManagerProxy) GetUserAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, "reply", _cleanupErr)
 			}
@@ -3047,6 +3371,9 @@ func (p *UserManagerProxy) GetUserAccount(
 	return _result, nil
 }
 
+// SetUserAccount calls setUserAccount on the remote Binder endpoint.
+//
+// Example: call SetUserAccount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserAccount(
 	ctx context.Context,
 	accountName string,
@@ -3068,7 +3395,10 @@ func (p *UserManagerProxy) SetUserAccount(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, "request", _cleanupErr)
 		}
@@ -3097,7 +3427,10 @@ func (p *UserManagerProxy) SetUserAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, "reply", _cleanupErr)
 			}
@@ -3117,6 +3450,9 @@ func (p *UserManagerProxy) SetUserAccount(
 	return nil
 }
 
+// GetUserCreationTime calls getUserCreationTime on the remote Binder endpoint.
+//
+// Example: call GetUserCreationTime on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserCreationTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -3137,7 +3473,10 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, "request", _cleanupErr)
 		}
@@ -3163,7 +3502,10 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, "reply", _cleanupErr)
 			}
@@ -3188,6 +3530,9 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	return _result, nil
 }
 
+// GetUserSwitchability calls getUserSwitchability on the remote Binder endpoint.
+//
+// Example: call GetUserSwitchability on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserSwitchability(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3208,7 +3553,10 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, "request", _cleanupErr)
 		}
@@ -3234,7 +3582,10 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, "reply", _cleanupErr)
 			}
@@ -3259,6 +3610,9 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	return _result, nil
 }
 
+// IsUserSwitcherEnabled calls isUserSwitcherEnabled on the remote Binder endpoint.
+//
+// Example: call IsUserSwitcherEnabled on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	ctx context.Context,
 	showEvenIfNotActionable bool,
@@ -3280,7 +3634,10 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, "request", _cleanupErr)
 		}
@@ -3309,7 +3666,10 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, "reply", _cleanupErr)
 			}
@@ -3334,6 +3694,9 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	return _result, nil
 }
 
+// IsRestricted calls isRestricted on the remote Binder endpoint.
+//
+// Example: call IsRestricted on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsRestricted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3354,7 +3717,10 @@ func (p *UserManagerProxy) IsRestricted(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, "request", _cleanupErr)
 		}
@@ -3380,7 +3746,10 @@ func (p *UserManagerProxy) IsRestricted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, "reply", _cleanupErr)
 			}
@@ -3405,6 +3774,9 @@ func (p *UserManagerProxy) IsRestricted(
 	return _result, nil
 }
 
+// CanHaveRestrictedProfile calls canHaveRestrictedProfile on the remote Binder endpoint.
+//
+// Example: call CanHaveRestrictedProfile on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3425,7 +3797,10 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, "request", _cleanupErr)
 		}
@@ -3451,7 +3826,10 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, "reply", _cleanupErr)
 			}
@@ -3476,6 +3854,9 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	return _result, nil
 }
 
+// GetUserSerialNumber calls getUserSerialNumber on the remote Binder endpoint.
+//
+// Example: call GetUserSerialNumber on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserSerialNumber(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3496,7 +3877,10 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, "request", _cleanupErr)
 		}
@@ -3522,7 +3906,10 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, "reply", _cleanupErr)
 			}
@@ -3547,6 +3934,9 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	return _result, nil
 }
 
+// GetUserHandle calls getUserHandle on the remote Binder endpoint.
+//
+// Example: call GetUserHandle on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserHandle(
 	ctx context.Context,
 	userSerialNumber int32,
@@ -3567,7 +3957,10 @@ func (p *UserManagerProxy) GetUserHandle(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, "request", _cleanupErr)
 		}
@@ -3593,7 +3986,10 @@ func (p *UserManagerProxy) GetUserHandle(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, "reply", _cleanupErr)
 			}
@@ -3618,6 +4014,9 @@ func (p *UserManagerProxy) GetUserHandle(
 	return _result, nil
 }
 
+// GetUserRestrictionSource calls getUserRestrictionSource on the remote Binder endpoint.
+//
+// Example: call GetUserRestrictionSource on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserRestrictionSource(
 	ctx context.Context,
 	restrictionKey string,
@@ -3639,7 +4038,10 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, "request", _cleanupErr)
 		}
@@ -3668,7 +4070,10 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, "reply", _cleanupErr)
 			}
@@ -3693,6 +4098,9 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	return _result, nil
 }
 
+// GetUserRestrictionSources calls getUserRestrictionSources on the remote Binder endpoint.
+//
+// Example: call GetUserRestrictionSources on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserRestrictionSources(
 	ctx context.Context,
 	restrictionKey string,
@@ -3714,7 +4122,10 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, "request", _cleanupErr)
 		}
@@ -3743,7 +4154,10 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, "reply", _cleanupErr)
 			}
@@ -3786,6 +4200,9 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	return _result, nil
 }
 
+// GetUserRestrictions calls getUserRestrictions on the remote Binder endpoint.
+//
+// Example: call GetUserRestrictions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -3805,7 +4222,10 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, "request", _cleanupErr)
 		}
@@ -3832,7 +4252,10 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, "reply", _cleanupErr)
 			}
@@ -3870,6 +4293,9 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	return _result, nil
 }
 
+// HasBaseUserRestriction calls hasBaseUserRestriction on the remote Binder endpoint.
+//
+// Example: call HasBaseUserRestriction on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) HasBaseUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -3891,7 +4317,10 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, "request", _cleanupErr)
 		}
@@ -3920,7 +4349,10 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, "reply", _cleanupErr)
 			}
@@ -3945,6 +4377,9 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	return _result, nil
 }
 
+// HasUserRestriction calls hasUserRestriction on the remote Binder endpoint.
+//
+// Example: call HasUserRestriction on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) HasUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -3966,7 +4401,10 @@ func (p *UserManagerProxy) HasUserRestriction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, "request", _cleanupErr)
 		}
@@ -3995,7 +4433,10 @@ func (p *UserManagerProxy) HasUserRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, "reply", _cleanupErr)
 			}
@@ -4020,6 +4461,9 @@ func (p *UserManagerProxy) HasUserRestriction(
 	return _result, nil
 }
 
+// HasUserRestrictionOnAnyUser calls hasUserRestrictionOnAnyUser on the remote Binder endpoint.
+//
+// Example: call HasUserRestrictionOnAnyUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	ctx context.Context,
 	restrictionKey string,
@@ -4040,7 +4484,10 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, "request", _cleanupErr)
 		}
@@ -4066,7 +4513,10 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, "reply", _cleanupErr)
 			}
@@ -4091,6 +4541,9 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	return _result, nil
 }
 
+// IsSettingRestrictedForUser calls isSettingRestrictedForUser on the remote Binder endpoint.
+//
+// Example: call IsSettingRestrictedForUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	ctx context.Context,
 	setting string,
@@ -4113,7 +4566,10 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, "request", _cleanupErr)
 		}
@@ -4148,7 +4604,10 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, "reply", _cleanupErr)
 			}
@@ -4173,6 +4632,9 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	return _result, nil
 }
 
+// AddUserRestrictionsListener calls addUserRestrictionsListener on the remote Binder endpoint.
+//
+// Example: call AddUserRestrictionsListener on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) AddUserRestrictionsListener(
 	ctx context.Context,
 	listener IUserRestrictionsListener,
@@ -4192,7 +4654,10 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, "request", _cleanupErr)
 		}
@@ -4223,7 +4688,10 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, "reply", _cleanupErr)
 			}
@@ -4251,6 +4719,9 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	return nil
 }
 
+// SetUserRestriction calls setUserRestriction on the remote Binder endpoint.
+//
+// Example: call SetUserRestriction on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserRestriction(
 	ctx context.Context,
 	key string,
@@ -4273,7 +4744,10 @@ func (p *UserManagerProxy) SetUserRestriction(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, "request", _cleanupErr)
 		}
@@ -4305,7 +4779,10 @@ func (p *UserManagerProxy) SetUserRestriction(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, "reply", _cleanupErr)
 			}
@@ -4325,6 +4802,9 @@ func (p *UserManagerProxy) SetUserRestriction(
 	return nil
 }
 
+// SetApplicationRestrictions calls setApplicationRestrictions on the remote Binder endpoint.
+//
+// Example: call SetApplicationRestrictions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4346,7 +4826,10 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, "request", _cleanupErr)
 		}
@@ -4385,7 +4868,10 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, "reply", _cleanupErr)
 			}
@@ -4413,6 +4899,9 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	return nil
 }
 
+// GetApplicationRestrictions calls getApplicationRestrictions on the remote Binder endpoint.
+//
+// Example: call GetApplicationRestrictions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4432,7 +4921,10 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, "request", _cleanupErr)
 		}
@@ -4459,7 +4951,10 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, "reply", _cleanupErr)
 			}
@@ -4497,6 +4992,9 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	return _result, nil
 }
 
+// GetApplicationRestrictionsForUser calls getApplicationRestrictionsForUser on the remote Binder endpoint.
+//
+// Example: call GetApplicationRestrictionsForUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	ctx context.Context,
 	packageName string,
@@ -4517,7 +5015,10 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, "request", _cleanupErr)
 		}
@@ -4547,7 +5048,10 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, "reply", _cleanupErr)
 			}
@@ -4585,6 +5089,9 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	return _result, nil
 }
 
+// SetDefaultGuestRestrictions calls setDefaultGuestRestrictions on the remote Binder endpoint.
+//
+// Example: call SetDefaultGuestRestrictions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	ctx context.Context,
 	restrictions Bundle,
@@ -4604,7 +5111,10 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, "request", _cleanupErr)
 		}
@@ -4637,7 +5147,10 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, "reply", _cleanupErr)
 			}
@@ -4665,6 +5178,9 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	return nil
 }
 
+// GetDefaultGuestRestrictions calls getDefaultGuestRestrictions on the remote Binder endpoint.
+//
+// Example: call GetDefaultGuestRestrictions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -4683,7 +5199,10 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, "request", _cleanupErr)
 		}
@@ -4707,7 +5226,10 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, "reply", _cleanupErr)
 			}
@@ -4745,6 +5267,9 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	return _result, nil
 }
 
+// RemoveUserWhenPossible calls removeUserWhenPossible on the remote Binder endpoint.
+//
+// Example: call RemoveUserWhenPossible on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) RemoveUserWhenPossible(
 	ctx context.Context,
 	overrideDevicePolicy bool,
@@ -4766,7 +5291,10 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, "request", _cleanupErr)
 		}
@@ -4795,7 +5323,10 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, "reply", _cleanupErr)
 			}
@@ -4820,6 +5351,9 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	return _result, nil
 }
 
+// MarkGuestForDeletion calls markGuestForDeletion on the remote Binder endpoint.
+//
+// Example: call MarkGuestForDeletion on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) MarkGuestForDeletion(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4840,7 +5374,10 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, "request", _cleanupErr)
 		}
@@ -4866,7 +5403,10 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, "reply", _cleanupErr)
 			}
@@ -4891,6 +5431,9 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	return _result, nil
 }
 
+// GetGuestUsers calls getGuestUsers on the remote Binder endpoint.
+//
+// Example: call GetGuestUsers on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetGuestUsers(
 	ctx context.Context,
 ) (_result []types.UserInfo, _err error) {
@@ -4910,7 +5453,10 @@ func (p *UserManagerProxy) GetGuestUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, "request", _cleanupErr)
 		}
@@ -4933,7 +5479,10 @@ func (p *UserManagerProxy) GetGuestUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, "reply", _cleanupErr)
 			}
@@ -4976,6 +5525,9 @@ func (p *UserManagerProxy) GetGuestUsers(
 	return _result, nil
 }
 
+// IsQuietModeEnabled calls isQuietModeEnabled on the remote Binder endpoint.
+//
+// Example: call IsQuietModeEnabled on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsQuietModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4996,7 +5548,10 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, "request", _cleanupErr)
 		}
@@ -5022,7 +5577,10 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, "reply", _cleanupErr)
 			}
@@ -5047,6 +5605,9 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	return _result, nil
 }
 
+// CreateUserWithAttributes calls createUserWithAttributes on the remote Binder endpoint.
+//
+// Example: call CreateUserWithAttributes on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CreateUserWithAttributes(
 	ctx context.Context,
 	userName string,
@@ -5076,7 +5637,10 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, "request", _cleanupErr)
 		}
@@ -5126,7 +5690,10 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, "reply", _cleanupErr)
 			}
@@ -5156,6 +5723,9 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	return _result, nil
 }
 
+// SetSeedAccountData calls setSeedAccountData on the remote Binder endpoint.
+//
+// Example: call SetSeedAccountData on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetSeedAccountData(
 	ctx context.Context,
 	accountName string,
@@ -5180,7 +5750,10 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, "request", _cleanupErr)
 		}
@@ -5224,7 +5797,10 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, "reply", _cleanupErr)
 			}
@@ -5244,6 +5820,9 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	return nil
 }
 
+// GetSeedAccountName calls getSeedAccountName on the remote Binder endpoint.
+//
+// Example: call GetSeedAccountName on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetSeedAccountName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5264,7 +5843,10 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, "request", _cleanupErr)
 		}
@@ -5290,7 +5872,10 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, "reply", _cleanupErr)
 			}
@@ -5315,6 +5900,9 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	return _result, nil
 }
 
+// GetSeedAccountType calls getSeedAccountType on the remote Binder endpoint.
+//
+// Example: call GetSeedAccountType on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetSeedAccountType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5335,7 +5923,10 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, "request", _cleanupErr)
 		}
@@ -5361,7 +5952,10 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, "reply", _cleanupErr)
 			}
@@ -5386,6 +5980,9 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	return _result, nil
 }
 
+// GetSeedAccountOptions calls getSeedAccountOptions on the remote Binder endpoint.
+//
+// Example: call GetSeedAccountOptions on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetSeedAccountOptions(
 	ctx context.Context,
 ) (_result PersistableBundle, _err error) {
@@ -5406,7 +6003,10 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, "request", _cleanupErr)
 		}
@@ -5432,7 +6032,10 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, "reply", _cleanupErr)
 			}
@@ -5462,6 +6065,9 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 	return _result, nil
 }
 
+// ClearSeedAccountData calls clearSeedAccountData on the remote Binder endpoint.
+//
+// Example: call ClearSeedAccountData on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) ClearSeedAccountData(
 	ctx context.Context,
 ) (_err error) {
@@ -5482,7 +6088,10 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, "request", _cleanupErr)
 		}
@@ -5508,7 +6117,10 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, "reply", _cleanupErr)
 			}
@@ -5528,6 +6140,9 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	return nil
 }
 
+// SomeUserHasSeedAccount calls someUserHasSeedAccount on the remote Binder endpoint.
+//
+// Example: call SomeUserHasSeedAccount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	ctx context.Context,
 	accountName string,
@@ -5549,7 +6164,10 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, "request", _cleanupErr)
 		}
@@ -5578,7 +6196,10 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, "reply", _cleanupErr)
 			}
@@ -5603,6 +6224,9 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	return _result, nil
 }
 
+// SomeUserHasAccount calls someUserHasAccount on the remote Binder endpoint.
+//
+// Example: call SomeUserHasAccount on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	accountName string,
@@ -5624,7 +6248,10 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, "request", _cleanupErr)
 		}
@@ -5653,7 +6280,10 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, "reply", _cleanupErr)
 			}
@@ -5678,6 +6308,9 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	return _result, nil
 }
 
+// GetProfileType calls getProfileType on the remote Binder endpoint.
+//
+// Example: call GetProfileType on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5698,7 +6331,10 @@ func (p *UserManagerProxy) GetProfileType(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, "request", _cleanupErr)
 		}
@@ -5724,7 +6360,10 @@ func (p *UserManagerProxy) GetProfileType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, "reply", _cleanupErr)
 			}
@@ -5749,6 +6388,9 @@ func (p *UserManagerProxy) GetProfileType(
 	return _result, nil
 }
 
+// IsDemoUser calls isDemoUser on the remote Binder endpoint.
+//
+// Example: call IsDemoUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsDemoUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5769,7 +6411,10 @@ func (p *UserManagerProxy) IsDemoUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, "request", _cleanupErr)
 		}
@@ -5795,7 +6440,10 @@ func (p *UserManagerProxy) IsDemoUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, "reply", _cleanupErr)
 			}
@@ -5820,6 +6468,9 @@ func (p *UserManagerProxy) IsDemoUser(
 	return _result, nil
 }
 
+// IsAdminUser calls isAdminUser on the remote Binder endpoint.
+//
+// Example: call IsAdminUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsAdminUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5840,7 +6491,10 @@ func (p *UserManagerProxy) IsAdminUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, "request", _cleanupErr)
 		}
@@ -5866,7 +6520,10 @@ func (p *UserManagerProxy) IsAdminUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, "reply", _cleanupErr)
 			}
@@ -5891,6 +6548,9 @@ func (p *UserManagerProxy) IsAdminUser(
 	return _result, nil
 }
 
+// IsPreCreated calls isPreCreated on the remote Binder endpoint.
+//
+// Example: call IsPreCreated on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsPreCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5911,7 +6571,10 @@ func (p *UserManagerProxy) IsPreCreated(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, "request", _cleanupErr)
 		}
@@ -5937,7 +6600,10 @@ func (p *UserManagerProxy) IsPreCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, "reply", _cleanupErr)
 			}
@@ -5962,6 +6628,9 @@ func (p *UserManagerProxy) IsPreCreated(
 	return _result, nil
 }
 
+// CreateProfileForUserEvenWhenDisallowedWithThrow calls createProfileForUserEvenWhenDisallowedWithThrow on the remote Binder endpoint.
+//
+// Example: call CreateProfileForUserEvenWhenDisallowedWithThrow on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	ctx context.Context,
 	name string,
@@ -5986,7 +6655,10 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, "request", _cleanupErr)
 		}
@@ -6038,7 +6710,10 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, "reply", _cleanupErr)
 			}
@@ -6068,6 +6743,9 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	return _result, nil
 }
 
+// IsUserUnlockingOrUnlocked calls isUserUnlockingOrUnlocked on the remote Binder endpoint.
+//
+// Example: call IsUserUnlockingOrUnlocked on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6088,7 +6766,10 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, "request", _cleanupErr)
 		}
@@ -6114,7 +6795,10 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, "reply", _cleanupErr)
 			}
@@ -6139,6 +6823,9 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	return _result, nil
 }
 
+// GetUserIconBadgeResId calls getUserIconBadgeResId on the remote Binder endpoint.
+//
+// Example: call GetUserIconBadgeResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserIconBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6159,7 +6846,10 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, "request", _cleanupErr)
 		}
@@ -6185,7 +6875,10 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, "reply", _cleanupErr)
 			}
@@ -6210,6 +6903,9 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	return _result, nil
 }
 
+// GetUserBadgeResId calls getUserBadgeResId on the remote Binder endpoint.
+//
+// Example: call GetUserBadgeResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6230,7 +6926,10 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, "request", _cleanupErr)
 		}
@@ -6256,7 +6955,10 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, "reply", _cleanupErr)
 			}
@@ -6281,6 +6983,9 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	return _result, nil
 }
 
+// GetUserBadgeNoBackgroundResId calls getUserBadgeNoBackgroundResId on the remote Binder endpoint.
+//
+// Example: call GetUserBadgeNoBackgroundResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6301,7 +7006,10 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, "request", _cleanupErr)
 		}
@@ -6327,7 +7035,10 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, "reply", _cleanupErr)
 			}
@@ -6352,6 +7063,9 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	return _result, nil
 }
 
+// GetUserBadgeLabelResId calls getUserBadgeLabelResId on the remote Binder endpoint.
+//
+// Example: call GetUserBadgeLabelResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6372,7 +7086,10 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, "request", _cleanupErr)
 		}
@@ -6398,7 +7115,10 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, "reply", _cleanupErr)
 			}
@@ -6423,6 +7143,9 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	return _result, nil
 }
 
+// GetUserBadgeColorResId calls getUserBadgeColorResId on the remote Binder endpoint.
+//
+// Example: call GetUserBadgeColorResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserBadgeColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6443,7 +7166,10 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, "request", _cleanupErr)
 		}
@@ -6469,7 +7195,10 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, "reply", _cleanupErr)
 			}
@@ -6494,6 +7223,9 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	return _result, nil
 }
 
+// GetUserBadgeDarkColorResId calls getUserBadgeDarkColorResId on the remote Binder endpoint.
+//
+// Example: call GetUserBadgeDarkColorResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6514,7 +7246,10 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, "request", _cleanupErr)
 		}
@@ -6540,7 +7275,10 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, "reply", _cleanupErr)
 			}
@@ -6565,6 +7303,9 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	return _result, nil
 }
 
+// GetUserStatusBarIconResId calls getUserStatusBarIconResId on the remote Binder endpoint.
+//
+// Example: call GetUserStatusBarIconResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6585,7 +7326,10 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, "request", _cleanupErr)
 		}
@@ -6611,7 +7355,10 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, "reply", _cleanupErr)
 			}
@@ -6636,6 +7383,9 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	return _result, nil
 }
 
+// HasBadge calls hasBadge on the remote Binder endpoint.
+//
+// Example: call HasBadge on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) HasBadge(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6656,7 +7406,10 @@ func (p *UserManagerProxy) HasBadge(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBadge, "request", _cleanupErr)
 		}
@@ -6682,7 +7435,10 @@ func (p *UserManagerProxy) HasBadge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBadge, "reply", _cleanupErr)
 			}
@@ -6707,6 +7463,9 @@ func (p *UserManagerProxy) HasBadge(
 	return _result, nil
 }
 
+// GetProfileLabelResId calls getProfileLabelResId on the remote Binder endpoint.
+//
+// Example: call GetProfileLabelResId on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6727,7 +7486,10 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, "request", _cleanupErr)
 		}
@@ -6753,7 +7515,10 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, "reply", _cleanupErr)
 			}
@@ -6778,6 +7543,9 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	return _result, nil
 }
 
+// IsUserUnlocked calls isUserUnlocked on the remote Binder endpoint.
+//
+// Example: call IsUserUnlocked on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6798,7 +7566,10 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, "request", _cleanupErr)
 		}
@@ -6824,7 +7595,10 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, "reply", _cleanupErr)
 			}
@@ -6849,6 +7623,9 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	return _result, nil
 }
 
+// IsUserRunning calls isUserRunning on the remote Binder endpoint.
+//
+// Example: call IsUserRunning on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6869,7 +7646,10 @@ func (p *UserManagerProxy) IsUserRunning(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, "request", _cleanupErr)
 		}
@@ -6895,7 +7675,10 @@ func (p *UserManagerProxy) IsUserRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, "reply", _cleanupErr)
 			}
@@ -6920,6 +7703,9 @@ func (p *UserManagerProxy) IsUserRunning(
 	return _result, nil
 }
 
+// IsUserForeground calls isUserForeground on the remote Binder endpoint.
+//
+// Example: call IsUserForeground on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserForeground(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6940,7 +7726,10 @@ func (p *UserManagerProxy) IsUserForeground(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, "request", _cleanupErr)
 		}
@@ -6966,7 +7755,10 @@ func (p *UserManagerProxy) IsUserForeground(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, "reply", _cleanupErr)
 			}
@@ -6991,6 +7783,9 @@ func (p *UserManagerProxy) IsUserForeground(
 	return _result, nil
 }
 
+// IsUserVisible calls isUserVisible on the remote Binder endpoint.
+//
+// Example: call IsUserVisible on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserVisible(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7011,7 +7806,10 @@ func (p *UserManagerProxy) IsUserVisible(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, "request", _cleanupErr)
 		}
@@ -7037,7 +7835,10 @@ func (p *UserManagerProxy) IsUserVisible(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, "reply", _cleanupErr)
 			}
@@ -7062,6 +7863,9 @@ func (p *UserManagerProxy) IsUserVisible(
 	return _result, nil
 }
 
+// GetVisibleUsers calls getVisibleUsers on the remote Binder endpoint.
+//
+// Example: call GetVisibleUsers on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetVisibleUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -7081,7 +7885,10 @@ func (p *UserManagerProxy) GetVisibleUsers(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, "request", _cleanupErr)
 		}
@@ -7104,7 +7911,10 @@ func (p *UserManagerProxy) GetVisibleUsers(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, "reply", _cleanupErr)
 			}
@@ -7142,6 +7952,9 @@ func (p *UserManagerProxy) GetVisibleUsers(
 	return _result, nil
 }
 
+// GetMainDisplayIdAssignedToUser calls getMainDisplayIdAssignedToUser on the remote Binder endpoint.
+//
+// Example: call GetMainDisplayIdAssignedToUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7161,7 +7974,10 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, "request", _cleanupErr)
 		}
@@ -7184,7 +8000,10 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, "reply", _cleanupErr)
 			}
@@ -7209,6 +8028,9 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	return _result, nil
 }
 
+// IsForegroundUserAdmin calls isForegroundUserAdmin on the remote Binder endpoint.
+//
+// Example: call IsForegroundUserAdmin on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsForegroundUserAdmin(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7228,7 +8050,10 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, "request", _cleanupErr)
 		}
@@ -7251,7 +8076,10 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, "reply", _cleanupErr)
 			}
@@ -7276,6 +8104,9 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	return _result, nil
 }
 
+// IsUserNameSet calls isUserNameSet on the remote Binder endpoint.
+//
+// Example: call IsUserNameSet on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) IsUserNameSet(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7296,7 +8127,10 @@ func (p *UserManagerProxy) IsUserNameSet(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, "request", _cleanupErr)
 		}
@@ -7322,7 +8156,10 @@ func (p *UserManagerProxy) IsUserNameSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, "reply", _cleanupErr)
 			}
@@ -7347,6 +8184,9 @@ func (p *UserManagerProxy) IsUserNameSet(
 	return _result, nil
 }
 
+// HasRestrictedProfiles calls hasRestrictedProfiles on the remote Binder endpoint.
+//
+// Example: call HasRestrictedProfiles on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) HasRestrictedProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7367,7 +8207,10 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, "request", _cleanupErr)
 		}
@@ -7393,7 +8236,10 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, "reply", _cleanupErr)
 			}
@@ -7418,6 +8264,9 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	return _result, nil
 }
 
+// RequestQuietModeEnabled calls requestQuietModeEnabled on the remote Binder endpoint.
+//
+// Example: call RequestQuietModeEnabled on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) RequestQuietModeEnabled(
 	ctx context.Context,
 	enableQuietMode bool,
@@ -7440,7 +8289,10 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, "request", _cleanupErr)
 		}
@@ -7485,7 +8337,10 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, "reply", _cleanupErr)
 			}
@@ -7518,6 +8373,9 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	return _result, nil
 }
 
+// GetUserName calls getUserName on the remote Binder endpoint.
+//
+// Example: call GetUserName on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -7537,7 +8395,10 @@ func (p *UserManagerProxy) GetUserName(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserName, "request", _cleanupErr)
 		}
@@ -7560,7 +8421,10 @@ func (p *UserManagerProxy) GetUserName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserName, "reply", _cleanupErr)
 			}
@@ -7585,6 +8449,9 @@ func (p *UserManagerProxy) GetUserName(
 	return _result, nil
 }
 
+// GetUserStartRealtime calls getUserStartRealtime on the remote Binder endpoint.
+//
+// Example: call GetUserStartRealtime on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserStartRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -7604,7 +8471,10 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, "request", _cleanupErr)
 		}
@@ -7627,7 +8497,10 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, "reply", _cleanupErr)
 			}
@@ -7652,6 +8525,9 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	return _result, nil
 }
 
+// GetUserUnlockRealtime calls getUserUnlockRealtime on the remote Binder endpoint.
+//
+// Example: call GetUserUnlockRealtime on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetUserUnlockRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -7671,7 +8547,10 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, "request", _cleanupErr)
 		}
@@ -7694,7 +8573,10 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, "reply", _cleanupErr)
 			}
@@ -7719,6 +8601,9 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	return _result, nil
 }
 
+// SetUserEphemeral calls setUserEphemeral on the remote Binder endpoint.
+//
+// Example: call SetUserEphemeral on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetUserEphemeral(
 	ctx context.Context,
 	enableEphemeral bool,
@@ -7740,7 +8625,10 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, "request", _cleanupErr)
 		}
@@ -7769,7 +8657,10 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, "reply", _cleanupErr)
 			}
@@ -7794,6 +8685,9 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	return _result, nil
 }
 
+// SetBootUser calls setBootUser on the remote Binder endpoint.
+//
+// Example: call SetBootUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) SetBootUser(
 	ctx context.Context,
 ) (_err error) {
@@ -7814,7 +8708,10 @@ func (p *UserManagerProxy) SetBootUser(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, "request", _cleanupErr)
 		}
@@ -7840,7 +8737,10 @@ func (p *UserManagerProxy) SetBootUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, "reply", _cleanupErr)
 			}
@@ -7860,6 +8760,9 @@ func (p *UserManagerProxy) SetBootUser(
 	return nil
 }
 
+// GetBootUser calls getBootUser on the remote Binder endpoint.
+//
+// Example: call GetBootUser on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetBootUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7879,7 +8782,10 @@ func (p *UserManagerProxy) GetBootUser(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, "request", _cleanupErr)
 		}
@@ -7902,7 +8808,10 @@ func (p *UserManagerProxy) GetBootUser(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, "reply", _cleanupErr)
 			}
@@ -7927,6 +8836,9 @@ func (p *UserManagerProxy) GetBootUser(
 	return _result, nil
 }
 
+// GetProfileIdsExcludingHidden calls getProfileIdsExcludingHidden on the remote Binder endpoint.
+//
+// Example: call GetProfileIdsExcludingHidden on the IUserManager service using the caller's context.
 func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	ctx context.Context,
 	enabledOnly bool,
@@ -7948,7 +8860,10 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, "request", _cleanupErr)
 		}
@@ -7977,7 +8892,10 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, "reply", _cleanupErr)
 			}

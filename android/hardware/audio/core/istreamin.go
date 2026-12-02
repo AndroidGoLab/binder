@@ -74,6 +74,9 @@ func (p *StreamInProxy) AsBinder() binder.IBinder {
 
 var _ IStreamIn = (*StreamInProxy)(nil)
 
+// GetStreamCommon calls getStreamCommon on the remote Binder endpoint.
+//
+// Example: call GetStreamCommon on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -92,7 +95,10 @@ func (p *StreamInProxy) GetStreamCommon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *StreamInProxy) GetStreamCommon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, "reply", _cleanupErr)
 			}
@@ -152,6 +161,9 @@ func (p *StreamInProxy) GetStreamCommon(
 	return _result, nil
 }
 
+// GetActiveMicrophones calls getActiveMicrophones on the remote Binder endpoint.
+//
+// Example: call GetActiveMicrophones on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) GetActiveMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneDynamicInfo, _err error) {
@@ -171,7 +183,10 @@ func (p *StreamInProxy) GetActiveMicrophones(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, "request", _cleanupErr)
 		}
@@ -194,7 +209,10 @@ func (p *StreamInProxy) GetActiveMicrophones(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, "reply", _cleanupErr)
 			}
@@ -237,6 +255,9 @@ func (p *StreamInProxy) GetActiveMicrophones(
 	return _result, nil
 }
 
+// GetMicrophoneDirection calls getMicrophoneDirection on the remote Binder endpoint.
+//
+// Example: call GetMicrophoneDirection on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) GetMicrophoneDirection(
 	ctx context.Context,
 ) (_result IStreamInMicrophoneDirection, _err error) {
@@ -256,7 +277,10 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, "request", _cleanupErr)
 		}
@@ -279,7 +303,10 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, "reply", _cleanupErr)
 			}
@@ -305,6 +332,9 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 	return _result, nil
 }
 
+// SetMicrophoneDirection calls setMicrophoneDirection on the remote Binder endpoint.
+//
+// Example: call SetMicrophoneDirection on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) SetMicrophoneDirection(
 	ctx context.Context,
 	direction IStreamInMicrophoneDirection,
@@ -325,7 +355,10 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, "request", _cleanupErr)
 		}
@@ -351,7 +384,10 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, "reply", _cleanupErr)
 			}
@@ -371,6 +407,9 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 	return nil
 }
 
+// GetMicrophoneFieldDimension calls getMicrophoneFieldDimension on the remote Binder endpoint.
+//
+// Example: call GetMicrophoneFieldDimension on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -390,7 +429,10 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, "request", _cleanupErr)
 		}
@@ -413,7 +455,10 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, "reply", _cleanupErr)
 			}
@@ -438,6 +483,9 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	return _result, nil
 }
 
+// SetMicrophoneFieldDimension calls setMicrophoneFieldDimension on the remote Binder endpoint.
+//
+// Example: call SetMicrophoneFieldDimension on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
@@ -458,7 +506,10 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, "request", _cleanupErr)
 		}
@@ -484,7 +535,10 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, "reply", _cleanupErr)
 			}
@@ -504,6 +558,9 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	return nil
 }
 
+// UpdateMetadata calls updateMetadata on the remote Binder endpoint.
+//
+// Example: call UpdateMetadata on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) UpdateMetadata(
 	ctx context.Context,
 	sinkMetadata audioCommon.SinkMetadata,
@@ -524,7 +581,10 @@ func (p *StreamInProxy) UpdateMetadata(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, "request", _cleanupErr)
 		}
@@ -556,7 +616,10 @@ func (p *StreamInProxy) UpdateMetadata(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, "reply", _cleanupErr)
 			}
@@ -576,6 +639,9 @@ func (p *StreamInProxy) UpdateMetadata(
 	return nil
 }
 
+// GetHwGain calls getHwGain on the remote Binder endpoint.
+//
+// Example: call GetHwGain on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) GetHwGain(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -595,7 +661,10 @@ func (p *StreamInProxy) GetHwGain(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, "request", _cleanupErr)
 		}
@@ -618,7 +687,10 @@ func (p *StreamInProxy) GetHwGain(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, "reply", _cleanupErr)
 			}
@@ -656,6 +728,9 @@ func (p *StreamInProxy) GetHwGain(
 	return _result, nil
 }
 
+// SetHwGain calls setHwGain on the remote Binder endpoint.
+//
+// Example: call SetHwGain on the IStreamIn service using the caller's context.
 func (p *StreamInProxy) SetHwGain(
 	ctx context.Context,
 	channelGains []float32,
@@ -676,7 +751,10 @@ func (p *StreamInProxy) SetHwGain(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, "request", _cleanupErr)
 		}
@@ -712,7 +790,10 @@ func (p *StreamInProxy) SetHwGain(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, "reply", _cleanupErr)
 			}

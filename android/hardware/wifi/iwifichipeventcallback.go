@@ -58,6 +58,9 @@ func (p *WifiChipEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiChipEventCallback = (*WifiChipEventCallbackProxy)(nil)
 
+// OnChipReconfigureFailure calls onChipReconfigureFailure on the remote Binder endpoint.
+//
+// Example: call OnChipReconfigureFailure on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	ctx context.Context,
 	status WifiStatusCode,
@@ -78,7 +81,10 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, "request", _cleanupErr)
 		}
@@ -104,7 +110,10 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, "reply", _cleanupErr)
 			}
@@ -113,6 +122,9 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	return _err
 }
 
+// OnChipReconfigured calls onChipReconfigured on the remote Binder endpoint.
+//
+// Example: call OnChipReconfigured on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	ctx context.Context,
 	modeId int32,
@@ -133,7 +145,10 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, "reply", _cleanupErr)
 			}
@@ -168,6 +186,9 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	return _err
 }
 
+// OnDebugErrorAlert calls onDebugErrorAlert on the remote Binder endpoint.
+//
+// Example: call OnDebugErrorAlert on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	ctx context.Context,
 	errorCode int32,
@@ -189,7 +210,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, "reply", _cleanupErr)
 			}
@@ -235,6 +262,9 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	return _err
 }
 
+// OnDebugRingBufferDataAvailable calls onDebugRingBufferDataAvailable on the remote Binder endpoint.
+//
+// Example: call OnDebugRingBufferDataAvailable on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	ctx context.Context,
 	status WifiDebugRingBufferStatus,
@@ -256,7 +286,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, "request", _cleanupErr)
 		}
@@ -299,7 +332,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, "reply", _cleanupErr)
 			}
@@ -308,6 +344,9 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	return _err
 }
 
+// OnIfaceAdded calls onIfaceAdded on the remote Binder endpoint.
+//
+// Example: call OnIfaceAdded on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	ctx context.Context,
 	type_ IfaceType,
@@ -329,7 +368,10 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, "request", _cleanupErr)
 		}
@@ -358,7 +400,10 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, "reply", _cleanupErr)
 			}
@@ -367,6 +412,9 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	return _err
 }
 
+// OnIfaceRemoved calls onIfaceRemoved on the remote Binder endpoint.
+//
+// Example: call OnIfaceRemoved on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	ctx context.Context,
 	type_ IfaceType,
@@ -388,7 +436,10 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, "request", _cleanupErr)
 		}
@@ -417,7 +468,10 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, "reply", _cleanupErr)
 			}
@@ -426,6 +480,9 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	return _err
 }
 
+// OnRadioModeChange calls onRadioModeChange on the remote Binder endpoint.
+//
+// Example: call OnRadioModeChange on the IWifiChipEventCallback service using the caller's context.
 func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	ctx context.Context,
 	radioModeInfos []IWifiChipEventCallbackRadioModeInfo,
@@ -446,7 +503,10 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, "request", _cleanupErr)
 		}
@@ -488,7 +548,10 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, "reply", _cleanupErr)
 			}

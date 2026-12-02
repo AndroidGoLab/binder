@@ -40,6 +40,9 @@ func (p *DisplayPortAltModeInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayPortAltModeInfoListener = (*DisplayPortAltModeInfoListenerProxy)(nil)
 
+// OnDisplayPortAltModeInfoChanged calls onDisplayPortAltModeInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnDisplayPortAltModeInfoChanged on the IDisplayPortAltModeInfoListener service using the caller's context.
 func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	ctx context.Context,
 	portId string,
@@ -61,7 +64,10 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, "reply", _cleanupErr)
 			}

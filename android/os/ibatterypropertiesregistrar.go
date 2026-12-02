@@ -43,6 +43,9 @@ func (p *BatteryPropertiesRegistrarProxy) AsBinder() binder.IBinder {
 
 var _ IBatteryPropertiesRegistrar = (*BatteryPropertiesRegistrarProxy)(nil)
 
+// GetProperty calls getProperty on the remote Binder endpoint.
+//
+// Example: call GetProperty on the IBatteryPropertiesRegistrar service using the caller's context.
 func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	ctx context.Context,
 	id int32,
@@ -62,7 +65,10 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	return _result, _outProp, nil
 }
 
+// ScheduleUpdate calls scheduleUpdate on the remote Binder endpoint.
+//
+// Example: call ScheduleUpdate on the IBatteryPropertiesRegistrar service using the caller's context.
 func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -172,7 +184,10 @@ func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, "request", _cleanupErr)
 		}
@@ -195,7 +210,10 @@ func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, "reply", _cleanupErr)
 			}

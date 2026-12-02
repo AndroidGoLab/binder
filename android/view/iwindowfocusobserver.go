@@ -43,6 +43,9 @@ func (p *WindowFocusObserverProxy) AsBinder() binder.IBinder {
 
 var _ IWindowFocusObserver = (*WindowFocusObserverProxy)(nil)
 
+// FocusGained calls focusGained on the remote Binder endpoint.
+//
+// Example: call FocusGained on the IWindowFocusObserver service using the caller's context.
 func (p *WindowFocusObserverProxy) FocusGained(
 	ctx context.Context,
 	inputToken binder.IBinder,
@@ -62,7 +65,10 @@ func (p *WindowFocusObserverProxy) FocusGained(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, "request", _cleanupErr)
 		}
@@ -93,7 +99,10 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, "reply", _cleanupErr)
 			}
@@ -102,6 +111,9 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	return _err
 }
 
+// FocusLost calls focusLost on the remote Binder endpoint.
+//
+// Example: call FocusLost on the IWindowFocusObserver service using the caller's context.
 func (p *WindowFocusObserverProxy) FocusLost(
 	ctx context.Context,
 	inputToken binder.IBinder,
@@ -121,7 +133,10 @@ func (p *WindowFocusObserverProxy) FocusLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *WindowFocusObserverProxy) FocusLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, "reply", _cleanupErr)
 			}

@@ -91,6 +91,9 @@ func (p *NetworkAgentProxy) AsBinder() binder.IBinder {
 
 var _ INetworkAgent = (*NetworkAgentProxy)(nil)
 
+// OnRegistered calls onRegistered on the remote Binder endpoint.
+//
+// Example: call OnRegistered on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnRegistered(
 	ctx context.Context,
 	registry INetworkAgentRegistry,
@@ -110,7 +113,10 @@ func (p *NetworkAgentProxy) OnRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnRegistered, "request", _cleanupErr)
 		}
@@ -141,7 +147,10 @@ func (p *NetworkAgentProxy) OnRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnRegistered, "reply", _cleanupErr)
 			}
@@ -150,6 +159,9 @@ func (p *NetworkAgentProxy) OnRegistered(
 	return _err
 }
 
+// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+//
+// Example: call OnDisconnected on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -169,7 +181,10 @@ func (p *NetworkAgentProxy) OnDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDisconnected, "request", _cleanupErr)
 		}
@@ -192,7 +207,10 @@ func (p *NetworkAgentProxy) OnDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDisconnected, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *NetworkAgentProxy) OnDisconnected(
 	return _err
 }
 
+// OnBandwidthUpdateRequested calls onBandwidthUpdateRequested on the remote Binder endpoint.
+//
+// Example: call OnBandwidthUpdateRequested on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	ctx context.Context,
 ) (_err error) {
@@ -220,7 +241,10 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnBandwidthUpdateRequested, "request", _cleanupErr)
 		}
@@ -243,7 +267,10 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnBandwidthUpdateRequested, "reply", _cleanupErr)
 			}
@@ -252,6 +279,9 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	return _err
 }
 
+// OnValidationStatusChanged calls onValidationStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnValidationStatusChanged on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	ctx context.Context,
 	validationStatus int32,
@@ -273,7 +303,10 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnValidationStatusChanged, "request", _cleanupErr)
 		}
@@ -302,7 +335,10 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnValidationStatusChanged, "reply", _cleanupErr)
 			}
@@ -311,6 +347,9 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	return _err
 }
 
+// OnSaveAcceptUnvalidated calls onSaveAcceptUnvalidated on the remote Binder endpoint.
+//
+// Example: call OnSaveAcceptUnvalidated on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	ctx context.Context,
 	acceptUnvalidated bool,
@@ -331,7 +370,10 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSaveAcceptUnvalidated, "request", _cleanupErr)
 		}
@@ -357,7 +399,10 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSaveAcceptUnvalidated, "reply", _cleanupErr)
 			}
@@ -366,6 +411,9 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	return _err
 }
 
+// OnStartNattSocketKeepalive calls onStartNattSocketKeepalive on the remote Binder endpoint.
+//
+// Example: call OnStartNattSocketKeepalive on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -391,7 +439,10 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartNattSocketKeepalive, "request", _cleanupErr)
 		}
@@ -423,7 +474,10 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartNattSocketKeepalive, "reply", _cleanupErr)
 			}
@@ -432,6 +486,9 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	return _err
 }
 
+// OnStartTcpSocketKeepalive calls onStartTcpSocketKeepalive on the remote Binder endpoint.
+//
+// Example: call OnStartTcpSocketKeepalive on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -457,7 +514,10 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartTcpSocketKeepalive, "request", _cleanupErr)
 		}
@@ -489,7 +549,10 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartTcpSocketKeepalive, "reply", _cleanupErr)
 			}
@@ -498,6 +561,9 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	return _err
 }
 
+// OnStopSocketKeepalive calls onStopSocketKeepalive on the remote Binder endpoint.
+//
+// Example: call OnStopSocketKeepalive on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -518,7 +584,10 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStopSocketKeepalive, "request", _cleanupErr)
 		}
@@ -544,7 +613,10 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStopSocketKeepalive, "reply", _cleanupErr)
 			}
@@ -553,6 +625,9 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	return _err
 }
 
+// OnSignalStrengthThresholdsUpdated calls onSignalStrengthThresholdsUpdated on the remote Binder endpoint.
+//
+// Example: call OnSignalStrengthThresholdsUpdated on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	ctx context.Context,
 	thresholds []int32,
@@ -573,7 +648,10 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSignalStrengthThresholdsUpdated, "request", _cleanupErr)
 		}
@@ -613,7 +691,10 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSignalStrengthThresholdsUpdated, "reply", _cleanupErr)
 			}
@@ -622,6 +703,9 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	return _err
 }
 
+// OnPreventAutomaticReconnect calls onPreventAutomaticReconnect on the remote Binder endpoint.
+//
+// Example: call OnPreventAutomaticReconnect on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -641,7 +725,10 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnPreventAutomaticReconnect, "request", _cleanupErr)
 		}
@@ -664,7 +751,10 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnPreventAutomaticReconnect, "reply", _cleanupErr)
 			}
@@ -673,6 +763,9 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	return _err
 }
 
+// OnAddNattKeepalivePacketFilter calls onAddNattKeepalivePacketFilter on the remote Binder endpoint.
+//
+// Example: call OnAddNattKeepalivePacketFilter on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -697,7 +790,10 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddNattKeepalivePacketFilter, "request", _cleanupErr)
 		}
@@ -726,7 +822,10 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddNattKeepalivePacketFilter, "reply", _cleanupErr)
 			}
@@ -735,6 +834,9 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	return _err
 }
 
+// OnAddTcpKeepalivePacketFilter calls onAddTcpKeepalivePacketFilter on the remote Binder endpoint.
+//
+// Example: call OnAddTcpKeepalivePacketFilter on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -759,7 +861,10 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddTcpKeepalivePacketFilter, "request", _cleanupErr)
 		}
@@ -788,7 +893,10 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddTcpKeepalivePacketFilter, "reply", _cleanupErr)
 			}
@@ -797,6 +905,9 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	return _err
 }
 
+// OnRemoveKeepalivePacketFilter calls onRemoveKeepalivePacketFilter on the remote Binder endpoint.
+//
+// Example: call OnRemoveKeepalivePacketFilter on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -817,7 +928,10 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnRemoveKeepalivePacketFilter, "request", _cleanupErr)
 		}
@@ -843,7 +957,10 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnRemoveKeepalivePacketFilter, "reply", _cleanupErr)
 			}
@@ -852,6 +969,9 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	return _err
 }
 
+// OnQosFilterCallbackRegistered calls onQosFilterCallbackRegistered on the remote Binder endpoint.
+//
+// Example: call OnQosFilterCallbackRegistered on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -876,7 +996,10 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosFilterCallbackRegistered, "request", _cleanupErr)
 		}
@@ -905,7 +1028,10 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosFilterCallbackRegistered, "reply", _cleanupErr)
 			}
@@ -914,6 +1040,9 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	return _err
 }
 
+// OnQosCallbackUnregistered calls onQosCallbackUnregistered on the remote Binder endpoint.
+//
+// Example: call OnQosCallbackUnregistered on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -934,7 +1063,10 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosCallbackUnregistered, "request", _cleanupErr)
 		}
@@ -960,7 +1092,10 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosCallbackUnregistered, "reply", _cleanupErr)
 			}
@@ -969,6 +1104,9 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	return _err
 }
 
+// OnNetworkCreated calls onNetworkCreated on the remote Binder endpoint.
+//
+// Example: call OnNetworkCreated on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnNetworkCreated(
 	ctx context.Context,
 ) (_err error) {
@@ -988,7 +1126,10 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkCreated, "request", _cleanupErr)
 		}
@@ -1011,7 +1152,10 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkCreated, "reply", _cleanupErr)
 			}
@@ -1020,6 +1164,9 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 	return _err
 }
 
+// OnNetworkDestroyed calls onNetworkDestroyed on the remote Binder endpoint.
+//
+// Example: call OnNetworkDestroyed on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	ctx context.Context,
 ) (_err error) {
@@ -1039,7 +1186,10 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkDestroyed, "request", _cleanupErr)
 		}
@@ -1062,7 +1212,10 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkDestroyed, "reply", _cleanupErr)
 			}
@@ -1071,6 +1224,9 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	return _err
 }
 
+// OnDscpPolicyStatusUpdated calls onDscpPolicyStatusUpdated on the remote Binder endpoint.
+//
+// Example: call OnDscpPolicyStatusUpdated on the INetworkAgent service using the caller's context.
 func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 	ctx context.Context,
 	policyId int32,
@@ -1092,7 +1248,10 @@ func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDscpPolicyStatusUpdated, "request", _cleanupErr)
 		}
@@ -1121,7 +1280,10 @@ func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDscpPolicyStatusUpdated, "reply", _cleanupErr)
 			}

@@ -44,6 +44,9 @@ func (p *SecureClockProxy) AsBinder() binder.IBinder {
 
 var _ ISecureClock = (*SecureClockProxy)(nil)
 
+// GenerateTimeStamp calls generateTimeStamp on the remote Binder endpoint.
+//
+// Example: call GenerateTimeStamp on the ISecureClock service using the caller's context.
 func (p *SecureClockProxy) GenerateTimeStamp(
 	ctx context.Context,
 	challenge int64,
@@ -64,7 +67,10 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, "request", _cleanupErr)
 		}
@@ -90,7 +96,10 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, "reply", _cleanupErr)
 			}

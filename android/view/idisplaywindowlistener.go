@@ -57,6 +57,9 @@ func (p *DisplayWindowListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayWindowListener = (*DisplayWindowListenerProxy)(nil)
 
+// OnDisplayAdded calls onDisplayAdded on the remote Binder endpoint.
+//
+// Example: call OnDisplayAdded on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	ctx context.Context,
 	displayId int32,
@@ -77,7 +80,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, "reply", _cleanupErr)
 			}
@@ -112,6 +121,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	return _err
 }
 
+// OnDisplayConfigurationChanged calls onDisplayConfigurationChanged on the remote Binder endpoint.
+//
+// Example: call OnDisplayConfigurationChanged on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	ctx context.Context,
 	displayId int32,
@@ -133,7 +145,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, "request", _cleanupErr)
 		}
@@ -168,7 +183,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, "reply", _cleanupErr)
 			}
@@ -177,6 +195,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	return _err
 }
 
+// OnDisplayRemoved calls onDisplayRemoved on the remote Binder endpoint.
+//
+// Example: call OnDisplayRemoved on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	ctx context.Context,
 	displayId int32,
@@ -197,7 +218,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	return _err
 }
 
+// OnFixedRotationStarted calls onFixedRotationStarted on the remote Binder endpoint.
+//
+// Example: call OnFixedRotationStarted on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	ctx context.Context,
 	displayId int32,
@@ -253,7 +283,10 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, "request", _cleanupErr)
 		}
@@ -282,7 +315,10 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, "reply", _cleanupErr)
 			}
@@ -291,6 +327,9 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	return _err
 }
 
+// OnFixedRotationFinished calls onFixedRotationFinished on the remote Binder endpoint.
+//
+// Example: call OnFixedRotationFinished on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	ctx context.Context,
 	displayId int32,
@@ -311,7 +350,10 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, "request", _cleanupErr)
 		}
@@ -337,7 +379,10 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, "reply", _cleanupErr)
 			}
@@ -346,6 +391,9 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	return _err
 }
 
+// OnKeepClearAreasChanged calls onKeepClearAreasChanged on the remote Binder endpoint.
+//
+// Example: call OnKeepClearAreasChanged on the IDisplayWindowListener service using the caller's context.
 func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	ctx context.Context,
 	displayId int32,
@@ -368,7 +416,10 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, "request", _cleanupErr)
 		}
@@ -440,7 +491,10 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, "reply", _cleanupErr)
 			}

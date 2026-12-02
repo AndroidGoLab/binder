@@ -49,6 +49,9 @@ func (p *PlatformCompatNativeProxy) AsBinder() binder.IBinder {
 
 var _ IPlatformCompatNative = (*PlatformCompatNativeProxy)(nil)
 
+// ReportChangeByPackageName calls reportChangeByPackageName on the remote Binder endpoint.
+//
+// Example: call ReportChangeByPackageName on the IPlatformCompatNative service using the caller's context.
 func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -71,7 +74,10 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, "request", _cleanupErr)
 		}
@@ -103,7 +109,10 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, "reply", _cleanupErr)
 			}
@@ -123,6 +132,9 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	return nil
 }
 
+// ReportChangeByUid calls reportChangeByUid on the remote Binder endpoint.
+//
+// Example: call ReportChangeByUid on the IPlatformCompatNative service using the caller's context.
 func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
@@ -144,7 +156,10 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, "request", _cleanupErr)
 		}
@@ -173,7 +188,10 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, "reply", _cleanupErr)
 			}
@@ -193,6 +211,9 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	return nil
 }
 
+// IsChangeEnabledByPackageName calls isChangeEnabledByPackageName on the remote Binder endpoint.
+//
+// Example: call IsChangeEnabledByPackageName on the IPlatformCompatNative service using the caller's context.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -215,7 +236,10 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, "request", _cleanupErr)
 		}
@@ -247,7 +271,10 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, "reply", _cleanupErr)
 			}
@@ -272,6 +299,9 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	return _result, nil
 }
 
+// IsChangeEnabledByUid calls isChangeEnabledByUid on the remote Binder endpoint.
+//
+// Example: call IsChangeEnabledByUid on the IPlatformCompatNative service using the caller's context.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,
@@ -293,7 +323,10 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, "request", _cleanupErr)
 		}
@@ -322,7 +355,10 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, "reply", _cleanupErr)
 			}

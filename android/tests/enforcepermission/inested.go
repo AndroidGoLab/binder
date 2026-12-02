@@ -43,6 +43,9 @@ func (p *NestedProxy) AsBinder() binder.IBinder {
 
 var _ INested = (*NestedProxy)(nil)
 
+// ProtectedByAccessNetworkState calls ProtectedByAccessNetworkState on the remote Binder endpoint.
+//
+// Example: call ProtectedByAccessNetworkState on the INested service using the caller's context.
 func (p *NestedProxy) ProtectedByAccessNetworkState(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, "reply", _cleanupErr)
 			}
@@ -105,6 +114,9 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 	return nil
 }
 
+// ProtectedByReadSyncSettings calls ProtectedByReadSyncSettings on the remote Binder endpoint.
+//
+// Example: call ProtectedByReadSyncSettings on the INested service using the caller's context.
 func (p *NestedProxy) ProtectedByReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {
@@ -124,7 +136,10 @@ func (p *NestedProxy) ProtectedByReadSyncSettings(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, "request", _cleanupErr)
 		}
@@ -147,7 +162,10 @@ func (p *NestedProxy) ProtectedByReadSyncSettings(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, "reply", _cleanupErr)
 			}

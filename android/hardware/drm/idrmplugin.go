@@ -154,6 +154,9 @@ func (p *DrmPluginProxy) AsBinder() binder.IBinder {
 
 var _ IDrmPlugin = (*DrmPluginProxy)(nil)
 
+// CloseSession calls closeSession on the remote Binder endpoint.
+//
+// Example: call CloseSession on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -174,7 +177,10 @@ func (p *DrmPluginProxy) CloseSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, "request", _cleanupErr)
 		}
@@ -208,7 +214,10 @@ func (p *DrmPluginProxy) CloseSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, "reply", _cleanupErr)
 			}
@@ -228,6 +237,9 @@ func (p *DrmPluginProxy) CloseSession(
 	return nil
 }
 
+// Decrypt calls decrypt on the remote Binder endpoint.
+//
+// Example: call Decrypt on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) Decrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -251,7 +263,10 @@ func (p *DrmPluginProxy) Decrypt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, "request", _cleanupErr)
 		}
@@ -318,7 +333,10 @@ func (p *DrmPluginProxy) Decrypt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, "reply", _cleanupErr)
 			}
@@ -343,6 +361,9 @@ func (p *DrmPluginProxy) Decrypt(
 	return _result, nil
 }
 
+// Encrypt calls encrypt on the remote Binder endpoint.
+//
+// Example: call Encrypt on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) Encrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -366,7 +387,10 @@ func (p *DrmPluginProxy) Encrypt(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, "request", _cleanupErr)
 		}
@@ -433,7 +457,10 @@ func (p *DrmPluginProxy) Encrypt(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, "reply", _cleanupErr)
 			}
@@ -458,6 +485,9 @@ func (p *DrmPluginProxy) Encrypt(
 	return _result, nil
 }
 
+// GetHdcpLevels calls getHdcpLevels on the remote Binder endpoint.
+//
+// Example: call GetHdcpLevels on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetHdcpLevels(
 	ctx context.Context,
 ) (_result HdcpLevels, _err error) {
@@ -477,7 +507,10 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, "request", _cleanupErr)
 		}
@@ -500,7 +533,10 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, "reply", _cleanupErr)
 			}
@@ -530,6 +566,9 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	return _result, nil
 }
 
+// GetKeyRequest calls getKeyRequest on the remote Binder endpoint.
+//
+// Example: call GetKeyRequest on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetKeyRequest(
 	ctx context.Context,
 	scope []byte,
@@ -554,7 +593,10 @@ func (p *DrmPluginProxy) GetKeyRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, "request", _cleanupErr)
 		}
@@ -624,7 +666,10 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, "reply", _cleanupErr)
 			}
@@ -654,6 +699,9 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	return _result, nil
 }
 
+// GetLogMessages calls getLogMessages on the remote Binder endpoint.
+//
+// Example: call GetLogMessages on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -673,7 +721,10 @@ func (p *DrmPluginProxy) GetLogMessages(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, "request", _cleanupErr)
 		}
@@ -696,7 +747,10 @@ func (p *DrmPluginProxy) GetLogMessages(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, "reply", _cleanupErr)
 			}
@@ -739,6 +793,9 @@ func (p *DrmPluginProxy) GetLogMessages(
 	return _result, nil
 }
 
+// GetMetrics calls getMetrics on the remote Binder endpoint.
+//
+// Example: call GetMetrics on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetMetrics(
 	ctx context.Context,
 ) (_result []DrmMetricGroup, _err error) {
@@ -758,7 +815,10 @@ func (p *DrmPluginProxy) GetMetrics(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, "request", _cleanupErr)
 		}
@@ -781,7 +841,10 @@ func (p *DrmPluginProxy) GetMetrics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, "reply", _cleanupErr)
 			}
@@ -824,6 +887,9 @@ func (p *DrmPluginProxy) GetMetrics(
 	return _result, nil
 }
 
+// GetNumberOfSessions calls getNumberOfSessions on the remote Binder endpoint.
+//
+// Example: call GetNumberOfSessions on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetNumberOfSessions(
 	ctx context.Context,
 ) (_result NumberOfSessions, _err error) {
@@ -843,7 +909,10 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, "request", _cleanupErr)
 		}
@@ -866,7 +935,10 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, "reply", _cleanupErr)
 			}
@@ -896,6 +968,9 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	return _result, nil
 }
 
+// GetOfflineLicenseKeySetIds calls getOfflineLicenseKeySetIds on the remote Binder endpoint.
+//
+// Example: call GetOfflineLicenseKeySetIds on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	ctx context.Context,
 ) (_result []KeySetId, _err error) {
@@ -915,7 +990,10 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, "request", _cleanupErr)
 		}
@@ -938,7 +1016,10 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, "reply", _cleanupErr)
 			}
@@ -981,6 +1062,9 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	return _result, nil
 }
 
+// GetOfflineLicenseState calls getOfflineLicenseState on the remote Binder endpoint.
+//
+// Example: call GetOfflineLicenseState on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetOfflineLicenseState(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -1001,7 +1085,10 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, "request", _cleanupErr)
 		}
@@ -1033,7 +1120,10 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, "reply", _cleanupErr)
 			}
@@ -1059,6 +1149,9 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	return _result, nil
 }
 
+// GetPropertyByteArray calls getPropertyByteArray on the remote Binder endpoint.
+//
+// Example: call GetPropertyByteArray on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -1079,7 +1172,10 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, "request", _cleanupErr)
 		}
@@ -1105,7 +1201,10 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, "reply", _cleanupErr)
 			}
@@ -1130,6 +1229,9 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	return _result, nil
 }
 
+// GetPropertyString calls getPropertyString on the remote Binder endpoint.
+//
+// Example: call GetPropertyString on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -1150,7 +1252,10 @@ func (p *DrmPluginProxy) GetPropertyString(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, "request", _cleanupErr)
 		}
@@ -1176,7 +1281,10 @@ func (p *DrmPluginProxy) GetPropertyString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, "reply", _cleanupErr)
 			}
@@ -1201,6 +1309,9 @@ func (p *DrmPluginProxy) GetPropertyString(
 	return _result, nil
 }
 
+// GetProvisionRequest calls getProvisionRequest on the remote Binder endpoint.
+//
+// Example: call GetProvisionRequest on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetProvisionRequest(
 	ctx context.Context,
 	certificateType string,
@@ -1222,7 +1333,10 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, "request", _cleanupErr)
 		}
@@ -1251,7 +1365,10 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, "reply", _cleanupErr)
 			}
@@ -1281,6 +1398,9 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	return _result, nil
 }
 
+// GetSecureStop calls getSecureStop on the remote Binder endpoint.
+//
+// Example: call GetSecureStop on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -1301,7 +1421,10 @@ func (p *DrmPluginProxy) GetSecureStop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, "request", _cleanupErr)
 		}
@@ -1333,7 +1456,10 @@ func (p *DrmPluginProxy) GetSecureStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, "reply", _cleanupErr)
 			}
@@ -1363,6 +1489,9 @@ func (p *DrmPluginProxy) GetSecureStop(
 	return _result, nil
 }
 
+// GetSecureStopIds calls getSecureStopIds on the remote Binder endpoint.
+//
+// Example: call GetSecureStopIds on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetSecureStopIds(
 	ctx context.Context,
 ) (_result []SecureStopId, _err error) {
@@ -1382,7 +1511,10 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, "request", _cleanupErr)
 		}
@@ -1405,7 +1537,10 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, "reply", _cleanupErr)
 			}
@@ -1448,6 +1583,9 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	return _result, nil
 }
 
+// GetSecureStops calls getSecureStops on the remote Binder endpoint.
+//
+// Example: call GetSecureStops on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetSecureStops(
 	ctx context.Context,
 ) (_result []SecureStop, _err error) {
@@ -1467,7 +1605,10 @@ func (p *DrmPluginProxy) GetSecureStops(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, "request", _cleanupErr)
 		}
@@ -1490,7 +1631,10 @@ func (p *DrmPluginProxy) GetSecureStops(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, "reply", _cleanupErr)
 			}
@@ -1533,6 +1677,9 @@ func (p *DrmPluginProxy) GetSecureStops(
 	return _result, nil
 }
 
+// GetSecurityLevel calls getSecurityLevel on the remote Binder endpoint.
+//
+// Example: call GetSecurityLevel on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) GetSecurityLevel(
 	ctx context.Context,
 	sessionId []byte,
@@ -1553,7 +1700,10 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, "request", _cleanupErr)
 		}
@@ -1587,7 +1737,10 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, "reply", _cleanupErr)
 			}
@@ -1613,6 +1766,9 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	return _result, nil
 }
 
+// OpenSession calls openSession on the remote Binder endpoint.
+//
+// Example: call OpenSession on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) OpenSession(
 	ctx context.Context,
 	securityLevel SecurityLevel,
@@ -1633,7 +1789,10 @@ func (p *DrmPluginProxy) OpenSession(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, "request", _cleanupErr)
 		}
@@ -1659,7 +1818,10 @@ func (p *DrmPluginProxy) OpenSession(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, "reply", _cleanupErr)
 			}
@@ -1684,6 +1846,9 @@ func (p *DrmPluginProxy) OpenSession(
 	return _result, nil
 }
 
+// ProvideKeyResponse calls provideKeyResponse on the remote Binder endpoint.
+//
+// Example: call ProvideKeyResponse on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) ProvideKeyResponse(
 	ctx context.Context,
 	scope []byte,
@@ -1705,7 +1870,10 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, "request", _cleanupErr)
 		}
@@ -1750,7 +1918,10 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, "reply", _cleanupErr)
 			}
@@ -1780,6 +1951,9 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	return _result, nil
 }
 
+// ProvideProvisionResponse calls provideProvisionResponse on the remote Binder endpoint.
+//
+// Example: call ProvideProvisionResponse on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) ProvideProvisionResponse(
 	ctx context.Context,
 	response []byte,
@@ -1800,7 +1974,10 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, "request", _cleanupErr)
 		}
@@ -1834,7 +2011,10 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, "reply", _cleanupErr)
 			}
@@ -1864,6 +2044,9 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	return _result, nil
 }
 
+// QueryKeyStatus calls queryKeyStatus on the remote Binder endpoint.
+//
+// Example: call QueryKeyStatus on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) QueryKeyStatus(
 	ctx context.Context,
 	sessionId []byte,
@@ -1884,7 +2067,10 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, "request", _cleanupErr)
 		}
@@ -1918,7 +2104,10 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, "reply", _cleanupErr)
 			}
@@ -1961,6 +2150,9 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	return _result, nil
 }
 
+// ReleaseAllSecureStops calls releaseAllSecureStops on the remote Binder endpoint.
+//
+// Example: call ReleaseAllSecureStops on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -1980,7 +2172,10 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, "request", _cleanupErr)
 		}
@@ -2003,7 +2198,10 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, "reply", _cleanupErr)
 			}
@@ -2023,6 +2221,9 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	return nil
 }
 
+// ReleaseSecureStop calls releaseSecureStop on the remote Binder endpoint.
+//
+// Example: call ReleaseSecureStop on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) ReleaseSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2043,7 +2244,10 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, "request", _cleanupErr)
 		}
@@ -2075,7 +2279,10 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, "reply", _cleanupErr)
 			}
@@ -2095,6 +2302,9 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	return nil
 }
 
+// ReleaseSecureStops calls releaseSecureStops on the remote Binder endpoint.
+//
+// Example: call ReleaseSecureStops on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) ReleaseSecureStops(
 	ctx context.Context,
 	ssRelease OpaqueData,
@@ -2115,7 +2325,10 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, "request", _cleanupErr)
 		}
@@ -2147,7 +2360,10 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, "reply", _cleanupErr)
 			}
@@ -2167,6 +2383,9 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	return nil
 }
 
+// RemoveAllSecureStops calls removeAllSecureStops on the remote Binder endpoint.
+//
+// Example: call RemoveAllSecureStops on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RemoveAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -2186,7 +2405,10 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, "request", _cleanupErr)
 		}
@@ -2209,7 +2431,10 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, "reply", _cleanupErr)
 			}
@@ -2229,6 +2454,9 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	return nil
 }
 
+// RemoveKeys calls removeKeys on the remote Binder endpoint.
+//
+// Example: call RemoveKeys on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RemoveKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2249,7 +2477,10 @@ func (p *DrmPluginProxy) RemoveKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, "request", _cleanupErr)
 		}
@@ -2283,7 +2514,10 @@ func (p *DrmPluginProxy) RemoveKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, "reply", _cleanupErr)
 			}
@@ -2303,6 +2537,9 @@ func (p *DrmPluginProxy) RemoveKeys(
 	return nil
 }
 
+// RemoveOfflineLicense calls removeOfflineLicense on the remote Binder endpoint.
+//
+// Example: call RemoveOfflineLicense on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RemoveOfflineLicense(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -2323,7 +2560,10 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, "request", _cleanupErr)
 		}
@@ -2355,7 +2595,10 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, "reply", _cleanupErr)
 			}
@@ -2375,6 +2618,9 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	return nil
 }
 
+// RemoveSecureStop calls removeSecureStop on the remote Binder endpoint.
+//
+// Example: call RemoveSecureStop on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RemoveSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2395,7 +2641,10 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, "request", _cleanupErr)
 		}
@@ -2427,7 +2676,10 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, "reply", _cleanupErr)
 			}
@@ -2447,6 +2699,9 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	return nil
 }
 
+// RequiresSecureDecoder calls requiresSecureDecoder on the remote Binder endpoint.
+//
+// Example: call RequiresSecureDecoder on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RequiresSecureDecoder(
 	ctx context.Context,
 	mime string,
@@ -2468,7 +2723,10 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, "request", _cleanupErr)
 		}
@@ -2497,7 +2755,10 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, "reply", _cleanupErr)
 			}
@@ -2522,6 +2783,9 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	return _result, nil
 }
 
+// RestoreKeys calls restoreKeys on the remote Binder endpoint.
+//
+// Example: call RestoreKeys on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) RestoreKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2543,7 +2807,10 @@ func (p *DrmPluginProxy) RestoreKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, "request", _cleanupErr)
 		}
@@ -2586,7 +2853,10 @@ func (p *DrmPluginProxy) RestoreKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, "reply", _cleanupErr)
 			}
@@ -2606,6 +2876,9 @@ func (p *DrmPluginProxy) RestoreKeys(
 	return nil
 }
 
+// SetCipherAlgorithm calls setCipherAlgorithm on the remote Binder endpoint.
+//
+// Example: call SetCipherAlgorithm on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetCipherAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -2627,7 +2900,10 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, "request", _cleanupErr)
 		}
@@ -2664,7 +2940,10 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, "reply", _cleanupErr)
 			}
@@ -2684,6 +2963,9 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	return nil
 }
 
+// SetListener calls setListener on the remote Binder endpoint.
+//
+// Example: call SetListener on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetListener(
 	ctx context.Context,
 	listener IDrmPluginListener,
@@ -2703,7 +2985,10 @@ func (p *DrmPluginProxy) SetListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, "request", _cleanupErr)
 		}
@@ -2734,7 +3019,10 @@ func (p *DrmPluginProxy) SetListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, "reply", _cleanupErr)
 			}
@@ -2762,6 +3050,9 @@ func (p *DrmPluginProxy) SetListener(
 	return nil
 }
 
+// SetMacAlgorithm calls setMacAlgorithm on the remote Binder endpoint.
+//
+// Example: call SetMacAlgorithm on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetMacAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -2783,7 +3074,10 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, "request", _cleanupErr)
 		}
@@ -2820,7 +3114,10 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, "reply", _cleanupErr)
 			}
@@ -2840,6 +3137,9 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	return nil
 }
 
+// SetPlaybackId calls setPlaybackId on the remote Binder endpoint.
+//
+// Example: call SetPlaybackId on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetPlaybackId(
 	ctx context.Context,
 	sessionId []byte,
@@ -2861,7 +3161,10 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, "request", _cleanupErr)
 		}
@@ -2898,7 +3201,10 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, "reply", _cleanupErr)
 			}
@@ -2918,6 +3224,9 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	return nil
 }
 
+// SetPropertyByteArray calls setPropertyByteArray on the remote Binder endpoint.
+//
+// Example: call SetPropertyByteArray on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -2939,7 +3248,10 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, "request", _cleanupErr)
 		}
@@ -2976,7 +3288,10 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, "reply", _cleanupErr)
 			}
@@ -2996,6 +3311,9 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	return nil
 }
 
+// SetPropertyString calls setPropertyString on the remote Binder endpoint.
+//
+// Example: call SetPropertyString on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -3017,7 +3335,10 @@ func (p *DrmPluginProxy) SetPropertyString(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, "request", _cleanupErr)
 		}
@@ -3046,7 +3367,10 @@ func (p *DrmPluginProxy) SetPropertyString(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, "reply", _cleanupErr)
 			}
@@ -3066,6 +3390,9 @@ func (p *DrmPluginProxy) SetPropertyString(
 	return nil
 }
 
+// Sign calls sign on the remote Binder endpoint.
+//
+// Example: call Sign on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) Sign(
 	ctx context.Context,
 	sessionId []byte,
@@ -3088,7 +3415,10 @@ func (p *DrmPluginProxy) Sign(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, "request", _cleanupErr)
 		}
@@ -3144,7 +3474,10 @@ func (p *DrmPluginProxy) Sign(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, "reply", _cleanupErr)
 			}
@@ -3169,6 +3502,9 @@ func (p *DrmPluginProxy) Sign(
 	return _result, nil
 }
 
+// SignRSA calls signRSA on the remote Binder endpoint.
+//
+// Example: call SignRSA on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) SignRSA(
 	ctx context.Context,
 	sessionId []byte,
@@ -3192,7 +3528,10 @@ func (p *DrmPluginProxy) SignRSA(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, "request", _cleanupErr)
 		}
@@ -3251,7 +3590,10 @@ func (p *DrmPluginProxy) SignRSA(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, "reply", _cleanupErr)
 			}
@@ -3276,6 +3618,9 @@ func (p *DrmPluginProxy) SignRSA(
 	return _result, nil
 }
 
+// Verify calls verify on the remote Binder endpoint.
+//
+// Example: call Verify on the IDrmPlugin service using the caller's context.
 func (p *DrmPluginProxy) Verify(
 	ctx context.Context,
 	sessionId []byte,
@@ -3299,7 +3644,10 @@ func (p *DrmPluginProxy) Verify(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, "request", _cleanupErr)
 		}
@@ -3366,7 +3714,10 @@ func (p *DrmPluginProxy) Verify(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, "reply", _cleanupErr)
 			}

@@ -60,6 +60,9 @@ func (p *DesktopModeProxy) AsBinder() binder.IBinder {
 
 var _ IDesktopMode = (*DesktopModeProxy)(nil)
 
+// ShowDesktopApps calls showDesktopApps on the remote Binder endpoint.
+//
+// Example: call ShowDesktopApps on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) ShowDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -81,7 +84,10 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, "reply", _cleanupErr)
 			}
@@ -136,6 +145,9 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	return nil
 }
 
+// StashDesktopApps calls stashDesktopApps on the remote Binder endpoint.
+//
+// Example: call StashDesktopApps on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) StashDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -156,7 +168,10 @@ func (p *DesktopModeProxy) StashDesktopApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, "request", _cleanupErr)
 		}
@@ -182,7 +197,10 @@ func (p *DesktopModeProxy) StashDesktopApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *DesktopModeProxy) StashDesktopApps(
 	return nil
 }
 
+// HideStashedDesktopApps calls hideStashedDesktopApps on the remote Binder endpoint.
+//
+// Example: call HideStashedDesktopApps on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) HideStashedDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -222,7 +243,10 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, "request", _cleanupErr)
 		}
@@ -248,7 +272,10 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, "reply", _cleanupErr)
 			}
@@ -268,6 +295,9 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 	return nil
 }
 
+// ShowDesktopApp calls showDesktopApp on the remote Binder endpoint.
+//
+// Example: call ShowDesktopApp on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) ShowDesktopApp(
 	ctx context.Context,
 	taskId int32,
@@ -288,7 +318,10 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, "request", _cleanupErr)
 		}
@@ -314,7 +347,10 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, "reply", _cleanupErr)
 			}
@@ -323,6 +359,9 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 	return _err
 }
 
+// GetVisibleTaskCount calls getVisibleTaskCount on the remote Binder endpoint.
+//
+// Example: call GetVisibleTaskCount on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) GetVisibleTaskCount(
 	ctx context.Context,
 	displayId int32,
@@ -343,7 +382,10 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, "request", _cleanupErr)
 		}
@@ -369,7 +411,10 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, "reply", _cleanupErr)
 			}
@@ -394,6 +439,9 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	return _result, nil
 }
 
+// OnDesktopSplitSelectAnimComplete calls onDesktopSplitSelectAnimComplete on the remote Binder endpoint.
+//
+// Example: call OnDesktopSplitSelectAnimComplete on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
@@ -414,7 +462,10 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, "request", _cleanupErr)
 		}
@@ -446,7 +497,10 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, "reply", _cleanupErr)
 			}
@@ -455,6 +509,9 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	return _err
 }
 
+// SetTaskListener calls setTaskListener on the remote Binder endpoint.
+//
+// Example: call SetTaskListener on the IDesktopMode service using the caller's context.
 func (p *DesktopModeProxy) SetTaskListener(
 	ctx context.Context,
 	listener IDesktopTaskListener,
@@ -474,7 +531,10 @@ func (p *DesktopModeProxy) SetTaskListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, "request", _cleanupErr)
 		}
@@ -505,7 +565,10 @@ func (p *DesktopModeProxy) SetTaskListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, "reply", _cleanupErr)
 			}

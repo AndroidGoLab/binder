@@ -43,6 +43,9 @@ func (p *DspHotwordDetectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDspHotwordDetectionCallback = (*DspHotwordDetectionCallbackProxy)(nil)
 
+// OnDetected calls onDetected on the remote Binder endpoint.
+//
+// Example: call OnDetected on the IDspHotwordDetectionCallback service using the caller's context.
 func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
@@ -63,7 +66,10 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, "reply", _cleanupErr)
 			}
@@ -104,6 +113,9 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	return _err
 }
 
+// OnRejected calls onRejected on the remote Binder endpoint.
+//
+// Example: call OnRejected on the IDspHotwordDetectionCallback service using the caller's context.
 func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 	ctx context.Context,
 	result HotwordRejectedResult,
@@ -124,7 +136,10 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, "request", _cleanupErr)
 		}
@@ -156,7 +171,10 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, "reply", _cleanupErr)
 			}

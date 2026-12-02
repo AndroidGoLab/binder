@@ -43,6 +43,9 @@ func (p *CompatCameraControlCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICompatCameraControlCallback = (*CompatCameraControlCallbackProxy)(nil)
 
+// ApplyCameraCompatTreatment calls applyCameraCompatTreatment on the remote Binder endpoint.
+//
+// Example: call ApplyCameraCompatTreatment on the ICompatCameraControlCallback service using the caller's context.
 func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	return _err
 }
 
+// RevertCameraCompatTreatment calls revertCameraCompatTreatment on the remote Binder endpoint.
+//
+// Example: call RevertCameraCompatTreatment on the ICompatCameraControlCallback service using the caller's context.
 func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, "reply", _cleanupErr)
 			}

@@ -336,6 +336,9 @@ func (p *BatteryStatsProxy) AsBinder() binder.IBinder {
 
 var _ IBatteryStats = (*BatteryStatsProxy)(nil)
 
+// NoteStartSensor calls noteStartSensor on the remote Binder endpoint.
+//
+// Example: call NoteStartSensor on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartSensor(
 	ctx context.Context,
 	uid int32,
@@ -357,7 +360,10 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, "request", _cleanupErr)
 		}
@@ -386,7 +392,10 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, "reply", _cleanupErr)
 			}
@@ -406,6 +415,9 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	return nil
 }
 
+// NoteStopSensor calls noteStopSensor on the remote Binder endpoint.
+//
+// Example: call NoteStopSensor on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopSensor(
 	ctx context.Context,
 	uid int32,
@@ -427,7 +439,10 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, "request", _cleanupErr)
 		}
@@ -456,7 +471,10 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, "reply", _cleanupErr)
 			}
@@ -476,6 +494,9 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	return nil
 }
 
+// NoteStartVideo calls noteStartVideo on the remote Binder endpoint.
+//
+// Example: call NoteStartVideo on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartVideo(
 	ctx context.Context,
 	uid int32,
@@ -496,7 +517,10 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, "request", _cleanupErr)
 		}
@@ -522,7 +546,10 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, "reply", _cleanupErr)
 			}
@@ -542,6 +569,9 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	return nil
 }
 
+// NoteStopVideo calls noteStopVideo on the remote Binder endpoint.
+//
+// Example: call NoteStopVideo on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopVideo(
 	ctx context.Context,
 	uid int32,
@@ -562,7 +592,10 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, "request", _cleanupErr)
 		}
@@ -588,7 +621,10 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, "reply", _cleanupErr)
 			}
@@ -608,6 +644,9 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	return nil
 }
 
+// NoteStartAudio calls noteStartAudio on the remote Binder endpoint.
+//
+// Example: call NoteStartAudio on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartAudio(
 	ctx context.Context,
 	uid int32,
@@ -628,7 +667,10 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, "request", _cleanupErr)
 		}
@@ -654,7 +696,10 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, "reply", _cleanupErr)
 			}
@@ -663,6 +708,9 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 	return _err
 }
 
+// NoteStopAudio calls noteStopAudio on the remote Binder endpoint.
+//
+// Example: call NoteStopAudio on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopAudio(
 	ctx context.Context,
 	uid int32,
@@ -683,7 +731,10 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, "request", _cleanupErr)
 		}
@@ -709,7 +760,10 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, "reply", _cleanupErr)
 			}
@@ -718,6 +772,9 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 	return _err
 }
 
+// NoteResetVideo calls noteResetVideo on the remote Binder endpoint.
+//
+// Example: call NoteResetVideo on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteResetVideo(
 	ctx context.Context,
 ) (_err error) {
@@ -737,7 +794,10 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, "request", _cleanupErr)
 		}
@@ -760,7 +820,10 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, "reply", _cleanupErr)
 			}
@@ -780,6 +843,9 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 	return nil
 }
 
+// NoteResetAudio calls noteResetAudio on the remote Binder endpoint.
+//
+// Example: call NoteResetAudio on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteResetAudio(
 	ctx context.Context,
 ) (_err error) {
@@ -799,7 +865,10 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, "request", _cleanupErr)
 		}
@@ -822,7 +891,10 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, "reply", _cleanupErr)
 			}
@@ -831,6 +903,9 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 	return _err
 }
 
+// NoteFlashlightOn calls noteFlashlightOn on the remote Binder endpoint.
+//
+// Example: call NoteFlashlightOn on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFlashlightOn(
 	ctx context.Context,
 	uid int32,
@@ -851,7 +926,10 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, "request", _cleanupErr)
 		}
@@ -877,7 +955,10 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, "reply", _cleanupErr)
 			}
@@ -897,6 +978,9 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	return nil
 }
 
+// NoteFlashlightOff calls noteFlashlightOff on the remote Binder endpoint.
+//
+// Example: call NoteFlashlightOff on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFlashlightOff(
 	ctx context.Context,
 	uid int32,
@@ -917,7 +1001,10 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, "request", _cleanupErr)
 		}
@@ -943,7 +1030,10 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, "reply", _cleanupErr)
 			}
@@ -963,6 +1053,9 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	return nil
 }
 
+// NoteStartCamera calls noteStartCamera on the remote Binder endpoint.
+//
+// Example: call NoteStartCamera on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartCamera(
 	ctx context.Context,
 	uid int32,
@@ -983,7 +1076,10 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, "request", _cleanupErr)
 		}
@@ -1009,7 +1105,10 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, "reply", _cleanupErr)
 			}
@@ -1029,6 +1128,9 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	return nil
 }
 
+// NoteStopCamera calls noteStopCamera on the remote Binder endpoint.
+//
+// Example: call NoteStopCamera on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopCamera(
 	ctx context.Context,
 	uid int32,
@@ -1049,7 +1151,10 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, "request", _cleanupErr)
 		}
@@ -1075,7 +1180,10 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, "reply", _cleanupErr)
 			}
@@ -1095,6 +1203,9 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	return nil
 }
 
+// NoteResetCamera calls noteResetCamera on the remote Binder endpoint.
+//
+// Example: call NoteResetCamera on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteResetCamera(
 	ctx context.Context,
 ) (_err error) {
@@ -1114,7 +1225,10 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, "request", _cleanupErr)
 		}
@@ -1137,7 +1251,10 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, "reply", _cleanupErr)
 			}
@@ -1157,6 +1274,9 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 	return nil
 }
 
+// NoteResetFlashlight calls noteResetFlashlight on the remote Binder endpoint.
+//
+// Example: call NoteResetFlashlight on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteResetFlashlight(
 	ctx context.Context,
 ) (_err error) {
@@ -1176,7 +1296,10 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, "request", _cleanupErr)
 		}
@@ -1199,7 +1322,10 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, "reply", _cleanupErr)
 			}
@@ -1219,6 +1345,9 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 	return nil
 }
 
+// NoteWakeupSensorEvent calls noteWakeupSensorEvent on the remote Binder endpoint.
+//
+// Example: call NoteWakeupSensorEvent on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	ctx context.Context,
 	elapsedNanos int64,
@@ -1241,7 +1370,10 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, "request", _cleanupErr)
 		}
@@ -1273,7 +1405,10 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, "reply", _cleanupErr)
 			}
@@ -1293,6 +1428,9 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	return nil
 }
 
+// GetBatteryUsageStats calls getBatteryUsageStats on the remote Binder endpoint.
+//
+// Example: call GetBatteryUsageStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	ctx context.Context,
 	queries []os.BatteryUsageStatsQuery,
@@ -1313,7 +1451,10 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, "request", _cleanupErr)
 		}
@@ -1359,7 +1500,10 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, "reply", _cleanupErr)
 			}
@@ -1402,6 +1546,9 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	return _result, nil
 }
 
+// IsCharging calls isCharging on the remote Binder endpoint.
+//
+// Example: call IsCharging on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) IsCharging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1421,7 +1568,10 @@ func (p *BatteryStatsProxy) IsCharging(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, "request", _cleanupErr)
 		}
@@ -1444,7 +1594,10 @@ func (p *BatteryStatsProxy) IsCharging(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, "reply", _cleanupErr)
 			}
@@ -1469,6 +1622,9 @@ func (p *BatteryStatsProxy) IsCharging(
 	return _result, nil
 }
 
+// ComputeBatteryTimeRemaining calls computeBatteryTimeRemaining on the remote Binder endpoint.
+//
+// Example: call ComputeBatteryTimeRemaining on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1488,7 +1644,10 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, "request", _cleanupErr)
 		}
@@ -1511,7 +1670,10 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, "reply", _cleanupErr)
 			}
@@ -1536,6 +1698,9 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	return _result, nil
 }
 
+// ComputeChargeTimeRemaining calls computeChargeTimeRemaining on the remote Binder endpoint.
+//
+// Example: call ComputeChargeTimeRemaining on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1555,7 +1720,10 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, "request", _cleanupErr)
 		}
@@ -1578,7 +1746,10 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, "reply", _cleanupErr)
 			}
@@ -1603,6 +1774,9 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	return _result, nil
 }
 
+// ComputeBatteryScreenOffRealtimeMs calls computeBatteryScreenOffRealtimeMs on the remote Binder endpoint.
+//
+// Example: call ComputeBatteryScreenOffRealtimeMs on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1622,7 +1796,10 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, "request", _cleanupErr)
 		}
@@ -1645,7 +1822,10 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, "reply", _cleanupErr)
 			}
@@ -1670,6 +1850,9 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	return _result, nil
 }
 
+// GetScreenOffDischargeMah calls getScreenOffDischargeMah on the remote Binder endpoint.
+//
+// Example: call GetScreenOffDischargeMah on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1689,7 +1872,10 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, "request", _cleanupErr)
 		}
@@ -1712,7 +1898,10 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, "reply", _cleanupErr)
 			}
@@ -1737,6 +1926,9 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	return _result, nil
 }
 
+// NoteEvent calls noteEvent on the remote Binder endpoint.
+//
+// Example: call NoteEvent on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteEvent(
 	ctx context.Context,
 	code int32,
@@ -1759,7 +1951,10 @@ func (p *BatteryStatsProxy) NoteEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, "request", _cleanupErr)
 		}
@@ -1791,7 +1986,10 @@ func (p *BatteryStatsProxy) NoteEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, "reply", _cleanupErr)
 			}
@@ -1811,6 +2009,9 @@ func (p *BatteryStatsProxy) NoteEvent(
 	return nil
 }
 
+// NoteSyncStart calls noteSyncStart on the remote Binder endpoint.
+//
+// Example: call NoteSyncStart on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteSyncStart(
 	ctx context.Context,
 	name string,
@@ -1832,7 +2033,10 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, "request", _cleanupErr)
 		}
@@ -1861,7 +2065,10 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, "reply", _cleanupErr)
 			}
@@ -1881,6 +2088,9 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	return nil
 }
 
+// NoteSyncFinish calls noteSyncFinish on the remote Binder endpoint.
+//
+// Example: call NoteSyncFinish on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteSyncFinish(
 	ctx context.Context,
 	name string,
@@ -1902,7 +2112,10 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, "request", _cleanupErr)
 		}
@@ -1931,7 +2144,10 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, "reply", _cleanupErr)
 			}
@@ -1951,6 +2167,9 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	return nil
 }
 
+// NoteJobStart calls noteJobStart on the remote Binder endpoint.
+//
+// Example: call NoteJobStart on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteJobStart(
 	ctx context.Context,
 	name string,
@@ -1972,7 +2191,10 @@ func (p *BatteryStatsProxy) NoteJobStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, "request", _cleanupErr)
 		}
@@ -2001,7 +2223,10 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, "reply", _cleanupErr)
 			}
@@ -2021,6 +2246,9 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	return nil
 }
 
+// NoteJobFinish calls noteJobFinish on the remote Binder endpoint.
+//
+// Example: call NoteJobFinish on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteJobFinish(
 	ctx context.Context,
 	name string,
@@ -2043,7 +2271,10 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, "request", _cleanupErr)
 		}
@@ -2075,7 +2306,10 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, "reply", _cleanupErr)
 			}
@@ -2095,6 +2329,9 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	return nil
 }
 
+// NoteStartWakelock calls noteStartWakelock on the remote Binder endpoint.
+//
+// Example: call NoteStartWakelock on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartWakelock(
 	ctx context.Context,
 	uid int32,
@@ -2120,7 +2357,10 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, "request", _cleanupErr)
 		}
@@ -2161,7 +2401,10 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, "reply", _cleanupErr)
 			}
@@ -2181,6 +2424,9 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	return nil
 }
 
+// NoteStopWakelock calls noteStopWakelock on the remote Binder endpoint.
+//
+// Example: call NoteStopWakelock on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopWakelock(
 	ctx context.Context,
 	uid int32,
@@ -2205,7 +2451,10 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, "request", _cleanupErr)
 		}
@@ -2243,7 +2492,10 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, "reply", _cleanupErr)
 			}
@@ -2263,6 +2515,9 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	return nil
 }
 
+// NoteStartWakelockFromSource calls noteStartWakelockFromSource on the remote Binder endpoint.
+//
+// Example: call NoteStartWakelockFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2288,7 +2543,10 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, "request", _cleanupErr)
 		}
@@ -2335,7 +2593,10 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, "reply", _cleanupErr)
 			}
@@ -2355,6 +2616,9 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	return nil
 }
 
+// NoteChangeWakelockFromSource calls noteChangeWakelockFromSource on the remote Binder endpoint.
+//
+// Example: call NoteChangeWakelockFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2385,7 +2649,10 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, "request", _cleanupErr)
 		}
@@ -2453,7 +2720,10 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, "reply", _cleanupErr)
 			}
@@ -2473,6 +2743,9 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	return nil
 }
 
+// NoteStopWakelockFromSource calls noteStopWakelockFromSource on the remote Binder endpoint.
+//
+// Example: call NoteStopWakelockFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2497,7 +2770,10 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, "request", _cleanupErr)
 		}
@@ -2541,7 +2817,10 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, "reply", _cleanupErr)
 			}
@@ -2561,6 +2840,9 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	return nil
 }
 
+// NoteLongPartialWakelockStart calls noteLongPartialWakelockStart on the remote Binder endpoint.
+//
+// Example: call NoteLongPartialWakelockStart on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	ctx context.Context,
 	name string,
@@ -2583,7 +2865,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, "request", _cleanupErr)
 		}
@@ -2615,7 +2900,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, "reply", _cleanupErr)
 			}
@@ -2635,6 +2923,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	return nil
 }
 
+// NoteLongPartialWakelockStartFromSource calls noteLongPartialWakelockStartFromSource on the remote Binder endpoint.
+//
+// Example: call NoteLongPartialWakelockStartFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	ctx context.Context,
 	name string,
@@ -2657,7 +2948,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, "request", _cleanupErr)
 		}
@@ -2695,7 +2989,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, "reply", _cleanupErr)
 			}
@@ -2715,6 +3012,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	return nil
 }
 
+// NoteLongPartialWakelockFinish calls noteLongPartialWakelockFinish on the remote Binder endpoint.
+//
+// Example: call NoteLongPartialWakelockFinish on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	ctx context.Context,
 	name string,
@@ -2737,7 +3037,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, "request", _cleanupErr)
 		}
@@ -2769,7 +3072,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, "reply", _cleanupErr)
 			}
@@ -2789,6 +3095,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	return nil
 }
 
+// NoteLongPartialWakelockFinishFromSource calls noteLongPartialWakelockFinishFromSource on the remote Binder endpoint.
+//
+// Example: call NoteLongPartialWakelockFinishFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	ctx context.Context,
 	name string,
@@ -2811,7 +3120,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, "request", _cleanupErr)
 		}
@@ -2849,7 +3161,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, "reply", _cleanupErr)
 			}
@@ -2869,6 +3184,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	return nil
 }
 
+// NoteVibratorOn calls noteVibratorOn on the remote Binder endpoint.
+//
+// Example: call NoteVibratorOn on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteVibratorOn(
 	ctx context.Context,
 	uid int32,
@@ -2890,7 +3208,10 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, "request", _cleanupErr)
 		}
@@ -2919,7 +3240,10 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, "reply", _cleanupErr)
 			}
@@ -2939,6 +3263,9 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	return nil
 }
 
+// NoteVibratorOff calls noteVibratorOff on the remote Binder endpoint.
+//
+// Example: call NoteVibratorOff on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteVibratorOff(
 	ctx context.Context,
 	uid int32,
@@ -2959,7 +3286,10 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, "request", _cleanupErr)
 		}
@@ -2985,7 +3315,10 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, "reply", _cleanupErr)
 			}
@@ -3005,6 +3338,9 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	return nil
 }
 
+// NoteGpsChanged calls noteGpsChanged on the remote Binder endpoint.
+//
+// Example: call NoteGpsChanged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteGpsChanged(
 	ctx context.Context,
 	oldSource os.WorkSource,
@@ -3026,7 +3362,10 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, "request", _cleanupErr)
 		}
@@ -3067,7 +3406,10 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, "reply", _cleanupErr)
 			}
@@ -3087,6 +3429,9 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	return nil
 }
 
+// NoteGpsSignalQuality calls noteGpsSignalQuality on the remote Binder endpoint.
+//
+// Example: call NoteGpsSignalQuality on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	ctx context.Context,
 	signalLevel int32,
@@ -3107,7 +3452,10 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, "request", _cleanupErr)
 		}
@@ -3133,7 +3481,10 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, "reply", _cleanupErr)
 			}
@@ -3153,6 +3504,9 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	return nil
 }
 
+// NoteScreenState calls noteScreenState on the remote Binder endpoint.
+//
+// Example: call NoteScreenState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteScreenState(
 	ctx context.Context,
 	state int32,
@@ -3173,7 +3527,10 @@ func (p *BatteryStatsProxy) NoteScreenState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, "request", _cleanupErr)
 		}
@@ -3199,7 +3556,10 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, "reply", _cleanupErr)
 			}
@@ -3219,6 +3579,9 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	return nil
 }
 
+// NoteScreenBrightness calls noteScreenBrightness on the remote Binder endpoint.
+//
+// Example: call NoteScreenBrightness on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteScreenBrightness(
 	ctx context.Context,
 	brightness int32,
@@ -3239,7 +3602,10 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, "request", _cleanupErr)
 		}
@@ -3265,7 +3631,10 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, "reply", _cleanupErr)
 			}
@@ -3285,6 +3654,9 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	return nil
 }
 
+// NoteUserActivity calls noteUserActivity on the remote Binder endpoint.
+//
+// Example: call NoteUserActivity on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteUserActivity(
 	ctx context.Context,
 	uid int32,
@@ -3306,7 +3678,10 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, "request", _cleanupErr)
 		}
@@ -3335,7 +3710,10 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, "reply", _cleanupErr)
 			}
@@ -3355,6 +3733,9 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	return nil
 }
 
+// NoteWakeUp calls noteWakeUp on the remote Binder endpoint.
+//
+// Example: call NoteWakeUp on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWakeUp(
 	ctx context.Context,
 	reason string,
@@ -3376,7 +3757,10 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, "request", _cleanupErr)
 		}
@@ -3405,7 +3789,10 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, "reply", _cleanupErr)
 			}
@@ -3425,6 +3812,9 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	return nil
 }
 
+// NoteInteractive calls noteInteractive on the remote Binder endpoint.
+//
+// Example: call NoteInteractive on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteInteractive(
 	ctx context.Context,
 	interactive bool,
@@ -3445,7 +3835,10 @@ func (p *BatteryStatsProxy) NoteInteractive(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, "request", _cleanupErr)
 		}
@@ -3471,7 +3864,10 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, "reply", _cleanupErr)
 			}
@@ -3491,6 +3887,9 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	return nil
 }
 
+// NoteConnectivityChanged calls noteConnectivityChanged on the remote Binder endpoint.
+//
+// Example: call NoteConnectivityChanged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	ctx context.Context,
 	type_ int32,
@@ -3512,7 +3911,10 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, "request", _cleanupErr)
 		}
@@ -3541,7 +3943,10 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, "reply", _cleanupErr)
 			}
@@ -3561,6 +3966,9 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	return nil
 }
 
+// NoteMobileRadioPowerState calls noteMobileRadioPowerState on the remote Binder endpoint.
+//
+// Example: call NoteMobileRadioPowerState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	ctx context.Context,
 	powerState int32,
@@ -3583,7 +3991,10 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, "request", _cleanupErr)
 		}
@@ -3615,7 +4026,10 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, "reply", _cleanupErr)
 			}
@@ -3635,6 +4049,9 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	return nil
 }
 
+// NotePhoneOn calls notePhoneOn on the remote Binder endpoint.
+//
+// Example: call NotePhoneOn on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NotePhoneOn(
 	ctx context.Context,
 ) (_err error) {
@@ -3654,7 +4071,10 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, "request", _cleanupErr)
 		}
@@ -3677,7 +4097,10 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, "reply", _cleanupErr)
 			}
@@ -3697,6 +4120,9 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 	return nil
 }
 
+// NotePhoneOff calls notePhoneOff on the remote Binder endpoint.
+//
+// Example: call NotePhoneOff on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NotePhoneOff(
 	ctx context.Context,
 ) (_err error) {
@@ -3716,7 +4142,10 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, "request", _cleanupErr)
 		}
@@ -3739,7 +4168,10 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, "reply", _cleanupErr)
 			}
@@ -3759,6 +4191,9 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 	return nil
 }
 
+// NotePhoneSignalStrength calls notePhoneSignalStrength on the remote Binder endpoint.
+//
+// Example: call NotePhoneSignalStrength on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	ctx context.Context,
 	signalStrength telephony.SignalStrength,
@@ -3779,7 +4214,10 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, "request", _cleanupErr)
 		}
@@ -3811,7 +4249,10 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, "reply", _cleanupErr)
 			}
@@ -3831,6 +4272,9 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	return nil
 }
 
+// NotePhoneDataConnectionState calls notePhoneDataConnectionState on the remote Binder endpoint.
+//
+// Example: call NotePhoneDataConnectionState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	ctx context.Context,
 	dataType int32,
@@ -3855,7 +4299,10 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, "request", _cleanupErr)
 		}
@@ -3893,7 +4340,10 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, "reply", _cleanupErr)
 			}
@@ -3913,6 +4363,9 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	return nil
 }
 
+// NotePhoneState calls notePhoneState on the remote Binder endpoint.
+//
+// Example: call NotePhoneState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NotePhoneState(
 	ctx context.Context,
 	phoneState int32,
@@ -3933,7 +4386,10 @@ func (p *BatteryStatsProxy) NotePhoneState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, "request", _cleanupErr)
 		}
@@ -3959,7 +4415,10 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, "reply", _cleanupErr)
 			}
@@ -3979,6 +4438,9 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	return nil
 }
 
+// NoteWifiOn calls noteWifiOn on the remote Binder endpoint.
+//
+// Example: call NoteWifiOn on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiOn(
 	ctx context.Context,
 ) (_err error) {
@@ -3998,7 +4460,10 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, "request", _cleanupErr)
 		}
@@ -4021,7 +4486,10 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, "reply", _cleanupErr)
 			}
@@ -4041,6 +4509,9 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 	return nil
 }
 
+// NoteWifiOff calls noteWifiOff on the remote Binder endpoint.
+//
+// Example: call NoteWifiOff on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiOff(
 	ctx context.Context,
 ) (_err error) {
@@ -4060,7 +4531,10 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, "request", _cleanupErr)
 		}
@@ -4083,7 +4557,10 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, "reply", _cleanupErr)
 			}
@@ -4103,6 +4580,9 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 	return nil
 }
 
+// NoteWifiRunning calls noteWifiRunning on the remote Binder endpoint.
+//
+// Example: call NoteWifiRunning on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiRunning(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -4123,7 +4603,10 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, "request", _cleanupErr)
 		}
@@ -4155,7 +4638,10 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, "reply", _cleanupErr)
 			}
@@ -4175,6 +4661,9 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	return nil
 }
 
+// NoteWifiRunningChanged calls noteWifiRunningChanged on the remote Binder endpoint.
+//
+// Example: call NoteWifiRunningChanged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	ctx context.Context,
 	oldWs os.WorkSource,
@@ -4196,7 +4685,10 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, "request", _cleanupErr)
 		}
@@ -4237,7 +4729,10 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, "reply", _cleanupErr)
 			}
@@ -4257,6 +4752,9 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	return nil
 }
 
+// NoteWifiStopped calls noteWifiStopped on the remote Binder endpoint.
+//
+// Example: call NoteWifiStopped on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiStopped(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -4277,7 +4775,10 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, "request", _cleanupErr)
 		}
@@ -4309,7 +4810,10 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, "reply", _cleanupErr)
 			}
@@ -4329,6 +4833,9 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	return nil
 }
 
+// NoteWifiState calls noteWifiState on the remote Binder endpoint.
+//
+// Example: call NoteWifiState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiState(
 	ctx context.Context,
 	wifiState int32,
@@ -4350,7 +4857,10 @@ func (p *BatteryStatsProxy) NoteWifiState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, "request", _cleanupErr)
 		}
@@ -4379,7 +4889,10 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, "reply", _cleanupErr)
 			}
@@ -4399,6 +4912,9 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	return nil
 }
 
+// NoteWifiSupplicantStateChanged calls noteWifiSupplicantStateChanged on the remote Binder endpoint.
+//
+// Example: call NoteWifiSupplicantStateChanged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	ctx context.Context,
 	supplState int32,
@@ -4420,7 +4936,10 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, "request", _cleanupErr)
 		}
@@ -4449,7 +4968,10 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, "reply", _cleanupErr)
 			}
@@ -4469,6 +4991,9 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	return nil
 }
 
+// NoteWifiRssiChanged calls noteWifiRssiChanged on the remote Binder endpoint.
+//
+// Example: call NoteWifiRssiChanged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	ctx context.Context,
 	newRssi int32,
@@ -4489,7 +5014,10 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, "request", _cleanupErr)
 		}
@@ -4515,7 +5043,10 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, "reply", _cleanupErr)
 			}
@@ -4535,6 +5066,9 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	return nil
 }
 
+// NoteFullWifiLockAcquired calls noteFullWifiLockAcquired on the remote Binder endpoint.
+//
+// Example: call NoteFullWifiLockAcquired on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	ctx context.Context,
 	uid int32,
@@ -4555,7 +5089,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, "request", _cleanupErr)
 		}
@@ -4581,7 +5118,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, "reply", _cleanupErr)
 			}
@@ -4601,6 +5141,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	return nil
 }
 
+// NoteFullWifiLockReleased calls noteFullWifiLockReleased on the remote Binder endpoint.
+//
+// Example: call NoteFullWifiLockReleased on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	ctx context.Context,
 	uid int32,
@@ -4621,7 +5164,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, "request", _cleanupErr)
 		}
@@ -4647,7 +5193,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, "reply", _cleanupErr)
 			}
@@ -4667,6 +5216,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	return nil
 }
 
+// NoteWifiScanStarted calls noteWifiScanStarted on the remote Binder endpoint.
+//
+// Example: call NoteWifiScanStarted on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	ctx context.Context,
 	uid int32,
@@ -4687,7 +5239,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, "request", _cleanupErr)
 		}
@@ -4713,7 +5268,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, "reply", _cleanupErr)
 			}
@@ -4733,6 +5291,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	return nil
 }
 
+// NoteWifiScanStopped calls noteWifiScanStopped on the remote Binder endpoint.
+//
+// Example: call NoteWifiScanStopped on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	ctx context.Context,
 	uid int32,
@@ -4753,7 +5314,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, "request", _cleanupErr)
 		}
@@ -4779,7 +5343,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, "reply", _cleanupErr)
 			}
@@ -4799,6 +5366,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	return nil
 }
 
+// NoteWifiMulticastEnabled calls noteWifiMulticastEnabled on the remote Binder endpoint.
+//
+// Example: call NoteWifiMulticastEnabled on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	ctx context.Context,
 	uid int32,
@@ -4819,7 +5389,10 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, "request", _cleanupErr)
 		}
@@ -4845,7 +5418,10 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, "reply", _cleanupErr)
 			}
@@ -4865,6 +5441,9 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	return nil
 }
 
+// NoteWifiMulticastDisabled calls noteWifiMulticastDisabled on the remote Binder endpoint.
+//
+// Example: call NoteWifiMulticastDisabled on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	ctx context.Context,
 	uid int32,
@@ -4885,7 +5464,10 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, "request", _cleanupErr)
 		}
@@ -4911,7 +5493,10 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, "reply", _cleanupErr)
 			}
@@ -4931,6 +5516,9 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	return nil
 }
 
+// NoteFullWifiLockAcquiredFromSource calls noteFullWifiLockAcquiredFromSource on the remote Binder endpoint.
+//
+// Example: call NoteFullWifiLockAcquiredFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -4951,7 +5539,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, "request", _cleanupErr)
 		}
@@ -4983,7 +5574,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, "reply", _cleanupErr)
 			}
@@ -5003,6 +5597,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	return nil
 }
 
+// NoteFullWifiLockReleasedFromSource calls noteFullWifiLockReleasedFromSource on the remote Binder endpoint.
+//
+// Example: call NoteFullWifiLockReleasedFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5023,7 +5620,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, "request", _cleanupErr)
 		}
@@ -5055,7 +5655,10 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, "reply", _cleanupErr)
 			}
@@ -5075,6 +5678,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	return nil
 }
 
+// NoteWifiScanStartedFromSource calls noteWifiScanStartedFromSource on the remote Binder endpoint.
+//
+// Example: call NoteWifiScanStartedFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5095,7 +5701,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, "request", _cleanupErr)
 		}
@@ -5127,7 +5736,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, "reply", _cleanupErr)
 			}
@@ -5147,6 +5759,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	return nil
 }
 
+// NoteWifiScanStoppedFromSource calls noteWifiScanStoppedFromSource on the remote Binder endpoint.
+//
+// Example: call NoteWifiScanStoppedFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5167,7 +5782,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, "request", _cleanupErr)
 		}
@@ -5199,7 +5817,10 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, "reply", _cleanupErr)
 			}
@@ -5219,6 +5840,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	return nil
 }
 
+// NoteWifiBatchedScanStartedFromSource calls noteWifiBatchedScanStartedFromSource on the remote Binder endpoint.
+//
+// Example: call NoteWifiBatchedScanStartedFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5240,7 +5864,10 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, "request", _cleanupErr)
 		}
@@ -5275,7 +5902,10 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, "reply", _cleanupErr)
 			}
@@ -5295,6 +5925,9 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	return nil
 }
 
+// NoteWifiBatchedScanStoppedFromSource calls noteWifiBatchedScanStoppedFromSource on the remote Binder endpoint.
+//
+// Example: call NoteWifiBatchedScanStoppedFromSource on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5315,7 +5948,10 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, "request", _cleanupErr)
 		}
@@ -5347,7 +5983,10 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, "reply", _cleanupErr)
 			}
@@ -5367,6 +6006,9 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	return nil
 }
 
+// NoteWifiRadioPowerState calls noteWifiRadioPowerState on the remote Binder endpoint.
+//
+// Example: call NoteWifiRadioPowerState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	ctx context.Context,
 	powerState int32,
@@ -5389,7 +6031,10 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, "request", _cleanupErr)
 		}
@@ -5421,7 +6066,10 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, "reply", _cleanupErr)
 			}
@@ -5441,6 +6089,9 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	return nil
 }
 
+// NoteNetworkInterfaceForTransports calls noteNetworkInterfaceForTransports on the remote Binder endpoint.
+//
+// Example: call NoteNetworkInterfaceForTransports on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	ctx context.Context,
 	iface string,
@@ -5462,7 +6113,10 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, "request", _cleanupErr)
 		}
@@ -5505,7 +6159,10 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, "reply", _cleanupErr)
 			}
@@ -5525,6 +6182,9 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	return nil
 }
 
+// NoteNetworkStatsEnabled calls noteNetworkStatsEnabled on the remote Binder endpoint.
+//
+// Example: call NoteNetworkStatsEnabled on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	ctx context.Context,
 ) (_err error) {
@@ -5544,7 +6204,10 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, "request", _cleanupErr)
 		}
@@ -5567,7 +6230,10 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, "reply", _cleanupErr)
 			}
@@ -5587,6 +6253,9 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	return nil
 }
 
+// NoteDeviceIdleMode calls noteDeviceIdleMode on the remote Binder endpoint.
+//
+// Example: call NoteDeviceIdleMode on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	ctx context.Context,
 	mode int32,
@@ -5609,7 +6278,10 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, "request", _cleanupErr)
 		}
@@ -5641,7 +6313,10 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, "reply", _cleanupErr)
 			}
@@ -5661,6 +6336,9 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	return nil
 }
 
+// SetBatteryState calls setBatteryState on the remote Binder endpoint.
+//
+// Example: call SetBatteryState on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) SetBatteryState(
 	ctx context.Context,
 	status int32,
@@ -5689,7 +6367,10 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, "request", _cleanupErr)
 		}
@@ -5739,7 +6420,10 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, "reply", _cleanupErr)
 			}
@@ -5759,6 +6443,9 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	return nil
 }
 
+// GetAwakeTimeBattery calls getAwakeTimeBattery on the remote Binder endpoint.
+//
+// Example: call GetAwakeTimeBattery on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -5778,7 +6465,10 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, "request", _cleanupErr)
 		}
@@ -5801,7 +6491,10 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, "reply", _cleanupErr)
 			}
@@ -5826,6 +6519,9 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	return _result, nil
 }
 
+// GetAwakeTimePlugged calls getAwakeTimePlugged on the remote Binder endpoint.
+//
+// Example: call GetAwakeTimePlugged on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -5845,7 +6541,10 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, "request", _cleanupErr)
 		}
@@ -5868,7 +6567,10 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, "reply", _cleanupErr)
 			}
@@ -5893,6 +6595,9 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	return _result, nil
 }
 
+// NoteBleScanStarted calls noteBleScanStarted on the remote Binder endpoint.
+//
+// Example: call NoteBleScanStarted on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteBleScanStarted(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5914,7 +6619,10 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, "request", _cleanupErr)
 		}
@@ -5949,7 +6657,10 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, "reply", _cleanupErr)
 			}
@@ -5969,6 +6680,9 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	return nil
 }
 
+// NoteBleScanStopped calls noteBleScanStopped on the remote Binder endpoint.
+//
+// Example: call NoteBleScanStopped on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteBleScanStopped(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5990,7 +6704,10 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, "request", _cleanupErr)
 		}
@@ -6025,7 +6742,10 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, "reply", _cleanupErr)
 			}
@@ -6045,6 +6765,9 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	return nil
 }
 
+// NoteBleScanReset calls noteBleScanReset on the remote Binder endpoint.
+//
+// Example: call NoteBleScanReset on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteBleScanReset(
 	ctx context.Context,
 ) (_err error) {
@@ -6064,7 +6787,10 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, "request", _cleanupErr)
 		}
@@ -6087,7 +6813,10 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, "reply", _cleanupErr)
 			}
@@ -6107,6 +6836,9 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 	return nil
 }
 
+// NoteBleScanResults calls noteBleScanResults on the remote Binder endpoint.
+//
+// Example: call NoteBleScanResults on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteBleScanResults(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -6128,7 +6860,10 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, "request", _cleanupErr)
 		}
@@ -6163,7 +6898,10 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, "reply", _cleanupErr)
 			}
@@ -6183,6 +6921,9 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	return nil
 }
 
+// GetCellularBatteryStats calls getCellularBatteryStats on the remote Binder endpoint.
+//
+// Example: call GetCellularBatteryStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.CellularBatteryStats, _err error) {
@@ -6202,7 +6943,10 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, "request", _cleanupErr)
 		}
@@ -6225,7 +6969,10 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, "reply", _cleanupErr)
 			}
@@ -6255,6 +7002,9 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	return _result, nil
 }
 
+// GetWifiBatteryStats calls getWifiBatteryStats on the remote Binder endpoint.
+//
+// Example: call GetWifiBatteryStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.WifiBatteryStats, _err error) {
@@ -6274,7 +7024,10 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, "request", _cleanupErr)
 		}
@@ -6297,7 +7050,10 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, "reply", _cleanupErr)
 			}
@@ -6327,6 +7083,9 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	return _result, nil
 }
 
+// GetGpsBatteryStats calls getGpsBatteryStats on the remote Binder endpoint.
+//
+// Example: call GetGpsBatteryStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.GpsBatteryStats, _err error) {
@@ -6346,7 +7105,10 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, "request", _cleanupErr)
 		}
@@ -6369,7 +7131,10 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, "reply", _cleanupErr)
 			}
@@ -6399,6 +7164,9 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	return _result, nil
 }
 
+// GetWakeLockStats calls getWakeLockStats on the remote Binder endpoint.
+//
+// Example: call GetWakeLockStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result os.WakeLockStats, _err error) {
@@ -6418,7 +7186,10 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, "request", _cleanupErr)
 		}
@@ -6441,7 +7212,10 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, "reply", _cleanupErr)
 			}
@@ -6471,6 +7245,9 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 	return _result, nil
 }
 
+// GetBluetoothBatteryStats calls getBluetoothBatteryStats on the remote Binder endpoint.
+//
+// Example: call GetBluetoothBatteryStats on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	ctx context.Context,
 ) (_result os.BluetoothBatteryStats, _err error) {
@@ -6490,7 +7267,10 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, "request", _cleanupErr)
 		}
@@ -6513,7 +7293,10 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, "reply", _cleanupErr)
 			}
@@ -6543,6 +7326,9 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	return _result, nil
 }
 
+// TakeUidSnapshot calls takeUidSnapshot on the remote Binder endpoint.
+//
+// Example: call TakeUidSnapshot on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) TakeUidSnapshot(
 	ctx context.Context,
 	uid int32,
@@ -6563,7 +7349,10 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, "request", _cleanupErr)
 		}
@@ -6589,7 +7378,10 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, "reply", _cleanupErr)
 			}
@@ -6619,6 +7411,9 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	return _result, nil
 }
 
+// TakeUidSnapshots calls takeUidSnapshots on the remote Binder endpoint.
+//
+// Example: call TakeUidSnapshots on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) TakeUidSnapshots(
 	ctx context.Context,
 	uid []int32,
@@ -6639,7 +7434,10 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, "request", _cleanupErr)
 		}
@@ -6679,7 +7477,10 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, "reply", _cleanupErr)
 			}
@@ -6722,6 +7523,9 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	return _result, nil
 }
 
+// NoteBluetoothControllerActivity calls noteBluetoothControllerActivity on the remote Binder endpoint.
+//
+// Example: call NoteBluetoothControllerActivity on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	ctx context.Context,
 	info bluetooth.BluetoothActivityEnergyInfo,
@@ -6742,7 +7546,10 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, "request", _cleanupErr)
 		}
@@ -6774,7 +7581,10 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, "reply", _cleanupErr)
 			}
@@ -6783,6 +7593,9 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	return _err
 }
 
+// NoteModemControllerActivity calls noteModemControllerActivity on the remote Binder endpoint.
+//
+// Example: call NoteModemControllerActivity on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	ctx context.Context,
 	info telephony.ModemActivityInfo,
@@ -6803,7 +7616,10 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, "request", _cleanupErr)
 		}
@@ -6835,7 +7651,10 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, "reply", _cleanupErr)
 			}
@@ -6844,6 +7663,9 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	return _err
 }
 
+// NoteWifiControllerActivity calls noteWifiControllerActivity on the remote Binder endpoint.
+//
+// Example: call NoteWifiControllerActivity on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	ctx context.Context,
 	info connectivity.WifiActivityEnergyInfo,
@@ -6864,7 +7686,10 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, "request", _cleanupErr)
 		}
@@ -6896,7 +7721,10 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, "reply", _cleanupErr)
 			}
@@ -6905,6 +7733,9 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	return _err
 }
 
+// SetChargingStateUpdateDelayMillis calls setChargingStateUpdateDelayMillis on the remote Binder endpoint.
+//
+// Example: call SetChargingStateUpdateDelayMillis on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	ctx context.Context,
 	delay int32,
@@ -6925,7 +7756,10 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, "request", _cleanupErr)
 		}
@@ -6951,7 +7785,10 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, "reply", _cleanupErr)
 			}
@@ -6976,6 +7813,9 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	return _result, nil
 }
 
+// SetChargerAcOnline calls setChargerAcOnline on the remote Binder endpoint.
+//
+// Example: call SetChargerAcOnline on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) SetChargerAcOnline(
 	ctx context.Context,
 	online bool,
@@ -6997,7 +7837,10 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, "request", _cleanupErr)
 		}
@@ -7026,7 +7869,10 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, "reply", _cleanupErr)
 			}
@@ -7046,6 +7892,9 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	return nil
 }
 
+// SetBatteryLevel calls setBatteryLevel on the remote Binder endpoint.
+//
+// Example: call SetBatteryLevel on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) SetBatteryLevel(
 	ctx context.Context,
 	level int32,
@@ -7067,7 +7916,10 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, "request", _cleanupErr)
 		}
@@ -7096,7 +7948,10 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, "reply", _cleanupErr)
 			}
@@ -7116,6 +7971,9 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	return nil
 }
 
+// UnplugBattery calls unplugBattery on the remote Binder endpoint.
+//
+// Example: call UnplugBattery on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) UnplugBattery(
 	ctx context.Context,
 	forceUpdate bool,
@@ -7136,7 +7994,10 @@ func (p *BatteryStatsProxy) UnplugBattery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, "request", _cleanupErr)
 		}
@@ -7162,7 +8023,10 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, "reply", _cleanupErr)
 			}
@@ -7182,6 +8046,9 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	return nil
 }
 
+// ResetBattery calls resetBattery on the remote Binder endpoint.
+//
+// Example: call ResetBattery on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) ResetBattery(
 	ctx context.Context,
 	forceUpdate bool,
@@ -7202,7 +8069,10 @@ func (p *BatteryStatsProxy) ResetBattery(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, "request", _cleanupErr)
 		}
@@ -7228,7 +8098,10 @@ func (p *BatteryStatsProxy) ResetBattery(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, "reply", _cleanupErr)
 			}
@@ -7248,6 +8121,9 @@ func (p *BatteryStatsProxy) ResetBattery(
 	return nil
 }
 
+// SuspendBatteryInput calls suspendBatteryInput on the remote Binder endpoint.
+//
+// Example: call SuspendBatteryInput on the IBatteryStats service using the caller's context.
 func (p *BatteryStatsProxy) SuspendBatteryInput(
 	ctx context.Context,
 ) (_err error) {
@@ -7267,7 +8143,10 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, "request", _cleanupErr)
 		}
@@ -7290,7 +8169,10 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, "reply", _cleanupErr)
 			}

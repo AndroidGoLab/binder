@@ -52,6 +52,9 @@ func (p *BpcTestServiceCmdServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBpcTestServiceCmdService = (*BpcTestServiceCmdServiceProxy)(nil)
 
+// ForceGc calls forceGc on the remote Binder endpoint.
+//
+// Example: call ForceGc on the IBpcTestServiceCmdService service using the caller's context.
 func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	ctx context.Context,
 ) (_err error) {
@@ -71,7 +74,10 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, "reply", _cleanupErr)
 			}
@@ -114,6 +123,9 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	return nil
 }
 
+// GetBinderProxyCount calls getBinderProxyCount on the remote Binder endpoint.
+//
+// Example: call GetBinderProxyCount on the IBpcTestServiceCmdService service using the caller's context.
 func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	ctx context.Context,
 	uid int32,
@@ -134,7 +146,10 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, "request", _cleanupErr)
 		}
@@ -160,7 +175,10 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, "reply", _cleanupErr)
 			}
@@ -185,6 +203,9 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	return _result, nil
 }
 
+// SetBinderProxyWatermarks calls setBinderProxyWatermarks on the remote Binder endpoint.
+//
+// Example: call SetBinderProxyWatermarks on the IBpcTestServiceCmdService service using the caller's context.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	ctx context.Context,
 	high int32,
@@ -206,7 +227,10 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, "request", _cleanupErr)
 		}
@@ -235,7 +259,10 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, "reply", _cleanupErr)
 			}
@@ -255,6 +282,9 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	return nil
 }
 
+// EnableBinderProxyLimit calls enableBinderProxyLimit on the remote Binder endpoint.
+//
+// Example: call EnableBinderProxyLimit on the IBpcTestServiceCmdService service using the caller's context.
 func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	ctx context.Context,
 	enable bool,
@@ -275,7 +305,10 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, "request", _cleanupErr)
 		}
@@ -301,7 +334,10 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, "reply", _cleanupErr)
 			}
@@ -321,6 +357,9 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	return nil
 }
 
+// SetBinderProxyCountCallback calls setBinderProxyCountCallback on the remote Binder endpoint.
+//
+// Example: call SetBinderProxyCountCallback on the IBpcTestServiceCmdService service using the caller's context.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	ctx context.Context,
 	observer IBpcCallbackObserver,
@@ -340,7 +379,10 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, "request", _cleanupErr)
 		}
@@ -371,7 +413,10 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, "reply", _cleanupErr)
 			}

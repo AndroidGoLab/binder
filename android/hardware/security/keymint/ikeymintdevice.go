@@ -93,6 +93,9 @@ func (p *KeyMintDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IKeyMintDevice = (*KeyMintDeviceProxy)(nil)
 
+// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+//
+// Example: call GetHardwareInfo on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result KeyMintHardwareInfo, _err error) {
@@ -112,7 +115,10 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, "request", _cleanupErr)
 		}
@@ -135,7 +141,10 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, "reply", _cleanupErr)
 			}
@@ -165,6 +174,9 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	return _result, nil
 }
 
+// AddRngEntropy calls addRngEntropy on the remote Binder endpoint.
+//
+// Example: call AddRngEntropy on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) AddRngEntropy(
 	ctx context.Context,
 	data []byte,
@@ -185,7 +197,10 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, "request", _cleanupErr)
 		}
@@ -219,7 +234,10 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, "reply", _cleanupErr)
 			}
@@ -239,6 +257,9 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	return nil
 }
 
+// GenerateKey calls generateKey on the remote Binder endpoint.
+//
+// Example: call GenerateKey on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) GenerateKey(
 	ctx context.Context,
 	keyParams []KeyParameter,
@@ -260,7 +281,10 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, "request", _cleanupErr)
 		}
@@ -319,7 +343,10 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, "reply", _cleanupErr)
 			}
@@ -349,6 +376,9 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	return _result, nil
 }
 
+// ImportKey calls importKey on the remote Binder endpoint.
+//
+// Example: call ImportKey on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) ImportKey(
 	ctx context.Context,
 	keyParams []KeyParameter,
@@ -372,7 +402,10 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, "request", _cleanupErr)
 		}
@@ -445,7 +478,10 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, "reply", _cleanupErr)
 			}
@@ -475,6 +511,9 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	return _result, nil
 }
 
+// ImportWrappedKey calls importWrappedKey on the remote Binder endpoint.
+//
+// Example: call ImportWrappedKey on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	ctx context.Context,
 	wrappedKeyData []byte,
@@ -500,7 +539,10 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, "request", _cleanupErr)
 		}
@@ -581,7 +623,10 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, "reply", _cleanupErr)
 			}
@@ -611,6 +656,9 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	return _result, nil
 }
 
+// UpgradeKey calls upgradeKey on the remote Binder endpoint.
+//
+// Example: call UpgradeKey on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) UpgradeKey(
 	ctx context.Context,
 	keyBlobToUpgrade []byte,
@@ -632,7 +680,10 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, "request", _cleanupErr)
 		}
@@ -685,7 +736,10 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, "reply", _cleanupErr)
 			}
@@ -710,6 +764,9 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	return _result, nil
 }
 
+// DeleteKey calls deleteKey on the remote Binder endpoint.
+//
+// Example: call DeleteKey on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) DeleteKey(
 	ctx context.Context,
 	keyBlob []byte,
@@ -730,7 +787,10 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, "request", _cleanupErr)
 		}
@@ -764,7 +824,10 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, "reply", _cleanupErr)
 			}
@@ -784,6 +847,9 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	return nil
 }
 
+// DeleteAllKeys calls deleteAllKeys on the remote Binder endpoint.
+//
+// Example: call DeleteAllKeys on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -803,7 +869,10 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, "request", _cleanupErr)
 		}
@@ -826,7 +895,10 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, "reply", _cleanupErr)
 			}
@@ -846,6 +918,9 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	return nil
 }
 
+// DestroyAttestationIds calls destroyAttestationIds on the remote Binder endpoint.
+//
+// Example: call DestroyAttestationIds on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	ctx context.Context,
 ) (_err error) {
@@ -865,7 +940,10 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, "request", _cleanupErr)
 		}
@@ -888,7 +966,10 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, "reply", _cleanupErr)
 			}
@@ -908,6 +989,9 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	return nil
 }
 
+// Begin calls begin on the remote Binder endpoint.
+//
+// Example: call Begin on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) Begin(
 	ctx context.Context,
 	purpose KeyPurpose,
@@ -930,7 +1014,10 @@ func (p *KeyMintDeviceProxy) Begin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, "request", _cleanupErr)
 		}
@@ -1004,7 +1091,10 @@ func (p *KeyMintDeviceProxy) Begin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, "reply", _cleanupErr)
 			}
@@ -1042,6 +1132,9 @@ func (p *KeyMintDeviceProxy) Begin(
 	return _result, nil
 }
 
+// DeviceLocked calls deviceLocked on the remote Binder endpoint.
+//
+// Example: call DeviceLocked on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) DeviceLocked(
 	ctx context.Context,
 	passwordOnly bool,
@@ -1063,7 +1156,10 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, "request", _cleanupErr)
 		}
@@ -1106,7 +1202,10 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, "reply", _cleanupErr)
 			}
@@ -1126,6 +1225,9 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	return nil
 }
 
+// EarlyBootEnded calls earlyBootEnded on the remote Binder endpoint.
+//
+// Example: call EarlyBootEnded on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -1145,7 +1247,10 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, "request", _cleanupErr)
 		}
@@ -1168,7 +1273,10 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, "reply", _cleanupErr)
 			}
@@ -1188,6 +1296,9 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	return nil
 }
 
+// ConvertStorageKeyToEphemeral calls convertStorageKeyToEphemeral on the remote Binder endpoint.
+//
+// Example: call ConvertStorageKeyToEphemeral on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKeyBlob []byte,
@@ -1208,7 +1319,10 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, "request", _cleanupErr)
 		}
@@ -1242,7 +1356,10 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, "reply", _cleanupErr)
 			}
@@ -1267,6 +1384,9 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	return _result, nil
 }
 
+// GetKeyCharacteristics calls getKeyCharacteristics on the remote Binder endpoint.
+//
+// Example: call GetKeyCharacteristics on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	ctx context.Context,
 	keyBlob []byte,
@@ -1289,7 +1409,10 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, "request", _cleanupErr)
 		}
@@ -1345,7 +1468,10 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, "reply", _cleanupErr)
 			}
@@ -1388,6 +1514,9 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	return _result, nil
 }
 
+// GetRootOfTrustChallenge calls getRootOfTrustChallenge on the remote Binder endpoint.
+//
+// Example: call GetRootOfTrustChallenge on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1407,7 +1536,10 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, "request", _cleanupErr)
 		}
@@ -1430,7 +1562,10 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, "reply", _cleanupErr)
 			}
@@ -1455,6 +1590,9 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	return _result, nil
 }
 
+// GetRootOfTrust calls getRootOfTrust on the remote Binder endpoint.
+//
+// Example: call GetRootOfTrust on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	ctx context.Context,
 	challenge []byte,
@@ -1475,7 +1613,10 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, "request", _cleanupErr)
 		}
@@ -1509,7 +1650,10 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, "reply", _cleanupErr)
 			}
@@ -1534,6 +1678,9 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	return _result, nil
 }
 
+// SendRootOfTrust calls sendRootOfTrust on the remote Binder endpoint.
+//
+// Example: call SendRootOfTrust on the IKeyMintDevice service using the caller's context.
 func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	ctx context.Context,
 	rootOfTrust []byte,
@@ -1554,7 +1701,10 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, "request", _cleanupErr)
 		}
@@ -1588,7 +1738,10 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, "reply", _cleanupErr)
 			}

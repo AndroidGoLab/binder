@@ -43,6 +43,9 @@ func (p *VisualQueryRecognitionStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVisualQueryRecognitionStatusListener = (*VisualQueryRecognitionStatusListenerProxy)(nil)
 
+// OnStartPerceiving calls onStartPerceiving on the remote Binder endpoint.
+//
+// Example: call OnStartPerceiving on the IVisualQueryRecognitionStatusListener service using the caller's context.
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	ctx context.Context,
 ) (_err error) {
@@ -62,7 +65,10 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, "request", _cleanupErr)
 		}
@@ -85,7 +91,10 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, "reply", _cleanupErr)
 			}
@@ -94,6 +103,9 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	return _err
 }
 
+// OnStopPerceiving calls onStopPerceiving on the remote Binder endpoint.
+//
+// Example: call OnStopPerceiving on the IVisualQueryRecognitionStatusListener service using the caller's context.
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	ctx context.Context,
 ) (_err error) {
@@ -113,7 +125,10 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, "request", _cleanupErr)
 		}
@@ -136,7 +151,10 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, "reply", _cleanupErr)
 			}

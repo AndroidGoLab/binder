@@ -46,6 +46,9 @@ func (p *HciProxyCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IHciProxyCallbacks = (*HciProxyCallbacksProxy)(nil)
 
+// StartStream calls startStream on the remote Binder endpoint.
+//
+// Example: call StartStream on the IHciProxyCallbacks service using the caller's context.
 func (p *HciProxyCallbacksProxy) StartStream(
 	ctx context.Context,
 	handle int32,
@@ -67,7 +70,10 @@ func (p *HciProxyCallbacksProxy) StartStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	return _err
 }
 
+// StopStream calls stopStream on the remote Binder endpoint.
+//
+// Example: call StopStream on the IHciProxyCallbacks service using the caller's context.
 func (p *HciProxyCallbacksProxy) StopStream(
 	ctx context.Context,
 	handle int32,
@@ -131,7 +143,10 @@ func (p *HciProxyCallbacksProxy) StopStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, "request", _cleanupErr)
 		}
@@ -157,7 +172,10 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, "reply", _cleanupErr)
 			}
@@ -166,6 +184,9 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	return _err
 }
 
+// LinkFeedback calls linkFeedback on the remote Binder endpoint.
+//
+// Example: call LinkFeedback on the IHciProxyCallbacks service using the caller's context.
 func (p *HciProxyCallbacksProxy) LinkFeedback(
 	ctx context.Context,
 	handle int32,
@@ -189,7 +210,10 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, "request", _cleanupErr)
 		}
@@ -224,7 +248,10 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, "reply", _cleanupErr)
 			}

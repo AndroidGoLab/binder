@@ -90,6 +90,9 @@ func (p *WindowProxy) AsBinder() binder.IBinder {
 
 var _ IWindow = (*WindowProxy)(nil)
 
+// ExecuteCommand calls executeCommand on the remote Binder endpoint.
+//
+// Example: call ExecuteCommand on the IWindow service using the caller's context.
 func (p *WindowProxy) ExecuteCommand(
 	ctx context.Context,
 	command string,
@@ -112,7 +115,10 @@ func (p *WindowProxy) ExecuteCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowExecuteCommand, "request", _cleanupErr)
 		}
@@ -144,7 +150,10 @@ func (p *WindowProxy) ExecuteCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowExecuteCommand, "reply", _cleanupErr)
 			}
@@ -153,6 +162,9 @@ func (p *WindowProxy) ExecuteCommand(
 	return _err
 }
 
+// Resized calls resized on the remote Binder endpoint.
+//
+// Example: call Resized on the IWindow service using the caller's context.
 func (p *WindowProxy) Resized(
 	ctx context.Context,
 	frames window.ClientWindowFrames,
@@ -181,7 +193,10 @@ func (p *WindowProxy) Resized(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowResized, "request", _cleanupErr)
 		}
@@ -249,7 +264,10 @@ func (p *WindowProxy) Resized(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowResized, "reply", _cleanupErr)
 			}
@@ -258,6 +276,9 @@ func (p *WindowProxy) Resized(
 	return _err
 }
 
+// InsetsControlChanged calls insetsControlChanged on the remote Binder endpoint.
+//
+// Example: call InsetsControlChanged on the IWindow service using the caller's context.
 func (p *WindowProxy) InsetsControlChanged(
 	ctx context.Context,
 	insetsState InsetsState,
@@ -279,7 +300,10 @@ func (p *WindowProxy) InsetsControlChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, "request", _cleanupErr)
 		}
@@ -334,7 +358,10 @@ func (p *WindowProxy) InsetsControlChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, "reply", _cleanupErr)
 			}
@@ -343,6 +370,9 @@ func (p *WindowProxy) InsetsControlChanged(
 	return _err
 }
 
+// ShowInsets calls showInsets on the remote Binder endpoint.
+//
+// Example: call ShowInsets on the IWindow service using the caller's context.
 func (p *WindowProxy) ShowInsets(
 	ctx context.Context,
 	types int32,
@@ -365,7 +395,10 @@ func (p *WindowProxy) ShowInsets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowShowInsets, "request", _cleanupErr)
 		}
@@ -411,7 +444,10 @@ func (p *WindowProxy) ShowInsets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowShowInsets, "reply", _cleanupErr)
 			}
@@ -420,6 +456,9 @@ func (p *WindowProxy) ShowInsets(
 	return _err
 }
 
+// HideInsets calls hideInsets on the remote Binder endpoint.
+//
+// Example: call HideInsets on the IWindow service using the caller's context.
 func (p *WindowProxy) HideInsets(
 	ctx context.Context,
 	types int32,
@@ -442,7 +481,10 @@ func (p *WindowProxy) HideInsets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowHideInsets, "request", _cleanupErr)
 		}
@@ -488,7 +530,10 @@ func (p *WindowProxy) HideInsets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowHideInsets, "reply", _cleanupErr)
 			}
@@ -497,6 +542,9 @@ func (p *WindowProxy) HideInsets(
 	return _err
 }
 
+// Moved calls moved on the remote Binder endpoint.
+//
+// Example: call Moved on the IWindow service using the caller's context.
 func (p *WindowProxy) Moved(
 	ctx context.Context,
 	newX int32,
@@ -518,7 +566,10 @@ func (p *WindowProxy) Moved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowMoved, "request", _cleanupErr)
 		}
@@ -547,7 +598,10 @@ func (p *WindowProxy) Moved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowMoved, "reply", _cleanupErr)
 			}
@@ -556,6 +610,9 @@ func (p *WindowProxy) Moved(
 	return _err
 }
 
+// DispatchAppVisibility calls dispatchAppVisibility on the remote Binder endpoint.
+//
+// Example: call DispatchAppVisibility on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchAppVisibility(
 	ctx context.Context,
 	visible bool,
@@ -576,7 +633,10 @@ func (p *WindowProxy) DispatchAppVisibility(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, "request", _cleanupErr)
 		}
@@ -602,7 +662,10 @@ func (p *WindowProxy) DispatchAppVisibility(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, "reply", _cleanupErr)
 			}
@@ -611,6 +674,9 @@ func (p *WindowProxy) DispatchAppVisibility(
 	return _err
 }
 
+// DispatchGetNewSurface calls dispatchGetNewSurface on the remote Binder endpoint.
+//
+// Example: call DispatchGetNewSurface on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchGetNewSurface(
 	ctx context.Context,
 ) (_err error) {
@@ -630,7 +696,10 @@ func (p *WindowProxy) DispatchGetNewSurface(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchGetNewSurface, "request", _cleanupErr)
 		}
@@ -653,7 +722,10 @@ func (p *WindowProxy) DispatchGetNewSurface(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchGetNewSurface, "reply", _cleanupErr)
 			}
@@ -662,6 +734,9 @@ func (p *WindowProxy) DispatchGetNewSurface(
 	return _err
 }
 
+// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+//
+// Example: call CloseSystemDialogs on the IWindow service using the caller's context.
 func (p *WindowProxy) CloseSystemDialogs(
 	ctx context.Context,
 	reason string,
@@ -682,7 +757,10 @@ func (p *WindowProxy) CloseSystemDialogs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, "request", _cleanupErr)
 		}
@@ -708,7 +786,10 @@ func (p *WindowProxy) CloseSystemDialogs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, "reply", _cleanupErr)
 			}
@@ -717,6 +798,9 @@ func (p *WindowProxy) CloseSystemDialogs(
 	return _err
 }
 
+// DispatchWallpaperOffsets calls dispatchWallpaperOffsets on the remote Binder endpoint.
+//
+// Example: call DispatchWallpaperOffsets on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchWallpaperOffsets(
 	ctx context.Context,
 	x float32,
@@ -742,7 +826,10 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, "request", _cleanupErr)
 		}
@@ -783,7 +870,10 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, "reply", _cleanupErr)
 			}
@@ -792,6 +882,9 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 	return _err
 }
 
+// DispatchWallpaperCommand calls dispatchWallpaperCommand on the remote Binder endpoint.
+//
+// Example: call DispatchWallpaperCommand on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchWallpaperCommand(
 	ctx context.Context,
 	action string,
@@ -816,7 +909,10 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, "request", _cleanupErr)
 		}
@@ -864,7 +960,10 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, "reply", _cleanupErr)
 			}
@@ -873,6 +972,9 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	return _err
 }
 
+// DispatchDragEvent calls dispatchDragEvent on the remote Binder endpoint.
+//
+// Example: call DispatchDragEvent on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchDragEvent(
 	ctx context.Context,
 	event DragEvent,
@@ -893,7 +995,10 @@ func (p *WindowProxy) DispatchDragEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, "request", _cleanupErr)
 		}
@@ -925,7 +1030,10 @@ func (p *WindowProxy) DispatchDragEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, "reply", _cleanupErr)
 			}
@@ -934,6 +1042,9 @@ func (p *WindowProxy) DispatchDragEvent(
 	return _err
 }
 
+// UpdatePointerIcon calls updatePointerIcon on the remote Binder endpoint.
+//
+// Example: call UpdatePointerIcon on the IWindow service using the caller's context.
 func (p *WindowProxy) UpdatePointerIcon(
 	ctx context.Context,
 	x float32,
@@ -955,7 +1066,10 @@ func (p *WindowProxy) UpdatePointerIcon(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, "request", _cleanupErr)
 		}
@@ -984,7 +1098,10 @@ func (p *WindowProxy) UpdatePointerIcon(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, "reply", _cleanupErr)
 			}
@@ -993,6 +1110,9 @@ func (p *WindowProxy) UpdatePointerIcon(
 	return _err
 }
 
+// DispatchWindowShown calls dispatchWindowShown on the remote Binder endpoint.
+//
+// Example: call DispatchWindowShown on the IWindow service using the caller's context.
 func (p *WindowProxy) DispatchWindowShown(
 	ctx context.Context,
 ) (_err error) {
@@ -1012,7 +1132,10 @@ func (p *WindowProxy) DispatchWindowShown(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWindowShown, "request", _cleanupErr)
 		}
@@ -1035,7 +1158,10 @@ func (p *WindowProxy) DispatchWindowShown(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWindowShown, "reply", _cleanupErr)
 			}
@@ -1044,6 +1170,9 @@ func (p *WindowProxy) DispatchWindowShown(
 	return _err
 }
 
+// RequestAppKeyboardShortcuts calls requestAppKeyboardShortcuts on the remote Binder endpoint.
+//
+// Example: call RequestAppKeyboardShortcuts on the IWindow service using the caller's context.
 func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -1064,7 +1193,10 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, "request", _cleanupErr)
 		}
@@ -1098,7 +1230,10 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, "reply", _cleanupErr)
 			}
@@ -1107,6 +1242,9 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	return _err
 }
 
+// RequestScrollCapture calls requestScrollCapture on the remote Binder endpoint.
+//
+// Example: call RequestScrollCapture on the IWindow service using the caller's context.
 func (p *WindowProxy) RequestScrollCapture(
 	ctx context.Context,
 	callbacks IScrollCaptureResponseListener,
@@ -1126,7 +1264,10 @@ func (p *WindowProxy) RequestScrollCapture(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, "request", _cleanupErr)
 		}
@@ -1157,7 +1298,10 @@ func (p *WindowProxy) RequestScrollCapture(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *ExternalVibratorServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExternalVibratorService = (*ExternalVibratorServiceProxy)(nil)
 
+// OnExternalVibrationStart calls onExternalVibrationStart on the remote Binder endpoint.
+//
+// Example: call OnExternalVibrationStart on the IExternalVibratorService service using the caller's context.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	ctx context.Context,
 	vib ExternalVibration,
@@ -62,7 +65,10 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, "request", _cleanupErr)
 		}
@@ -95,7 +101,10 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, "reply", _cleanupErr)
 			}
@@ -133,6 +142,9 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	return _result, nil
 }
 
+// OnExternalVibrationStop calls onExternalVibrationStop on the remote Binder endpoint.
+//
+// Example: call OnExternalVibrationStop on the IExternalVibratorService service using the caller's context.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	ctx context.Context,
 	vib ExternalVibration,
@@ -152,7 +164,10 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStop, "request", _cleanupErr)
 		}
@@ -185,7 +200,10 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStop, "reply", _cleanupErr)
 			}

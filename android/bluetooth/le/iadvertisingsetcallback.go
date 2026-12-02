@@ -67,6 +67,9 @@ func (p *AdvertisingSetCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAdvertisingSetCallback = (*AdvertisingSetCallbackProxy)(nil)
 
+// OnAdvertisingSetStarted calls onAdvertisingSetStarted on the remote Binder endpoint.
+//
+// Example: call OnAdvertisingSetStarted on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	ctx context.Context,
 	advertiseBinder binder.IBinder,
@@ -89,7 +92,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, "request", _cleanupErr)
 		}
@@ -129,7 +135,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, "reply", _cleanupErr)
 			}
@@ -138,6 +147,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	return _err
 }
 
+// OnOwnAddressRead calls onOwnAddressRead on the remote Binder endpoint.
+//
+// Example: call OnOwnAddressRead on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	ctx context.Context,
 	advertiserId int32,
@@ -160,7 +172,10 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, "request", _cleanupErr)
 		}
@@ -192,7 +207,10 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	return _err
 }
 
+// OnAdvertisingSetStopped calls onAdvertisingSetStopped on the remote Binder endpoint.
+//
+// Example: call OnAdvertisingSetStopped on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	ctx context.Context,
 	advertiserId int32,
@@ -221,7 +242,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, "request", _cleanupErr)
 		}
@@ -247,7 +271,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, "reply", _cleanupErr)
 			}
@@ -256,6 +283,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	return _err
 }
 
+// OnAdvertisingEnabled calls onAdvertisingEnabled on the remote Binder endpoint.
+//
+// Example: call OnAdvertisingEnabled on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	ctx context.Context,
 	advertiserId int32,
@@ -278,7 +308,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, "request", _cleanupErr)
 		}
@@ -310,7 +343,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, "reply", _cleanupErr)
 			}
@@ -319,6 +355,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	return _err
 }
 
+// OnAdvertisingDataSet calls onAdvertisingDataSet on the remote Binder endpoint.
+//
+// Example: call OnAdvertisingDataSet on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -340,7 +379,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, "request", _cleanupErr)
 		}
@@ -369,7 +411,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, "reply", _cleanupErr)
 			}
@@ -378,6 +423,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	return _err
 }
 
+// OnScanResponseDataSet calls onScanResponseDataSet on the remote Binder endpoint.
+//
+// Example: call OnScanResponseDataSet on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -399,7 +447,10 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, "request", _cleanupErr)
 		}
@@ -428,7 +479,10 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, "reply", _cleanupErr)
 			}
@@ -437,6 +491,9 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	return _err
 }
 
+// OnAdvertisingParametersUpdated calls onAdvertisingParametersUpdated on the remote Binder endpoint.
+//
+// Example: call OnAdvertisingParametersUpdated on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	ctx context.Context,
 	advertiserId int32,
@@ -459,7 +516,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, "request", _cleanupErr)
 		}
@@ -491,7 +551,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, "reply", _cleanupErr)
 			}
@@ -500,6 +563,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	return _err
 }
 
+// OnPeriodicAdvertisingParametersUpdated calls onPeriodicAdvertisingParametersUpdated on the remote Binder endpoint.
+//
+// Example: call OnPeriodicAdvertisingParametersUpdated on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	ctx context.Context,
 	advertiserId int32,
@@ -521,7 +587,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, "request", _cleanupErr)
 		}
@@ -550,7 +619,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, "reply", _cleanupErr)
 			}
@@ -559,6 +631,9 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	return _err
 }
 
+// OnPeriodicAdvertisingDataSet calls onPeriodicAdvertisingDataSet on the remote Binder endpoint.
+//
+// Example: call OnPeriodicAdvertisingDataSet on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -580,7 +655,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, "request", _cleanupErr)
 		}
@@ -609,7 +687,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, "reply", _cleanupErr)
 			}
@@ -618,6 +699,9 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	return _err
 }
 
+// OnPeriodicAdvertisingEnabled calls onPeriodicAdvertisingEnabled on the remote Binder endpoint.
+//
+// Example: call OnPeriodicAdvertisingEnabled on the IAdvertisingSetCallback service using the caller's context.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 	ctx context.Context,
 	advertiserId int32,
@@ -640,7 +724,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, "request", _cleanupErr)
 		}
@@ -672,7 +759,10 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, "reply", _cleanupErr)
 			}

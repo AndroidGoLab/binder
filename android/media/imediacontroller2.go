@@ -53,6 +53,9 @@ func (p *MediaController2Proxy) AsBinder() binder.IBinder {
 
 var _ IMediaController2 = (*MediaController2Proxy)(nil)
 
+// NotifyConnected calls notifyConnected on the remote Binder endpoint.
+//
+// Example: call NotifyConnected on the IMediaController2 service using the caller's context.
 func (p *MediaController2Proxy) NotifyConnected(
 	ctx context.Context,
 	seq int32,
@@ -73,7 +76,10 @@ func (p *MediaController2Proxy) NotifyConnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyConnected, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *MediaController2Proxy) NotifyConnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyConnected, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *MediaController2Proxy) NotifyConnected(
 	return _err
 }
 
+// NotifyDisconnected calls notifyDisconnected on the remote Binder endpoint.
+//
+// Example: call NotifyDisconnected on the IMediaController2 service using the caller's context.
 func (p *MediaController2Proxy) NotifyDisconnected(
 	ctx context.Context,
 	seq int32,
@@ -138,7 +150,10 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, "request", _cleanupErr)
 		}
@@ -164,7 +179,10 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, "reply", _cleanupErr)
 			}
@@ -173,6 +191,9 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 	return _err
 }
 
+// NotifyPlaybackActiveChanged calls notifyPlaybackActiveChanged on the remote Binder endpoint.
+//
+// Example: call NotifyPlaybackActiveChanged on the IMediaController2 service using the caller's context.
 func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	ctx context.Context,
 	seq int32,
@@ -194,7 +215,10 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, "request", _cleanupErr)
 		}
@@ -223,7 +247,10 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, "reply", _cleanupErr)
 			}
@@ -232,6 +259,9 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	return _err
 }
 
+// SendSessionCommand calls sendSessionCommand on the remote Binder endpoint.
+//
+// Example: call SendSessionCommand on the IMediaController2 service using the caller's context.
 func (p *MediaController2Proxy) SendSessionCommand(
 	ctx context.Context,
 	seq int32,
@@ -257,7 +287,10 @@ func (p *MediaController2Proxy) SendSessionCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2SendSessionCommand, "request", _cleanupErr)
 		}
@@ -305,7 +338,10 @@ func (p *MediaController2Proxy) SendSessionCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2SendSessionCommand, "reply", _cleanupErr)
 			}
@@ -314,6 +350,9 @@ func (p *MediaController2Proxy) SendSessionCommand(
 	return _err
 }
 
+// CancelSessionCommand calls cancelSessionCommand on the remote Binder endpoint.
+//
+// Example: call CancelSessionCommand on the IMediaController2 service using the caller's context.
 func (p *MediaController2Proxy) CancelSessionCommand(
 	ctx context.Context,
 	seq int32,
@@ -334,7 +373,10 @@ func (p *MediaController2Proxy) CancelSessionCommand(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, "request", _cleanupErr)
 		}
@@ -360,7 +402,10 @@ func (p *MediaController2Proxy) CancelSessionCommand(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *RebootEscrowProxy) AsBinder() binder.IBinder {
 
 var _ IRebootEscrow = (*RebootEscrowProxy)(nil)
 
+// StoreKey calls storeKey on the remote Binder endpoint.
+//
+// Example: call StoreKey on the IRebootEscrow service using the caller's context.
 func (p *RebootEscrowProxy) StoreKey(
 	ctx context.Context,
 	kek []byte,
@@ -63,7 +66,10 @@ func (p *RebootEscrowProxy) StoreKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowStoreKey, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *RebootEscrowProxy) StoreKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowStoreKey, "reply", _cleanupErr)
 			}
@@ -117,6 +126,9 @@ func (p *RebootEscrowProxy) StoreKey(
 	return nil
 }
 
+// RetrieveKey calls retrieveKey on the remote Binder endpoint.
+//
+// Example: call RetrieveKey on the IRebootEscrow service using the caller's context.
 func (p *RebootEscrowProxy) RetrieveKey(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -136,7 +148,10 @@ func (p *RebootEscrowProxy) RetrieveKey(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowRetrieveKey, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *RebootEscrowProxy) RetrieveKey(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowRetrieveKey, "reply", _cleanupErr)
 			}

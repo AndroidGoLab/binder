@@ -46,6 +46,9 @@ func (p *DragAndDropPermissionsProxy) AsBinder() binder.IBinder {
 
 var _ IDragAndDropPermissions = (*DragAndDropPermissionsProxy)(nil)
 
+// Take calls take on the remote Binder endpoint.
+//
+// Example: call Take on the IDragAndDropPermissions service using the caller's context.
 func (p *DragAndDropPermissionsProxy) Take(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -65,7 +68,10 @@ func (p *DragAndDropPermissionsProxy) Take(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTake, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *DragAndDropPermissionsProxy) Take(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTake, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *DragAndDropPermissionsProxy) Take(
 	return nil
 }
 
+// TakeTransient calls takeTransient on the remote Binder endpoint.
+//
+// Example: call TakeTransient on the IDragAndDropPermissions service using the caller's context.
 func (p *DragAndDropPermissionsProxy) TakeTransient(
 	ctx context.Context,
 ) (_err error) {
@@ -143,7 +155,10 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTakeTransient, "request", _cleanupErr)
 		}
@@ -166,7 +181,10 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTakeTransient, "reply", _cleanupErr)
 			}
@@ -186,6 +204,9 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 	return nil
 }
 
+// Release calls release on the remote Binder endpoint.
+//
+// Example: call Release on the IDragAndDropPermissions service using the caller's context.
 func (p *DragAndDropPermissionsProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -205,7 +226,10 @@ func (p *DragAndDropPermissionsProxy) Release(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsRelease, "request", _cleanupErr)
 		}
@@ -228,7 +252,10 @@ func (p *DragAndDropPermissionsProxy) Release(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsRelease, "reply", _cleanupErr)
 			}

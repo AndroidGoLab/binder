@@ -163,6 +163,9 @@ func (p *PhoneStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneStateListener = (*PhoneStateListenerProxy)(nil)
 
+// OnServiceStateChanged calls onServiceStateChanged on the remote Binder endpoint.
+//
+// Example: call OnServiceStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	ctx context.Context,
 	serviceState androidTelephony.ServiceState,
@@ -183,7 +186,10 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, "request", _cleanupErr)
 		}
@@ -215,7 +221,10 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, "reply", _cleanupErr)
 			}
@@ -224,6 +233,9 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	return _err
 }
 
+// OnSignalStrengthChanged calls onSignalStrengthChanged on the remote Binder endpoint.
+//
+// Example: call OnSignalStrengthChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	ctx context.Context,
 	asu int32,
@@ -244,7 +256,10 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, "request", _cleanupErr)
 		}
@@ -270,7 +285,10 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, "reply", _cleanupErr)
 			}
@@ -279,6 +297,9 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	return _err
 }
 
+// OnMessageWaitingIndicatorChanged calls onMessageWaitingIndicatorChanged on the remote Binder endpoint.
+//
+// Example: call OnMessageWaitingIndicatorChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	ctx context.Context,
 	mwi bool,
@@ -299,7 +320,10 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, "request", _cleanupErr)
 		}
@@ -325,7 +349,10 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, "reply", _cleanupErr)
 			}
@@ -334,6 +361,9 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	return _err
 }
 
+// OnCallForwardingIndicatorChanged calls onCallForwardingIndicatorChanged on the remote Binder endpoint.
+//
+// Example: call OnCallForwardingIndicatorChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	ctx context.Context,
 	cfi bool,
@@ -354,7 +384,10 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, "request", _cleanupErr)
 		}
@@ -380,7 +413,10 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, "reply", _cleanupErr)
 			}
@@ -389,6 +425,9 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	return _err
 }
 
+// OnCellLocationChanged calls onCellLocationChanged on the remote Binder endpoint.
+//
+// Example: call OnCellLocationChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	ctx context.Context,
 	location androidTelephony.CellIdentity,
@@ -409,7 +448,10 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, "request", _cleanupErr)
 		}
@@ -441,7 +483,10 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, "reply", _cleanupErr)
 			}
@@ -450,6 +495,9 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	return _err
 }
 
+// OnLegacyCallStateChanged calls onLegacyCallStateChanged on the remote Binder endpoint.
+//
+// Example: call OnLegacyCallStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -471,7 +519,10 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, "request", _cleanupErr)
 		}
@@ -500,7 +551,10 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, "reply", _cleanupErr)
 			}
@@ -509,6 +563,9 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	return _err
 }
 
+// OnCallStateChanged calls onCallStateChanged on the remote Binder endpoint.
+//
+// Example: call OnCallStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -529,7 +586,10 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, "request", _cleanupErr)
 		}
@@ -555,7 +615,10 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, "reply", _cleanupErr)
 			}
@@ -564,6 +627,9 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	return _err
 }
 
+// OnDataConnectionStateChanged calls onDataConnectionStateChanged on the remote Binder endpoint.
+//
+// Example: call OnDataConnectionStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	ctx context.Context,
 	state int32,
@@ -585,7 +651,10 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, "request", _cleanupErr)
 		}
@@ -614,7 +683,10 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, "reply", _cleanupErr)
 			}
@@ -623,6 +695,9 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	return _err
 }
 
+// OnDataActivity calls onDataActivity on the remote Binder endpoint.
+//
+// Example: call OnDataActivity on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDataActivity(
 	ctx context.Context,
 	direction int32,
@@ -643,7 +718,10 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, "request", _cleanupErr)
 		}
@@ -669,7 +747,10 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, "reply", _cleanupErr)
 			}
@@ -678,6 +759,9 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 	return _err
 }
 
+// OnSignalStrengthsChanged calls onSignalStrengthsChanged on the remote Binder endpoint.
+//
+// Example: call OnSignalStrengthsChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	ctx context.Context,
 	signalStrength androidTelephony.SignalStrength,
@@ -698,7 +782,10 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, "request", _cleanupErr)
 		}
@@ -730,7 +817,10 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, "reply", _cleanupErr)
 			}
@@ -739,6 +829,9 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	return _err
 }
 
+// OnCellInfoChanged calls onCellInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnCellInfoChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	ctx context.Context,
 	cellInfo []androidTelephony.CellInfo,
@@ -759,7 +852,10 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, "request", _cleanupErr)
 		}
@@ -805,7 +901,10 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, "reply", _cleanupErr)
 			}
@@ -814,6 +913,9 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	return _err
 }
 
+// OnPreciseCallStateChanged calls onPreciseCallStateChanged on the remote Binder endpoint.
+//
+// Example: call OnPreciseCallStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	ctx context.Context,
 	callState androidTelephony.PreciseCallState,
@@ -834,7 +936,10 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, "request", _cleanupErr)
 		}
@@ -866,7 +971,10 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, "reply", _cleanupErr)
 			}
@@ -875,6 +983,9 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	return _err
 }
 
+// OnPreciseDataConnectionStateChanged calls onPreciseDataConnectionStateChanged on the remote Binder endpoint.
+//
+// Example: call OnPreciseDataConnectionStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	ctx context.Context,
 	dataConnectionState androidTelephony.PreciseDataConnectionState,
@@ -895,7 +1006,10 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, "request", _cleanupErr)
 		}
@@ -927,7 +1041,10 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, "reply", _cleanupErr)
 			}
@@ -936,6 +1053,9 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	return _err
 }
 
+// OnDataConnectionRealTimeInfoChanged calls onDataConnectionRealTimeInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnDataConnectionRealTimeInfoChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	ctx context.Context,
 	dcRtInfo androidTelephony.DataConnectionRealTimeInfo,
@@ -956,7 +1076,10 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, "request", _cleanupErr)
 		}
@@ -988,7 +1111,10 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, "reply", _cleanupErr)
 			}
@@ -997,6 +1123,9 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	return _err
 }
 
+// OnSrvccStateChanged calls onSrvccStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSrvccStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	ctx context.Context,
 	state int32,
@@ -1017,7 +1146,10 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, "request", _cleanupErr)
 		}
@@ -1043,7 +1175,10 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, "reply", _cleanupErr)
 			}
@@ -1052,6 +1187,9 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	return _err
 }
 
+// OnVoiceActivationStateChanged calls onVoiceActivationStateChanged on the remote Binder endpoint.
+//
+// Example: call OnVoiceActivationStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
@@ -1072,7 +1210,10 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, "request", _cleanupErr)
 		}
@@ -1098,7 +1239,10 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, "reply", _cleanupErr)
 			}
@@ -1107,6 +1251,9 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	return _err
 }
 
+// OnDataActivationStateChanged calls onDataActivationStateChanged on the remote Binder endpoint.
+//
+// Example: call OnDataActivationStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
@@ -1127,7 +1274,10 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, "request", _cleanupErr)
 		}
@@ -1153,7 +1303,10 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, "reply", _cleanupErr)
 			}
@@ -1162,6 +1315,9 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	return _err
 }
 
+// OnOemHookRawEvent calls onOemHookRawEvent on the remote Binder endpoint.
+//
+// Example: call OnOemHookRawEvent on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	ctx context.Context,
 	rawData []byte,
@@ -1182,7 +1338,10 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, "request", _cleanupErr)
 		}
@@ -1208,7 +1367,10 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, "reply", _cleanupErr)
 			}
@@ -1217,6 +1379,9 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	return _err
 }
 
+// OnCarrierNetworkChange calls onCarrierNetworkChange on the remote Binder endpoint.
+//
+// Example: call OnCarrierNetworkChange on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	ctx context.Context,
 	active bool,
@@ -1237,7 +1402,10 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, "request", _cleanupErr)
 		}
@@ -1263,7 +1431,10 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, "reply", _cleanupErr)
 			}
@@ -1272,6 +1443,9 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	return _err
 }
 
+// OnUserMobileDataStateChanged calls onUserMobileDataStateChanged on the remote Binder endpoint.
+//
+// Example: call OnUserMobileDataStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	ctx context.Context,
 	enabled bool,
@@ -1292,7 +1466,10 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, "request", _cleanupErr)
 		}
@@ -1318,7 +1495,10 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, "reply", _cleanupErr)
 			}
@@ -1327,6 +1507,9 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	return _err
 }
 
+// OnDisplayInfoChanged calls onDisplayInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnDisplayInfoChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	ctx context.Context,
 	telephonyDisplayInfo androidTelephony.TelephonyDisplayInfo,
@@ -1347,7 +1530,10 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, "request", _cleanupErr)
 		}
@@ -1379,7 +1565,10 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, "reply", _cleanupErr)
 			}
@@ -1388,6 +1577,9 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	return _err
 }
 
+// OnPhoneCapabilityChanged calls onPhoneCapabilityChanged on the remote Binder endpoint.
+//
+// Example: call OnPhoneCapabilityChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	ctx context.Context,
 	capability androidTelephony.PhoneCapability,
@@ -1408,7 +1600,10 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, "request", _cleanupErr)
 		}
@@ -1440,7 +1635,10 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, "reply", _cleanupErr)
 			}
@@ -1449,6 +1647,9 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	return _err
 }
 
+// OnActiveDataSubIdChanged calls onActiveDataSubIdChanged on the remote Binder endpoint.
+//
+// Example: call OnActiveDataSubIdChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	ctx context.Context,
 	subId int32,
@@ -1469,7 +1670,10 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, "request", _cleanupErr)
 		}
@@ -1495,7 +1699,10 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, "reply", _cleanupErr)
 			}
@@ -1504,6 +1711,9 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	return _err
 }
 
+// OnRadioPowerStateChanged calls onRadioPowerStateChanged on the remote Binder endpoint.
+//
+// Example: call OnRadioPowerStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	ctx context.Context,
 	state int32,
@@ -1524,7 +1734,10 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, "request", _cleanupErr)
 		}
@@ -1550,7 +1763,10 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, "reply", _cleanupErr)
 			}
@@ -1559,6 +1775,9 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	return _err
 }
 
+// OnCallStatesChanged calls onCallStatesChanged on the remote Binder endpoint.
+//
+// Example: call OnCallStatesChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	ctx context.Context,
 	callStateList []androidTelephony.CallState,
@@ -1579,7 +1798,10 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, "request", _cleanupErr)
 		}
@@ -1625,7 +1847,10 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, "reply", _cleanupErr)
 			}
@@ -1634,6 +1859,9 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	return _err
 }
 
+// OnEmergencyNumberListChanged calls onEmergencyNumberListChanged on the remote Binder endpoint.
+//
+// Example: call OnEmergencyNumberListChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	ctx context.Context,
 	emergencyNumberList map[any]any,
@@ -1654,7 +1882,10 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, "request", _cleanupErr)
 		}
@@ -1696,7 +1927,10 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, "reply", _cleanupErr)
 			}
@@ -1705,6 +1939,9 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	return _err
 }
 
+// OnOutgoingEmergencyCall calls onOutgoingEmergencyCall on the remote Binder endpoint.
+//
+// Example: call OnOutgoingEmergencyCall on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	ctx context.Context,
 	placedEmergencyNumber emergency.EmergencyNumber,
@@ -1726,7 +1963,10 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, "request", _cleanupErr)
 		}
@@ -1761,7 +2001,10 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, "reply", _cleanupErr)
 			}
@@ -1770,6 +2013,9 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	return _err
 }
 
+// OnOutgoingEmergencySms calls onOutgoingEmergencySms on the remote Binder endpoint.
+//
+// Example: call OnOutgoingEmergencySms on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	ctx context.Context,
 	sentEmergencyNumber emergency.EmergencyNumber,
@@ -1791,7 +2037,10 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, "request", _cleanupErr)
 		}
@@ -1826,7 +2075,10 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, "reply", _cleanupErr)
 			}
@@ -1835,6 +2087,9 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	return _err
 }
 
+// OnCallDisconnectCauseChanged calls onCallDisconnectCauseChanged on the remote Binder endpoint.
+//
+// Example: call OnCallDisconnectCauseChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	ctx context.Context,
 	disconnectCause int32,
@@ -1856,7 +2111,10 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, "request", _cleanupErr)
 		}
@@ -1885,7 +2143,10 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, "reply", _cleanupErr)
 			}
@@ -1894,6 +2155,9 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	return _err
 }
 
+// OnImsCallDisconnectCauseChanged calls onImsCallDisconnectCauseChanged on the remote Binder endpoint.
+//
+// Example: call OnImsCallDisconnectCauseChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
@@ -1914,7 +2178,10 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, "request", _cleanupErr)
 		}
@@ -1946,7 +2213,10 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, "reply", _cleanupErr)
 			}
@@ -1955,6 +2225,9 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	return _err
 }
 
+// OnRegistrationFailed calls onRegistrationFailed on the remote Binder endpoint.
+//
+// Example: call OnRegistrationFailed on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	ctx context.Context,
 	cellIdentity androidTelephony.CellIdentity,
@@ -1979,7 +2252,10 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, "request", _cleanupErr)
 		}
@@ -2023,7 +2299,10 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, "reply", _cleanupErr)
 			}
@@ -2032,6 +2311,9 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	return _err
 }
 
+// OnBarringInfoChanged calls onBarringInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnBarringInfoChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	ctx context.Context,
 	barringInfo androidTelephony.BarringInfo,
@@ -2052,7 +2334,10 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, "request", _cleanupErr)
 		}
@@ -2084,7 +2369,10 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, "reply", _cleanupErr)
 			}
@@ -2093,6 +2381,9 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	return _err
 }
 
+// OnPhysicalChannelConfigChanged calls onPhysicalChannelConfigChanged on the remote Binder endpoint.
+//
+// Example: call OnPhysicalChannelConfigChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	ctx context.Context,
 	configs []androidTelephony.PhysicalChannelConfig,
@@ -2113,7 +2404,10 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, "request", _cleanupErr)
 		}
@@ -2159,7 +2453,10 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, "reply", _cleanupErr)
 			}
@@ -2168,6 +2465,9 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	return _err
 }
 
+// OnDataEnabledChanged calls onDataEnabledChanged on the remote Binder endpoint.
+//
+// Example: call OnDataEnabledChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	ctx context.Context,
 	enabled bool,
@@ -2189,7 +2489,10 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, "request", _cleanupErr)
 		}
@@ -2218,7 +2521,10 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, "reply", _cleanupErr)
 			}
@@ -2227,6 +2533,9 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	return _err
 }
 
+// OnAllowedNetworkTypesChanged calls onAllowedNetworkTypesChanged on the remote Binder endpoint.
+//
+// Example: call OnAllowedNetworkTypesChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	ctx context.Context,
 	reason int32,
@@ -2248,7 +2557,10 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, "request", _cleanupErr)
 		}
@@ -2277,7 +2589,10 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, "reply", _cleanupErr)
 			}
@@ -2286,6 +2601,9 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	return _err
 }
 
+// OnLinkCapacityEstimateChanged calls onLinkCapacityEstimateChanged on the remote Binder endpoint.
+//
+// Example: call OnLinkCapacityEstimateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	ctx context.Context,
 	linkCapacityEstimateList []androidTelephony.LinkCapacityEstimate,
@@ -2306,7 +2624,10 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, "request", _cleanupErr)
 		}
@@ -2352,7 +2673,10 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, "reply", _cleanupErr)
 			}
@@ -2361,6 +2685,9 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	return _err
 }
 
+// OnMediaQualityStatusChanged calls onMediaQualityStatusChanged on the remote Binder endpoint.
+//
+// Example: call OnMediaQualityStatusChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	ctx context.Context,
 	mediaQualityStatus ims.MediaQualityStatus,
@@ -2381,7 +2708,10 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, "request", _cleanupErr)
 		}
@@ -2413,7 +2743,10 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, "reply", _cleanupErr)
 			}
@@ -2422,6 +2755,9 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	return _err
 }
 
+// OnCallBackModeStarted calls onCallBackModeStarted on the remote Binder endpoint.
+//
+// Example: call OnCallBackModeStarted on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	ctx context.Context,
 	type_ int32,
@@ -2442,7 +2778,10 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, "request", _cleanupErr)
 		}
@@ -2468,7 +2807,10 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, "reply", _cleanupErr)
 			}
@@ -2477,6 +2819,9 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	return _err
 }
 
+// OnCallBackModeStopped calls onCallBackModeStopped on the remote Binder endpoint.
+//
+// Example: call OnCallBackModeStopped on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	ctx context.Context,
 	type_ int32,
@@ -2498,7 +2843,10 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, "request", _cleanupErr)
 		}
@@ -2527,7 +2875,10 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, "reply", _cleanupErr)
 			}
@@ -2536,6 +2887,9 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	return _err
 }
 
+// OnSimultaneousCallingStateChanged calls onSimultaneousCallingStateChanged on the remote Binder endpoint.
+//
+// Example: call OnSimultaneousCallingStateChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	ctx context.Context,
 	subIds []int32,
@@ -2556,7 +2910,10 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, "request", _cleanupErr)
 		}
@@ -2596,7 +2953,10 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, "reply", _cleanupErr)
 			}
@@ -2605,6 +2965,9 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	return _err
 }
 
+// OnCarrierRoamingNtnModeChanged calls onCarrierRoamingNtnModeChanged on the remote Binder endpoint.
+//
+// Example: call OnCarrierRoamingNtnModeChanged on the IPhoneStateListener service using the caller's context.
 func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 	ctx context.Context,
 	active bool,
@@ -2625,7 +2988,10 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, "request", _cleanupErr)
 		}
@@ -2651,7 +3017,10 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, "reply", _cleanupErr)
 			}

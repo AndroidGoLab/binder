@@ -54,6 +54,9 @@ func (p *AppWidgetHostProxy) AsBinder() binder.IBinder {
 
 var _ IAppWidgetHost = (*AppWidgetHostProxy)(nil)
 
+// UpdateAppWidget calls updateAppWidget on the remote Binder endpoint.
+//
+// Example: call UpdateAppWidget on the IAppWidgetHost service using the caller's context.
 func (p *AppWidgetHostProxy) UpdateAppWidget(
 	ctx context.Context,
 	appWidgetId int32,
@@ -75,7 +78,10 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, "request", _cleanupErr)
 		}
@@ -110,7 +116,10 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, "reply", _cleanupErr)
 			}
@@ -119,6 +128,9 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	return _err
 }
 
+// ProviderChanged calls providerChanged on the remote Binder endpoint.
+//
+// Example: call ProviderChanged on the IAppWidgetHost service using the caller's context.
 func (p *AppWidgetHostProxy) ProviderChanged(
 	ctx context.Context,
 	appWidgetId int32,
@@ -140,7 +152,10 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, "request", _cleanupErr)
 		}
@@ -175,7 +190,10 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, "reply", _cleanupErr)
 			}
@@ -184,6 +202,9 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	return _err
 }
 
+// ProvidersChanged calls providersChanged on the remote Binder endpoint.
+//
+// Example: call ProvidersChanged on the IAppWidgetHost service using the caller's context.
 func (p *AppWidgetHostProxy) ProvidersChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -203,7 +224,10 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, "request", _cleanupErr)
 		}
@@ -226,7 +250,10 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, "reply", _cleanupErr)
 			}
@@ -235,6 +262,9 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 	return _err
 }
 
+// ViewDataChanged calls viewDataChanged on the remote Binder endpoint.
+//
+// Example: call ViewDataChanged on the IAppWidgetHost service using the caller's context.
 func (p *AppWidgetHostProxy) ViewDataChanged(
 	ctx context.Context,
 	appWidgetId int32,
@@ -256,7 +286,10 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, "request", _cleanupErr)
 		}
@@ -285,7 +318,10 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, "reply", _cleanupErr)
 			}
@@ -294,6 +330,9 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	return _err
 }
 
+// AppWidgetRemoved calls appWidgetRemoved on the remote Binder endpoint.
+//
+// Example: call AppWidgetRemoved on the IAppWidgetHost service using the caller's context.
 func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	ctx context.Context,
 	appWidgetId int32,
@@ -314,7 +353,10 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, "request", _cleanupErr)
 		}
@@ -340,7 +382,10 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, "reply", _cleanupErr)
 			}

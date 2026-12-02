@@ -52,6 +52,9 @@ func (p *ScannerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IScannerCallback = (*ScannerCallbackProxy)(nil)
 
+// OnScannerRegistered calls onScannerRegistered on the remote Binder endpoint.
+//
+// Example: call OnScannerRegistered on the IScannerCallback service using the caller's context.
 func (p *ScannerCallbackProxy) OnScannerRegistered(
 	ctx context.Context,
 	status int32,
@@ -73,7 +76,10 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, "request", _cleanupErr)
 		}
@@ -102,7 +108,10 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, "reply", _cleanupErr)
 			}
@@ -111,6 +120,9 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 	return _err
 }
 
+// OnScanResult calls onScanResult on the remote Binder endpoint.
+//
+// Example: call OnScanResult on the IScannerCallback service using the caller's context.
 func (p *ScannerCallbackProxy) OnScanResult(
 	ctx context.Context,
 	scanResult ScanResult,
@@ -131,7 +143,10 @@ func (p *ScannerCallbackProxy) OnScanResult(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *ScannerCallbackProxy) OnScanResult(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, "reply", _cleanupErr)
 			}
@@ -172,6 +190,9 @@ func (p *ScannerCallbackProxy) OnScanResult(
 	return _err
 }
 
+// OnBatchScanResults calls onBatchScanResults on the remote Binder endpoint.
+//
+// Example: call OnBatchScanResults on the IScannerCallback service using the caller's context.
 func (p *ScannerCallbackProxy) OnBatchScanResults(
 	ctx context.Context,
 	batchResults []ScanResult,
@@ -192,7 +213,10 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, "request", _cleanupErr)
 		}
@@ -238,7 +262,10 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, "reply", _cleanupErr)
 			}
@@ -247,6 +274,9 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 	return _err
 }
 
+// OnFoundOrLost calls onFoundOrLost on the remote Binder endpoint.
+//
+// Example: call OnFoundOrLost on the IScannerCallback service using the caller's context.
 func (p *ScannerCallbackProxy) OnFoundOrLost(
 	ctx context.Context,
 	onFound bool,
@@ -268,7 +298,10 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, "request", _cleanupErr)
 		}
@@ -303,7 +336,10 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, "reply", _cleanupErr)
 			}
@@ -312,6 +348,9 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	return _err
 }
 
+// OnScanManagerErrorCallback calls onScanManagerErrorCallback on the remote Binder endpoint.
+//
+// Example: call OnScanManagerErrorCallback on the IScannerCallback service using the caller's context.
 func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 	ctx context.Context,
 	errorCode int32,
@@ -332,7 +371,10 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, "request", _cleanupErr)
 		}
@@ -358,7 +400,10 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, "reply", _cleanupErr)
 			}

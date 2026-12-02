@@ -50,6 +50,9 @@ func (p *CallStreamingServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallStreamingService = (*CallStreamingServiceProxy)(nil)
 
+// SetStreamingCallAdapter calls setStreamingCallAdapter on the remote Binder endpoint.
+//
+// Example: call SetStreamingCallAdapter on the ICallStreamingService service using the caller's context.
 func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	ctx context.Context,
 	streamingCallAdapter IStreamingCallAdapter,
@@ -69,7 +72,10 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	return _err
 }
 
+// OnCallStreamingStarted calls onCallStreamingStarted on the remote Binder endpoint.
+//
+// Example: call OnCallStreamingStarted on the ICallStreamingService service using the caller's context.
 func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	ctx context.Context,
 	call androidTelecom.StreamingCall,
@@ -129,7 +141,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, "request", _cleanupErr)
 		}
@@ -161,7 +176,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, "reply", _cleanupErr)
 			}
@@ -170,6 +188,9 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	return _err
 }
 
+// OnCallStreamingStopped calls onCallStreamingStopped on the remote Binder endpoint.
+//
+// Example: call OnCallStreamingStopped on the ICallStreamingService service using the caller's context.
 func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -189,7 +210,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, "request", _cleanupErr)
 		}
@@ -212,7 +236,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, "reply", _cleanupErr)
 			}
@@ -221,6 +248,9 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	return _err
 }
 
+// OnCallStreamingStateChanged calls onCallStreamingStateChanged on the remote Binder endpoint.
+//
+// Example: call OnCallStreamingStateChanged on the ICallStreamingService service using the caller's context.
 func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 	ctx context.Context,
 	state int32,
@@ -241,7 +271,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, "request", _cleanupErr)
 		}
@@ -267,7 +300,10 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, "reply", _cleanupErr)
 			}

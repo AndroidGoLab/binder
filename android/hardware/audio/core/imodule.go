@@ -168,6 +168,9 @@ func (p *ModuleProxy) AsBinder() binder.IBinder {
 
 var _ IModule = (*ModuleProxy)(nil)
 
+// SetModuleDebug calls setModuleDebug on the remote Binder endpoint.
+//
+// Example: call SetModuleDebug on the IModule service using the caller's context.
 func (p *ModuleProxy) SetModuleDebug(
 	ctx context.Context,
 	debug ModuleDebug,
@@ -188,7 +191,10 @@ func (p *ModuleProxy) SetModuleDebug(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetModuleDebug, "request", _cleanupErr)
 		}
@@ -220,7 +226,10 @@ func (p *ModuleProxy) SetModuleDebug(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetModuleDebug, "reply", _cleanupErr)
 			}
@@ -240,6 +249,9 @@ func (p *ModuleProxy) SetModuleDebug(
 	return nil
 }
 
+// GetTelephony calls getTelephony on the remote Binder endpoint.
+//
+// Example: call GetTelephony on the IModule service using the caller's context.
 func (p *ModuleProxy) GetTelephony(
 	ctx context.Context,
 ) (_result ITelephony, _err error) {
@@ -258,7 +270,10 @@ func (p *ModuleProxy) GetTelephony(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetTelephony, "request", _cleanupErr)
 		}
@@ -282,7 +297,10 @@ func (p *ModuleProxy) GetTelephony(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetTelephony, "reply", _cleanupErr)
 			}
@@ -318,6 +336,9 @@ func (p *ModuleProxy) GetTelephony(
 	return _result, nil
 }
 
+// GetBluetooth calls getBluetooth on the remote Binder endpoint.
+//
+// Example: call GetBluetooth on the IModule service using the caller's context.
 func (p *ModuleProxy) GetBluetooth(
 	ctx context.Context,
 ) (_result IBluetooth, _err error) {
@@ -336,7 +357,10 @@ func (p *ModuleProxy) GetBluetooth(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetooth, "request", _cleanupErr)
 		}
@@ -360,7 +384,10 @@ func (p *ModuleProxy) GetBluetooth(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetooth, "reply", _cleanupErr)
 			}
@@ -396,6 +423,9 @@ func (p *ModuleProxy) GetBluetooth(
 	return _result, nil
 }
 
+// GetBluetoothA2dp calls getBluetoothA2dp on the remote Binder endpoint.
+//
+// Example: call GetBluetoothA2dp on the IModule service using the caller's context.
 func (p *ModuleProxy) GetBluetoothA2dp(
 	ctx context.Context,
 ) (_result IBluetoothA2dp, _err error) {
@@ -414,7 +444,10 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, "request", _cleanupErr)
 		}
@@ -438,7 +471,10 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, "reply", _cleanupErr)
 			}
@@ -474,6 +510,9 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 	return _result, nil
 }
 
+// GetBluetoothLe calls getBluetoothLe on the remote Binder endpoint.
+//
+// Example: call GetBluetoothLe on the IModule service using the caller's context.
 func (p *ModuleProxy) GetBluetoothLe(
 	ctx context.Context,
 ) (_result IBluetoothLe, _err error) {
@@ -492,7 +531,10 @@ func (p *ModuleProxy) GetBluetoothLe(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetoothLe, "request", _cleanupErr)
 		}
@@ -516,7 +558,10 @@ func (p *ModuleProxy) GetBluetoothLe(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetBluetoothLe, "reply", _cleanupErr)
 			}
@@ -552,6 +597,9 @@ func (p *ModuleProxy) GetBluetoothLe(
 	return _result, nil
 }
 
+// ConnectExternalDevice calls connectExternalDevice on the remote Binder endpoint.
+//
+// Example: call ConnectExternalDevice on the IModule service using the caller's context.
 func (p *ModuleProxy) ConnectExternalDevice(
 	ctx context.Context,
 	templateIdAndAdditionalData common.AudioPort,
@@ -572,7 +620,10 @@ func (p *ModuleProxy) ConnectExternalDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleConnectExternalDevice, "request", _cleanupErr)
 		}
@@ -604,7 +655,10 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleConnectExternalDevice, "reply", _cleanupErr)
 			}
@@ -634,6 +688,9 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	return _result, nil
 }
 
+// DisconnectExternalDevice calls disconnectExternalDevice on the remote Binder endpoint.
+//
+// Example: call DisconnectExternalDevice on the IModule service using the caller's context.
 func (p *ModuleProxy) DisconnectExternalDevice(
 	ctx context.Context,
 	portId int32,
@@ -654,7 +711,10 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, "request", _cleanupErr)
 		}
@@ -680,7 +740,10 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, "reply", _cleanupErr)
 			}
@@ -700,6 +763,9 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 	return nil
 }
 
+// GetAudioPatches calls getAudioPatches on the remote Binder endpoint.
+//
+// Example: call GetAudioPatches on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioPatches(
 	ctx context.Context,
 ) (_result []AudioPatch, _err error) {
@@ -719,7 +785,10 @@ func (p *ModuleProxy) GetAudioPatches(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPatches, "request", _cleanupErr)
 		}
@@ -742,7 +811,10 @@ func (p *ModuleProxy) GetAudioPatches(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPatches, "reply", _cleanupErr)
 			}
@@ -785,6 +857,9 @@ func (p *ModuleProxy) GetAudioPatches(
 	return _result, nil
 }
 
+// GetAudioPort calls getAudioPort on the remote Binder endpoint.
+//
+// Example: call GetAudioPort on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioPort(
 	ctx context.Context,
 	portId int32,
@@ -805,7 +880,10 @@ func (p *ModuleProxy) GetAudioPort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPort, "request", _cleanupErr)
 		}
@@ -831,7 +909,10 @@ func (p *ModuleProxy) GetAudioPort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPort, "reply", _cleanupErr)
 			}
@@ -861,6 +942,9 @@ func (p *ModuleProxy) GetAudioPort(
 	return _result, nil
 }
 
+// GetAudioPortConfigs calls getAudioPortConfigs on the remote Binder endpoint.
+//
+// Example: call GetAudioPortConfigs on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioPortConfigs(
 	ctx context.Context,
 ) (_result []common.AudioPortConfig, _err error) {
@@ -880,7 +964,10 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, "request", _cleanupErr)
 		}
@@ -903,7 +990,10 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, "reply", _cleanupErr)
 			}
@@ -946,6 +1036,9 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 	return _result, nil
 }
 
+// GetAudioPorts calls getAudioPorts on the remote Binder endpoint.
+//
+// Example: call GetAudioPorts on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioPorts(
 	ctx context.Context,
 ) (_result []common.AudioPort, _err error) {
@@ -965,7 +1058,10 @@ func (p *ModuleProxy) GetAudioPorts(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPorts, "request", _cleanupErr)
 		}
@@ -988,7 +1084,10 @@ func (p *ModuleProxy) GetAudioPorts(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPorts, "reply", _cleanupErr)
 			}
@@ -1031,6 +1130,9 @@ func (p *ModuleProxy) GetAudioPorts(
 	return _result, nil
 }
 
+// GetAudioRoutes calls getAudioRoutes on the remote Binder endpoint.
+//
+// Example: call GetAudioRoutes on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioRoutes(
 	ctx context.Context,
 ) (_result []AudioRoute, _err error) {
@@ -1050,7 +1152,10 @@ func (p *ModuleProxy) GetAudioRoutes(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutes, "request", _cleanupErr)
 		}
@@ -1073,7 +1178,10 @@ func (p *ModuleProxy) GetAudioRoutes(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutes, "reply", _cleanupErr)
 			}
@@ -1116,6 +1224,9 @@ func (p *ModuleProxy) GetAudioRoutes(
 	return _result, nil
 }
 
+// GetAudioRoutesForAudioPort calls getAudioRoutesForAudioPort on the remote Binder endpoint.
+//
+// Example: call GetAudioRoutesForAudioPort on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	ctx context.Context,
 	portId int32,
@@ -1136,7 +1247,10 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, "request", _cleanupErr)
 		}
@@ -1162,7 +1276,10 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, "reply", _cleanupErr)
 			}
@@ -1205,6 +1322,9 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	return _result, nil
 }
 
+// OpenInputStream calls openInputStream on the remote Binder endpoint.
+//
+// Example: call OpenInputStream on the IModule service using the caller's context.
 func (p *ModuleProxy) OpenInputStream(
 	ctx context.Context,
 	args IModuleOpenInputStreamArguments,
@@ -1224,7 +1344,10 @@ func (p *ModuleProxy) OpenInputStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleOpenInputStream, "request", _cleanupErr)
 		}
@@ -1257,7 +1380,10 @@ func (p *ModuleProxy) OpenInputStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleOpenInputStream, "reply", _cleanupErr)
 			}
@@ -1295,6 +1421,9 @@ func (p *ModuleProxy) OpenInputStream(
 	return _result, nil
 }
 
+// OpenOutputStream calls openOutputStream on the remote Binder endpoint.
+//
+// Example: call OpenOutputStream on the IModule service using the caller's context.
 func (p *ModuleProxy) OpenOutputStream(
 	ctx context.Context,
 	args IModuleOpenOutputStreamArguments,
@@ -1314,7 +1443,10 @@ func (p *ModuleProxy) OpenOutputStream(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleOpenOutputStream, "request", _cleanupErr)
 		}
@@ -1347,7 +1479,10 @@ func (p *ModuleProxy) OpenOutputStream(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleOpenOutputStream, "reply", _cleanupErr)
 			}
@@ -1385,6 +1520,9 @@ func (p *ModuleProxy) OpenOutputStream(
 	return _result, nil
 }
 
+// GetSupportedPlaybackRateFactors calls getSupportedPlaybackRateFactors on the remote Binder endpoint.
+//
+// Example: call GetSupportedPlaybackRateFactors on the IModule service using the caller's context.
 func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	ctx context.Context,
 ) (_result IModuleSupportedPlaybackRateFactors, _err error) {
@@ -1404,7 +1542,10 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, "request", _cleanupErr)
 		}
@@ -1427,7 +1568,10 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, "reply", _cleanupErr)
 			}
@@ -1457,6 +1601,9 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	return _result, nil
 }
 
+// SetAudioPatch calls setAudioPatch on the remote Binder endpoint.
+//
+// Example: call SetAudioPatch on the IModule service using the caller's context.
 func (p *ModuleProxy) SetAudioPatch(
 	ctx context.Context,
 	requested AudioPatch,
@@ -1477,7 +1624,10 @@ func (p *ModuleProxy) SetAudioPatch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPatch, "request", _cleanupErr)
 		}
@@ -1509,7 +1659,10 @@ func (p *ModuleProxy) SetAudioPatch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPatch, "reply", _cleanupErr)
 			}
@@ -1539,6 +1692,9 @@ func (p *ModuleProxy) SetAudioPatch(
 	return _result, nil
 }
 
+// SetAudioPortConfig calls setAudioPortConfig on the remote Binder endpoint.
+//
+// Example: call SetAudioPortConfig on the IModule service using the caller's context.
 func (p *ModuleProxy) SetAudioPortConfig(
 	ctx context.Context,
 	requested common.AudioPortConfig,
@@ -1559,7 +1715,10 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, "request", _cleanupErr)
 		}
@@ -1592,7 +1751,10 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, "reply", _cleanupErr)
 			}
@@ -1647,6 +1809,9 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	return _result, _outSuggested, nil
 }
 
+// ResetAudioPatch calls resetAudioPatch on the remote Binder endpoint.
+//
+// Example: call ResetAudioPatch on the IModule service using the caller's context.
 func (p *ModuleProxy) ResetAudioPatch(
 	ctx context.Context,
 	patchId int32,
@@ -1667,7 +1832,10 @@ func (p *ModuleProxy) ResetAudioPatch(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPatch, "request", _cleanupErr)
 		}
@@ -1693,7 +1861,10 @@ func (p *ModuleProxy) ResetAudioPatch(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPatch, "reply", _cleanupErr)
 			}
@@ -1713,6 +1884,9 @@ func (p *ModuleProxy) ResetAudioPatch(
 	return nil
 }
 
+// ResetAudioPortConfig calls resetAudioPortConfig on the remote Binder endpoint.
+//
+// Example: call ResetAudioPortConfig on the IModule service using the caller's context.
 func (p *ModuleProxy) ResetAudioPortConfig(
 	ctx context.Context,
 	portConfigId int32,
@@ -1733,7 +1907,10 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, "request", _cleanupErr)
 		}
@@ -1759,7 +1936,10 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, "reply", _cleanupErr)
 			}
@@ -1779,6 +1959,9 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 	return nil
 }
 
+// GetMasterMute calls getMasterMute on the remote Binder endpoint.
+//
+// Example: call GetMasterMute on the IModule service using the caller's context.
 func (p *ModuleProxy) GetMasterMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1798,7 +1981,10 @@ func (p *ModuleProxy) GetMasterMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterMute, "request", _cleanupErr)
 		}
@@ -1821,7 +2007,10 @@ func (p *ModuleProxy) GetMasterMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterMute, "reply", _cleanupErr)
 			}
@@ -1846,6 +2035,9 @@ func (p *ModuleProxy) GetMasterMute(
 	return _result, nil
 }
 
+// SetMasterMute calls setMasterMute on the remote Binder endpoint.
+//
+// Example: call SetMasterMute on the IModule service using the caller's context.
 func (p *ModuleProxy) SetMasterMute(
 	ctx context.Context,
 	mute bool,
@@ -1866,7 +2058,10 @@ func (p *ModuleProxy) SetMasterMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterMute, "request", _cleanupErr)
 		}
@@ -1892,7 +2087,10 @@ func (p *ModuleProxy) SetMasterMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterMute, "reply", _cleanupErr)
 			}
@@ -1912,6 +2110,9 @@ func (p *ModuleProxy) SetMasterMute(
 	return nil
 }
 
+// GetMasterVolume calls getMasterVolume on the remote Binder endpoint.
+//
+// Example: call GetMasterVolume on the IModule service using the caller's context.
 func (p *ModuleProxy) GetMasterVolume(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1931,7 +2132,10 @@ func (p *ModuleProxy) GetMasterVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterVolume, "request", _cleanupErr)
 		}
@@ -1954,7 +2158,10 @@ func (p *ModuleProxy) GetMasterVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterVolume, "reply", _cleanupErr)
 			}
@@ -1979,6 +2186,9 @@ func (p *ModuleProxy) GetMasterVolume(
 	return _result, nil
 }
 
+// SetMasterVolume calls setMasterVolume on the remote Binder endpoint.
+//
+// Example: call SetMasterVolume on the IModule service using the caller's context.
 func (p *ModuleProxy) SetMasterVolume(
 	ctx context.Context,
 	volume float32,
@@ -1999,7 +2209,10 @@ func (p *ModuleProxy) SetMasterVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterVolume, "request", _cleanupErr)
 		}
@@ -2025,7 +2238,10 @@ func (p *ModuleProxy) SetMasterVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterVolume, "reply", _cleanupErr)
 			}
@@ -2045,6 +2261,9 @@ func (p *ModuleProxy) SetMasterVolume(
 	return nil
 }
 
+// GetMicMute calls getMicMute on the remote Binder endpoint.
+//
+// Example: call GetMicMute on the IModule service using the caller's context.
 func (p *ModuleProxy) GetMicMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2064,7 +2283,10 @@ func (p *ModuleProxy) GetMicMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicMute, "request", _cleanupErr)
 		}
@@ -2087,7 +2309,10 @@ func (p *ModuleProxy) GetMicMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicMute, "reply", _cleanupErr)
 			}
@@ -2112,6 +2337,9 @@ func (p *ModuleProxy) GetMicMute(
 	return _result, nil
 }
 
+// SetMicMute calls setMicMute on the remote Binder endpoint.
+//
+// Example: call SetMicMute on the IModule service using the caller's context.
 func (p *ModuleProxy) SetMicMute(
 	ctx context.Context,
 	mute bool,
@@ -2132,7 +2360,10 @@ func (p *ModuleProxy) SetMicMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMicMute, "request", _cleanupErr)
 		}
@@ -2158,7 +2389,10 @@ func (p *ModuleProxy) SetMicMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMicMute, "reply", _cleanupErr)
 			}
@@ -2178,6 +2412,9 @@ func (p *ModuleProxy) SetMicMute(
 	return nil
 }
 
+// GetMicrophones calls getMicrophones on the remote Binder endpoint.
+//
+// Example: call GetMicrophones on the IModule service using the caller's context.
 func (p *ModuleProxy) GetMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneInfo, _err error) {
@@ -2197,7 +2434,10 @@ func (p *ModuleProxy) GetMicrophones(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicrophones, "request", _cleanupErr)
 		}
@@ -2220,7 +2460,10 @@ func (p *ModuleProxy) GetMicrophones(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicrophones, "reply", _cleanupErr)
 			}
@@ -2263,6 +2506,9 @@ func (p *ModuleProxy) GetMicrophones(
 	return _result, nil
 }
 
+// UpdateAudioMode calls updateAudioMode on the remote Binder endpoint.
+//
+// Example: call UpdateAudioMode on the IModule service using the caller's context.
 func (p *ModuleProxy) UpdateAudioMode(
 	ctx context.Context,
 	mode common.AudioMode,
@@ -2283,7 +2529,10 @@ func (p *ModuleProxy) UpdateAudioMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateAudioMode, "request", _cleanupErr)
 		}
@@ -2309,7 +2558,10 @@ func (p *ModuleProxy) UpdateAudioMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateAudioMode, "reply", _cleanupErr)
 			}
@@ -2329,6 +2581,9 @@ func (p *ModuleProxy) UpdateAudioMode(
 	return nil
 }
 
+// UpdateScreenRotation calls updateScreenRotation on the remote Binder endpoint.
+//
+// Example: call UpdateScreenRotation on the IModule service using the caller's context.
 func (p *ModuleProxy) UpdateScreenRotation(
 	ctx context.Context,
 	rotation IModuleScreenRotation,
@@ -2349,7 +2604,10 @@ func (p *ModuleProxy) UpdateScreenRotation(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, "request", _cleanupErr)
 		}
@@ -2375,7 +2633,10 @@ func (p *ModuleProxy) UpdateScreenRotation(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, "reply", _cleanupErr)
 			}
@@ -2395,6 +2656,9 @@ func (p *ModuleProxy) UpdateScreenRotation(
 	return nil
 }
 
+// UpdateScreenState calls updateScreenState on the remote Binder endpoint.
+//
+// Example: call UpdateScreenState on the IModule service using the caller's context.
 func (p *ModuleProxy) UpdateScreenState(
 	ctx context.Context,
 	isTurnedOn bool,
@@ -2415,7 +2679,10 @@ func (p *ModuleProxy) UpdateScreenState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenState, "request", _cleanupErr)
 		}
@@ -2441,7 +2708,10 @@ func (p *ModuleProxy) UpdateScreenState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenState, "reply", _cleanupErr)
 			}
@@ -2461,6 +2731,9 @@ func (p *ModuleProxy) UpdateScreenState(
 	return nil
 }
 
+// GetSoundDose calls getSoundDose on the remote Binder endpoint.
+//
+// Example: call GetSoundDose on the IModule service using the caller's context.
 func (p *ModuleProxy) GetSoundDose(
 	ctx context.Context,
 ) (_result sounddose.ISoundDose, _err error) {
@@ -2479,7 +2752,10 @@ func (p *ModuleProxy) GetSoundDose(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetSoundDose, "request", _cleanupErr)
 		}
@@ -2503,7 +2779,10 @@ func (p *ModuleProxy) GetSoundDose(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetSoundDose, "reply", _cleanupErr)
 			}
@@ -2539,6 +2818,9 @@ func (p *ModuleProxy) GetSoundDose(
 	return _result, nil
 }
 
+// GenerateHwAvSyncId calls generateHwAvSyncId on the remote Binder endpoint.
+//
+// Example: call GenerateHwAvSyncId on the IModule service using the caller's context.
 func (p *ModuleProxy) GenerateHwAvSyncId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2558,7 +2840,10 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGenerateHwAvSyncId, "request", _cleanupErr)
 		}
@@ -2581,7 +2866,10 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGenerateHwAvSyncId, "reply", _cleanupErr)
 			}
@@ -2606,6 +2894,9 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	return _result, nil
 }
 
+// GetVendorParameters calls getVendorParameters on the remote Binder endpoint.
+//
+// Example: call GetVendorParameters on the IModule service using the caller's context.
 func (p *ModuleProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
@@ -2626,7 +2917,10 @@ func (p *ModuleProxy) GetVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetVendorParameters, "request", _cleanupErr)
 		}
@@ -2662,7 +2956,10 @@ func (p *ModuleProxy) GetVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetVendorParameters, "reply", _cleanupErr)
 			}
@@ -2705,6 +3002,9 @@ func (p *ModuleProxy) GetVendorParameters(
 	return _result, nil
 }
 
+// SetVendorParameters calls setVendorParameters on the remote Binder endpoint.
+//
+// Example: call SetVendorParameters on the IModule service using the caller's context.
 func (p *ModuleProxy) SetVendorParameters(
 	ctx context.Context,
 	parameters []VendorParameter,
@@ -2726,7 +3026,10 @@ func (p *ModuleProxy) SetVendorParameters(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetVendorParameters, "request", _cleanupErr)
 		}
@@ -2771,7 +3074,10 @@ func (p *ModuleProxy) SetVendorParameters(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetVendorParameters, "reply", _cleanupErr)
 			}
@@ -2791,6 +3097,9 @@ func (p *ModuleProxy) SetVendorParameters(
 	return nil
 }
 
+// AddDeviceEffect calls addDeviceEffect on the remote Binder endpoint.
+//
+// Example: call AddDeviceEffect on the IModule service using the caller's context.
 func (p *ModuleProxy) AddDeviceEffect(
 	ctx context.Context,
 	portConfigId int32,
@@ -2811,7 +3120,10 @@ func (p *ModuleProxy) AddDeviceEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleAddDeviceEffect, "request", _cleanupErr)
 		}
@@ -2845,7 +3157,10 @@ func (p *ModuleProxy) AddDeviceEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleAddDeviceEffect, "reply", _cleanupErr)
 			}
@@ -2873,6 +3188,9 @@ func (p *ModuleProxy) AddDeviceEffect(
 	return nil
 }
 
+// RemoveDeviceEffect calls removeDeviceEffect on the remote Binder endpoint.
+//
+// Example: call RemoveDeviceEffect on the IModule service using the caller's context.
 func (p *ModuleProxy) RemoveDeviceEffect(
 	ctx context.Context,
 	portConfigId int32,
@@ -2893,7 +3211,10 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleRemoveDeviceEffect, "request", _cleanupErr)
 		}
@@ -2927,7 +3248,10 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleRemoveDeviceEffect, "reply", _cleanupErr)
 			}
@@ -2955,6 +3279,9 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	return nil
 }
 
+// GetMmapPolicyInfos calls getMmapPolicyInfos on the remote Binder endpoint.
+//
+// Example: call GetMmapPolicyInfos on the IModule service using the caller's context.
 func (p *ModuleProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	mmapPolicyType common.AudioMMapPolicyType,
@@ -2975,7 +3302,10 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, "request", _cleanupErr)
 		}
@@ -3001,7 +3331,10 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, "reply", _cleanupErr)
 			}
@@ -3044,6 +3377,9 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 	return _result, nil
 }
 
+// SupportsVariableLatency calls supportsVariableLatency on the remote Binder endpoint.
+//
+// Example: call SupportsVariableLatency on the IModule service using the caller's context.
 func (p *ModuleProxy) SupportsVariableLatency(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3063,7 +3399,10 @@ func (p *ModuleProxy) SupportsVariableLatency(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSupportsVariableLatency, "request", _cleanupErr)
 		}
@@ -3086,7 +3425,10 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSupportsVariableLatency, "reply", _cleanupErr)
 			}
@@ -3111,6 +3453,9 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	return _result, nil
 }
 
+// GetAAudioMixerBurstCount calls getAAudioMixerBurstCount on the remote Binder endpoint.
+//
+// Example: call GetAAudioMixerBurstCount on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3130,7 +3475,10 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioMixerBurstCount, "request", _cleanupErr)
 		}
@@ -3153,7 +3501,10 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioMixerBurstCount, "reply", _cleanupErr)
 			}
@@ -3178,6 +3529,9 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	return _result, nil
 }
 
+// GetAAudioHardwareBurstMinUsec calls getAAudioHardwareBurstMinUsec on the remote Binder endpoint.
+//
+// Example: call GetAAudioHardwareBurstMinUsec on the IModule service using the caller's context.
 func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3197,7 +3551,10 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioHardwareBurstMinUsec, "request", _cleanupErr)
 		}
@@ -3220,7 +3577,10 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioHardwareBurstMinUsec, "reply", _cleanupErr)
 			}
@@ -3245,6 +3605,9 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	return _result, nil
 }
 
+// PrepareToDisconnectExternalDevice calls prepareToDisconnectExternalDevice on the remote Binder endpoint.
+//
+// Example: call PrepareToDisconnectExternalDevice on the IModule service using the caller's context.
 func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	ctx context.Context,
 	portId int32,
@@ -3265,7 +3628,10 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, "request", _cleanupErr)
 		}
@@ -3291,7 +3657,10 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, "reply", _cleanupErr)
 			}

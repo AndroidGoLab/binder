@@ -41,6 +41,9 @@ func (p *WindowContainerTransactionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWindowContainerTransactionCallback = (*WindowContainerTransactionCallbackProxy)(nil)
 
+// OnTransactionReady calls onTransactionReady on the remote Binder endpoint.
+//
+// Example: call OnTransactionReady on the IWindowContainerTransactionCallback service using the caller's context.
 func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 	ctx context.Context,
 	id int32,
@@ -62,7 +65,10 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowContainerTransactionCallback+"."+MethodIWindowContainerTransactionCallbackOnTransactionReady, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowContainerTransactionCallback+"."+MethodIWindowContainerTransactionCallbackOnTransactionReady, "reply", _cleanupErr)
 			}

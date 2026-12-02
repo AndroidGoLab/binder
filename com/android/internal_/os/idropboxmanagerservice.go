@@ -53,6 +53,9 @@ func (p *DropBoxManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDropBoxManagerService = (*DropBoxManagerServiceProxy)(nil)
 
+// AddData calls addData on the remote Binder endpoint.
+//
+// Example: call AddData on the IDropBoxManagerService service using the caller's context.
 func (p *DropBoxManagerServiceProxy) AddData(
 	ctx context.Context,
 	tag string,
@@ -75,7 +78,10 @@ func (p *DropBoxManagerServiceProxy) AddData(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, "reply", _cleanupErr)
 			}
@@ -127,6 +136,9 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	return nil
 }
 
+// AddFile calls addFile on the remote Binder endpoint.
+//
+// Example: call AddFile on the IDropBoxManagerService service using the caller's context.
 func (p *DropBoxManagerServiceProxy) AddFile(
 	ctx context.Context,
 	tag string,
@@ -149,7 +161,10 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, "request", _cleanupErr)
 		}
@@ -181,7 +196,10 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, "reply", _cleanupErr)
 			}
@@ -201,6 +219,9 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	return nil
 }
 
+// IsTagEnabled calls isTagEnabled on the remote Binder endpoint.
+//
+// Example: call IsTagEnabled on the IDropBoxManagerService service using the caller's context.
 func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	ctx context.Context,
 	tag string,
@@ -221,7 +242,10 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, "request", _cleanupErr)
 		}
@@ -247,7 +271,10 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, "reply", _cleanupErr)
 			}
@@ -272,6 +299,9 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	return _result, nil
 }
 
+// GetNextEntry calls getNextEntry on the remote Binder endpoint.
+//
+// Example: call GetNextEntry on the IDropBoxManagerService service using the caller's context.
 func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	ctx context.Context,
 	tag string,
@@ -294,7 +324,10 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, "request", _cleanupErr)
 		}
@@ -326,7 +359,10 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, "reply", _cleanupErr)
 			}
@@ -356,6 +392,9 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	return _result, nil
 }
 
+// GetNextEntryWithAttribution calls getNextEntryWithAttribution on the remote Binder endpoint.
+//
+// Example: call GetNextEntryWithAttribution on the IDropBoxManagerService service using the caller's context.
 func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	ctx context.Context,
 	tag string,
@@ -379,7 +418,10 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, "request", _cleanupErr)
 		}
@@ -414,7 +456,10 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, "reply", _cleanupErr)
 			}

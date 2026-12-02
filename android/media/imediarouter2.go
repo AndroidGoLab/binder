@@ -56,6 +56,9 @@ func (p *MediaRouter2Proxy) AsBinder() binder.IBinder {
 
 var _ IMediaRouter2 = (*MediaRouter2Proxy)(nil)
 
+// NotifyRouterRegistered calls notifyRouterRegistered on the remote Binder endpoint.
+//
+// Example: call NotifyRouterRegistered on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	ctx context.Context,
 	currentRoutes []MediaRoute2Info,
@@ -76,7 +79,10 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, "request", _cleanupErr)
 		}
@@ -132,7 +138,10 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, "reply", _cleanupErr)
 			}
@@ -141,6 +150,9 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	return _err
 }
 
+// NotifyRoutesUpdated calls notifyRoutesUpdated on the remote Binder endpoint.
+//
+// Example: call NotifyRoutesUpdated on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	ctx context.Context,
 	routes []MediaRoute2Info,
@@ -160,7 +172,10 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, "request", _cleanupErr)
 		}
@@ -207,7 +222,10 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, "reply", _cleanupErr)
 			}
@@ -216,6 +234,9 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	return _err
 }
 
+// NotifySessionCreated calls notifySessionCreated on the remote Binder endpoint.
+//
+// Example: call NotifySessionCreated on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) NotifySessionCreated(
 	ctx context.Context,
 	requestId int32,
@@ -237,7 +258,10 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, "request", _cleanupErr)
 		}
@@ -280,7 +304,10 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, "reply", _cleanupErr)
 			}
@@ -289,6 +316,9 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 	return _err
 }
 
+// NotifySessionInfoChanged calls notifySessionInfoChanged on the remote Binder endpoint.
+//
+// Example: call NotifySessionInfoChanged on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
@@ -309,7 +339,10 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, "request", _cleanupErr)
 		}
@@ -341,7 +374,10 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, "reply", _cleanupErr)
 			}
@@ -350,6 +386,9 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	return _err
 }
 
+// NotifySessionReleased calls notifySessionReleased on the remote Binder endpoint.
+//
+// Example: call NotifySessionReleased on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) NotifySessionReleased(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
@@ -370,7 +409,10 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, "request", _cleanupErr)
 		}
@@ -402,7 +444,10 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, "reply", _cleanupErr)
 			}
@@ -411,6 +456,9 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 	return _err
 }
 
+// RequestCreateSessionByManager calls requestCreateSessionByManager on the remote Binder endpoint.
+//
+// Example: call RequestCreateSessionByManager on the IMediaRouter2 service using the caller's context.
 func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	ctx context.Context,
 	uniqueRequestId int64,
@@ -434,7 +482,10 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, "request", _cleanupErr)
 		}
@@ -491,7 +542,10 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, "reply", _cleanupErr)
 			}

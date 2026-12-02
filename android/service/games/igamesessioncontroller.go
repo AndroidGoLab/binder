@@ -44,6 +44,9 @@ func (p *GameSessionControllerProxy) AsBinder() binder.IBinder {
 
 var _ IGameSessionController = (*GameSessionControllerProxy)(nil)
 
+// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+//
+// Example: call TakeScreenshot on the IGameSessionController service using the caller's context.
 func (p *GameSessionControllerProxy) TakeScreenshot(
 	ctx context.Context,
 	taskId int32,
@@ -65,7 +68,10 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerTakeScreenshot, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerTakeScreenshot, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 	return _err
 }
 
+// RestartGame calls restartGame on the remote Binder endpoint.
+//
+// Example: call RestartGame on the IGameSessionController service using the caller's context.
 func (p *GameSessionControllerProxy) RestartGame(
 	ctx context.Context,
 	taskId int32,
@@ -129,7 +141,10 @@ func (p *GameSessionControllerProxy) RestartGame(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerRestartGame, "request", _cleanupErr)
 		}
@@ -155,7 +170,10 @@ func (p *GameSessionControllerProxy) RestartGame(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerRestartGame, "reply", _cleanupErr)
 			}

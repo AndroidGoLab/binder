@@ -44,6 +44,9 @@ func (p *EphemeralResolverProxy) AsBinder() binder.IBinder {
 
 var _ IEphemeralResolver = (*EphemeralResolverProxy)(nil)
 
+// GetEphemeralResolveInfoList calls getEphemeralResolveInfoList on the remote Binder endpoint.
+//
+// Example: call GetEphemeralResolveInfoList on the IEphemeralResolver service using the caller's context.
 func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -65,7 +68,10 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, "request", _cleanupErr)
 		}
@@ -116,7 +122,10 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, "reply", _cleanupErr)
 			}
@@ -125,6 +134,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	return _err
 }
 
+// GetEphemeralIntentFilterList calls getEphemeralIntentFilterList on the remote Binder endpoint.
+//
+// Example: call GetEphemeralIntentFilterList on the IEphemeralResolver service using the caller's context.
 func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -146,7 +158,10 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, "request", _cleanupErr)
 		}
@@ -183,7 +198,10 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, "reply", _cleanupErr)
 			}

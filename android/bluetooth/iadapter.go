@@ -61,6 +61,9 @@ func (p *AdapterProxy) AsBinder() binder.IBinder {
 
 var _ IAdapter = (*AdapterProxy)(nil)
 
+// OffToBleOn calls offToBleOn on the remote Binder endpoint.
+//
+// Example: call OffToBleOn on the IAdapter service using the caller's context.
 func (p *AdapterProxy) OffToBleOn(
 	ctx context.Context,
 	quietMode bool,
@@ -82,7 +85,10 @@ func (p *AdapterProxy) OffToBleOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, "request", _cleanupErr)
 		}
@@ -111,7 +117,10 @@ func (p *AdapterProxy) OffToBleOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, "reply", _cleanupErr)
 			}
@@ -120,6 +129,9 @@ func (p *AdapterProxy) OffToBleOn(
 	return _err
 }
 
+// OnToBleOn calls onToBleOn on the remote Binder endpoint.
+//
+// Example: call OnToBleOn on the IAdapter service using the caller's context.
 func (p *AdapterProxy) OnToBleOn(
 	ctx context.Context,
 ) (_err error) {
@@ -139,7 +151,10 @@ func (p *AdapterProxy) OnToBleOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, "request", _cleanupErr)
 		}
@@ -162,7 +177,10 @@ func (p *AdapterProxy) OnToBleOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, "reply", _cleanupErr)
 			}
@@ -171,6 +189,9 @@ func (p *AdapterProxy) OnToBleOn(
 	return _err
 }
 
+// BleOnToOn calls bleOnToOn on the remote Binder endpoint.
+//
+// Example: call BleOnToOn on the IAdapter service using the caller's context.
 func (p *AdapterProxy) BleOnToOn(
 	ctx context.Context,
 ) (_err error) {
@@ -190,7 +211,10 @@ func (p *AdapterProxy) BleOnToOn(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, "request", _cleanupErr)
 		}
@@ -213,7 +237,10 @@ func (p *AdapterProxy) BleOnToOn(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, "reply", _cleanupErr)
 			}
@@ -222,6 +249,9 @@ func (p *AdapterProxy) BleOnToOn(
 	return _err
 }
 
+// BleOnToOff calls bleOnToOff on the remote Binder endpoint.
+//
+// Example: call BleOnToOff on the IAdapter service using the caller's context.
 func (p *AdapterProxy) BleOnToOff(
 	ctx context.Context,
 ) (_err error) {
@@ -241,7 +271,10 @@ func (p *AdapterProxy) BleOnToOff(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, "request", _cleanupErr)
 		}
@@ -264,7 +297,10 @@ func (p *AdapterProxy) BleOnToOff(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, "reply", _cleanupErr)
 			}
@@ -273,6 +309,9 @@ func (p *AdapterProxy) BleOnToOff(
 	return _err
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IAdapter service using the caller's context.
 func (p *AdapterProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
@@ -292,7 +331,10 @@ func (p *AdapterProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, "request", _cleanupErr)
 		}
@@ -323,7 +365,10 @@ func (p *AdapterProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, "reply", _cleanupErr)
 			}
@@ -332,6 +377,9 @@ func (p *AdapterProxy) RegisterCallback(
 	return _err
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IAdapter service using the caller's context.
 func (p *AdapterProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
@@ -351,7 +399,10 @@ func (p *AdapterProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, "request", _cleanupErr)
 		}
@@ -382,7 +433,10 @@ func (p *AdapterProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, "reply", _cleanupErr)
 			}
@@ -391,6 +445,9 @@ func (p *AdapterProxy) UnregisterCallback(
 	return _err
 }
 
+// UnregAllGattClient calls unregAllGattClient on the remote Binder endpoint.
+//
+// Example: call UnregAllGattClient on the IAdapter service using the caller's context.
 func (p *AdapterProxy) UnregAllGattClient(
 	ctx context.Context,
 ) (_err error) {
@@ -410,7 +467,10 @@ func (p *AdapterProxy) UnregAllGattClient(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, "request", _cleanupErr)
 		}
@@ -433,7 +493,10 @@ func (p *AdapterProxy) UnregAllGattClient(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, "reply", _cleanupErr)
 			}
@@ -442,6 +505,9 @@ func (p *AdapterProxy) UnregAllGattClient(
 	return _err
 }
 
+// KillBluetoothProcess calls killBluetoothProcess on the remote Binder endpoint.
+//
+// Example: call KillBluetoothProcess on the IAdapter service using the caller's context.
 func (p *AdapterProxy) KillBluetoothProcess(
 	ctx context.Context,
 ) (_err error) {
@@ -461,7 +527,10 @@ func (p *AdapterProxy) KillBluetoothProcess(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, "request", _cleanupErr)
 		}
@@ -484,7 +553,10 @@ func (p *AdapterProxy) KillBluetoothProcess(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, "reply", _cleanupErr)
 			}

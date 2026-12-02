@@ -43,6 +43,9 @@ func (p *NumberVerificationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INumberVerificationCallback = (*NumberVerificationCallbackProxy)(nil)
 
+// OnCallReceived calls onCallReceived on the remote Binder endpoint.
+//
+// Example: call OnCallReceived on the INumberVerificationCallback service using the caller's context.
 func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	ctx context.Context,
 	phoneNumber string,
@@ -63,7 +66,10 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, "reply", _cleanupErr)
 			}
@@ -98,6 +107,9 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	return _err
 }
 
+// OnVerificationFailed calls onVerificationFailed on the remote Binder endpoint.
+//
+// Example: call OnVerificationFailed on the INumberVerificationCallback service using the caller's context.
 func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	ctx context.Context,
 	reason int32,
@@ -118,7 +130,10 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, "request", _cleanupErr)
 		}
@@ -144,7 +159,10 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, "reply", _cleanupErr)
 			}

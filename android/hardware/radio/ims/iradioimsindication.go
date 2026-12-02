@@ -47,6 +47,9 @@ func (p *RadioImsIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioImsIndication = (*RadioImsIndicationProxy)(nil)
 
+// OnConnectionSetupFailure calls onConnectionSetupFailure on the remote Binder endpoint.
+//
+// Example: call OnConnectionSetupFailure on the IRadioImsIndication service using the caller's context.
 func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -69,7 +72,10 @@ func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationOnConnectionSetupFailure, "request", _cleanupErr)
 		}
@@ -107,7 +113,10 @@ func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationOnConnectionSetupFailure, "reply", _cleanupErr)
 			}
@@ -116,6 +125,9 @@ func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 	return _err
 }
 
+// NotifyAnbr calls notifyAnbr on the remote Binder endpoint.
+//
+// Example: call NotifyAnbr on the IRadioImsIndication service using the caller's context.
 func (p *RadioImsIndicationProxy) NotifyAnbr(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -139,7 +151,10 @@ func (p *RadioImsIndicationProxy) NotifyAnbr(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationNotifyAnbr, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *RadioImsIndicationProxy) NotifyAnbr(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationNotifyAnbr, "reply", _cleanupErr)
 			}
@@ -183,6 +201,9 @@ func (p *RadioImsIndicationProxy) NotifyAnbr(
 	return _err
 }
 
+// TriggerImsDeregistration calls triggerImsDeregistration on the remote Binder endpoint.
+//
+// Example: call TriggerImsDeregistration on the IRadioImsIndication service using the caller's context.
 func (p *RadioImsIndicationProxy) TriggerImsDeregistration(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -204,7 +225,10 @@ func (p *RadioImsIndicationProxy) TriggerImsDeregistration(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationTriggerImsDeregistration, "request", _cleanupErr)
 		}
@@ -233,7 +257,10 @@ func (p *RadioImsIndicationProxy) TriggerImsDeregistration(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsIndication+"."+MethodIRadioImsIndicationTriggerImsDeregistration, "reply", _cleanupErr)
 			}

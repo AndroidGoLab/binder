@@ -44,6 +44,9 @@ func (p *OptionsRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsRequestCallback = (*OptionsRequestCallbackProxy)(nil)
 
+// RespondToCapabilityRequest calls respondToCapabilityRequest on the remote Binder endpoint.
+//
+// Example: call RespondToCapabilityRequest on the IOptionsRequestCallback service using the caller's context.
 func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	ctx context.Context,
 	ownCapabilities ims.RcsContactUceCapability,
@@ -65,7 +68,10 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	return _err
 }
 
+// RespondToCapabilityRequestWithError calls respondToCapabilityRequestWithError on the remote Binder endpoint.
+//
+// Example: call RespondToCapabilityRequestWithError on the IOptionsRequestCallback service using the caller's context.
 func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 	ctx context.Context,
 	code int32,
@@ -130,7 +142,10 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, "request", _cleanupErr)
 		}
@@ -159,7 +174,10 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, "reply", _cleanupErr)
 			}

@@ -43,6 +43,9 @@ func (p *NetworkOfferCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetworkOfferCallback = (*NetworkOfferCallbackProxy)(nil)
 
+// OnNetworkNeeded calls onNetworkNeeded on the remote Binder endpoint.
+//
+// Example: call OnNetworkNeeded on the INetworkOfferCallback service using the caller's context.
 func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
@@ -66,7 +69,10 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkNeeded, "request", _cleanupErr)
 		}
@@ -92,7 +98,10 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkNeeded, "reply", _cleanupErr)
 			}
@@ -101,6 +110,9 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	return _err
 }
 
+// OnNetworkUnneeded calls onNetworkUnneeded on the remote Binder endpoint.
+//
+// Example: call OnNetworkUnneeded on the INetworkOfferCallback service using the caller's context.
 func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
@@ -124,7 +136,10 @@ func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkUnneeded, "request", _cleanupErr)
 		}
@@ -150,7 +165,10 @@ func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkUnneeded, "reply", _cleanupErr)
 			}

@@ -40,6 +40,9 @@ func (p *GraphicsStatsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicsStatsCallback = (*GraphicsStatsCallbackProxy)(nil)
 
+// OnRotateGraphicsStatsBuffer calls onRotateGraphicsStatsBuffer on the remote Binder endpoint.
+//
+// Example: call OnRotateGraphicsStatsBuffer on the IGraphicsStatsCallback service using the caller's context.
 func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 	ctx context.Context,
 ) (_err error) {
@@ -59,7 +62,10 @@ func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicsStatsCallback+"."+MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, "request", _cleanupErr)
 		}
@@ -82,7 +88,10 @@ func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicsStatsCallback+"."+MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, "reply", _cleanupErr)
 			}

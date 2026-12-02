@@ -43,6 +43,9 @@ func (p *EventQueueProxy) AsBinder() binder.IBinder {
 
 var _ IEventQueue = (*EventQueueProxy)(nil)
 
+// DisableSensor calls disableSensor on the remote Binder endpoint.
+//
+// Example: call DisableSensor on the IEventQueue service using the caller's context.
 func (p *EventQueueProxy) DisableSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -63,7 +66,10 @@ func (p *EventQueueProxy) DisableSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEventQueue+"."+MethodIEventQueueDisableSensor, "request", _cleanupErr)
 		}
@@ -89,7 +95,10 @@ func (p *EventQueueProxy) DisableSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEventQueue+"."+MethodIEventQueueDisableSensor, "reply", _cleanupErr)
 			}
@@ -109,6 +118,9 @@ func (p *EventQueueProxy) DisableSensor(
 	return nil
 }
 
+// EnableSensor calls enableSensor on the remote Binder endpoint.
+//
+// Example: call EnableSensor on the IEventQueue service using the caller's context.
 func (p *EventQueueProxy) EnableSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -131,7 +143,10 @@ func (p *EventQueueProxy) EnableSensor(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEventQueue+"."+MethodIEventQueueEnableSensor, "request", _cleanupErr)
 		}
@@ -163,7 +178,10 @@ func (p *EventQueueProxy) EnableSensor(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEventQueue+"."+MethodIEventQueueEnableSensor, "reply", _cleanupErr)
 			}

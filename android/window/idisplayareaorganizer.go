@@ -47,6 +47,9 @@ func (p *DisplayAreaOrganizerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayAreaOrganizer = (*DisplayAreaOrganizerProxy)(nil)
 
+// OnDisplayAreaAppeared calls onDisplayAreaAppeared on the remote Binder endpoint.
+//
+// Example: call OnDisplayAreaAppeared on the IDisplayAreaOrganizer service using the caller's context.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
@@ -67,7 +70,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, "request", _cleanupErr)
 		}
@@ -109,7 +115,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, "reply", _cleanupErr)
 			}
@@ -118,6 +127,9 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	return _err
 }
 
+// OnDisplayAreaVanished calls onDisplayAreaVanished on the remote Binder endpoint.
+//
+// Example: call OnDisplayAreaVanished on the IDisplayAreaOrganizer service using the caller's context.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
@@ -137,7 +149,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, "request", _cleanupErr)
 		}
@@ -170,7 +185,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, "reply", _cleanupErr)
 			}
@@ -179,6 +197,9 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	return _err
 }
 
+// OnDisplayAreaInfoChanged calls onDisplayAreaInfoChanged on the remote Binder endpoint.
+//
+// Example: call OnDisplayAreaInfoChanged on the IDisplayAreaOrganizer service using the caller's context.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
@@ -198,7 +219,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, "request", _cleanupErr)
 		}
@@ -231,7 +255,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, "reply", _cleanupErr)
 			}

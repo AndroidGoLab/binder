@@ -46,6 +46,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityEmbeddedConnection = (*AccessibilityEmbeddedConnectionProxy)(nil)
 
+// AssociateEmbeddedHierarchy calls associateEmbeddedHierarchy on the remote Binder endpoint.
+//
+// Example: call AssociateEmbeddedHierarchy on the IAccessibilityEmbeddedConnection service using the caller's context.
 func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	ctx context.Context,
 	hostToken binder.IBinder,
@@ -66,7 +69,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy, "request", _cleanupErr)
 		}
@@ -100,7 +106,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy, "reply", _cleanupErr)
 			}
@@ -134,6 +143,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	return _result, nil
 }
 
+// DisassociateEmbeddedHierarchy calls disassociateEmbeddedHierarchy on the remote Binder endpoint.
+//
+// Example: call DisassociateEmbeddedHierarchy on the IAccessibilityEmbeddedConnection service using the caller's context.
 func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	ctx context.Context,
 ) (_err error) {
@@ -153,7 +165,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy, "request", _cleanupErr)
 		}
@@ -176,7 +191,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy, "reply", _cleanupErr)
 			}
@@ -196,6 +214,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	return nil
 }
 
+// SetWindowMatrix calls setWindowMatrix on the remote Binder endpoint.
+//
+// Example: call SetWindowMatrix on the IAccessibilityEmbeddedConnection service using the caller's context.
 func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 	ctx context.Context,
 	matrixValues []float32,
@@ -216,7 +237,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionSetWindowMatrix, "request", _cleanupErr)
 		}
@@ -256,7 +280,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityEmbeddedConnection+"."+MethodIAccessibilityEmbeddedConnectionSetWindowMatrix, "reply", _cleanupErr)
 			}

@@ -40,6 +40,9 @@ func (p *DexModuleRegisterCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDexModuleRegisterCallback = (*DexModuleRegisterCallbackProxy)(nil)
 
+// OnDexModuleRegistered calls onDexModuleRegistered on the remote Binder endpoint.
+//
+// Example: call OnDexModuleRegistered on the IDexModuleRegisterCallback service using the caller's context.
 func (p *DexModuleRegisterCallbackProxy) OnDexModuleRegistered(
 	ctx context.Context,
 	dexModulePath string,
@@ -62,7 +65,10 @@ func (p *DexModuleRegisterCallbackProxy) OnDexModuleRegistered(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDexModuleRegisterCallback+"."+MethodIDexModuleRegisterCallbackOnDexModuleRegistered, "request", _cleanupErr)
 		}
@@ -94,7 +100,10 @@ func (p *DexModuleRegisterCallbackProxy) OnDexModuleRegistered(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDexModuleRegisterCallback+"."+MethodIDexModuleRegisterCallbackOnDexModuleRegistered, "reply", _cleanupErr)
 			}

@@ -129,6 +129,9 @@ func (p *BluetoothVolumeControlProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothVolumeControl = (*BluetoothVolumeControlProxy)(nil)
 
+// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+//
+// Example: call GetConnectedDevices on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -148,7 +151,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, "request", _cleanupErr)
 		}
@@ -181,7 +187,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, "reply", _cleanupErr)
 			}
@@ -232,6 +241,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	return _result, nil
 }
 
+// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+//
+// Example: call GetDevicesMatchingConnectionStates on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -252,7 +264,10 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
@@ -302,7 +317,10 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
 			}
@@ -353,6 +371,9 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
+// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+//
+// Example: call GetConnectionState on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -373,7 +394,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, "request", _cleanupErr)
 		}
@@ -415,7 +439,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, "reply", _cleanupErr)
 			}
@@ -448,6 +475,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	return _result, nil
 }
 
+// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call SetConnectionPolicy on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -469,7 +499,10 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -514,7 +547,10 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -547,6 +583,9 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
+// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+//
+// Example: call GetConnectionPolicy on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -567,7 +606,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, "request", _cleanupErr)
 		}
@@ -609,7 +651,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, "reply", _cleanupErr)
 			}
@@ -642,6 +687,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
+// IsVolumeOffsetAvailable calls isVolumeOffsetAvailable on the remote Binder endpoint.
+//
+// Example: call IsVolumeOffsetAvailable on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -662,7 +710,10 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, "request", _cleanupErr)
 		}
@@ -704,7 +755,10 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, "reply", _cleanupErr)
 			}
@@ -737,6 +791,9 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	return _result, nil
 }
 
+// GetNumberOfVolumeOffsetInstances calls getNumberOfVolumeOffsetInstances on the remote Binder endpoint.
+//
+// Example: call GetNumberOfVolumeOffsetInstances on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -757,7 +814,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, "request", _cleanupErr)
 		}
@@ -799,7 +859,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, "reply", _cleanupErr)
 			}
@@ -832,6 +895,9 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	return _result, nil
 }
 
+// SetVolumeOffset calls setVolumeOffset on the remote Binder endpoint.
+//
+// Example: call SetVolumeOffset on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -854,7 +920,10 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, "request", _cleanupErr)
 		}
@@ -902,7 +971,10 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, "reply", _cleanupErr)
 			}
@@ -911,6 +983,9 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	return _err
 }
 
+// SetDeviceVolume calls setDeviceVolume on the remote Binder endpoint.
+//
+// Example: call SetDeviceVolume on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -933,7 +1008,10 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, "request", _cleanupErr)
 		}
@@ -981,7 +1059,10 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, "reply", _cleanupErr)
 			}
@@ -990,6 +1071,9 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	return _err
 }
 
+// RegisterCallback calls registerCallback on the remote Binder endpoint.
+//
+// Example: call RegisterCallback on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1010,7 +1094,10 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, "request", _cleanupErr)
 		}
@@ -1050,7 +1137,10 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, "reply", _cleanupErr)
 			}
@@ -1059,6 +1149,9 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	return _err
 }
 
+// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterCallback on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1079,7 +1172,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, "request", _cleanupErr)
 		}
@@ -1119,7 +1215,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, "reply", _cleanupErr)
 			}
@@ -1128,6 +1227,9 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	return _err
 }
 
+// NotifyNewRegisteredCallback calls notifyNewRegisteredCallback on the remote Binder endpoint.
+//
+// Example: call NotifyNewRegisteredCallback on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1148,7 +1250,10 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, "request", _cleanupErr)
 		}
@@ -1188,7 +1293,10 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, "reply", _cleanupErr)
 			}
@@ -1197,6 +1305,9 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	return _err
 }
 
+// GetNumberOfAudioInputControlServices calls getNumberOfAudioInputControlServices on the remote Binder endpoint.
+//
+// Example: call GetNumberOfAudioInputControlServices on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1217,7 +1328,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, "request", _cleanupErr)
 		}
@@ -1259,7 +1373,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, "reply", _cleanupErr)
 			}
@@ -1292,6 +1409,9 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	return _result, nil
 }
 
+// RegisterAudioInputControlCallback calls registerAudioInputControlCallback on the remote Binder endpoint.
+//
+// Example: call RegisterAudioInputControlCallback on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1314,7 +1434,10 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, "request", _cleanupErr)
 		}
@@ -1366,7 +1489,10 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, "reply", _cleanupErr)
 			}
@@ -1375,6 +1501,9 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	return _err
 }
 
+// UnregisterAudioInputControlCallback calls unregisterAudioInputControlCallback on the remote Binder endpoint.
+//
+// Example: call UnregisterAudioInputControlCallback on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1397,7 +1526,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, "request", _cleanupErr)
 		}
@@ -1449,7 +1581,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, "reply", _cleanupErr)
 			}
@@ -1458,6 +1593,9 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	return _err
 }
 
+// GetAudioInputGainSettingUnit calls getAudioInputGainSettingUnit on the remote Binder endpoint.
+//
+// Example: call GetAudioInputGainSettingUnit on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1479,7 +1617,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, "request", _cleanupErr)
 		}
@@ -1524,7 +1665,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, "reply", _cleanupErr)
 			}
@@ -1557,6 +1701,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	return _result, nil
 }
 
+// GetAudioInputGainSettingMin calls getAudioInputGainSettingMin on the remote Binder endpoint.
+//
+// Example: call GetAudioInputGainSettingMin on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1578,7 +1725,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, "request", _cleanupErr)
 		}
@@ -1623,7 +1773,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, "reply", _cleanupErr)
 			}
@@ -1656,6 +1809,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	return _result, nil
 }
 
+// GetAudioInputGainSettingMax calls getAudioInputGainSettingMax on the remote Binder endpoint.
+//
+// Example: call GetAudioInputGainSettingMax on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1677,7 +1833,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, "request", _cleanupErr)
 		}
@@ -1722,7 +1881,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, "reply", _cleanupErr)
 			}
@@ -1755,6 +1917,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	return _result, nil
 }
 
+// GetAudioInputDescription calls getAudioInputDescription on the remote Binder endpoint.
+//
+// Example: call GetAudioInputDescription on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1776,7 +1941,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, "request", _cleanupErr)
 		}
@@ -1821,7 +1989,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, "reply", _cleanupErr)
 			}
@@ -1854,6 +2025,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	return _result, nil
 }
 
+// IsAudioInputDescriptionWritable calls isAudioInputDescriptionWritable on the remote Binder endpoint.
+//
+// Example: call IsAudioInputDescriptionWritable on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1875,7 +2049,10 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, "request", _cleanupErr)
 		}
@@ -1920,7 +2097,10 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, "reply", _cleanupErr)
 			}
@@ -1953,6 +2133,9 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	return _result, nil
 }
 
+// SetAudioInputDescription calls setAudioInputDescription on the remote Binder endpoint.
+//
+// Example: call SetAudioInputDescription on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1975,7 +2158,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, "request", _cleanupErr)
 		}
@@ -2023,7 +2209,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, "reply", _cleanupErr)
 			}
@@ -2056,6 +2245,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	return _result, nil
 }
 
+// GetAudioInputStatus calls getAudioInputStatus on the remote Binder endpoint.
+//
+// Example: call GetAudioInputStatus on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2077,7 +2269,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, "request", _cleanupErr)
 		}
@@ -2122,7 +2317,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, "reply", _cleanupErr)
 			}
@@ -2155,6 +2353,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	return _result, nil
 }
 
+// GetAudioInputType calls getAudioInputType on the remote Binder endpoint.
+//
+// Example: call GetAudioInputType on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2176,7 +2377,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, "request", _cleanupErr)
 		}
@@ -2221,7 +2425,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, "reply", _cleanupErr)
 			}
@@ -2254,6 +2461,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	return _result, nil
 }
 
+// GetAudioInputGainSetting calls getAudioInputGainSetting on the remote Binder endpoint.
+//
+// Example: call GetAudioInputGainSetting on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2275,7 +2485,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, "request", _cleanupErr)
 		}
@@ -2320,7 +2533,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, "reply", _cleanupErr)
 			}
@@ -2353,6 +2569,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	return _result, nil
 }
 
+// SetAudioInputGainSetting calls setAudioInputGainSetting on the remote Binder endpoint.
+//
+// Example: call SetAudioInputGainSetting on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2375,7 +2594,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, "request", _cleanupErr)
 		}
@@ -2423,7 +2645,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, "reply", _cleanupErr)
 			}
@@ -2456,6 +2681,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	return _result, nil
 }
 
+// GetAudioInputGainMode calls getAudioInputGainMode on the remote Binder endpoint.
+//
+// Example: call GetAudioInputGainMode on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2477,7 +2705,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, "request", _cleanupErr)
 		}
@@ -2522,7 +2753,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, "reply", _cleanupErr)
 			}
@@ -2555,6 +2789,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	return _result, nil
 }
 
+// SetAudioInputGainMode calls setAudioInputGainMode on the remote Binder endpoint.
+//
+// Example: call SetAudioInputGainMode on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2577,7 +2814,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, "request", _cleanupErr)
 		}
@@ -2625,7 +2865,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, "reply", _cleanupErr)
 			}
@@ -2658,6 +2901,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	return _result, nil
 }
 
+// GetAudioInputMute calls getAudioInputMute on the remote Binder endpoint.
+//
+// Example: call GetAudioInputMute on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2679,7 +2925,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, "request", _cleanupErr)
 		}
@@ -2724,7 +2973,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, "reply", _cleanupErr)
 			}
@@ -2757,6 +3009,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	return _result, nil
 }
 
+// SetAudioInputMute calls setAudioInputMute on the remote Binder endpoint.
+//
+// Example: call SetAudioInputMute on the IBluetoothVolumeControl service using the caller's context.
 func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2779,7 +3034,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, "request", _cleanupErr)
 		}
@@ -2827,7 +3085,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, "reply", _cleanupErr)
 			}

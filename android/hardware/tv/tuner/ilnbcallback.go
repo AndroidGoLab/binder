@@ -43,6 +43,9 @@ func (p *LnbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILnbCallback = (*LnbCallbackProxy)(nil)
 
+// OnDiseqcMessage calls onDiseqcMessage on the remote Binder endpoint.
+//
+// Example: call OnDiseqcMessage on the ILnbCallback service using the caller's context.
 func (p *LnbCallbackProxy) OnDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -63,7 +66,10 @@ func (p *LnbCallbackProxy) OnDiseqcMessage(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnDiseqcMessage, "request", _cleanupErr)
 		}
@@ -97,7 +103,10 @@ func (p *LnbCallbackProxy) OnDiseqcMessage(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnDiseqcMessage, "reply", _cleanupErr)
 			}
@@ -106,6 +115,9 @@ func (p *LnbCallbackProxy) OnDiseqcMessage(
 	return _err
 }
 
+// OnEvent calls onEvent on the remote Binder endpoint.
+//
+// Example: call OnEvent on the ILnbCallback service using the caller's context.
 func (p *LnbCallbackProxy) OnEvent(
 	ctx context.Context,
 	lnbEventType LnbEventType,
@@ -126,7 +138,10 @@ func (p *LnbCallbackProxy) OnEvent(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnEvent, "request", _cleanupErr)
 		}
@@ -152,7 +167,10 @@ func (p *LnbCallbackProxy) OnEvent(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnEvent, "reply", _cleanupErr)
 			}

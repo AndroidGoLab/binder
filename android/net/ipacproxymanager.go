@@ -46,6 +46,9 @@ func (p *PacProxyManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPacProxyManager = (*PacProxyManagerProxy)(nil)
 
+// AddListener calls addListener on the remote Binder endpoint.
+//
+// Example: call AddListener on the IPacProxyManager service using the caller's context.
 func (p *PacProxyManagerProxy) AddListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -65,7 +68,10 @@ func (p *PacProxyManagerProxy) AddListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, "request", _cleanupErr)
 		}
@@ -96,7 +102,10 @@ func (p *PacProxyManagerProxy) AddListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, "reply", _cleanupErr)
 			}
@@ -124,6 +133,9 @@ func (p *PacProxyManagerProxy) AddListener(
 	return nil
 }
 
+// RemoveListener calls removeListener on the remote Binder endpoint.
+//
+// Example: call RemoveListener on the IPacProxyManager service using the caller's context.
 func (p *PacProxyManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -143,7 +155,10 @@ func (p *PacProxyManagerProxy) RemoveListener(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, "request", _cleanupErr)
 		}
@@ -174,7 +189,10 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, "reply", _cleanupErr)
 			}
@@ -202,6 +220,9 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	return nil
 }
 
+// SetCurrentProxyScriptUrl calls setCurrentProxyScriptUrl on the remote Binder endpoint.
+//
+// Example: call SetCurrentProxyScriptUrl on the IPacProxyManager service using the caller's context.
 func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	ctx context.Context,
 	proxyInfo *ProxyInfo,
@@ -224,7 +245,10 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 		}
 	}
 	_data := parcel.New()
-	defer func() {
+	defer // Recycle the owned request parcel when the transaction returns.
+	//
+	// Example: preserve a request cleanup error even if the transaction fails.
+	func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, "request", _cleanupErr)
 		}
@@ -251,7 +275,10 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
-		defer func() {
+		defer // Recycle the owned reply parcel when the transaction returns.
+		//
+		// Example: preserve a reply cleanup error even if the transaction fails.
+		func() {
 			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
 				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, "reply", _cleanupErr)
 			}
